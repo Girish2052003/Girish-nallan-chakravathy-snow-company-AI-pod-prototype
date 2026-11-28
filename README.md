@@ -1,39 +1,45 @@
-# SNOW NEXUS
-**Distributed Agri-Compute Orchestration Protocol — independent simulation-first engineering proposal**
+# Snow Nexus
 
-A prototype for coordinating geographically dispersed AI compute pods, farm heat recovery, grid constraints and natural-hazard resilience. Based on Snow's publicly described concept; not affiliated with or endorsed by Snow. All sites, sensor indicators, workloads, hazard notices and control actions in the demonstration are synthetic. There are no live connections, emergency alerts, physical actuator commands or tenant data.
+A working, independent prototype for Snow's proposed farm-hosted AI network. Start five simulated pod gateways, watch the central scheduler move eligible jobs toward useful heat, then interrupt power, cooling or communications. The gateway console and dashboard show what each side knew during the interruption.
 
-## Start the demo
-Clone the repository and open index.html in a modern browser (keep engine.js next to it), or serve the folder locally:
+![Central dashboard showing five simulated farm gateways and modeled heat and power](evidence/control-room.jpg)
 
-```sh
-git clone https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype.git
-cd Girish-nallan-chakravathy-snow-company-AI-pod-prototype
-python3 -m http.server 8000 --bind 127.0.0.1
-```
+## Run the interview demo
 
-Open http://127.0.0.1:8000/ in the browser. No API key, cloud account, npm install or external services are needed. To run the engine tests without a browser (Node.js required):
+Use Node.js **22.13 or later** with built-in SQLite. The default run uses local processes, synthetic data and the loopback network. No accounts, API keys or npm installation are needed.
 
 ```sh
-node tests/run.js
+node runtime/demo.js
 ```
 
-## Five-minute demonstration
-1. Inspect the fictional fleet: two XS air-recovery pods and three larger water-recovery pods, pinned dedicated slots, portable workload, regional and feeder limits, greenhouse heat and modeled storage.
-2. Click **Cold front**. Observe heat-aware placement without oversubscribing shared power.
-3. Click **Severe volcanic event**. Both synthetic southwest risk-group pods enter protective hold. Eligible restartable work is reassigned or queued; pinned capacity remains on its site and may be interrupted. No real warning is issued.
-4. Click **Farm backup unavailable**, then **+3 hours** repeatedly; inspect finite storage and unmet heat. Test **Both fibre paths down**, **Shared grid curtailment**, **Critical sensor invalid**, **Central partition** and combined faults.
-5. Click **Restore simulated inputs**: protective holds remain latched. Only **Simulated recovery review** releases cleared modeled holds; this cannot authorize real equipment restart. Run **Run model checks** and reset for another deterministic run.
+Open **http://127.0.0.1:8000/**. Wait for all five gateways to report. A port conflict can be avoided with `node runtime/demo.js --port 0`. The launcher prints the address. Enter `quit` in the same terminal to stop the processes. Supply `--state-dir /path/to/demo-state` to preserve local records across restarts. A fresh run otherwise gets its own temporary state.
 
-## What is included
-- [PLAN.md](PLAN.md): primary source-traceable architecture, proposed protocol, data and command contracts, connector inventory, scheduling/thermal/hazard design, security, verification criteria, autonomous agent workstreams and production gates.
-- [AGENTS.md](AGENTS.md): coding agent instructions and safety constraints.
-- [docs/progress.md](docs/progress.md): evidence, known gaps and task ownership.
-- index.html and engine.js: interactive standalone simulation, model checks.
-- tests/run.js: dependency-free CLI test entrypoint.
+| Try this | What to show |
+|---|---|
+| Select **Cold front** and compare the eastern water pod before and after | The destination changes with useful heat, within capacity and tenant constraints. Compare planned jobs with the gateways' last reported worksets. |
+| Trigger the **volcanic exercise** | A fictional footprint affects a pod and shared infrastructure. Check which other farm loses capacity, where portable work goes, whether a pinned reservation moves, and how much heat remains available. Open the warning inbox to compare operator acknowledgement and the affected cabinet's actual gateway receipt. The pod stays on hold after acknowledgement. |
+| Enter `offline L-03`, then `fault L-03`, then `status L-03` in the terminal | One isolated edge detects its own cooling fault, sounds its simulated cabinet alarm and stops its dummy jobs. The centre can only report information it has received. |
+| Enter `online L-03`, `repair L-03`, then `review L-03` | Inspect ordered delivery after reconnect. Local clearance and the separate central simulated review are both observable. Use the dashboard's restore and review controls for an outstanding fleet exercise. |
+| Enter `temp XS-01 15` and inspect the pod's device readings | The greenhouse thermostat requests heat locally. Its simulated feedback follows on a later sample. Both readings reach the fleet view. |
 
-## Evidence and boundaries
-Initial 17/17 deterministic model checks passed in a JavaScript execution environment. The fetched engine and dashboard scenario/self-test/reset handlers also passed a minimal mock-DOM smoke test. Real-browser visual/E2E testing and Node CLI execution were not performed in that environment. Test output demonstrates only the listed modeled properties. The source publication contains an XS energy discrepancy and the detailed specifications link returned HTTP 401; both are explicitly tracked in PLAN.md. We use illustrative capacities and simplified thermal coefficients, not engineering-approved limits. No real sensor connectors, official API integration, authenticated distributed control plane, production hardware or safety certification are claimed. The public demo cannot be used to operate physical equipment or give emergency instructions.
+To demonstrate a full control-plane outage, enter `stop-central`. The five gateways continue sampling. Inject a fault or inspect the local cabinet, then enter `start-central` to restart the central service on the same address and reconcile buffered reports.
 
-## Next work
-Read AGENTS.md and PLAN.md before modifying. Start with versioned contracts and independent safety/security analysis; then isolated simulated services, backend, drivers, official-source fixtures, and verification. Qualified human review, site authorization and staged HIL/field gates are mandatory before any real deployment.
+For a certificate-authenticated run, use `node runtime/demo.js --mtls` with OpenSSL installed. The local relay verifies both endpoints using TLS 1.3 and forwards only the gateway routes. The operator dashboard remains on loopback. See [transport details](docs/transport.md).
+
+To present without Node, open `index.html` with the repository files beside it. That mode runs the deterministic model in one browser. Use the launcher when presenting gateway communications, sensor receipts and job readbacks.
+
+## Evidence and handoff
+
+- [Master engineering plan](PLAN.md) and [requirement-by-requirement status](docs/coverage.json)
+- [Public design evidence register](docs/source-register.md), including the 12 architecture topics and ten Harvest articles
+- [Wire protocol](docs/wire.md), [device inventory](docs/devices.md), [read-only Modbus bench](docs/connector-bench.md) and [hazard sources](docs/hazards.md)
+- [Architecture decisions and acceptance gates](docs/decisions.md), [verification boundaries](docs/assurance.md), [agent handoff](docs/progress.md) and [agent instructions](AGENTS.md)
+
+```sh
+node tests/all.js
+node runtime/hazards.js
+```
+
+The first command runs the offline checks. The second prints the advisory fixture. Add `--live-hazards` to the launcher for a read-only request to the Icelandic Meteorological Office. In live mode the service checks both official products periodically. All available VALS and VONA entries can be inspected. A failed initial retrieval appears as unavailable; a later failure marks cached records stale. Official notices do not automatically operate the simulated farm. Browser testing has a separate optional runner documented in the verification evidence.
+
+All five pod profiles and their three host sites, equipment addresses, operating thresholds, portfolio jobs and site geometry are fictional. Snow's restricted engineering documents, calibrated devices and field acceptance remain necessary for any real installation.

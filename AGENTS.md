@@ -19,17 +19,20 @@ Build a verifiable distributed compute/heat orchestrator supporting XS air recov
 - Useful heat and stored heat are bounded by modeled generation, storage and demand; backup heat is separate. Expose unmet demand. No implicit water store in XS.
 - No real disaster prediction or evacuation instruction. Distinguish official source data from injected test events. Official data failure must not be an all-clear.
 - All safety-critical production behavior and hardware configuration require qualified review and authorization; see PLAN section 13. Never manufacture vendor registers, site coordinates, certified thresholds, or claim compliance.
-- Tenant workloads, prompts, credentials and model data do not enter OT telemetry. No cross-tenant access. No live integration unless specifically authorized after the relevant gates.
+- Tenant workloads, prompts, credentials and model data do not enter OT telemetry. No cross-tenant access. The optional read-only public IMO advisory reader is part of the demo. Connecting to actual farm, tenant or equipment systems requires the relevant site authorization and commissioning gates.
 - Prefer standards and existing libraries; no new cryptographic primitive. Keep dependencies minimal and pinned, review licenses/SBOM. No paid service required for demo.
 
 ## Agent assignments
-Use the A0–A11 ownership and W0–W6 dependency waves in PLAN section 11. A0 coordinates interfaces and evidence. A9 independently challenges safety/security claims. A10 independently verifies failure cases and performance. For implementation work beyond the current browser demo: begin with source requirements and protocol contracts, then edge/grid/hazard/thermal modules against fixtures, backend and UI, then independent tests. Do not skip to deployment.
+Use the ticket dependency table in [the agent handoff](docs/progress.md) to select work. PLAN section 11 defines A0–A11 responsibilities and the W0–W6 campaign. Each ticket has one implementation owner. Its prerequisites are versioned artifacts, not the completion of another agent's entire assignment. Accepted contracts and fixtures can be reused immediately for compatible changes. Review assignments and external field approvals are recorded separately.
 
-## Current run commands
-- Open index.html with engine.js beside it, or serve locally: python3 -m http.server 8000 --bind 127.0.0.1 and visit http://127.0.0.1:8000/.
-- Run deterministic checks: node tests/run.js (Node.js installed locally; no npm packages).
-- Browser: click Run model checks; inspect scenario timeline and statuses.
-- Do not substitute mock-DOM checks for real browser end-to-end or HIL checks.
+A0 maintains the integration baseline. A9 independently reviews safety and security claims. A10 reproduces checks, including process-boundary and browser runs. The current demo includes five gateway processes, the central service, a real loopback meter read and a standalone browser mode. Choose the entry point that actually exercises the changed behavior. Record a blocked real-device or field dependency in the requirement ledger and continue any available synthetic work.
+
+## Current run commands and evidence ownership
+
+1. Read `docs/source-register.md`, `docs/coverage.json`, `docs/wire.md`, `docs/devices.md` and the task table in `docs/progress.md`. The coverage row defines the observable behavior, applicable environment, implementation paths, checks, residual obligation and review owner.
+2. Run `node tests/all.js` from the repository root with Node 22.13+ and OpenSSL for the TLS tests. A nonzero exit identifies the failing suite. Use `node tests/browser.js` with Playwright and Chromium for the independent browser path (see evidence). The built-in dashboard model checks cover a smaller surface.
+3. Use `node runtime/demo.js` or `node runtime/demo.js --mtls` to run the integrated demo. Opening `index.html` runs the single-browser model only. A session with real gateways should show five independent receipts. Never store demo state, certificates, SQLite journals or captured production data in git.
+4. Review the mapping in both directions: new source claim to requirement, and changed behavior to observable test. Update affected rows and acceptance records. Keep scientific, operational and demonstration claims distinct. Scope any state-space result to its variables, fault model, bounds and assumed authority.
 
 ## Definition of done
 A task is complete only when requirements are traced, interfaces/versioning and security implications documented, relevant positive and negative tests pass with retained evidence, limitations stated, independent review where required, and integration instructions updated. A blocked task must list missing evidence, responsible reviewer and safe next action. Scope expansion or real-world control requires explicit human decision.

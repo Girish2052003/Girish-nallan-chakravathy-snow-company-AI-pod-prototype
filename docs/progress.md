@@ -1,50 +1,37 @@
-# Engineering progress and handoff
-Date: 2026-11-29. This ledger is deliberately evidence-based. Do not mark open work complete merely because it appears in PLAN.md.
+# Agent handoff
 
-## Initial implementation
-- Master PLAN.md: written, covers public source traceability, design, protocol, field gates, R01–R20 and A0–A11 workstreams.
-- engine.js: implemented, deterministic synthetic five-pod model, portable restartable units, pinned slots, region/feeder/pod limits, heat-demand scoring, water buffer and independent backup accounting, regional hazard events, connectivity and recovery hold.
-- index.html: implemented, interactive local dashboard, scenario buttons, job/incident ledger, modeled sensor/fault indicators, test runner.
-- tests/run.js: Node entrypoint for the same tested engine functions.
-- Verified 17/17 engine checks in JavaScript execution environment; fetched committed engine re-executed for UI mock-DOM smoke test (initial render, severe-event display, test output, reset). Real browser visual/end-to-end check and Node CLI run not performed in that environment. No hardware, live APIs, independent safety assessment, authenticated transport or production services were tested.
+The original browser-only revision is `8c87c80`. For the current branch, use [the master plan](../PLAN.md), [requirement ledger](coverage.json) and [reproducible evidence](../evidence/verification.md). “Implemented” refers to the environment named in each ledger entry.
 
-## What is not implemented
-Protocol envelopes and MQTT/mTLS broker; real backend/DB, identity/RBAC, command fencing or durable leases; actual hardware connectors, live official alert adapter or geospatial intersection; network throughput routing and realistic GPU checkpoints; measured sensor physics or thermal control; formal proofs, production HA/DR, tenancy enforcement beyond synthetic pinned markers, real alarm delivery. Model uses fictional sites, capacities, storage, fixed coefficients, simplified power priority and no thermal losses. Offline allocations are conservatively held, not a distributed consensus implementation. Forecast scheduler is simplified, no optimizer benchmark. UI shows modeled state, not actual measurements. All are open work.
+## Working demonstration
 
-## Task ledger (claim one bounded task, record branch/owner)
-| Task | Owner | Dependencies | Status / next evidence |
-|---|---|---|---|
-| A0 | unassigned | none | IN PROGRESS: initial integration; add ADR ledger and traceability JSON |
-| A1 | unassigned | none | BLOCKED for production: authorized specs, revision conflict and commissioning checklist; source register can proceed |
-| A2 | unassigned | A0/A1 initial contracts | OPEN: schemas, validator, idempotency/fencing models, broker auth tests |
-| A3 | unassigned | initial model | PARTIAL: browser model exists; improve thermal physics and calibration interface, property tests |
-| A4 | unassigned | A2/A3 | OPEN: gateway, simulated device driver contracts, read-only connector fixtures, offline tests |
-| A5 | unassigned | A2/A3 | PARTIAL: deterministic heuristic and shared caps exist; graph, reservation concurrency, tenancy and checkpoint mock needed |
-| A6 | unassigned | A2 | PARTIAL: synthetic hazard scenarios only; official fixture adapter, geography, expiry and incident pipeline |
-| A7 | unassigned | A2 | OPEN: authenticated backend, persistent audit/state/leases, APIs and migrations |
-| A8 | unassigned | A3/A7 | PARTIAL: browser control room exists; real frontend E2E, accessibility, role views and backend integration |
-| A9 | unassigned | initial plan | OPEN: independent threat/safety review and model of critical properties |
-| A10 | unassigned | initial model | PARTIAL: 17 deterministic model checks; run Node CLI/browser CI, test coverage, chaos/scale benchmarks |
-| A11 | unassigned | A0/A10 | PARTIAL: local run instructions; local compose, CI, release/runbooks and HIL checklist needed |
-No tasks are approved for production.
+One launcher runs the local central server and five child processes. Its dashboard distinguishes fleet plans from timestamped edge receipts. The two pod families use separate sensor inventories. The Modbus read-only frequency bench is on the default gateway path. The scheduler, local thermostat, independent fault latch, durable receipt/dispatch journals, optional mutual TLS, synthetic exposure polygons and optional read-only IMO adapter are connected to the demo. Running a canned hazard scenario and fetching an official advisory are separate operations.
 
-## Initial test evidence (JavaScript engine checks)
-1. Normal fleet balances.
-2. Cold front changes placement feasibly.
-3. Severe regional event isolates both scoped pods.
-4. Pinned capacity interrupted, not moved.
-5. Single fibre failure retains reachability.
-6. Dual fibre failure holds prior work without duplicate assignment.
-7. Shared power curtailment remains feasible.
-8. Invalid critical input causes modeled hold.
-9. XS unsafe air path causes hold, no physical vent command.
-10. Stale hazard blocks new movable work.
-11. Buffer depletion with missing backup exposes unmet heat.
-12. Restore does not automatically clear protection.
-13. Simulated review cannot clear active severe event.
-14. Explicit simulated review releases cleared modeled hold.
-15. Central partition holds work; local fault still trips.
-16. Combined fault sequence preserves modeled balances.
-17. Reset is deterministic.
+## Pick up a work package
 
-Run node tests/run.js to reproduce. The test set does not prove real-world safety, availability, energy efficiency, or security. Record independent test runs, dates, exact commit, environment and raw outputs separately. Add a CI gate only after validating workflow permissions and tool versions.
+A0–A11 are continuing responsibilities. A dependency below is a **completed output from a particular ticket**. For example, A7 can start from the frozen wire examples supplied by A2 while A2 continues to review later protocol extensions. When an implementation needs an interface change, open a new versioned ticket and keep the accepted baseline available to other agents.
+
+**Starting point.** The public requirement inventory, current wire contract and reference model are available at `839e2d6`. For work that keeps those interfaces, cite the existing files and version in the ticket. A0's continuing integration work and Snow's outstanding hardware information do not block fixture development. Use `git rev-parse HEAD` to record the actual checkout on every new claim.
+
+| Ticket | Wave | Owner | Requires | Scope and acceptance evidence | Software reviewer |
+|---|---|---|---|---|---|
+| T00 | W0 | A0 | — | Baseline available. Pin the revision, affected requirement IDs and integration interfaces for the change. Record the accepted wire and profile versions in the issue or PR. R11, R20. | A10 checks reproducibility. |
+| T01 | W0 | A1 | — | Public source baseline available. For a changed requirement, identify the source section, hardware family, units, revision and unknowns. Keep both XS energy estimates visible. R01, R08, R20. | A0 checks the mapping. |
+| T02 | W1 | A2 | T00, T01 | Freeze message shape, version, identity, receipt and failure semantics for any proposed extension. Supply a passing and a rejected fixture. Existing 1.0 telemetry and dispatch contracts are available for compatible changes. R02, R11, R14, R16. | A7 checks the shared contract against an independent consumer fixture. |
+| T03 | W1 | A3 | T00, T01 | Freeze model inputs, units, time step and boundaries. Publish an air case and a water case whose conservation equations can be recomputed from the stated inputs. R01, R07, R15, R17. | A10 checks the arithmetic independently. |
+| T09D | W1 | A9 | T00, T01 | Identify the property, trust assumptions, fault model and failure witness for the proposed change. The existing ownership abstraction is available as a worked example. R03, R06, R11, R13, R14, R16. | A0 records what the claim covers. |
+| T04 | W2 | A4 | T02, T03 | Extend one read-only connector or farm interface against an explicit fixture. Exercise good, missing and adverse readings, disconnect, latch, replay and local recovery in the five-pod launcher. R02, R03, R09, R13, R17. | A9 reviews local authority and fault behavior. |
+| T05 | W2 | A5 | T02, T03 | Exercise one change to job, power or fibre admission. Show the accepted placement, the nearest infeasible case, and ownership of outstanding reservations during a partition. R04–R06, R10, R18. | A10 checks a separate oracle or reference calculation. |
+| T06 | W2 | A6 | T01, T02 | Exercise a notice, revision, failure and clearance separately. Retain source and timestamps, show direct and shared exposure on fictional assets, and demonstrate that acknowledgement alone cannot release work. R08–R10, R12, R13. | A9 reviews hazard authority and clearance. |
+| T07 | W2 | A7 | T02 | Implement compatible storage/API changes against the frozen contract. Demonstrate scoped identities, retry deduplication, service outage, restart and replay with preserved receipts. R11, R14, R16. | A2 checks wire compatibility. |
+| T08 | W3 | A8 | T04, T06, T07 | Connect the operator view to the integrated services. Browser evidence must show the last observed gateway state, independent exercise and source labels, and the applicable fault/acknowledgement path. R12, R19. | A10 runs the browser acceptance case. |
+| T10 | W3 | A10 | T04, T05, T06, T07 | Exercise the change across an independent process boundary with a failing and a passing case. Save commands, versions, scope and output. For scale, state the simulated site count separately from the connected process count. R05, R14, R18. | A0 checks that the recorded run matches the revision. |
+| T09R | W4 | A9 | T08, T09D, T10 | Review the frozen candidate against the stated properties. Record accepted evidence, counterexamples, bounds and unresolved field dependencies. A bounded proof claim names the model, checked properties, assumptions and explored space. | An independent reviewer signs the review record. A9 must not approve behavior it authored. |
+| T11 | W4 | A11 | T09R | Publish the demo and restoration instructions, evidence paths and a fresh-checkout run on the candidate revision. R19, R20. | A0 accepts the software handoff after checking the package against the review. |
+
+The reviewer column identifies an acceptance responsibility. It does not create a dependency on that reviewer's separate work package. For a correction in an existing component, open a scoped issue using the applicable ticket ID and reuse accepted prerequisite outputs. For a change crossing several components, list each affected owner and the agreed version or fixture before either side changes the interface.
+
+**Claim and handoff.** Use one implementation owner per active ticket instance. Record its issue or PR, owner, checkout, requirement IDs, prerequisite evidence references, affected interfaces, acceptance test and reviewer. An owner can mark work `ready for review` with exact commands and output. Record the reviewer's decision and residual obligations before marking it `accepted`. A failed test or missing input stays visible with the next action and its owner.
+
+## External acceptance
+
+W5 read-only bench and field work requires the approved equipment inventory, utility/carrier survey, and site authority relevant to that ticket. W6 bounded field control requires the applicable engineering and operational approvals and rollback procedure. The [acceptance table](decisions.md) names the responsible parties for G0–G8. Agents can prepare fixtures, tests, draft procedures and redacted evidence references in parallel. Only the named qualified parties can confirm the real installation, approve actuation, or sign the field release.

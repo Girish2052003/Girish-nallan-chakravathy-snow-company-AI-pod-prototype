@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Snow Nexus synthetic workset offer or edge readback",
+  "oneOf": [{"$ref":"#/$defs/offer"},{"$ref":"#/$defs/result"}],
+  "$defs": {
+    "jobs": {"type":"array","maxItems":256,"uniqueItems":true,"items":{"type":"string","pattern":"^J-[0-9A-Z-]+$"}},
+    "identity": {
+      "type":"object","required":["version","pod_id","generation","revision"],
+      "properties":{"version":{"const":1},"pod_id":{"type":"string","minLength":1},
+        "generation":{"type":"string","minLength":1},"revision":{"type":"integer","minimum":1,"maximum":9007199254740991}}
+    },
+    "offer": {
+      "allOf":[{"$ref":"#/$defs/identity"}],"type":"object","required":["scope","action","expires_at","work"],
+      "properties":{"scope":{"const":"SIMULATION_ONLY"},"action":{"const":"REPLACE_SYNTHETIC_WORKSET"},
+        "expires_at":{"type":"string","format":"date-time"},"work":{"$ref":"#/$defs/jobs"}}
+    },
+    "result": {
+      "allOf":[{"$ref":"#/$defs/identity"}],"type":"object","required":["outcome","applied"],
+      "properties":{"outcome":{"enum":["APPLIED","LOCAL_HOLD"]},"applied":{"$ref":"#/$defs/jobs"}},
+      "if":{"properties":{"outcome":{"const":"LOCAL_HOLD"}}},
+      "then":{"properties":{"applied":{"maxItems":0}}}
+    }
+  }
+}
