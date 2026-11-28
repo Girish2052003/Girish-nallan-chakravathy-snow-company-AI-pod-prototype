@@ -25,7 +25,7 @@ async function setup(t, options = {}) {
     const ts = new Date(now).toISOString();
     return {schema_version:'1.0',message_type:'TELEMETRY',message_id:boot+'-'+seq,site_id:PODS.find(p => p.id === pod).siteId,
       pod_id:pod,boot_id:boot,sequence:seq,observed_at_utc:ts,sent_at_utc:ts,trace_id:'test',policy_version:'sim-1',
-      payload:{source:'digital-twin',local_hold:false,readings:devicesFor(pod).map(d => ({quantity:d.quantity,unit:d.unit,value:d.fixtureValue,quality:'SIMULATED'}))}};
+      payload:{source:'digital-twin',local_hold:false,readings:devicesFor(pod).map(d => ({quantity:d.quantity,unit:d.unit,value:d.quantity.startsWith('regulator_')?100:d.fixtureValue,quality:'SIMULATED'}))}};
   }
   return {frame, request, post, token, get url(){return service.url;}, dir,
     send:(f,authPod = f.pod_id) => post('/api/telemetry',f,token(authPod)),
@@ -189,4 +189,53 @@ test('replacement boot cannot inherit possible outstanding work from earlier pro
   const ack = {version:1,pod_id:owner,generation:drain.data.generation,revision:drain.data.revision,outcome:'APPLIED',applied:[]};
   assert.equal((await c.post('/api/result',ack,{...c.token(owner),'X-Nexus-Boot':'boot-one'})).status,200);
   assert.equal((await c.send(replacement)).status,200);
+});
+
+test('reported sink, backup and regulator states gate heat credit independently of pod protection', async t => {
+  const c = await setup(t,{staleMs:10000});
+  let seq=0;
+  async function observe(pod, changes) {
+    const sample=c.frame(pod,++seq);
+    for (const entry of sample.payload.readings) {
+      if (!Object.hasOwn(changes,entry.quantity)) continue;
+      entry.value=changes[entry.quantity];
+      if (entry.value===null) entry.quality='UNAVAILABLE';
+    }
+    return (await c.send(sample)).data.model;
+  }
+  const first=await observe('L-03',{});
+  assert(first.heat.direct>0);
+  const pump=await observe('L-03',{farm_pump_running:false});
+  assert.equal(pump.trip,false); assert(pump.power>0);
+  assert.equal(pump.heat.direct+pump.heat.charge+pump.heat.discharge+pump.heat.backup,0);
+  assert.equal(pump.heat.unmet,pump.heat.need);
+  assert.equal(pump.heat.rejected,pump.heat.generated);
+  const closed=await observe('L-03',{regulator_request:0,regulator_feedback:0});
+  assert.equal(closed.heat.need,0); assert.equal(closed.heat.direct,0); assert(closed.heat.estimatedLoss>0);
+  const delayed=await observe('L-03',{regulator_feedback:0});
+  assert.equal(delayed.heat.direct,0); assert.equal(delayed.heat.unmet,delayed.heat.need);
+  const unknown=await observe('L-03',{farm_pump_running:null});
+  assert.equal(unknown.farm.transfer,null); assert.equal(unknown.heat.direct,0);
+  const noReject=await observe('L-03',{dry_cooler_available:false});
+  assert.equal(noReject.trip,true); assert.equal(noReject.power,0); assert.equal(noReject.heat.rejected,0);
+  seq=0;
+  const airLoss=await observe('XS-01',{extractor_running:false});
+  assert.equal(airLoss.trip,false); assert.equal(airLoss.heat.direct,0); assert(airLoss.heat.backup>0);
+  const noBackup=await observe('XS-01',{extractor_running:false,farm_backup_available:false});
+  assert.equal(noBackup.heat.backup,0); assert(noBackup.heat.unmet>0);
+  c.advance(11000);
+  const stale=(await c.fleet()).pods.find(p=>p.id==='XS-01');
+  assert.equal(stale.farm.transfer,null); assert.equal(stale.farm.backup,null);
+});
+
+test('fresh zero and negative required coolant-flow and fan-speed readings trigger a protective hold', async t => {
+  for(const [pod,point] of [['L-03','coolant_flow'],['XS-01','fan_rpm']]) {
+    for(const value of [-1,0]) {
+      const c=await setup(t); const sample=c.frame(pod);
+      sample.payload.readings.find(r=>r.quantity===point).value=value;
+      const result=await c.send(sample);
+      assert.equal(result.status,200); assert.equal(result.data.model.trip,true);
+      assert.equal(result.data.model.power,0);
+    }
+  }
 });

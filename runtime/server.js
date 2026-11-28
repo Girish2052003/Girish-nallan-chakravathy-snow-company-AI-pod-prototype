@@ -10,6 +10,7 @@ const {openState} = require('./store');
 const {ProtocolError, requireThat} = require('./protocol');
 const {createDispatch} = require('./dispatch');
 const {createHazardReader} = require('./hazards');
+const {createWarnings} = require('./warnings');
 
 const ROOT = join(__dirname,'..');
 const STATIC = new Set(['/index.html','/engine.js','/model/scheduling.js','/model/exposure.js','/model/network.js','/dashboard.js','/dashboard.css','/README.md','/PLAN.md',
@@ -54,23 +55,34 @@ function parsePort(value) {
 }
 
 async function startFleet({port=0, stateDir=join(tmpdir(),'snow-nexus-fleet'), clock=Date.now,
-  staleMs=30_000, liveHazards=false, onGatewayAction} = {}) {
+  staleMs=30_000, liveHazards=false, hazardPollMs=300_000, hazardOptions={}, onGatewayAction} = {}) {
   const listenPort = parsePort(port);
   requireThat(Number.isFinite(staleMs) && staleMs > 0, 'Invalid freshness window');
+  requireThat(Number.isSafeInteger(hazardPollMs) && hazardPollMs > 0 && hazardPollMs <= 2_147_483_647,'Invalid advisory polling interval');
   const state = openState(stateDir,clock,staleMs);
   const tokens = Object.fromEntries(PODS.map(p => [p.id,randomBytes(32).toString('hex')]));
-  let dispatch, advisories;
+  let dispatch, advisories, warnings;
   try {
     dispatch = createDispatch({db:state.db});
-    advisories = createHazardReader({live:liveHazards,clock});
+    advisories = createHazardReader({...hazardOptions,live:liveHazards,clock});
+    warnings = createWarnings(state.db,clock);
     state.expire();
   } catch (error) {
     state.db.close();
     throw error;
   }
-  const snapshot = () => ({...state.fleet(),advisories:advisories.snapshot(),dispatch:dispatch.snapshot(),
+  const snapshot = () => ({...state.fleet(),warnings:warnings.snapshot(),advisories:advisories.snapshot(),dispatch:dispatch.snapshot(),
     gatewayControls:typeof onGatewayAction === 'function'});
-  let fatal = false;
+  let fatal = false, closing = false, activePoll;
+  function refreshAdvisories() {
+    if (closing) return Promise.resolve();
+    if (!activePoll) {
+      activePoll = advisories.refresh().then(feed => {
+        if (!closing) warnings.observe(feed);
+      }).finally(() => { activePoll = null; });
+    }
+    return activePoll;
+  }
   const server = http.createServer(async (req,res) => {
     res.setHeader('Cache-Control','no-store');
     res.setHeader('X-Content-Type-Options','nosniff');
@@ -99,6 +111,10 @@ async function startFleet({port=0, stateDir=join(tmpdir(),'snow-nexus-fleet'), c
         state.expire();
         return writeJson(res,200,snapshot());
       }
+      if (path === '/api/warnings' && req.method === 'GET') {
+        const before = url.searchParams.get('before');
+        return writeJson(res,200,{warnings:warnings.snapshot(before === null ? null : Number(before))});
+      }
       if (path === '/api/dispatch' && req.method === 'GET') {
         const identity = tokenIdentity(req,tokens);
         state.expire();
@@ -110,7 +126,10 @@ async function startFleet({port=0, stateDir=join(tmpdir(),'snow-nexus-fleet'), c
         const identity = tokenIdentity(req,tokens);
         const value = await bodyJson(req);
         state.expire();
-        if (path === '/api/telemetry') return writeJson(res,200,state.ingest(value,identity,dispatch.hasOutstanding));
+        if (path === '/api/telemetry') {
+          const receipt = state.ingest(value,identity,dispatch.hasOutstanding,warnings.recordDelivery);
+          return writeJson(res,200,{...receipt,cabinet_warnings:warnings.mailbox(identity)});
+        }
         state.requireCurrentBoot(identity,req.headers['x-nexus-boot']);
         requireThat(value.pod_id === identity,'Credential scope mismatch',403);
         return writeJson(res,200,dispatch.result(identity,value,state.engine.snapshot()));
@@ -119,9 +138,11 @@ async function startFleet({port=0, stateDir=join(tmpdir(),'snow-nexus-fleet'), c
       const value = await bodyJson(req);
       state.expire();
       if (path === '/api/scenario') {
-        state.scenario(value.id);
+        state.scenario(value.id,warnings.exercise);
+      } else if (path === '/api/warnings/ack') {
+        warnings.acknowledge(value.id);
       } else if (path === '/api/advisories/refresh') {
-        await advisories.refresh();
+        await refreshAdvisories();
       } else if (path === '/api/gateway') {
         requireThat(typeof onGatewayAction === 'function','Gateway launcher is unavailable',409);
         requireThat(Object.hasOwn(tokens,value.pod_id) &&
@@ -151,11 +172,20 @@ async function startFleet({port=0, stateDir=join(tmpdir(),'snow-nexus-fleet'), c
     if (fatal) return;
     try { state.expire(); } catch (error) { fatal = true; console.error('Fleet freshness check failed:',error.message); }
   },Math.min(1000,staleMs)).unref();
-  if (liveHazards) void advisories.refresh().catch(error => console.error('Advisory fetch failed:',error.message));
+  function poll() {
+    if (!fatal && !closing) refreshAdvisories().catch(error => {
+      fatal = true;
+      console.error('Advisory journal failed:',error.message);
+    });
+  }
+  const hazardTimer = liveHazards ? setInterval(poll,hazardPollMs).unref() : null;
+  if (liveHazards) poll();
   let closed;
   return {url:'http://127.0.0.1:'+server.address().port,tokens,close() {
     if (!closed) {
+      closing = true;
       clearInterval(timer);
+      clearInterval(hazardTimer);
       closed = new Promise(resolve => {
         server.close(() => { state.db.close(); resolve(); });
         server.closeIdleConnections();

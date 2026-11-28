@@ -57,6 +57,7 @@ class Gateway {
     this.state = fs.existsSync(this.file)
       ? JSON.parse(fs.readFileSync(this.file, "utf8")) : initialState(this.pod);
     if (this.state.version !== 1 || this.state.pod !== podId) throw new Error("Gateway state mismatch");
+    this.state.cabinetWarnings ||= [];
     if (this.state.held) this.worker.protect();
     this.lastError = null;
     this.lastReceipt = null;
@@ -106,6 +107,8 @@ class Gateway {
       observed_at_utc: timestamp, sent_at_utc: timestamp, trace_id: id, policy_version: "sim-1",
       payload: {source: "digital-twin", readings, local_hold: state.held}
     };
+    const pendingReceipts=state.cabinetWarnings.filter(w => !w.reported).map(w=>w.id).slice(0,32);
+    if(pendingReceipts.length) frame.payload.cabinet_warning_receipts=pendingReceipts;
     // Preserve the head (may already be accepted), newest sample, and hold transitions
     // ahead of repeated samples. Gaps are explicit in sequence and local drop count.
     if (state.pending.length === MAX_PENDING) {
@@ -144,11 +147,18 @@ class Gateway {
       if (action === "fault") state.faulted.push(quantity);
     } else if (action === "signal") {
       const def = this.defs.find(d => d.id === arg);
-      if (!def || !def.critical || typeof def.fixtureValue !== "boolean" || !["true", "false"].includes(setting)) {
-        throw new Error("Set a registered critical boolean signal to true or false");
+      const farmPoint = ["farm_pump_running","extractor_running","farm_backup_available"].includes(arg);
+      const flowPoint = ["coolant_flow","fan_rpm"].includes(arg);
+      let value;
+      if (flowPoint && def && setting != null && String(setting).trim() !== "" && Number.isFinite(Number(setting))) {
+        value = Number(setting);
+      } else if (def && (def.critical || farmPoint) && typeof def.fixtureValue === "boolean" && ["true","false"].includes(setting)) {
+        value = setting === "true";
+      } else {
+        throw new Error("Set a supported boolean or numeric flow/fan fixture signal");
       }
       state.overrides ||= {};
-      state.overrides[arg] = setting === "true";
+      state.overrides[arg] = value;
     } else if (action === "review") {
       if (this.protectiveReasons(this.readPoints()).length) {
         throw new Error("Repair critical fixture inputs before local review");
@@ -200,6 +210,16 @@ class Gateway {
         if (receipt.sequence !== frame.sequence || !["ACCEPTED", "DUPLICATE"].includes(receipt.status)) {
           throw new Error("Unexpected telemetry receipt");
         }
+        const acknowledged = new Set(frame.payload.cabinet_warning_receipts || []);
+        for (const item of state.cabinetWarnings) if (acknowledged.has(item.id)) item.reported=true;
+        for (const item of receipt.cabinet_warnings || []) {
+          if (item.pod_id !== this.pod.id || !Number.isSafeInteger(item.id) || item.id<=0 ||
+              typeof item.summary !== 'string') throw new Error("Unexpected cabinet notice");
+          if (!state.cabinetWarnings.some(w=>w.id===item.id)) state.cabinetWarnings.push({...item,reported:false});
+        }
+        // The centre retains history; the cabinet keeps the most recent delivered items and every pending receipt.
+        state.cabinetWarnings=state.cabinetWarnings.filter(w=>!w.reported)
+          .concat(state.cabinetWarnings.filter(w=>w.reported).slice(-32));
         this.model = receipt.model || this.model;
         this.lastReceipt = {status: receipt.status, sequence: receipt.sequence, received_at_utc: receipt.received_at_utc};
         state.pending.shift();
@@ -219,7 +239,7 @@ class Gateway {
   snapshot() {
     const s = this.state;
     return {pod: this.pod.id, connected: s.online, localHold: s.held, reasons: s.reasons,
-      alarmCount: s.alarmCount, pending: s.pending.length, dropped: s.dropped, sequence: s.sequence,
+      cabinetWarnings: s.cabinetWarnings, alarmCount: s.alarmCount, pending: s.pending.length, dropped: s.dropped, sequence: s.sequence,
       regulatorRequest: s.regulator, regulatorFeedback: s.feedback, faulted: s.faulted,
       lastReceipt: this.lastReceipt, lastError: this.lastError, worker: this.worker.snapshot()};
   }

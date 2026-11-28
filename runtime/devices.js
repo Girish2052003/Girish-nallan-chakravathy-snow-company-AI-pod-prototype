@@ -52,7 +52,7 @@ const water = [
   point("coolant_pressure", "kPa", 160, "modbus", "pod"),
   point("pump_running", "1", true, "opcua", "pod", true),
   point("leak_detected", "1", false, "opcua", "pod", true),
-  point("dry_cooler_available", "1", true, "opcua", "pod"),
+  point("dry_cooler_available", "1", true, "opcua", "pod", true),
   point("farm_pump_running", "1", true, "bacnet", "farm"),
   point("tank_energy", "kW.h", 188.5, "mqtt", "farm")
 ];
@@ -76,15 +76,31 @@ function alarmReason(def, value) {
     case "smoke_alarm":
     case "leak_detected":
       return value === true ? def.quantity : "";
+    case "dry_cooler_available":
     case "pump_running":
     case "vent_open":
       return value === false ? def.quantity : "";
     case "coolant_flow":
     case "fan_rpm":
-      return value === 0 ? def.quantity : "";
+      return value <= 0 ? def.quantity : "";
     default:
       return "";
   }
 }
 
-module.exports = {PODS, DEFINITIONS, devicesFor, alarmReason};
+// Quantities with a direct, typed farm-side observation. Null retains lost signal quality.
+function farmAvailability(readings) {
+  const points = new Map(readings.map(r => [r.quantity,r]));
+  function value(name) {
+    const point = points.get(name);
+    return point?.quality === "SIMULATED" ? point.value : null;
+  }
+  function active(name) {
+    const percent = value(name);
+    return percent === 0 ? false : percent === 100 ? true : null;
+  }
+  return {transfer:value(points.has("farm_pump_running") ? "farm_pump_running" : "extractor_running"),
+    backup:value("farm_backup_available"), request:active("regulator_request"), feedback:active("regulator_feedback")};
+}
+
+module.exports = {PODS, DEFINITIONS, devicesFor, alarmReason, farmAvailability};

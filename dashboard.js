@@ -40,13 +40,17 @@ let snapshot,
   pollVersion = 0,
   serviceReachable = false;
 
+let warningPage = null;
+const warningCursors = [];
+const actionButtons = '[data-action], [data-gateway], [data-warning-ack], #refresh-advisories, #earlier-warnings, #newer-warnings';
+
 function currentPod() {
   return snapshot.pods.find((pod) => pod.id === byId('pod-select').value) || snapshot.pods[0];
 }
 
 function updateControls() {
   const disabled = pending || !(mode === 'standalone' || serviceReachable);
-  for (const button of document.querySelectorAll('[data-action], [data-gateway], #refresh-advisories')) {
+  for (const button of document.querySelectorAll(actionButtons)) {
     button.disabled = disabled;
   }
 }
@@ -156,11 +160,40 @@ function renderPod() {
   );
 }
 
+function noticeCell(item) {
+  if (!item) return 'No record received';
+  const isGround = item.kind === 'VALS';
+  const classification = isGround ? `Level ${item.level}` : item.aviationColor;
+  let link = '';
+  if (!item.exercise && item.sourceUrl) {
+    try {
+      const url = new URL(item.sourceUrl);
+      if (url.origin === 'https://api.vedur.is') {
+        link = `<a class="sub" href="${escapeHtml(url.href)}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(item.kind)} source for ${escapeHtml(item.volcanoCode)}">Source</a>`;
+      }
+    } catch {
+      // Preserve the record even if the source link is unusable.
+    }
+  }
+  return `<strong>${escapeHtml(classification)}</strong><span class="sub stamp">${escapeHtml(time(item.publishedAt))}</span>${link}`;
+}
+
+// Preserve keyboard focus and scroll position during polls that repeat a list.
+function renderWhenChanged(id, html) {
+  const element = byId(id);
+  if (element.lastMarkup !== html) {
+    element.innerHTML = html;
+    element.lastMarkup = html;
+  }
+}
+
 function renderAdvisories(s) {
   const feed = s.advisories;
   byId('refresh-advisories').hidden = feed?.mode !== 'live';
+  const records = byId('advisory-records');
+  records.hidden = !feed?.notices?.length;
   if (!feed) {
-    byId('advisories').innerHTML = note(
+    byId('advisory-status').innerHTML = note(
       'No advisory feed in standalone mode. The risk groups above respond to local exercises.',
     );
     return;
@@ -168,39 +201,53 @@ function renderAdvisories(s) {
   const streams = Object.entries(feed.streams || {})
     .map(([name, stream]) => `${name.toUpperCase()} ${stream.state || 'unknown'}`)
     .join(' · ');
-  const notices = (feed.notices || [])
-    .slice(0, 12)
-    .map((item) => {
-      const isGround = item.kind === 'VALS';
-      const classification = isGround
-        ? `ground alert level ${item.level ?? 'unknown'}`
-        : `aviation colour ${item.aviationColor ?? 'unknown'}`;
-      // Advisory content is third-party data. Only link to the official HTTPS origin.
-      let link = '';
-      try {
-        const url = new URL(item.sourceUrl);
-        if (url.origin === 'https://api.vedur.is')
-          link = ` · <a href="${escapeHtml(url.href)}" target="_blank" rel="noreferrer">Source</a>`;
-      } catch {
-        /* Embedded fixtures may omit links. */
-      }
-      return `<div class="notice"><strong>${escapeHtml(item.kind)} · ${escapeHtml(item.volcanoCode)}</strong> · ${escapeHtml(classification)}${link}<br><span class="sub">${item.exercise ? 'Exercise fixture' : 'Published notice'} · ${escapeHtml(time(item.publishedAt))}</span></div>`;
-    })
-    .join('');
+  byId('advisory-status').innerHTML =
+    `<p>${badge(feed.mode === 'fixture' ? 'Offline fixtures' : 'Official feed (read-only)')} ${badge(feed.status, ['replay', 'ok'].includes(feed.status) ? 'dim' : 'warn')}</p>` +
+    note(`${feed.attribution || 'Icelandic Meteorological Office'} · ${streams}`) +
+    note(`Last successful retrieval ${time(feed.lastSuccessAt)} · Last check ${time(feed.checkedAt)}.`);
+  const bySystem = new Map();
+  for (const notice of feed.notices || []) {
+    if (!bySystem.has(notice.volcanoCode)) bySystem.set(notice.volcanoCode, {});
+    bySystem.get(notice.volcanoCode)[notice.kind] = notice;
+  }
+  const rows = [...bySystem].sort(([a], [b]) => a.localeCompare(b))
+    .map(([code, products]) => `<tr><th scope="row">${escapeHtml(code)}</th><td>${noticeCell(products.VALS)}</td><td>${noticeCell(products.VONA)}</td></tr>`);
+  if (rows.length) {
+    renderWhenChanged('advisory-records', `<table><caption>${feed.notices.length} records · ${rows.length} volcanic system${rows.length === 1 ? '' : 's'} · issue times in UTC</caption><thead><tr><th scope="col">System</th><th scope="col">VALS · ground level</th><th scope="col">VONA · aviation colour</th></tr></thead><tbody>${rows.join('')}</tbody></table>`);
+  } else {
+    byId('advisory-status').innerHTML += note('No notices are available. Coverage is unknown.');
+  }
   const exposure = feed.exerciseExposure;
-  const geometry = exposure?.exercise
-    ? '<h3>Exercise exposure preview</h3>' +
+  renderWhenChanged('exposure-preview', note('Official advisories are informational. Site restrictions in this demo come from the exercise.') +
+    (exposure?.exercise ? '<h3>Exercise exposure preview</h3>' +
       table(
         ['Pod', 'Affected assets'],
-        exposure.impacts.map((i) => [
-          i.podId,
-          i.reasons.map((r) => `${r.kind} · ${r.assetId}`).join(', '),
-        ]),
+        exposure.impacts.map((i) => [i.podId, i.reasons.map((r) => `${r.kind} · ${r.assetId}`).join(', ')]),
         'No modeled intersections.',
-      )
-    : '';
-  byId('advisories').innerHTML =
-    `<p>${badge(feed.mode === 'fixture' ? 'Offline fixtures' : 'Official feed (read-only)')} ${badge(feed.status, ['replay', 'ok'].includes(feed.status) ? 'dim' : 'warn')}</p>${note(`${feed.attribution || 'Icelandic Meteorological Office'} · ${streams}`)}${note(`Last successful retrieval ${time(feed.lastSuccessAt)} · Last check ${time(feed.checkedAt)}.`)}${notices || note('No notices are available for display. Coverage is unknown.')} ${note('Advisories are informational. They neither set an exercise risk group nor issue a public warning.')}${geometry}`;
+      ) : ''));
+}
+
+function renderWarnings(s) {
+  byId('warning-inbox').hidden = !Array.isArray(s.warnings);
+  if (!Array.isArray(s.warnings)) return;
+  const page = warningPage ?? s.warnings;
+  const unread = page.filter(w => !w.acknowledged_at_utc).length;
+  const count = `${unread} awaiting acknowledgement · ${page.length} shown · ${warningPage ? 'history page ' + (warningCursors.length + 1) : 'latest warnings'}`;
+  byId('earlier-warnings').hidden = page.length !== 250;
+  byId('newer-warnings').hidden = !warningCursors.length;
+  byId('warning-pages').hidden = page.length !== 250 && !warningCursors.length;
+  if (byId('warning-count').textContent !== count) byId('warning-count').textContent = count;
+  const rows = page.map(w => {
+    const cabinet = w.audience === 'FARM_CABINET';
+    const destination = cabinet ? `Farm cabinet · ${w.pod_id}` : 'Fleet operator';
+    const delivery = cabinet ? w.delivered_at_utc ? `Gateway received ${time(w.delivered_at_utc)}` : 'Awaiting gateway receipt' : 'In operator inbox';
+    const ack = w.acknowledged_at_utc ? `Acknowledged ${escapeHtml(time(w.acknowledged_at_utc))}`
+      : `<button type="button" data-warning-ack="${escapeHtml(w.id)}" aria-label="Acknowledge ${escapeHtml(destination)} warning ${escapeHtml(w.id)}">Acknowledge</button>`;
+    return `<tr data-warning-id="${escapeHtml(w.id)}"><td><strong>${escapeHtml(destination)}</strong><span class="sub stamp">${escapeHtml(delivery)}</span></td><td><strong>${escapeHtml(w.summary)}</strong><span class="sub stamp">${escapeHtml(w.origin)} · ${escapeHtml(w.kind)} · ${escapeHtml(w.scope)}</span></td><td>${escapeHtml(time(w.created_at_utc))}</td><td>${ack}</td></tr>`;
+  });
+  renderWhenChanged('warning-rows', rows.length ?
+    `<table><thead><tr><th scope="col">Destination / delivery</th><th scope="col">Warning / source</th><th scope="col">Recorded UTC</th><th scope="col">Operator awareness</th></tr></thead><tbody>${rows.join('')}</tbody></table>`
+    : note('No warnings recorded.'));
 }
 
 function render(s) {
@@ -265,6 +312,7 @@ function render(s) {
     );
   }
   renderAdvisories(s);
+  renderWarnings(s);
   const resourceKind = (id) =>
     id === 'TX'
       ? 'transmission'
@@ -409,6 +457,12 @@ function runChecks() {
   byId('result').hidden = false;
 }
 
+async function readWarningPage(before) {
+  const history = await request('/api/warnings?before=' + encodeURIComponent(before));
+  if (!Array.isArray(history.warnings)) throw Error('Unexpected warning history response');
+  return history.warnings;
+}
+
 async function perform(button) {
   if (!button || button.disabled || pending) return;
   pending = true;
@@ -418,11 +472,36 @@ async function perform(button) {
   const action = button.dataset.action;
   const target = button.dataset.gateway;
   const site = currentPod()?.id;
-  const label = target ? byId('gateway-status') : byId('action-status');
+  const warningId = button.dataset.warningAck;
+  const paging = button.id === 'earlier-warnings' || button.id === 'newer-warnings';
+  const label = byId(warningId !== undefined || paging ? 'warning-action-status' : target ? 'gateway-status' : 'action-status');
   label.textContent = 'Applying…';
   try {
     if (action === 'test') runChecks();
-    else if (target) {
+    else if (warningId !== undefined) {
+      const warning = (warningPage ?? snapshot.warnings).find(w => String(w.id) === warningId);
+      if (!warning) throw Error('Warning is no longer present.');
+      const updated = await request('/api/warnings/ack', { id: warning.id });
+      if (warningPage) warningPage = await readWarningPage(warningCursors.at(-1));
+      accept(updated);
+      label.textContent = `Warning ${warningId} acknowledged by the fleet operator.`;
+      label.focus({preventScroll: true});
+      return;
+    } else if (paging) {
+      if (button.id === 'earlier-warnings') {
+        const before = (warningPage ?? snapshot.warnings).at(-1).id;
+        warningPage = await readWarningPage(before);
+        warningCursors.push(before);
+      } else {
+        const before = warningCursors.at(-2);
+        warningPage = before === undefined ? null : await readWarningPage(before);
+        warningCursors.pop();
+      }
+      renderWarnings(snapshot);
+      label.textContent = byId('warning-count').textContent;
+      label.focus({preventScroll: true});
+      return;
+    } else if (target) {
       accept(await request('/api/gateway', { pod_id: site, action: target }));
     } else if (button.id === 'refresh-advisories') {
       accept(await request('/api/advisories/refresh', {}));
@@ -458,7 +537,7 @@ async function perform(button) {
 }
 
 document.addEventListener('click', (event) =>
-  perform(event.target.closest('button[data-action],button[data-gateway],#refresh-advisories')),
+  perform(event.target.closest(actionButtons)),
 );
 byId('pod-select').addEventListener('change', () => {
   byId('gateway-status').textContent = '';

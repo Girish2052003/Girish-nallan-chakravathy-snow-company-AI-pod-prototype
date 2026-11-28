@@ -41,14 +41,16 @@
         "runtime/devices.js",
         "runtime/connectors.js",
         "runtime/modbus.js",
-        "schemas/telemetry-1.0.json"
+        "schemas/telemetry-1.0.json",
+        "docs/points.json"
       ],
       "checks": [
         "tests/edge.test.js",
         "tests/modbus.js",
-        "tests/service.test.js"
+        "tests/service.test.js",
+        "tests/points.test.js"
       ],
-      "evidence_scope": "Per-profile typed readings, units, quality, age and one real Modbus TCP read against a fixture.",
+      "evidence_scope": "Every declared synthetic signal, unit, owner and adapter maps in both directions to the executable profiles; additional planned field interfaces have named acceptance criteria.",
       "open_obligation": "Obtain signed device inventory, OEM registers and protocols; commission calibration and approved read-only drivers.",
       "gate": "G0/G4",
       "status": "partial-demonstrated-simulation"
@@ -181,11 +183,13 @@
       "implementation": [
         "runtime/hazards.js",
         "model/exposure.js",
-        "docs/hazards.md"
+        "docs/hazards.md",
+        "runtime/warnings.js"
       ],
       "checks": [
         "tests/hazards.test.js",
-        "tests/exposure.js"
+        "tests/exposure.js",
+        "tests/warnings.test.js"
       ],
       "evidence_scope": "Offline product fixtures, successful read-only VALS/VONA retrieval (evidence/imo-retrieval.json), freshness, provenance and synthetic geometry.",
       "open_obligation": "Monitor the live path beyond the single successful recorded run. Obtain official footprint and road-feed semantics, agreements and surveyed site exposure.",
@@ -252,7 +256,8 @@
         "runtime/mtls.js",
         "runtime/store.js",
         "runtime/dispatch.js",
-        "runtime/worker.js"
+        "runtime/worker.js",
+        "schemas/workset-1.0.json"
       ],
       "checks": [
         "tests/service.test.js",
@@ -276,13 +281,15 @@
       "implementation": [
         "runtime/edge.js",
         "runtime/store.js",
-        "dashboard.js"
+        "dashboard.js",
+        "runtime/warnings.js"
       ],
       "checks": [
         "tests/edge-process.test.js",
-        "tests/browser.js"
+        "tests/browser.js",
+        "tests/warnings.test.js"
       ],
-      "evidence_scope": "Simulated local cabinet and central incident timeline; central receipt can follow a local alarm after reconnect.",
+      "evidence_scope": "Distinct operator and simulated farm cabinet inboxes; an authenticated gateway reports delivery. Acknowledgements are durable and have no recovery authority.",
       "open_obligation": "Implement notification consent, delivery/acknowledgement, escalation, accessibility and real grower drill.",
       "gate": "G5",
       "status": "partial-demonstrated-simulation"
@@ -304,7 +311,8 @@
       "checks": [
         "tests/run.js",
         "tests/edge-process.test.js",
-        "tests/integration-model.js"
+        "tests/integration-model.js",
+        "tests/warnings.test.js"
       ],
       "evidence_scope": "Repair, road access, current telemetry, local review and fleet review have separate effects.",
       "open_obligation": "Commission inspection/release roles, real protective reset, dual approval if required and monitored restart.",
@@ -400,9 +408,10 @@
       ],
       "checks": [
         "tests/edge.test.js",
-        "tests/run.js"
+        "tests/run.js",
+        "tests/service.test.js"
       ],
-      "evidence_scope": "Local thermostat request/feedback, local alarm, separate farm backup and heat deficit.",
+      "evidence_scope": "Farm-owned thermostat demand and feedback, pump or extractor availability, independent backup and explicit heat deficits are evaluated in the model.",
       "open_obligation": "Agree on owner and authority per control. Verify backup energy availability and actual farmer interfaces.",
       "gate": "G3/G5",
       "status": "partial-demonstrated-simulation"
@@ -473,6 +482,205 @@
       "open_obligation": "Authorised engineering drawings and field sign-off from accountable parties.",
       "gate": "G0–G8",
       "status": "design-and-blocked-field"
+    }
+  ],
+  "request_clauses": [
+    {
+      "id": "U01",
+      "wording": "design a complete end to end perfect protocol for their company's mission",
+      "requirements": [
+        "R01",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R11",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R20"
+      ],
+      "acceptance": "Follow a simulated pod reading from registration to an authenticated receipt, placement, applied job IDs and restart reconciliation.",
+      "boundary": "Scope is the reference protocol, documented invariants and tests. Whole-system perfection and field safety have no proof here."
+    },
+    {
+      "id": "U02",
+      "wording": "cover their entire documented design in their website",
+      "requirements": [
+        "R01",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R12",
+        "R15",
+        "R17",
+        "R18",
+        "R20"
+      ],
+      "acceptance": "Locate every section of the public distributed-design article and every Harvest index entry in the dated source register. Follow each design topic to a requirement or an explicit contextual disposition.",
+      "boundary": "The specifications portal requires authorization. A site-specific design or unseen revision can introduce further requirements."
+    },
+    {
+      "id": "U03",
+      "wording": "show them a working prototype for them to see their central orchestration system connecting all the pods around",
+      "requirements": [
+        "R02",
+        "R03",
+        "R05",
+        "R10",
+        "R11",
+        "R14",
+        "R19"
+      ],
+      "acceptance": "Start five separate gateway processes. See distinct receipts and job readbacks at central. Stop the central process, fault an isolated gateway, restart and inspect recovery.",
+      "boundary": "Five modeled pod profiles at three fictional sites share one host; the 10,000-site experiment is a separate mathematical simulation."
+    },
+    {
+      "id": "U04",
+      "wording": "all the sensors, thermal reuglators and everything",
+      "requirements": [
+        "R01",
+        "R02",
+        "R03",
+        "R07",
+        "R09",
+        "R15",
+        "R17"
+      ],
+      "acceptance": "Check every configured point across the five pods. Set greenhouse temperature locally and inspect thermostat demand, next-cycle feedback and the effect on useful-heat placement.",
+      "boundary": "The registry covers the complete synthetic fleet; actual vendor tags, physical actuators, calibration and grower authority require signed site inputs."
+    },
+    {
+      "id": "U05",
+      "wording": "valconic eurrotions so there should be proper warning systems",
+      "requirements": [
+        "R03",
+        "R08",
+        "R09",
+        "R10",
+        "R12",
+        "R13"
+      ],
+      "acceptance": "View both official product types, observe periodic feed checks, exercise correlated site impacts, inspect central and simulated cabinet warning receipts, acknowledge a warning and verify the protective hold remains latched.",
+      "boundary": "Live notices are informational. Synthetic exposure drives the exercise. Real emergency notification and hazard-to-site policy require approved geographic and operational inputs."
+    },
+    {
+      "id": "U06",
+      "wording": "automating loadbalancing",
+      "requirements": [
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R10",
+        "R13",
+        "R14",
+        "R18"
+      ],
+      "acceptance": "Change the forecast, a shared capacity limit or an eligible site's health. Observe automatic reallocation of portable job IDs, queueing of infeasible jobs and retained ownership during partitions.",
+      "boundary": "The prototype does not execute or migrate real tenant GPU jobs. Eligibility and capacity are synthetic."
+    },
+    {
+      "id": "U07",
+      "wording": "all sensor connectors and everything a to z",
+      "requirements": [
+        "R01",
+        "R02",
+        "R03",
+        "R09",
+        "R11",
+        "R17",
+        "R20"
+      ],
+      "acceptance": "Resolve every configured binding to an adapter and a negative-path test. Identify the status and evidence needed for every additional interface family in the plan.",
+      "boundary": "One Modbus/TCP read crosses a real socket to a simulated meter. The remaining driver families use fixtures. Snow's complete installed inventory is unavailable."
+    },
+    {
+      "id": "U08",
+      "wording": "read their company website throughly he told the compnay website has its complete design that his system and protocol wants to obey",
+      "requirements": [
+        "R01",
+        "R05",
+        "R06",
+        "R08",
+        "R09",
+        "R17",
+        "R20"
+      ],
+      "acceptance": "Review the source-to-decision mappings, public number discrepancies, inventory constraints and open commissioning questions.",
+      "boundary": "Published planning examples do not supply numerical protection settings or proprietary field interfaces."
+    },
+    {
+      "id": "U09",
+      "wording": "build it completely from scratch",
+      "requirements": [
+        "R02",
+        "R03",
+        "R11",
+        "R14",
+        "R19"
+      ],
+      "acceptance": "Clone the repository, launch the central/gateway system locally, run the acceptance checks, and operate the demonstration without a Snow account.",
+      "boundary": "The implementation extends your existing seven-file foundation in the actual repository and uses standard platform libraries."
+    },
+    {
+      "id": "U10",
+      "wording": "put new planning doc inside it so other agents can follow your plan and they can also autonomously work",
+      "requirements": [
+        "R16",
+        "R18",
+        "R19",
+        "R20"
+      ],
+      "acceptance": "Start in PLAN.md, locate a ready task with one owner and named dependencies, and reproduce the specified tests without another agent's private context.",
+      "boundary": "Autonomous work is scoped to the prototype and approved interfaces. The named field owners decide real commissioning and release."
+    },
+    {
+      "id": "U11",
+      "wording": "IMPLEMENT IT MANUALLY AND DESIGN AND ARCHITECTURE EVERYTHING INSIDE THE ACTUAL REPO'S DOC THAT CHATGPT CREATED EDIT THE PLAN",
+      "requirements": [
+        "R01",
+        "R11",
+        "R14",
+        "R19",
+        "R20"
+      ],
+      "acceptance": "Find the existing PLAN.md on the default branch, the scope matrix and protocol contracts, the engineering choices and runnable code, and the evidence needed to close every residual obligation.",
+      "boundary": "Field-only work remains assigned to the owners in the gate table."
+    },
+    {
+      "id": "U12",
+      "wording": "I WANT FORMAL A TO Z COVEREAGE",
+      "requirements": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20"
+      ],
+      "acceptance": "Traverse each request clause to engineering requirements, reviewed sources, code or documents, executable checks and open gates. Reproduce the bounded ownership proof and its counterexample when release ordering is weakened.",
+      "boundary": "Traceability is comprehensive across these twelve requested outcomes. The proof covers its stated model and assumptions; it does not certify a physical installation."
     }
   ]
 }

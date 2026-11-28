@@ -163,7 +163,11 @@
             <h3>Exercise risk groups</h3>
             <div id="risk-groups"></div>
             <h3>Volcanic advisories</h3>
-            <div id="advisories"></div>
+            <div id="advisories">
+              <div id="advisory-status"></div>
+              <div class="table-wrap ledger" id="advisory-records" role="region" aria-label="Volcanic advisories by system" tabindex="0"></div>
+              <div id="exposure-preview"></div>
+            </div>
             <button id="refresh-advisories" hidden>Refresh official feed</button>
           </article>
           <article>
@@ -173,6 +177,21 @@
             <div class="table-wrap ledger" id="network"></div>
           </article>
         </div>
+      </section>
+      <section id="warning-inbox" class="section" aria-labelledby="warnings-heading" hidden>
+        <div class="heading">
+          <div>
+            <h2 id="warnings-heading">Warning inbox</h2>
+            <p>Acknowledgement records operator awareness. Protective holds require a separate review.</p>
+          </div>
+        </div>
+        <p id="warning-count" class="note" role="status"></p>
+        <div class="table-wrap ledger" id="warning-rows" role="region" aria-labelledby="warnings-heading" tabindex="0"></div>
+        <div id="warning-pages" class="buttons" hidden>
+          <button id="earlier-warnings" type="button">Earlier warnings</button>
+          <button id="newer-warnings" type="button">Newer warnings</button>
+        </div>
+        <p id="warning-action-status" class="note" role="status" tabindex="-1"></p>
       </section>
       <section id="ledger" class="section" aria-labelledby="ledger-heading">
         <div class="heading">

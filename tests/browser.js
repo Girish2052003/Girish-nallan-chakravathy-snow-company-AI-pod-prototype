@@ -81,12 +81,62 @@ async function run() {
         ) && document.querySelectorAll('#pod-rows tr').length === 5,
     );
     await textIncludes('#advisories', 'Offline fixtures');
+    // A larger, synthetic response exercises the UI's full record list independently of live IMO access.
+    const many = await (await fetch(demo.url + '/api/fleet')).json();
+    const products = many.advisories.notices;
+    many.advisories.notices = products.flatMap(product => Array.from({length: 16}, (_, i) => ({
+      ...product, id: i + 1, volcanoCode: 'TEST-' + String(i + 1).padStart(2, '0'),
+      ...(i === 15 ? product.kind === 'VALS' ? {level: 3} : {aviationColor: 'RED'} : {}),
+    })));
+    // Check both unpaired product cases, so a missing reading cannot masquerade as a low alert.
+    many.advisories.notices = many.advisories.notices.filter(n =>
+      !(n.volcanoCode === 'TEST-02' && n.kind === 'VALS') && !(n.volcanoCode === 'TEST-03' && n.kind === 'VONA'));
+    const makeWarning = (id) => ({id, kind:'EXERCISE_WATCH', scope:'SW', origin:'SYNTHETIC_EXERCISE', audience:'OPERATOR',
+      pod_id:null, summary:'Exercise warning ' + id, created_at_utc:'2026-01-01T08:00:00Z', acknowledged_at_utc:null});
+    many.warnings = Array.from({length:250}, (_,i)=>makeWarning(251-i));
+    await page.route('**/api/warnings?before=2', route => route.fulfill({json:{warnings:[makeWarning(1)]}}));
+    await page.route('**/api/fleet', route => route.fulfill({json: many}));
+    await page.reload();
+    await textIncludes('#advisory-records', '30 records · 16 volcanic systems');
+    const late = page.locator('#advisory-records tbody tr').filter({hasText: 'TEST-16'});
+    assert.match(await late.innerText(), /Level 3/);
+    assert.match(await late.innerText(), /RED/);
+    assert.match(await page.locator('#advisory-records tbody tr').filter({hasText: 'TEST-02'}).innerText(), /No record received/);
+    assert.match(await page.locator('#advisory-records tbody tr').filter({hasText: 'TEST-03'}).innerText(), /No record received/);
+    await page.setViewportSize({width: 390, height: 844});
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.setViewportSize({width: 1300, height: 900});
+    await page.locator('#earlier-warnings').click();
+    await textIncludes('#warning-count', 'history page 2');
+    assert.equal(await page.locator('#warning-rows tbody tr').count(), 1);
+    await page.locator('#newer-warnings').click();
+    await textIncludes('#warning-count', '250 shown · latest warnings');
+    await page.unroute('**/api/warnings?before=2');
+    await page.unroute('**/api/fleet');
+    await page.reload();
+    await textIncludes('#advisory-records', '2 records · 1 volcanic system');
+    console.log('PASS — every ground and aviation record is available, including late entries and single-product systems');
     await page.locator('#pod-select').selectOption('XS-04');
     await textIncludes('#sensor-summary', 'regulator feedback');
     await page.locator('#all-sensors summary').click();
     await textIncludes('#sensor-data', 'filter pressure');
     await clickScenario('volcano');
     await textIncludes('#risk-groups', 'Severe');
+    const operatorWarning = page.locator('#warning-rows tr[data-warning-id]').filter({hasText: 'EXERCISE_VOLCANO'}).filter({hasText: 'Fleet operator'});
+    const farmWarning = page.locator('#warning-rows tr[data-warning-id]').filter({hasText: 'EXERCISE_VOLCANO'}).filter({hasText: 'Farm cabinet · XS-04'});
+    await farmWarning.getByText(/Gateway received/).waitFor();
+    const ackId = await operatorWarning.getAttribute('data-warning-id');
+    await operatorWarning.getByRole('button').click();
+    await textIncludes('#warning-action-status', 'acknowledged by the fleet operator');
+    await farmWarning.getByRole('button').click();
+    await textIncludes('#warning-action-status', 'acknowledged by the fleet operator');
+    assert.equal(await page.locator('#pod-rows .danger').count(), 2);
+    await page.reload();
+    await page.locator(`tr[data-warning-id="${ackId}"]`).getByText(/Acknowledged/).waitFor();
+    await farmWarning.getByText(/Acknowledged/).waitFor();
+    assert.equal(await page.locator('#pod-rows .danger').count(), 2);
+    await page.locator('#pod-select').selectOption('XS-04');
+    console.log('PASS — operator and farm-cabinet warnings, gateway delivery, durable acknowledgement and independent protection');
     await clickScenario('restore');
     await clickScenario('review');
 
@@ -114,6 +164,7 @@ async function run() {
     await textIncludes('#mode', 'Central service unreachable');
     assert.equal(await page.locator('#pod-rows tr').count(), 5);
     assert.ok(await page.locator('[data-action="cold"]').isDisabled());
+    assert.ok(await page.locator('[data-warning-ack]').first().isDisabled());
     console.log('PASS — service loss preserves last snapshot and disables commands');
     assert.deepEqual(failures, []);
   } finally {

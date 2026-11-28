@@ -39,8 +39,8 @@ function createNexus({distributed=false,heatAware=true}={}){
       event("RESET_DEFERRED","FLEET","Unconfirmed gateway or unresolved local hold; retain current reservations and protection.");
       return snapshot();
     }
-    const previousTelemetry=new Map((pods||[]).map(p=>[p.id,{edgeHealth:p.edgeHealth,edgeLatched:p.edgeLatched,greenhouseTemperatureC:p.greenhouseTemperatureC}]));
-    pods=configs.map(c=>({...c,forecast:c.outside,greenhouseTemperatureC:null,store:c.storeCap*.65,links:[true,true],sensor:"SIMULATED",edgeHealth:distributed?"UNKNOWN":"STANDALONE",cooling:true,backup:true,trip:false,reason:"",hazard:"CLEAR",held:false,alloc:[],power:0,heat:{}}));
+    const previousTelemetry=new Map((pods||[]).map(p=>[p.id,{edgeHealth:p.edgeHealth,edgeLatched:p.edgeLatched,greenhouseTemperatureC:p.greenhouseTemperatureC,farm:p.farm}]));
+    pods=configs.map(c=>({...c,forecast:c.outside,greenhouseTemperatureC:null,farm:Object.fromEntries(["transfer","backup","request","feedback"].map(k=>[k,distributed?null:true])),store:c.storeCap*.65,links:[true,true],sensor:"SIMULATED",edgeHealth:distributed?"UNKNOWN":"STANDALONE",cooling:true,backup:true,trip:false,reason:"",hazard:"CLEAR",held:false,alloc:[],power:0,heat:{}}));
     limits={...baseline,TX:810}; roadClosed=false;accessBlocked=new Set();geometryHolds=new Set();lastExposure=null;linkCaps={};
     jobs=Array.from({length:30},(_,i)=>portableJob("J-"+String(i+1).padStart(2,"0")));
     events=[];step=0;central=true;hazards={NORTH:"CLEAR",EAST:"CLEAR",SW:"CLEAR"};last={};
@@ -118,8 +118,8 @@ function createNexus({distributed=false,heatAware=true}={}){
     }
     function score(p){
       const occupancy=(p.alloc.length+p.pinnedActive)/p.slots;
-      if(!heatAware) return -occupancy;
-      const predicted=demand(p,p.forecast);
+      if(!heatAware || p.farm.transfer!==true) return -occupancy;
+      const predicted=p.farm.request===true && p.farm.feedback===true ? demand(p,p.forecast) : 0;
       const marginal=Math.max(0,Math.min(p.heatCap,p.power*.85+p.per*.85,predicted)-Math.min(p.heatCap,p.power*.85,predicted));
       return marginal*10 + (p.storeCap>0?Math.min(1,(p.storeCap-p.store)/p.storeCap):0) - occupancy;
     }
@@ -155,16 +155,23 @@ function createNexus({distributed=false,heatAware=true}={}){
     }
     for(const p of pods){
       const generated=p.power, rec=Math.min(p.heatCap,generated*.85);
-      const need=demand(p);
-      const direct=Math.min(need,rec);
+      const estimatedLoss=demand(p);
+      const need=p.farm.request===false ? 0 : estimatedLoss;
+      const serving=p.farm.request===true && p.farm.feedback===true;
+      const direct=serving && p.farm.transfer===true ? Math.min(need,rec) : 0;
       const before=p.store;
       const excess=Math.max(0,rec-direct), deficit=Math.max(0,need-direct);
-      const charge=Math.min(excess,p.storeCap?60:0,(p.storeCap-before)/DT);
-      const discharge=Math.min(deficit,p.storeCap?100:0,before/DT);
+      // The synthetic water tank sits on the farm circulation loop upstream of the
+      // greenhouse regulator. A pump loss blocks both tank flows. A closed regulator
+      // can still allow the tank to charge, but cannot deliver heat to the building.
+      const tankConnected=p.storeCap>0 && p.farm.transfer===true;
+      const charge=Math.min(excess,tankConnected?60:0,(p.storeCap-before)/DT);
+      const discharge=Math.min(deficit,tankConnected && serving?100:0,before/DT);
       p.store=advance?clamp(before+(charge-discharge)*DT,0,p.storeCap):before;
-      const backup=p.backup?Math.min(p.backupCap,Math.max(0,deficit-discharge)):0;
+      const backupDeliverable=p.backup && p.farm.backup===true && serving && (p.kind==="air" || p.farm.transfer===true);
+      const backup=backupDeliverable?Math.min(p.backupCap,Math.max(0,deficit-discharge)):0;
       const unmet=Math.max(0,deficit-discharge-backup);
-      p.heat={generated,rec,need,direct,charge,discharge,backup,unmet,uncaptured:generated-rec,recoverySpill:rec-direct-charge,rejected:generated-direct-charge,before,store:p.store};
+      p.heat={generated,rec,estimatedLoss,need,direct,charge,discharge,backup,unmet,uncaptured:generated-rec,recoverySpill:rec-direct-charge,rejected:generated-direct-charge,before,store:p.store};
       p.heat.demandSource=p.greenhouseTemperatureC==null?"OUTDOOR_MODEL":"GATEWAY_INDOOR_AND_OUTDOOR_MODEL";
       p.heat.regime=unmet>0?"SHORTFALL":backup>0?"FARM BACKUP":discharge>0?"BUFFER DISCHARGE":direct>0?"DIRECT HEAT":"NO DEMAND";
       p.heat.bufferHours=discharge>0?p.store/discharge:null;
@@ -244,6 +251,15 @@ function createNexus({distributed=false,heatAware=true}={}){
     event("GATEWAY",podId,"Gateway health changed to "+status);
     return schedule(false);
   }
+  function setFarmAvailability(podId,observed) {
+    const pod=pods.find(p=>p.id===podId);
+    const keys=["transfer","backup","request","feedback"];
+    if (!pod || !observed || !keys.every(k=>[true,false,null].includes(observed[k]))) throw Error("Invalid farm availability");
+    if (keys.every(k=>pod.farm[k]===observed[k])) return snapshot();
+    pod.farm=Object.fromEntries(keys.map(k=>[k,observed[k]]));
+    event("FARM_HEAT_PATH",podId,"Updated farm-side transfer, backup and regulator observations.");
+    return schedule(false);
+  }
   function setGreenhouseTemperature(podId,temperature) {
     const pod=pods.find(p=>p.id===podId);
     if (!pod || (temperature!==null && (!Number.isFinite(temperature) || temperature < -50 || temperature > 75)))
@@ -254,7 +270,7 @@ function createNexus({distributed=false,heatAware=true}={}){
     return schedule(false);
   }
   function snapshot(){return JSON.parse(JSON.stringify({step,central,pods,limits:last.grid?.limits||{},jobs,events,used:last.grid?.used||{},headroom:last.grid?.headroom||{},inheritedExcessKW:last.inheritedExcessKW||{},elapsedHours:last.elapsedHours??0,exposure:lastExposure,network:last.network,access:{southwestRoadClosed:roadClosed,restrictedPodIds:[...accessBlocked]},queued:last.queued||0,held:last.held||0,hazards,dtHours:DT}));}
-  reset();return {reset,tick,scenario,snapshot,setEdgeHealth,setGreenhouseTemperature};
+  reset();return {reset,tick,scenario,snapshot,setEdgeHealth,setGreenhouseTemperature,setFarmAvailability};
 }
 
 function runNexusTests(){

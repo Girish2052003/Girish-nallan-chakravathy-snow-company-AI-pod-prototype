@@ -19,11 +19,13 @@ Build a verifiable distributed compute/heat orchestrator supporting XS air recov
 - Useful heat and stored heat are bounded by modeled generation, storage and demand; backup heat is separate. Expose unmet demand. No implicit water store in XS.
 - No real disaster prediction or evacuation instruction. Distinguish official source data from injected test events. Official data failure must not be an all-clear.
 - All safety-critical production behavior and hardware configuration require qualified review and authorization; see PLAN section 13. Never manufacture vendor registers, site coordinates, certified thresholds, or claim compliance.
-- Tenant workloads, prompts, credentials and model data do not enter OT telemetry. No cross-tenant access. No live integration unless specifically authorized after the relevant gates.
+- Tenant workloads, prompts, credentials and model data do not enter OT telemetry. No cross-tenant access. The optional read-only public IMO advisory reader is part of the demo. Connecting to actual farm, tenant or equipment systems requires the relevant site authorization and commissioning gates.
 - Prefer standards and existing libraries; no new cryptographic primitive. Keep dependencies minimal and pinned, review licenses/SBOM. No paid service required for demo.
 
 ## Agent assignments
-Use the A0–A11 ownership and W0–W6 dependency waves in PLAN section 11. A0 coordinates interfaces and evidence. A9 independently challenges safety/security claims. A10 independently verifies failure cases and performance. For implementation work beyond the current browser demo: begin with source requirements and protocol contracts, then edge/grid/hazard/thermal modules against fixtures, backend and UI, then independent tests. Do not skip to deployment.
+Use the ticket dependency table in [the agent handoff](docs/progress.md) to select work. PLAN section 11 defines A0–A11 responsibilities and the W0–W6 campaign. Each ticket has one implementation owner. Its prerequisites are versioned artifacts, not the completion of another agent's entire assignment. Accepted contracts and fixtures can be reused immediately for compatible changes. Review assignments and external field approvals are recorded separately.
+
+A0 maintains the integration baseline. A9 independently reviews safety and security claims. A10 reproduces checks, including process-boundary and browser runs. The current demo includes five gateway processes, the central service, a real loopback meter read and a standalone browser mode. Choose the entry point that actually exercises the changed behavior. Record a blocked real-device or field dependency in the requirement ledger and continue any available synthetic work.
 
 ## Current run commands and evidence ownership
 

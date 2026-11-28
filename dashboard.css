@@ -477,10 +477,17 @@ footer a {
 #all-sensors {
   margin-top: 11px;
 }
-#advisories .notice {
-  border-top: 1px solid var(--edge);
-  padding: 6px 0;
-  font-size: 0.83rem;
+#advisory-records caption {
+  text-align: left;
+  color: var(--sub);
+  padding: 5px 0;
+}
+#exposure-preview h3 { margin-top: 12px; }
+.stamp { display: block; }
+#warning-count, #warning-action-status { margin: 8px 0; }
+#warning-rows button { white-space: nowrap; }
+@media (max-width: 650px) {
+  #warning-rows table { min-width: 550px; }
 }
 #advisories .note {
   margin: 5px 0;

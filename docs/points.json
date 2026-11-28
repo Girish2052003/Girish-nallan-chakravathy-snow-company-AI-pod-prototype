@@ -1,0 +1,81 @@
+{
+  "version": "1.0",
+  "requirements": ["R01", "R02", "R03", "R07", "R09", "R11", "R12", "R15", "R17", "R20"],
+  "scope": "This inventory describes the implemented software interface of this synthetic revision. Field bindings, calibration, protection settings and device identities require independent commissioning. A logical point can originate from a sensor, a status register or a calculated model quantity.",
+  "fieldVerified": false,
+  "profileColumns": ["point", "unit", "connector", "owner"],
+  "profiles": {
+    "shared": [
+      ["meter_power", "kW", "modbus", "pod"],
+      ["grid_frequency", "Hz", "modbus-tcp-bench", "pod"],
+      ["feed_voltage", "V", "modbus", "pod"],
+      ["protection_tripped", "1", "opcua", "local-protection"],
+      ["emergency_stop", "1", "opcua", "local-protection"],
+      ["smoke_alarm", "1", "opcua", "local-protection"],
+      ["gpu_temperature", "Cel", "dcgm", "pod"],
+      ["gpu_utilization", "%", "dcgm", "pod"],
+      ["server_healthy", "1", "redfish", "pod"],
+      ["fiber_a_up", "1", "snmp", "network"],
+      ["fiber_b_up", "1", "snmp", "network"],
+      ["outdoor_temperature", "Cel", "bacnet", "farm"],
+      ["greenhouse_temperature", "Cel", "bacnet", "farm"],
+      ["greenhouse_humidity", "%", "bacnet", "farm"],
+      ["bed_temperature", "Cel", "mqtt", "farm"],
+      ["farm_backup_available", "1", "bacnet", "farm"],
+      ["regulator_request", "%", "mqtt", "farm"],
+      ["regulator_feedback", "%", "bacnet", "farm"],
+      ["local_cabinet_alarm", "1", "mqtt", "farm"]
+    ],
+    "air": [
+      ["intake_temperature", "Cel", "modbus", "pod"],
+      ["exhaust_temperature", "Cel", "modbus", "pod"],
+      ["fan_rpm", "rpm", "snmp", "pod"],
+      ["filter_pressure", "Pa", "modbus", "pod"],
+      ["vent_open", "1", "opcua", "pod"],
+      ["extractor_running", "1", "bacnet", "farm"]
+    ],
+    "water": [
+      ["coolant_supply", "Cel", "modbus", "pod"],
+      ["coolant_return", "Cel", "modbus", "pod"],
+      ["coolant_flow", "L/min", "opcua", "pod"],
+      ["coolant_pressure", "kPa", "modbus", "pod"],
+      ["pump_running", "1", "opcua", "pod"],
+      ["leak_detected", "1", "opcua", "pod"],
+      ["dry_cooler_available", "1", "opcua", "pod"],
+      ["farm_pump_running", "1", "bacnet", "farm"],
+      ["tank_energy", "kW.h", "mqtt", "farm"]
+    ]
+  },
+  "connectors": {
+    "modbus-tcp-bench": {"runtimeAdapter":"modbus","maturity":"loopback-wire","evidence":"tests/modbus.js","path":"runtime/modbus.js","fieldInput":"Meter model and firmware, manufacturer input-register address and unit ID, scaling and byte order.","benchAcceptance":"Read a reference frequency through the approved read-only function; test disconnects, partial frames, exceptions and identity mismatch."},
+    "modbus": {"runtimeAdapter":"modbus","maturity":"typed-fixture","evidence":"tests/edge.test.js","path":"runtime/connectors.js","fieldInput":"Vendor register definition for every installed analog point, transport, encoding and scaling.","benchAcceptance":"Compare two known reference values and an invalid read per mapped channel, including signed encoding where specified."},
+    "opcua": {"runtimeAdapter":"opcua","maturity":"typed-fixture","evidence":"tests/edge.test.js","path":"runtime/connectors.js","fieldInput":"PLC endpoint, approved namespace/NodeIds, type, status quality and trust policy.","benchAcceptance":"Read known states and simulate bad status and loss of the read-only session."},
+    "bacnet": {"runtimeAdapter":"bacnet","maturity":"typed-fixture","evidence":"tests/edge.test.js","path":"runtime/connectors.js","fieldInput":"Owner-approved device, object and property inventory, units and read permissions.","benchAcceptance":"Read present value and quality against the farm panel and observe behavior after loss of communications."},
+    "mqtt": {"runtimeAdapter":"mqtt","maturity":"typed-fixture","evidence":"tests/edge.test.js","path":"runtime/connectors.js","fieldInput":"Approved topic hierarchy, payload schema, QoS, clock and read-only subscription ACL.","benchAcceptance":"Replay duplicate and stale samples and verify that a subscriber has no command-publish authority."},
+    "snmp": {"runtimeAdapter":"snmp","maturity":"typed-fixture","evidence":"tests/edge.test.js","path":"runtime/connectors.js","fieldInput":"Device MIB/OIDs, vendor types, status interpretation and approved SNMPv3 read identity.","benchAcceptance":"Read the same link/fan at two known states and detect timeout or unavailable OID."},
+    "redfish": {"runtimeAdapter":"redfish","maturity":"typed-fixture","evidence":"tests/edge.test.js","path":"runtime/connectors.js","fieldInput":"BMC model, supported Redfish resources, trusted certificate and limited read role.","benchAcceptance":"Compare reported health with the management console and retain unknown or degraded status when returned."},
+    "dcgm": {"runtimeAdapter":"dcgm","maturity":"typed-fixture","evidence":"tests/edge.test.js","path":"runtime/connectors.js","fieldInput":"Approved DCGM/NVML driver, device identity, metric IDs and tenant access boundary.","benchAcceptance":"Compare readings with the local GPU diagnostic tool and test missing devices and unsupported metrics."}
+  },
+  "commissioningDefaults": {
+    "owner": "A4 with the named site equipment owner",
+    "binding": "Record site, pod, device identity, owner, OEM model and firmware, protocol address, quantity, unit, type, criticality, update interval, data quality, local response, calibration and source revision. Until supplied, the field address, approved limits, safe position and calibration evidence are unknown.",
+    "verification": "Perform read-only bench comparison against an independent reference, inject loss and invalid values, observe local and fleet timestamps, and obtain equipment-owner sign-off. Any actuator needs separate authority, readback, manual override, hardware protection and a witnessed acceptance test.",
+    "inventoryDiscovery": "Reconcile signed site inventory with installed devices and firmware. The demonstration uses a fixed synthetic registry. Automated vendor discovery requires an agreed transport, read scope and commissioning procedure."
+  },
+  "plannedFamilies": [
+    {"id":"electrical-metering","applies":"all sites","status":"partially-modeled","owner":"Utility and Snow electrical lead","missing":"Per-phase voltage and current, cumulative meter kWh, kVA, power factor, transformer and rack PDU metering; individual breaker/relay, earth and leakage-protection indications.","fieldInput":"Approved single-line, instrument locations, ratio and polarity, meter map and protection study.","benchAcceptance":"Cross-check time-aligned reference meter readings across phases and observed protective status with actual switching disabled."},
+    {"id":"standby-power","applies":"where installed","status":"conditional","owner":"Site electrical owner","missing":"UPS, generator, automatic transfer switch and supply state at the installation.","fieldInput":"Installed standby equipment, manufacturer status definitions, site backup topology and approved read rights.","benchAcceptance":"Witness local transfer on an isolated rig and compare status timestamps; confirm that the fleet has no switching interface."},
+    {"id":"compute-hardware","applies":"both profiles","status":"partially-modeled","owner":"Snow compute lead and tenant","missing":"GPU power, memory and ECC, rack/server inlet and outlet, NIC and storage health, detailed BMC status and real capacity.","fieldInput":"Host and sensor inventory, driver support matrix and owner-approved tenant-safe metrics.","benchAcceptance":"Compare each allowed read against the management console and check behavior on missing or unsupported hardware."},
+    {"id":"workload-runtime","applies":"opted-in compute only","status":"model-only","owner":"Compute platform and tenant owners","missing":"Observed production job progress, checkpoint readiness, lease authority and execution results from a real scheduler.","fieldInput":"Scheduler API, tenant consent, checkpoint and ownership semantics, runtime clock and authorization.","benchAcceptance":"Interrupt an actual consented test job; verify source release and checkpoint integrity before accepting execution elsewhere."},
+    {"id":"water-heat-interface","applies":"engineered 40 ft installation","status":"partially-modeled","owner":"Snow thermal engineer and farm heating owner","missing":"Separately identified primary and secondary loops, differential pressure, coolant level, valve positions, exchanger instrumentation, independent dry-cooler fan feedback and calibrated farm-side flow and heat delivery.","fieldInput":"Approved piping and instrumentation diagram, sensor locations, fluid properties, meter ranges, pump/valve authority and sequences.","benchAcceptance":"Compare read-only flow, temperature, pressure and heat-meter readings over known operating states; witness failover and local readback under owner control."},
+    {"id":"water-store","applies":"where an engineered hot-water tank is installed","status":"model-only","owner":"Farm thermal owner","missing":"Physical tank stratification and usable stored energy, including temperature-dependent charge/discharge limits and losses.","fieldInput":"Tank volume, sensor levels, calibration and measurement of charge/discharge boundaries.","benchAcceptance":"Compare successive temperature profiles and a metered charge/discharge cycle against the energy balance."},
+    {"id":"xs-air-path","applies":"XS air system","status":"partially-modeled","owner":"Snow mechanical engineer and grower","missing":"Qualified ash/PM intake measurement, intake humidity, continuous vent-position readback, measured plume capture and proof of validated vent isolation.","fieldInput":"Mechanical drawings, filtration design, individual vent position and permitted local stop sequence.","benchAcceptance":"Verify local fan and vent feedback on a safe rig through a restricted-airflow exercise; measure how much heat reaches the greenhouse."},
+    {"id":"farm-zones","applies":"where fitted","status":"partially-modeled","owner":"Grower","missing":"Multi-zone temperature and relative humidity, soil moisture, CO2, PAR/light, doors, vents, occupancy and zone-specific extractor statuses.","fieldInput":"Grower-approved zone list, sensor map, placement, calibration and privacy limits.","benchAcceptance":"Compare zone readings to independent references and verify loss of one channel does not silently substitute another."},
+    {"id":"farm-control","applies":"farm-owned equipment only","status":"partially-modeled","owner":"Grower and controls engineer","missing":"Actual thermostat and pump readback, backup heating output, optional irrigation, lighting and CO2 controls and local manual overrides.","fieldInput":"Controller owner, permission per point, as-built equipment, commanded/observed semantics, fallback and manual override.","benchAcceptance":"Witness request, actual feedback and local fallback on an authorized bench; demonstrate the farmer can operate independently."},
+    {"id":"weather-environment","applies":"provider data or qualified local sensors","status":"partially-modeled","owner":"Weather and farm operations leads","missing":"Operational weather warnings, wind speed/gust/direction, outdoor humidity and snow, ice and flood context.","fieldInput":"Provider coverage and validity contract, weather station channels, calibration and siting.","benchAcceptance":"Replay a scoped dated warning, expired forecast and missing sensor; verify provenance, freshness and explicit unknown state."},
+    {"id":"local-volcano-indicators","applies":"where independently engineered","status":"conditional","owner":"Site hazard lead","missing":"Qualified SO2, vibration/seismic, and local ash or particle sensing outside the dashboard exercises.","fieldInput":"Qualified instruments, installation location, alarm interpretation and chosen responsible authority.","benchAcceptance":"Inspect traceable fixture/readback and local alarms; preserve separation from official volcano notices and evacuation orders."},
+    {"id":"connectivity-monitoring","applies":"all linked sites","status":"partially-modeled","owner":"Carriers and Snow network lead","missing":"Measured loss, delay, throughput and verified shared-risk route components; current path states and limits in the capacity model are synthetic.","fieldInput":"Carrier topology, surveyed route diversity, permitted measurements and failover budget.","benchAcceptance":"Witness a surveyed common-route interruption and compare actual primary/failover rates to the reservations."},
+    {"id":"identity-physical-protection","applies":"as supported by installed devices","status":"partially-modeled","owner":"Snow security lead and local protection owner","missing":"Field identity and certificate health, signed firmware/boot attestation, cabinet intrusion, clock quality, equipment-specific water ingress, fire and extreme-temperature alarms.","fieldInput":"Device identity issuance, trustworthy clock source, protection point list and approved OEM limits.","benchAcceptance":"Test time uncertainty, revoked or expired credentials and protection indications without changing field protections; verify independent local alarm."},
+    {"id":"serial-modbus","applies":"only for inventoried RTU devices","status":"conditional","owner":"Snow controls engineer","missing":"Modbus RTU serial framing and an isolated, read-only serial driver.","fieldInput":"Approved serial wiring, device address, baud/parity and register map.","benchAcceptance":"Read a known reference value over the approved bus and exercise CRC errors, multi-device addressing and timeout."}
+  ]
+}

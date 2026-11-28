@@ -161,3 +161,19 @@ test("quality-valid adverse discrete readings trip locally offline and prevent r
     assert.equal(edge.snapshot().localHold, false);
   }
 });
+
+test("dry-cooler loss and nonpositive pod flow/fan measurements locally latch during a partition", t => {
+  for (const [podId,point,adverse,normal] of [["L-03","dry_cooler_available","false","true"],
+    ["L-02","coolant_flow","-1","45"],["XS-01","fan_rpm","0","1500"],["XS-04","fan_rpm","-1","1500"]]) {
+    const {edge} = makeGateway(t, podId);
+    edge.command("offline");
+    edge.command("signal",point,adverse);
+    assert.equal(edge.snapshot().localHold,true);
+    assert.throws(()=>edge.command("review"),/Repair/);
+    assert(validateFrame(edge.state.pending.at(-1),podId,Date.now()).failed);
+    edge.command("signal",point,normal);
+    assert.equal(edge.snapshot().localHold,true);
+    edge.command("review");
+    assert.equal(edge.snapshot().localHold,false);
+  }
+});

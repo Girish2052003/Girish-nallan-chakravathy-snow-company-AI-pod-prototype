@@ -53,6 +53,23 @@ async function exerciseFleet(t, mtls) {
   s = await operator("/api/scenario",{id:"review"});
   assert.equal(s.pods.find(p => p.id === pod).trip,false);
 
+  // Loss of the farm-owned loop with a working dry cooler suppresses credited heat
+  // while allowing compute. Loss of the dry cooler then triggers local protection.
+  await demo.sendCommand(pod,"signal","farm_pump_running","false");
+  let site=(await fleet()).pods.find(p=>p.id===pod);
+  assert.equal(site.trip,false);
+  assert.equal(site.heat.direct+site.heat.charge+site.heat.discharge+site.heat.backup,0);
+  assert(site.heat.unmet>0);
+  await demo.sendCommand(pod,"signal","dry_cooler_available","false");
+  site=(await fleet()).pods.find(p=>p.id===pod);
+  assert.equal(site.trip,true); assert.equal(site.power,0);
+  local=await demo.sendCommand(pod,"status");
+  assert.equal(local.localHold,true); assert.deepEqual(local.worker.work,[]);
+  await demo.sendCommand(pod,"signal","dry_cooler_available","true");
+  await demo.sendCommand(pod,"signal","farm_pump_running","true");
+  await demo.sendCommand(pod,"review");
+  await operator("/api/scenario",{id:"review"});
+
   // Stop the actual HTTP service and SQLite owner while keeping all five children alive.
   await demo.stopCentral();
   await assert.rejects(fetch(demo.url + "/api/fleet", {signal: AbortSignal.timeout(1500)}));

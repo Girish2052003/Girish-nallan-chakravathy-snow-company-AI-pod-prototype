@@ -17,7 +17,7 @@ Open **http://127.0.0.1:8000/**. Wait for all five gateways to report. A port co
 | Try this | What to show |
 |---|---|
 | Select **Cold front** and compare the eastern water pod before and after | The destination changes with useful heat, within capacity and tenant constraints. Compare planned jobs with the gateways' last reported worksets. |
-| Trigger the **volcanic exercise** | A fictional footprint affects a pod and shared infrastructure. Check which other farm loses capacity, where portable work goes, whether a pinned reservation moves, and how much heat remains available. Real advisories have their own panel. |
+| Trigger the **volcanic exercise** | A fictional footprint affects a pod and shared infrastructure. Check which other farm loses capacity, where portable work goes, whether a pinned reservation moves, and how much heat remains available. Open the warning inbox to compare operator acknowledgement and the affected cabinet's actual gateway receipt. The pod stays on hold after acknowledgement. |
 | Enter `offline L-03`, then `fault L-03`, then `status L-03` in the terminal | One isolated edge detects its own cooling fault, sounds its simulated cabinet alarm and stops its dummy jobs. The centre can only report information it has received. |
 | Enter `online L-03`, `repair L-03`, then `review L-03` | Inspect ordered delivery after reconnect. Local clearance and the separate central simulated review are both observable. Use the dashboard's restore and review controls for an outstanding fleet exercise. |
 | Enter `temp XS-01 15` and inspect the pod's device readings | The greenhouse thermostat requests heat locally. Its simulated feedback follows on a later sample. Both readings reach the fleet view. |
@@ -40,6 +40,6 @@ node tests/all.js
 node runtime/hazards.js
 ```
 
-The first command runs the offline checks. The second prints the advisory fixture. Add `--live-hazards` to the launcher for a read-only request to the Icelandic Meteorological Office. An unsuccessful retrieval appears as unavailable. Official notices do not automatically operate the simulated farm. Browser testing has a separate optional runner documented in the verification evidence.
+The first command runs the offline checks. The second prints the advisory fixture. Add `--live-hazards` to the launcher for a read-only request to the Icelandic Meteorological Office. In live mode the service checks both official products periodically. All available VALS and VONA entries can be inspected. A failed initial retrieval appears as unavailable; a later failure marks cached records stale. Official notices do not automatically operate the simulated farm. Browser testing has a separate optional runner documented in the verification evidence.
 
 All five pod profiles and their three host sites, equipment addresses, operating thresholds, portfolio jobs and site geometry are fictional. Snow's restricted engineering documents, calibrated devices and field acceptance remain necessary for any real installation.

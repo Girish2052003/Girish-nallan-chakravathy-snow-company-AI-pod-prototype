@@ -11,7 +11,7 @@ const {PODS} = require("./devices");
 const HELP = [
   "node runtime/demo.js [--port 8000] [--state-dir directory] [--interval-ms 3000] [--live-hazards] [--mtls]",
   "Gateway console: status POD | offline POD | online POD | fault POD [point] | repair POD [point]",
-  "                 review POD | temp POD degrees | signal POD point true|false | stop-central | start-central | help | quit",
+  "                 review POD | temp POD degrees | signal POD point value | stop-central | start-central | help | quit",
   "Example: offline L-03, fault L-03, status L-03, online L-03, repair L-03, review L-03.",
   "Enter one command per line. Every reading, regulator and workload in the demo is synthetic."
 ].join("\n");

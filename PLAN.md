@@ -18,6 +18,12 @@ The original seven-file baseline at `8c87c80` provided a browser model and 17 de
 
 **System boundary.** Snow's public thermal example stores sensible heat in water. The interview term *thermochemical sink* remains an open interface question. A genuine chemical storage unit would need its own material, physical process, charge/discharge envelope, protection and measurement evidence. The software treats that capability as uncommissioned. Heating, cooling and electricity figures below retain their original publication and units.
 
+### What “covered” means for this release
+
+The [acceptance ledger](docs/coverage.json) preserves twelve excerpts from the original request as U01–U12. For each excerpt it states an observable demonstration, the linked R01–R20 requirements and the boundary on its claim. Each requirement in turn names the source, owner, files, checks and open field obligation. Run `node tests/traceability.js` to detect a broken or missing mapping. Positive and negative behavior is exercised by the referenced test suites. Document coverage, tested prototype behavior, bounded proofs and production acceptance are distinct results.
+
+For example, the request for volcanic warnings maps to R08 (source and expiry), R10 (which sites share exposure), R12 (who received a warning) and R13 (who can authorize recovery), together with local protection and cooling constraints. A simulated farm cabinet receiving a message, an operator acknowledging the event and the simulated local and central recovery reviews have separate evidence. Physical warning delivery, venue-specific action thresholds and approved recovery procedures require commissioning. The full signal and connector disposition is in [the point inventory](docs/points.json).
+
 ## 0. Source register and unresolved engineering inputs
 For the audit date, evidence locators and recorded ambiguities see `docs/source-register.md`. These are public sources, not an authorization to access Snow assets.
 - S1 https://snowpod.eu/about/ — company mission, two container families, early pilot status.
@@ -210,7 +216,7 @@ The [acceptance table](docs/decisions.md) assigns G0 configuration, G1 electrici
 | Network resilience | R05, R10, R14 | Fail one fibre, both fibres, a common trench or a shared uplink and inspect held capacity and queued assignments. |
 | Cybersecurity | R11, R16 | Run identity/replay tests and optional TLS 1.3 gateway relay. Multi-user production IAM and revocation remain field work. |
 | Tenant isolation | R06, R16 | Check dedicated/colocated host ownership, opt-in, execution country and job fit. Real customer execution, checkpoints and storage isolation need validation. |
-| Emergency management | R03, R08, R12 | Compare local trip time with central receipt after reconnect; distinguish simulated notices and public advisories. Real paging requires consent and delivery tests. |
+| Emergency management | R03, R08, R12 | Inspect a local trip, a queued cabinet message, the reconnect receipt and the operator acknowledgement. Read-only public advisories are attributed separately. Real paging requires consent and delivery tests. |
 | Recovery management | R12–R14 | Clear inputs while holding a site, reopen the road, and request separate local and central reviews. |
 | Digital twin | R01, R05, R07, R15 | Run repeatable model scenarios and check conservation, capacity, expiry and deterministic reset. |
 | Central dashboard | R12, R19 | Run the browser in standalone and distributed modes; observe readings, last readback, placement decisions and incident history. |

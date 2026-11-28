@@ -58,7 +58,11 @@ function validateFrame(frame, identity, now) {
   const payload = frame.payload;
   requireThat(payload?.source === 'digital-twin' && typeof payload.local_hold === 'boolean',
     'Expected synthetic source and local hold status');
-  allowedKeys(payload,['source','local_hold','readings']);
+  allowedKeys(payload,['source','local_hold','readings','cabinet_warning_receipts']);
+  const receipts=payload.cabinet_warning_receipts;
+  requireThat(receipts === undefined || (Array.isArray(receipts) && receipts.length<=32 &&
+    receipts.every(id=>Number.isSafeInteger(id) && id>0) && new Set(receipts).size===receipts.length),
+    'Invalid cabinet warning receipts');
   const defs = devicesFor(identity);
   requireThat(Array.isArray(payload.readings) && payload.readings.length === defs.length,
     'Expected one reading per registered signal');

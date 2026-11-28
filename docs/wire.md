@@ -18,6 +18,7 @@ A pod ID identifies one gateway. `site_id` is the synthetic NORTH, EAST or SW gr
 | POST /api/result | Pod bearer + X-Nexus-Boot | Report local outcome and exact applied job IDs for that offer |
 | POST /api/scenario | Same-origin operator | `{"id":"cold"}`, another listed scenario, `tick`, `advance` or `reset`. Return full snapshot |
 | POST /api/gateway | Same-origin operator with launcher | `{"pod_id":"XS-04","action":"fault"}`. Allowed IPC actions are fault, repair, disconnect and reconnect. Local hold release requires the gateway console |
+| POST /api/warnings/ack | Same-origin local operator | Record acknowledgement of a specific warning ID and return the fleet snapshot. Cabinet delivery and protective clearance each have their own evidence. |
 | POST /api/advisories/refresh | Same-origin operator | Empty JSON object. For the optional online mode, request a cooldown-limited refresh of the two fixed public endpoints. Return full snapshot |
 
 GET /api/fleet is observational. Freshness also updates on a periodic server sweep. Requests for private source files or the state database are outside the static asset allowlist. Requests use application/json and a 64 KiB ceiling. Unknown API paths return 404. Other typed errors include malformed JSON (400), missing gateway credentials (401), identity or Origin mismatch (403), stale or conflicting protocol state (409), excessive size (413), wrong media type (415), and unsupported data (422).
@@ -45,8 +46,10 @@ The gateway queues samples while disconnected. An old sample may be ingested in 
 
 ## Dispatch and readback
 
+The [workset schema](../schemas/workset-1.0.json) specifies the request and response shapes for a gateway's assigned jobs and its execution readback. The implementation also checks time, current ownership, authenticated pod, boot session and policy. The [telemetry schema](../schemas/telemetry-1.0.json) gives the upstream envelope; `runtime/protocol.js` and `runtime/devices.js` bind that envelope to the complete inventory of the authenticated device.
+
 1. Send a current authenticated telemetry frame. GET /api/dispatch and POST /api/result must include the header `X-Nexus-Boot` with the accepted stream ID and the same pod credential.
-2. GET returns `{version:1,scope:"SIMULATION_ONLY",pod_id,generation,revision,action:"REPLACE_SYNTHETIC_WORKSET",work:[...]}` in JSON. An empty work list is a valid restrictive decision.
+2. GET returns `{version:1,scope:"SIMULATION_ONLY",pod_id,generation,revision,expires_at,action:"REPLACE_SYNTHETIC_WORKSET",work:[...]}` in JSON. An empty work list is a valid restrictive decision.
 3. The synthetic worker checks the envelope and its local hold. It stores a set of toy job IDs. It may report `LOCAL_HOLD` with an empty list. The dashboard separates the planner's target from the gateway-confirmed set.
 4. POST the matching `{version:1,pod_id,generation,revision,outcome:"APPLIED",applied:[...]}`. The dispatch ledger checks ownership, revision, applicable current authority and list equality. Until the previous edge confirms a replacement that releases a job, other edges cannot acquire it. Repeated identical results are idempotent.
 5. On restart, new gateway credentials and a new authenticated frame are required. No retired boot can authorize dispatch. Unconfirmed work stays reserved until reconciliation. See [worker and dispatch logic](../runtime/dispatch.js).

@@ -3,7 +3,7 @@
 const {DatabaseSync} = require('node:sqlite');
 const {join} = require('node:path');
 const {mkdirSync} = require('node:fs');
-const {PODS, devicesFor} = require('./devices');
+const {PODS, devicesFor, farmAvailability} = require('./devices');
 const {validateFrame, requireThat} = require('./protocol');
 const {createNexus} = require('../engine');
 
@@ -38,6 +38,7 @@ function openState(stateDir, clock, staleMs) {
   const health = new Map();
   const latest = new Map();
   const connected = new Set();
+  const farmSignals = new Map();
   const temperatures = new Map(PODS.map(p => [p.id,null]));
 
   for (const pod of PODS) {
@@ -49,6 +50,11 @@ function openState(stateDir, clock, staleMs) {
     engine.setEdgeHealth(pod, value);
   }
   function apply(event) {
+    if (event.type === 'farm') {
+      farmSignals.set(event.pod,event.value);
+      engine.setFarmAvailability(event.pod,event.value);
+      return;
+    }
     if (event.type === 'temperature') {
       temperatures.set(event.pod,event.value);
       engine.setGreenhouseTemperature(event.pod,event.value);
@@ -98,6 +104,14 @@ function openState(stateDir, clock, staleMs) {
     storeEvent(event);
     return event;
   }
+  function farmEvent(pod, frame, fresh) {
+    const value = farmAvailability(fresh ? frame.payload.readings : []);
+    const prior = farmSignals.get(pod);
+    if (prior && Object.keys(value).every(key => prior[key] === value[key])) return null;
+    const event = {type:'farm',pod,value};
+    storeEvent(event);
+    return event;
+  }
   function expire() {
     const now = clock();
     const events = [];
@@ -109,6 +123,8 @@ function openState(stateDir, clock, staleMs) {
         if (event) events.push(event);
         const temp = temperatureEvent(pod,record.frame,next);
         if (temp) events.push(temp);
+        const farm = farmEvent(pod,record.frame,connected.has(pod) && now-record.observed <= staleMs);
+        if (farm) events.push(farm);
       }
       db.exec('COMMIT');
     } catch (error) {
@@ -117,17 +133,22 @@ function openState(stateDir, clock, staleMs) {
     }
     events.forEach(apply);
   }
-  function scenario(id) {
+  function scenario(id, recordExercise) {
     requireThat(typeof id === 'string' && /^[a-z][a-z_0-9]{0,40}$/.test(id), 'Invalid demo scenario');
     const allowed = new Set(['tick','advance','reset','cold','watch','volcano','ash','fibre1','fibre2','grid','sensor','cooling','backup','hazard_stale','central','restore','review','trench','road','night','training','substation','transmission','clear_hazard','reopen_road','uplink']);
     requireThat(allowed.has(id),'Unknown demo scenario');
     const event = {type:'scenario',id};
     // Reset clears scenario injections. A gateway-induced latch survives reset and reconnect.
     if (id === 'reset') event.latches = engine.snapshot().pods.filter(p => p.trip && p.edgeLatched).map(p => p.id);
-    apply(event);
+    const before = recordExercise && engine.snapshot();
+    db.exec('BEGIN');
     try {
+      apply(event);
       storeEvent(event);
+      if (recordExercise) recordExercise(id,before,engine.snapshot());
+      db.exec('COMMIT');
     } catch (error) {
+      db.exec('ROLLBACK');
       // The in-memory state may have advanced; refuse further activity until journal replay.
       error.unrecoverable = true;
       throw error;
@@ -137,7 +158,7 @@ function openState(stateDir, clock, staleMs) {
   function modelFor(pod) {
     return engine.snapshot().pods.find(p => p.id === pod);
   }
-  function ingest(frame, identity, hasOutstanding) {
+  function ingest(frame, identity, hasOutstanding, recordDelivery) {
     const now = clock();
     const at = new Date(now).toISOString();
     const {observed, failed, hash} = validateFrame(frame, identity, now);
@@ -161,9 +182,10 @@ function openState(stateDir, clock, staleMs) {
     }
     const gap = sameBoot ? frame.sequence - previous.frame.sequence - 1 : 0;
     const json = JSON.stringify(frame);
-    let event, temp;
+    let event, temp, farm;
     db.exec('BEGIN');
     try {
+      if (recordDelivery) recordDelivery(identity,frame.payload.cabinet_warning_receipts);
       db.prepare('INSERT INTO receipts VALUES (?,?,?,?,?,?,?,?)')
         .run(identity,frame.boot_id,frame.sequence,frame.message_id,hash,at,gap,Number(frame.payload.local_hold));
       db.prepare('INSERT INTO gateways VALUES (?,?,?,?,?) ON CONFLICT(pod) DO UPDATE SET frame=excluded.frame, received=excluded.received, observed=excluded.observed, failed=excluded.failed')
@@ -172,6 +194,7 @@ function openState(stateDir, clock, staleMs) {
       event = transition(identity,next,at,
         failed ? 'Local hold, critical point failure or adverse simulated interlock.' : 'Complete synthetic inventory received.');
       temp = temperatureEvent(identity,frame,next);
+      farm = farmEvent(identity,frame,now-observed <= staleMs);
       db.exec('COMMIT');
     } catch (error) {
       db.exec('ROLLBACK');
@@ -181,6 +204,7 @@ function openState(stateDir, clock, staleMs) {
     connected.add(identity);
     if (event) apply(event);
     if (temp) apply(temp);
+    if (farm) apply(farm);
     return {status:'ACCEPTED', sequence:frame.sequence, received_at_utc:at, gap, model:modelFor(identity)};
   }
 
