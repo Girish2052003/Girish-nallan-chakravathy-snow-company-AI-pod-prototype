@@ -1,0 +1,478 @@
+{
+  "version": "1.0",
+  "as_of": "2026-11-29",
+  "baseline": "8c87c80942613eb5107b7e6b31d0348c93bccead",
+  "completion_rule": "A passing test supports only its specified finite environment. Every field gate is open.",
+  "requirements": [
+    {
+      "id": "R01",
+      "requirement": "Pod and sink profiles",
+      "owner": "A3",
+      "sources": [
+        "S1",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "implementation": [
+        "engine.js",
+        "runtime/devices.js"
+      ],
+      "checks": [
+        "tests/integration-model.js",
+        "tests/edge.test.js"
+      ],
+      "evidence_scope": "Two XS air sites and three liquid sites have separate inventory and heat constraints.",
+      "open_obligation": "Reconcile XS revisions; measure plume capture, coolant characteristics and any chemical-storage process.",
+      "gate": "G0/G3",
+      "status": "partial-demonstrated-simulation"
+    },
+    {
+      "id": "R02",
+      "requirement": "Sensor inventory and connectors",
+      "owner": "A4",
+      "sources": [
+        "S3",
+        "S5",
+        "S7",
+        "S8"
+      ],
+      "implementation": [
+        "runtime/devices.js",
+        "runtime/connectors.js",
+        "runtime/modbus.js",
+        "schemas/telemetry-1.0.json"
+      ],
+      "checks": [
+        "tests/edge.test.js",
+        "tests/modbus.js",
+        "tests/service.test.js"
+      ],
+      "evidence_scope": "Per-profile typed readings, units, quality, age and one real Modbus TCP read against a fixture.",
+      "open_obligation": "Obtain signed device inventory, OEM registers and protocols; commission calibration and approved read-only drivers.",
+      "gate": "G0/G4",
+      "status": "partial-demonstrated-simulation"
+    },
+    {
+      "id": "R03",
+      "requirement": "Independent local decisions",
+      "owner": "A4",
+      "sources": [
+        "S2",
+        "S3",
+        "S5"
+      ],
+      "implementation": [
+        "runtime/edge.js",
+        "runtime/worker.js"
+      ],
+      "checks": [
+        "tests/edge-process.test.js",
+        "tests/dispatch.js"
+      ],
+      "evidence_scope": "Gateway trips its own worker while offline, latches the alarm and later uploads ordered reports.",
+      "open_obligation": "Instrument actual PLC, cabinet and hardwired protections; prove independence on a bench.",
+      "gate": "G4",
+      "status": "partial-demonstrated-simulation"
+    },
+    {
+      "id": "R04",
+      "requirement": "Heat-aware and time-zone scheduling",
+      "owner": "A5",
+      "sources": [
+        "S2",
+        "S5",
+        "S6",
+        "S9"
+      ],
+      "implementation": [
+        "engine.js",
+        "model/scheduling.js",
+        "runtime/store.js"
+      ],
+      "checks": [
+        "tests/run.js",
+        "tests/integration-model.js",
+        "tests/service.test.js"
+      ],
+      "evidence_scope": "Cold forecasts, real gateway-process greenhouse readings and dated synthetic arrivals alter feasible placement.",
+      "open_obligation": "Calibrate demand and weather forecasts; benchmark against a baseline with site workload traces and deadlines.",
+      "gate": "G3/G6",
+      "status": "partial-demonstrated-simulation"
+    },
+    {
+      "id": "R05",
+      "requirement": "Power and network admission",
+      "owner": "A5",
+      "sources": [
+        "S2",
+        "S3",
+        "S7"
+      ],
+      "implementation": [
+        "engine.js",
+        "model/scheduling.js",
+        "model/network.js"
+      ],
+      "checks": [
+        "tests/scheduling.js",
+        "tests/integration-model.js",
+        "tests/network.js"
+      ],
+      "evidence_scope": "Admission checks the shared grid, other load, reserve and finite network routes on the modeled sites.",
+      "open_obligation": "Survey utility capacities, external loads, failover bandwidth and transfer times under contention.",
+      "gate": "G1",
+      "status": "partial-demonstrated-simulation"
+    },
+    {
+      "id": "R06",
+      "requirement": "Workload mobility, tenancy and residency",
+      "owner": "A5",
+      "sources": [
+        "S2",
+        "S6",
+        "S9"
+      ],
+      "implementation": [
+        "model/scheduling.js",
+        "runtime/dispatch.js"
+      ],
+      "checks": [
+        "tests/scheduling.js",
+        "tests/dispatch.js"
+      ],
+      "evidence_scope": "Dedicated, opt-in, country-bound and indivisible job constraints plus source-release fencing for dummy job IDs.",
+      "open_obligation": "Enforce in actual tenant, checkpoint, backup and destination infrastructure and validate contracts.",
+      "gate": "G6",
+      "status": "partial-demonstrated-simulation"
+    },
+    {
+      "id": "R07",
+      "requirement": "Buffer, backup and unmet farm heat",
+      "owner": "A3",
+      "sources": [
+        "S2",
+        "S3",
+        "S5"
+      ],
+      "implementation": [
+        "engine.js"
+      ],
+      "checks": [
+        "tests/run.js",
+        "tests/integration-model.js"
+      ],
+      "evidence_scope": "Finite water energy, input/output rate limits, residual heat demand, surplus and independent backup.",
+      "open_obligation": "Verify actual installed store, losses, reserve, pump/backup capability and thermal calibration.",
+      "gate": "G3",
+      "status": "partial-demonstrated-simulation"
+    },
+    {
+      "id": "R08",
+      "requirement": "Volcanic intelligence and exposure",
+      "owner": "A6",
+      "sources": [
+        "H1",
+        "H2",
+        "H3",
+        "H4",
+        "H5"
+      ],
+      "implementation": [
+        "runtime/hazards.js",
+        "model/exposure.js",
+        "docs/hazards.md"
+      ],
+      "checks": [
+        "tests/hazards.test.js",
+        "tests/exposure.js"
+      ],
+      "evidence_scope": "Offline product fixtures, successful read-only VALS/VONA retrieval (evidence/imo-retrieval.json), freshness, provenance and synthetic geometry.",
+      "open_obligation": "Monitor the live path beyond the single successful recorded run. Obtain official footprint and road-feed semantics, agreements and surveyed site exposure.",
+      "gate": "G5",
+      "status": "partial-demonstrated-simulation"
+    },
+    {
+      "id": "R09",
+      "requirement": "Air and liquid hazard response",
+      "owner": "A4",
+      "sources": [
+        "S2",
+        "S3",
+        "S5"
+      ],
+      "implementation": [
+        "runtime/edge.js",
+        "model/exposure.js",
+        "engine.js"
+      ],
+      "checks": [
+        "tests/run.js",
+        "tests/edge.test.js",
+        "tests/exposure.js"
+      ],
+      "evidence_scope": "XS flow/vent protection, liquid pump/leak loss and external service hazards represented independently.",
+      "open_obligation": "Validate ash filtration, engineered shutdown sequence, dry-cooler and auxiliary cooling response.",
+      "gate": "G4",
+      "status": "partial-demonstrated-simulation"
+    },
+    {
+      "id": "R10",
+      "requirement": "Geographic and route failure correlation",
+      "owner": "A6",
+      "sources": [
+        "S2",
+        "H3"
+      ],
+      "implementation": [
+        "model/exposure.js",
+        "model/network.js",
+        "engine.js"
+      ],
+      "checks": [
+        "tests/exposure.js",
+        "tests/network.js",
+        "tests/integration-model.js"
+      ],
+      "evidence_scope": "Exercise distinguishes directly hit site, feeder-dependent site, common fibre route and access-only closure.",
+      "open_obligation": "Obtain carrier route surveys and geographically validated utility, power, road and fibre intersections.",
+      "gate": "G1/G5",
+      "status": "partial-demonstrated-simulation"
+    },
+    {
+      "id": "R11",
+      "requirement": "Wire identity, receipt and authority",
+      "owner": "A2",
+      "sources": [
+        "S6",
+        "S8"
+      ],
+      "implementation": [
+        "runtime/protocol.js",
+        "runtime/mtls.js",
+        "runtime/store.js",
+        "runtime/dispatch.js",
+        "runtime/worker.js"
+      ],
+      "checks": [
+        "tests/service.test.js",
+        "tests/dispatch.js",
+        "tests/mtls.js"
+      ],
+      "evidence_scope": "Authenticated telemetry, replay detection, observed vs received times, monotone dispatch revisions and explicit readback.",
+      "open_obligation": "Engineer broker profile, field key provisioning/rotation/revocation and remote access with least privilege.",
+      "gate": "G6",
+      "status": "partial-demonstrated-simulation"
+    },
+    {
+      "id": "R12",
+      "requirement": "Farm and operator alerts",
+      "owner": "A8",
+      "sources": [
+        "S3",
+        "S5",
+        "H4"
+      ],
+      "implementation": [
+        "runtime/edge.js",
+        "runtime/store.js",
+        "dashboard.js"
+      ],
+      "checks": [
+        "tests/edge-process.test.js",
+        "tests/browser.js"
+      ],
+      "evidence_scope": "Simulated local cabinet and central incident timeline; central receipt can follow a local alarm after reconnect.",
+      "open_obligation": "Implement notification consent, delivery/acknowledgement, escalation, accessibility and real grower drill.",
+      "gate": "G5",
+      "status": "partial-demonstrated-simulation"
+    },
+    {
+      "id": "R13",
+      "requirement": "Recovery authority",
+      "owner": "A4",
+      "sources": [
+        "S2",
+        "H3",
+        "H4"
+      ],
+      "implementation": [
+        "engine.js",
+        "runtime/edge.js",
+        "runtime/store.js"
+      ],
+      "checks": [
+        "tests/run.js",
+        "tests/edge-process.test.js",
+        "tests/integration-model.js"
+      ],
+      "evidence_scope": "Repair, road access, current telemetry, local review and fleet review have separate effects.",
+      "open_obligation": "Commission inspection/release roles, real protective reset, dual approval if required and monitored restart.",
+      "gate": "G4/G5",
+      "status": "partial-demonstrated-simulation"
+    },
+    {
+      "id": "R14",
+      "requirement": "Partitions, persistence and recovery",
+      "owner": "A7",
+      "sources": [
+        "S2"
+      ],
+      "implementation": [
+        "runtime/store.js",
+        "runtime/edge.js",
+        "runtime/dispatch.js",
+        "verification/ownership.js"
+      ],
+      "checks": [
+        "tests/edge-process.test.js",
+        "tests/service.test.js",
+        "tests/dispatch.js",
+        "verification/ownership.js"
+      ],
+      "evidence_scope": "Durable queue, sequenced replay, exclusive central writer, conservative reservations after uncertain delivery.",
+      "open_obligation": "Design, replicate and drill production high availability, consensus, key recovery and disaster restore.",
+      "gate": "G7",
+      "status": "partial-demonstrated-simulation"
+    },
+    {
+      "id": "R15",
+      "requirement": "Heat and energy accounting",
+      "owner": "A3",
+      "sources": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S9"
+      ],
+      "implementation": [
+        "engine.js",
+        "docs/source-register.md"
+      ],
+      "checks": [
+        "tests/run.js",
+        "tests/integration-model.js"
+      ],
+      "evidence_scope": "Separates electrical kW, heat kW, interval kWh, direct use, spill, storage, auxiliary supply and deficit.",
+      "open_obligation": "Calibrated boundary metering, auxiliary/loss uncertainty, audited rent, attribution and signed settlement data.",
+      "gate": "G3/G6",
+      "status": "partial-demonstrated-simulation"
+    },
+    {
+      "id": "R16",
+      "requirement": "Privacy and infrastructure security",
+      "owner": "A9",
+      "sources": [
+        "S1",
+        "S6",
+        "S9"
+      ],
+      "implementation": [
+        "runtime/server.js",
+        "runtime/protocol.js",
+        "runtime/mtls.js",
+        "docs/decisions.md"
+      ],
+      "checks": [
+        "tests/service.test.js",
+        "tests/mtls.js"
+      ],
+      "evidence_scope": "Per-gateway identity, TLS bench, scope checks, loopback isolation and synthetic data only.",
+      "open_obligation": "Implement multi-user roles, production tenant isolation, restore, retention, release signing, revocation and independent assessment.",
+      "gate": "G6/G7",
+      "status": "partial-demonstrated-simulation"
+    },
+    {
+      "id": "R17",
+      "requirement": "Farm-owned controls and backup",
+      "owner": "A4",
+      "sources": [
+        "S1",
+        "S3",
+        "S5"
+      ],
+      "implementation": [
+        "runtime/edge.js",
+        "runtime/devices.js",
+        "engine.js"
+      ],
+      "checks": [
+        "tests/edge.test.js",
+        "tests/run.js"
+      ],
+      "evidence_scope": "Local thermostat request/feedback, local alarm, separate farm backup and heat deficit.",
+      "open_obligation": "Agree on owner and authority per control. Verify backup energy availability and actual farmer interfaces.",
+      "gate": "G3/G5",
+      "status": "partial-demonstrated-simulation"
+    },
+    {
+      "id": "R18",
+      "requirement": "Scale and reliability",
+      "owner": "A10",
+      "sources": [
+        "S2"
+      ],
+      "implementation": [
+        "model/scheduling.js",
+        "verification/ownership.js"
+      ],
+      "checks": [
+        "tests/scheduling.js",
+        "verification/ownership.js"
+      ],
+      "evidence_scope": "Deterministic grid/admission and independent vs correlated load experiments up to 10,000 synthetic sites; bounded ownership exploration.",
+      "open_obligation": "Run sustained end-to-end tests with thousands of gateways, broker/DB/backpressure measurements and correlated regional outages.",
+      "gate": "G7",
+      "status": "partial-demonstrated-simulation"
+    },
+    {
+      "id": "R19",
+      "requirement": "Fleet dashboard and demonstration",
+      "owner": "A8",
+      "sources": [
+        "S1",
+        "S2",
+        "S5",
+        "S6"
+      ],
+      "implementation": [
+        "index.html",
+        "dashboard.js",
+        "runtime/demo.js"
+      ],
+      "checks": [
+        "tests/browser.js",
+        "tests/edge-process.test.js"
+      ],
+      "evidence_scope": "Standalone browser and distributed dashboard support fault injection, job movement, receipts, thermal state and recovery.",
+      "open_obligation": "Operator/grower acceptance, authorised role-specific views and field usability trials.",
+      "gate": "G5",
+      "status": "partial-demonstrated-simulation"
+    },
+    {
+      "id": "R20",
+      "requirement": "Specification and commissioning governance",
+      "owner": "A0",
+      "sources": [
+        "S7",
+        "S8",
+        "H3",
+        "H4"
+      ],
+      "implementation": [
+        "PLAN.md",
+        "AGENTS.md",
+        "docs/decisions.md",
+        "docs/source-register.md",
+        "docs/progress.md"
+      ],
+      "checks": [],
+      "evidence_scope": "Each requirement has an owner, evidence boundary, acceptance gate and next input.",
+      "open_obligation": "Authorised engineering drawings and field sign-off from accountable parties.",
+      "gate": "G0–G8",
+      "status": "design-and-blocked-field"
+    }
+  ]
+}

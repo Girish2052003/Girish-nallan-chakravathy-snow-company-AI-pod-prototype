@@ -1,0 +1,208 @@
+
+--- run.js ---
+PASS — Normal fleet: power, slot and thermal balances
+PASS — Cold-front placement changes and remains feasible
+PASS — Regional severe event isolates both affected pods
+PASS — Pinned capacity is interrupted, never reassigned
+PASS — Single fibre failure retains reachability
+PASS — Dual fibre failure holds prior portable jobs without duplicate assignment
+PASS — Shared power curtailment never oversubscribes
+PASS — Invalid critical sensor triggers modeled local hold
+PASS — Ash affects XS air path; no remote vent command
+PASS — Stale hazard data blocks new portable work
+PASS — Thermal buffer empties and unavailable backup exposes deficit
+PASS — Restored inputs never automatically clear protective holds
+PASS — Simulated review cannot clear active severe event
+PASS — Explicit simulated review releases cleared modeled hold
+PASS — Central partition holds existing jobs and local failure still trips
+PASS — Combined fault sequence conserves modeled heat and power
+PASS — Reset reproducibility
+
+17 / 17 deterministic model checks passed.
+Simulation scope only; not hardware, live API, security or field safety certification.
+
+--- scheduling.js ---
+PASS — Tenant consent and EEA plus country-specific restrictions
+PASS — Whole server occupies every slot; dedicated and colocated hardware respect owner
+PASS — No split of tightly coupled work; independent units can be separately placed
+PASS — Move requires source release and a ready checkpoint where required
+PASS — Global demand windows, clock boundaries and finish deadline
+PASS — Invalid inventory, conflicting risk domains and invalid request are rejected
+PASS — Four-level capacity accumulates local base loads and withholds upstream reserve
+PASS — Shared-risk curtailment and upstream overload remain local to impacted branches
+PASS — Malformed topology and malformed capacity fail closed
+PASS — Bounded exhaustive capacity transitions agree with a separate arithmetic oracle
+{"configurations":81,"traces":2187,"transitions":6561,"allocationUnitKW":1}
+PASS — Seeded fleet scaling and independent versus correlated load variation
+{"seed":20261129,"trialsPerFleet":256,"syntheticLoad":"±40% of equal nominal demand","rows":[{"pods":1,"independentRmsPct":40,"correlatedRmsPct":40},{"pods":10,"independentRmsPct":11.906,"correlatedRmsPct":40},{"pods":100,"independentRmsPct":4.063,"correlatedRmsPct":40},{"pods":1000,"independentRmsPct":1.18,"correlatedRmsPct":40},{"pods":10000,"independentRmsPct":0.382,"correlatedRmsPct":40}]}
+11/11 scheduling checks passed
+
+--- integration-model.js ---
+✔ Distributed cold start has zero possible workload or pod electrical reservations (4.718056ms)
+✔ Grid and heat meter boundaries reconcile across normal, cold, severe and recovery intervals (24.305957ms)
+✔ Paired cold front places equal admitted workload with more direct heat than capacity-only placement (6.363064ms)
+✔ Notification of gateway health and indoor temperature changes decisions without advancing heat storage (13.209111ms)
+✔ Disconnected site holds its original server and upstream electrical reservation across curtailment (5.089133ms)
+✔ Night demand runs in Iceland and releases resources after two eligible intervals (9.18449ms)
+✔ Daytime arrival waits for overnight window; tight training cannot pool independent servers (123.539749ms)
+✔ Shared bandwidth caps placements and holds prior link commitments on disconnected sites (4.655333ms)
+✔ Shared trench holds both farms, independent region remains usable (1.936348ms)
+✔ Road access, hazard clearance, local gateway freshness and review are independent (13.713435ms)
+✔ CLI gateway temperature reaches the central scheduler through authenticated telemetry (532.135349ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 743.794642
+
+--- network.js ---
+✔ a feasibility probe consumes zero capacity; committed shared capacity is exclusive across pods (1.884753ms)
+✔ prefers an intact alternate corridor before queuing; impact on a shared risk group can isolate both paths (0.54234ms)
+✔ saturated primary chooses a viable whole alternate; two undersized paths cannot be combined (0.244661ms)
+✔ checkpoint feasibility includes MiB to Mbit conversion, deadline, live traffic and both access legs (0.422594ms)
+✔ partition retains original path through physical capacity loss and reduced aggregate quota (0.437185ms)
+✔ validates route topology and denies invalid demand, endpoints and infeasible transfers (0.466518ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10.217894
+
+--- exposure.js ---
+✔ points on an edge or vertex count; a collinear point outside the edge does not (1.292468ms)
+✔ route crossing with both ends outside, tangency, boundary overlap and a disconnected route (0.312672ms)
+✔ concave footprints preserve indentations and invalid geometries reject evaluation (0.540017ms)
+✔ volcanic fixture distinguishes one direct site, shared feeder, one of two fibre paths and a road (0.941961ms)
+✔ road-only fixture restricts technician access while power, compute and fibre remain available (0.259513ms)
+✔ live source outage leaves the independent labelled exercise preview unchanged and live notices unknown (1.593413ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11.280104
+
+--- hazards.test.js ---
+✔ default deterministic replay performs no requests and its state is isolated (3.970822ms)
+✔ live starts unknown; fixed versioned GETs normalize the most recently issued notices per channel and system (10.80362ms)
+✔ failed, empty, malformed or conflicting refresh retains last evidence and marks affected streams (5.815445ms)
+✔ cache freshness is measured from successful retrieval; time passage or clock reversal marks stale (0.573927ms)
+✔ initial errors and oversized replies are unknown with no synthetic fallback (16.394314ms)
+✔ simultaneous calls share a single request per product and manual refresh honors cooldown (3.694765ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50.063231
+
+--- modbus.js ---
+PASS Modbus/TCP frequency bench: byte-exact read, units, parallel reads, fragmented reply, invalid frames, exception, disconnect, deadline and closure.
+
+--- dispatch.js ---
+✔ Lost delivery, missing receipt and central module restart preserve exclusive reservation (3.664039ms)
+✔ Readback mismatch, local protective stop and loss of authority (0.715726ms)
+✔ Interleaved local trip wins before an async grant is applied (27.1138ms)
+✔ An unsafe offer superseded before readback retains its reservation until release (0.787853ms)
+✔ Offline worker locally expires its grant while central retains ownership until a release receipt (0.870715ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37.268932
+
+--- edge.test.js ---
+✔ gateway discovery and typed read fixtures conform on every profile (9.187114ms)
+✔ local cabinet, independent thermostat, observed feedback and protected recovery (3.510282ms)
+✔ bounded outbox preserves first frame, gap counter, recent state and durable retry (12.462219ms)
+✔ gateway restricts destination, confirms exact receipt and isolates noncritical fault (1.043751ms)
+✔ gateway never sends a frame twice concurrently (0.925487ms)
+✔ quality-valid adverse discrete readings trip locally offline and prevent review (3.348413ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37.313423
+
+--- service.test.js ---
+✔ unknown startup, authenticated profile frames and distinct observed/received timestamps (51.840405ms)
+✔ identity, cross-site, version, shape, unit, finite/type, quality and skew rejection have no side effects (28.910652ms)
+✔ retry convergence, concurrent duplicates, gap reporting, boot fencing and readback scope (27.614068ms)
+✔ critical point failure, repair, reset and simulated review enforce independent holds (18.820075ms)
+✔ age is tied to observation; a replayed or old delayed packet cannot restore work (15.638688ms)
+✔ restart replays journal, keeps audit, rotates secrets and requires current session evidence (21.726226ms)
+✔ loopback operator boundary, command allowlist and exclusive central storage (16.181941ms)
+✔ authenticated adverse values and greenhouse observations influence scheduling without advancing time (42.415391ms)
+✔ replacement boot cannot inherit possible outstanding work from earlier process (32.481434ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 260.819204
+
+--- mtls.js ---
+✔ Mutual TLS binds one issued certificate and bearer to one gateway; the central boot fence remains active (306.736194ms)
+Gateway L-03 started; telemetry acknowledged.
+Gateway L-05 started; telemetry acknowledged.
+Gateway L-02 started; telemetry acknowledged.
+Gateway XS-01 started; telemetry acknowledged.
+Gateway XS-04 started; telemetry acknowledged.
+✔ The --mtls demo carries five real gateway processes through telemetry, dispatch and readback (292.775983ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 604.49931
+
+--- edge-process.test.js ---
+Gateway XS-01 started; telemetry acknowledged.
+Gateway L-03 started; telemetry acknowledged.
+Gateway L-02 started; telemetry acknowledged.
+Gateway XS-04 started; telemetry acknowledged.
+Gateway L-05 started; telemetry acknowledged.
+✔ five child gateways deliver measured bench data, keep local authority offline and reconcile (406.491518ms)
+Gateway L-05 started; telemetry acknowledged.
+Gateway L-02 started; telemetry acknowledged.
+Gateway L-03 started; telemetry acknowledged.
+Gateway XS-01 started; telemetry acknowledged.
+Gateway XS-04 started; telemetry acknowledged.
+✔ five gateways reconcile through mutual TLS (477.249688ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 887.680182
+
+--- ../verification/ownership.js ---
+PASS exclusive applied job and local trip dominance across 56 reachable states and 536 transitions
+PASS early-release mutation exposes duplicate execution: offer 0 -> move desired job -> apply latest offer 0 -> offer 0 -> offer 1 -> apply latest offer 1
+
+--- traceability.js ---
+PASS All 20 requirement records name owners, evidence scopes, files and open field obligations; links and 134 profile bindings verified.
+
+14 / 14 offline verification suites passed. Browser acceptance is a separate run.

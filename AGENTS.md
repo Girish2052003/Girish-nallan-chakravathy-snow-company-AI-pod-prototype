@@ -25,11 +25,12 @@ Build a verifiable distributed compute/heat orchestrator supporting XS air recov
 ## Agent assignments
 Use the A0–A11 ownership and W0–W6 dependency waves in PLAN section 11. A0 coordinates interfaces and evidence. A9 independently challenges safety/security claims. A10 independently verifies failure cases and performance. For implementation work beyond the current browser demo: begin with source requirements and protocol contracts, then edge/grid/hazard/thermal modules against fixtures, backend and UI, then independent tests. Do not skip to deployment.
 
-## Current run commands
-- Open index.html with engine.js beside it, or serve locally: python3 -m http.server 8000 --bind 127.0.0.1 and visit http://127.0.0.1:8000/.
-- Run deterministic checks: node tests/run.js (Node.js installed locally; no npm packages).
-- Browser: click Run model checks; inspect scenario timeline and statuses.
-- Do not substitute mock-DOM checks for real browser end-to-end or HIL checks.
+## Current run commands and evidence ownership
+
+1. Read `docs/source-register.md`, `docs/coverage.json`, `docs/wire.md`, `docs/devices.md` and the task table in `docs/progress.md`. The coverage row defines the observable behavior, applicable environment, implementation paths, checks, residual obligation and review owner.
+2. Run `node tests/all.js` from the repository root with Node 22.13+ and OpenSSL for the TLS tests. A nonzero exit identifies the failing suite. Use `node tests/browser.js` with Playwright and Chromium for the independent browser path (see evidence). The built-in dashboard model checks cover a smaller surface.
+3. Use `node runtime/demo.js` or `node runtime/demo.js --mtls` to run the integrated demo. Opening `index.html` runs the single-browser model only. A session with real gateways should show five independent receipts. Never store demo state, certificates, SQLite journals or captured production data in git.
+4. Review the mapping in both directions: new source claim to requirement, and changed behavior to observable test. Update affected rows and acceptance records. Keep scientific, operational and demonstration claims distinct. Scope any state-space result to its variables, fault model, bounds and assumed authority.
 
 ## Definition of done
 A task is complete only when requirements are traced, interfaces/versioning and security implications documented, relevant positive and negative tests pass with retained evidence, limitations stated, independent review where required, and integration instructions updated. A blocked task must list missing evidence, responsible reviewer and safe next action. Scope expansion or real-world control requires explicit human decision.

@@ -1,0 +1,8 @@
+PASS — standalone file, scenarios, latched recovery, self-checks and mobile layout
+Gateway XS-01 started; telemetry acknowledged.
+Gateway L-03 started; telemetry acknowledged.
+Gateway XS-04 started; telemetry acknowledged.
+Gateway L-05 started; telemetry acknowledged.
+Gateway L-02 started; telemetry acknowledged.
+PASS — distributed HTTP dashboard, five gateways, device registry, exercise advisories, local sensor fault and two-stage recovery
+PASS — service loss preserves last snapshot and disables commands
