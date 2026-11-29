@@ -39,3 +39,8 @@ W5 read-only bench and field work requires the approved equipment inventory, uti
 
 ## Company extension work queue
 The company-wide architecture and C-T01–C-T12 dependency/ownership table are in [company-platform.md](company-platform.md#9-agent-work-packages--additive-no-cyclic-prerequisites). Use the [C01–C16 ledger](company-coverage.md) alongside the unchanged R01–R20 ledger. The model, catalog and page are starting fixtures for C-T03/04/06/07/09/10; no production work package is accepted. C-T01 and C-T02 are the next contract/source tasks; independent fixtures can proceed without restricted documents. A0 coordinates original and extension boundaries. A9 and A10 review in the actual connected environment. Preserve baseline evidence and append new evidence, including failures.
+
+
+## V3 investor extension status
+
+The [investor runbook](investor-release.md) and [V3 evidence](../evidence/investor-v3.md) supersede only the V2 in-memory company implementation status, not its requirements. V3 adds durable HTTP, SQLite, seven worker processes, real generated-data CPU training, evaluation, signed model receipt, inference, rollback, recurring jobs, local auth, contracts and engineering review. Actual HTTP integration (controlled fleet API and locally reproduced source catalog) and eight-job showcase passed; real five-gateway integration and browser acceptance remain open. A0/A10: run the actual checkout suite; A9: independent security review; A2/A5/A7: real scheduler and tenant/region integration; A1/A3/A4/A6: authorized physical design and bench inputs; A8/A11: browser and presentation rehearsal. See named field gates. No production acceptance is implied.
