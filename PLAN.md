@@ -221,3 +221,10 @@ The [acceptance table](docs/decisions.md) assigns G0 configuration, G1 electrici
 | Digital twin | R01, R05, R07, R15 | Run repeatable model scenarios and check conservation, capacity, expiry and deterministic reset. |
 | Central dashboard | R12, R19 | Run the browser in standalone and distributed modes; observe readings, last readback, placement decisions and incident history. |
 | Verification | R01–R20 | Reproduce offline suites and the separate Chromium run. Inspect the bounded model, mutation witness, residual obligations and commissioning gates. |
+
+
+## 15. Company-wide extension (additive to all prior requirements)
+
+The expanded mission is specified in [company platform extension v2](docs/company-platform.md), with an additional [public-source and C01–C16 requirement ledger](docs/company-coverage.md). The original R01–R20, U01–U12, A0–A11, wire 1.0 and commissioning gates remain authoritative for infrastructure. The company service is separated from the safety/dispatch plane; its prototype can only read the current fleet snapshot. Global coordination must never broaden a tenant's approved region/site or bypass existing reservation/fencing and local authority.
+
+This extension covers customer/partner lifecycle, tenant data rights, local/EEA federation, recurrent model training and governed delivery, fisheries, human care, veterinary and mining workflows, community edge AI, farm intake and electrical design-review integration. Company fixtures and the 39-profile catalog are not trained models, native vendor imports, real contracts or real regional capacity. See [extension verification](evidence/company-extension.md) for actual executed checks and residual obligations; full integrated regression and qualified field reviews remain mandatory.
