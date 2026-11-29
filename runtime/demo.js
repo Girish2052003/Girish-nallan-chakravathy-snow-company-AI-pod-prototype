@@ -9,9 +9,9 @@ const readline = require("node:readline");
 const {PODS} = require("./devices");
 
 const HELP = [
-  "node runtime/demo.js [--port 8000] [--state-dir directory] [--interval-ms 3000] [--live-hazards] [--mtls]",
+  "node runtime/demo.js [--port 8000] [--state-dir directory] [--interval-ms 3000] [--live-hazards] [--mtls] [--ha]",
   "Gateway console: status POD | offline POD | online POD | fault POD [point] | repair POD [point]",
-  "                 review POD | temp POD degrees | signal POD point value | stop-central | start-central | help | quit",
+  "                 review POD | temp POD degrees | signal POD point value | stop-central | start-central | ha-status | crash-central (HA exercise only) | help | quit",
   "Example: offline L-03, fault L-03, status L-03, online L-03, repair L-03, review L-03.",
   "Enter one command per line. Every reading, regulator and workload in the demo is synthetic."
 ].join("\n");
@@ -21,6 +21,7 @@ function options(args) {
   for (let i = 0; i < args.length; i++) {
     const flag = args[i];
     if (flag === "--mtls") { result.mtls = true; continue; }
+    if (flag === "--ha") { result.ha = true; continue; }
     if (flag === "--live-hazards") { result.liveHazards = true; continue; }
     if (!["--port", "--state-dir", "--interval-ms"].includes(flag) || args[i + 1] == null) {
       throw new Error("Unknown or incomplete option " + flag);
@@ -44,7 +45,7 @@ async function launch(opts) {
   const children = new Map();
   const requests = new Map();
   let closing = false;
-  let service, relay, port = opts.port;
+  let service, relay, port = opts.port,desiredCentral=true,restartTask=null,haRestarts=0,centralGeneration=0,haError=null;
   function request(pod, message) {
     const child = children.get(pod);
     if (!child || !child.connected) return Promise.reject(new Error("Gateway process unavailable"));
@@ -66,9 +67,31 @@ async function launch(opts) {
   function sendCommand(pod, action, arg, setting) {
     return request(pod, {type: "command", action, arg, setting});
   }
+  async function closeCurrent() {
+    const currentRelay=relay,currentService=service;relay=null;service=null;
+    if(currentRelay)await currentRelay.close();
+    if(currentService)await currentService.close();
+  }
   async function stopCentral() {
-    if (relay) { await relay.close(); relay = null; }
-    if (service) { await service.close(); service = null; }
+    desiredCentral=false;
+    if(restartTask)await restartTask;
+    await closeCurrent();
+  }
+  function centralStatus(){return {mode:opts.ha?'SUPERVISED_LOCAL_PROCESS':'IN_PROCESS',available:!!service&&(!service.exited||!service.exited()),pid:service?.pid??null,generation:centralGeneration,restarts:haRestarts,error:haError};}
+  async function recoverLost(lost){
+    if(closing||!desiredCentral||service!==lost||restartTask)return;
+    restartTask=(async()=>{
+      const oldRelay=relay;relay=null;service=null;
+      try{
+        if(oldRelay)await oldRelay.close();
+        lost.clearKnownOrphan();
+        if(closing||!desiredCentral)return;
+        if(haRestarts>=3)throw Error('CENTRAL_RECOVERY_LIMIT');
+        haRestarts++;haError=null;await openCentral();
+        console.log('Supervised central process restored; gateway protective states remain authoritative.');
+      }catch(e){haError=e.message;console.error('Central recovery blocked:',haError);}
+    })();
+    try{await restartTask;}finally{restartTask=null;}
   }
   function link(pod) {
     return {token: service.tokens[pod.id], url: relay ? relay.url : service.url, tls: relay?.clients[pod.id]};
@@ -87,23 +110,31 @@ async function launch(opts) {
     if (temp) fs.rmSync(dir, {recursive: true, force: true});
   }
   async function startCentral() {
-    if (closing) throw new Error("The demo is closing");
+    if(closing)throw Error("The demo is closing");
+    desiredCentral=true;
+    if(restartTask)await restartTask;
+    return openCentral();
+  }
+  async function openCentral() {
+    if (closing || !desiredCentral) throw new Error("The demo is closing or central is intentionally stopped");
     if (service) return;
-    service = await require("./server").startFleet({
+    const config={
       port, stateDir: dir, liveHazards: opts.liveHazards,
       onGatewayAction(pod, action) {
         const allowed = {fault: "fault", repair: "repair", disconnect: "offline", reconnect: "online"};
         if (!Object.hasOwn(allowed, action)) throw new Error("Local review requires the gateway console");
         return sendCommand(pod, allowed[action]);
       }
-    });
+    };
+    service=opts.ha?await require('./fleet-ha').startFleetProcess(config,recoverLost):await require('./server').startFleet(config);
+    centralGeneration++;
     try {
       if (opts.mtls) relay = await require("./mtls").startSecureRelay(service);
       port = Number(new URL(service.url).port);
       await Promise.all(PODS.filter(pod => children.has(pod.id)).map(pod =>
         request(pod.id, {type:"reconnect-service", config:link(pod)})));
     } catch (error) {
-      await stopCentral();
+      await closeCurrent();
       throw error;
     }
   }
@@ -132,7 +163,7 @@ async function launch(opts) {
         stateDir: path.join(dir, "gateways"), intervalMs: opts.intervalMs, executeCpu:opts.executeCpu===true
       }});
     }
-    return {url: service.url, sendCommand, close, startCentral, stopCentral, transport: relay ? "mTLS" : "loopback HTTP"};
+    return {url: service.url, sendCommand, close, startCentral, stopCentral,centralStatus,crashCentral(){if(!opts.ha||!service?.crash)throw Error("Start --ha for the supervised crash exercise");return service.crash();}, transport: relay ? "mTLS" : "loopback HTTP"};
   } catch (error) {
     await close();
     throw error;
@@ -156,6 +187,8 @@ async function main() {
       if (action === "quit") {await stop(); return;}
       if (action === "stop-central") { await demo.stopCentral(); console.log("Central service stopped; gateways still running."); return; }
       if (action === "start-central") { await demo.startCentral(); console.log("Central service running at " + demo.url); return; }
+      if(action==="ha-status"){console.log(JSON.stringify(demo.centralStatus()));return;}
+      if(action==="crash-central"){await demo.crashCentral();console.log("Synthetic central process crash injected.");return;}
       if (action === "help") {console.log(HELP); return;}
       console.log(JSON.stringify(await demo.sendCommand(pod, action, arg, setting)));
     }).catch(error => console.error(error.message));
