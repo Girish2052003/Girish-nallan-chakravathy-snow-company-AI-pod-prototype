@@ -13,17 +13,19 @@ module.exports=(function dataFactory(){
       const key=JSON.stringify(row.slice(0,2));check(!seen.has(key),"DATASET_SPLIT_OVERLAP");seen.add(key);
     }
   }
-  function manifest(j,train,test,hash){
+  function manifest(j,train,test,hash,adapter=null){
     validateRows(train,test);
-    return {schemaVersion:1,...scope(j),purpose:"synthetic-binary-learning",source:"generated-numeric:"+j.profile,license:"synthetic-demo-only",quality:"SIMULATED",splitMethod:"separate-seeded-generators-v1",trainCount:train.length,testCount:test.length,trainHash:hash(train),testHash:hash(test)};
+    const common={...scope(j),purpose:"synthetic-binary-learning",source:"generated-numeric:"+j.profile,license:"synthetic-demo-only",quality:"SIMULATED",splitMethod:"separate-seeded-generators-v1",trainCount:train.length,testCount:test.length,trainHash:hash(train),testHash:hash(test)};
+    return adapter?{schemaVersion:2,...common,adapter}: {schemaVersion:1,...common};
   }
-  function build(j,generator,hash){
+  function build(j,generator,hash,adapter=null){
     const train=generator(j.seed,512),test=generator(j.seed^0x6a09e667,192);
-    const m=manifest(j,train,test,hash);return {manifest:m,manifestHash:hash(m),train,test};
+    const m=manifest(j,train,test,hash,adapter);return {manifest:m,manifestHash:hash(m),train,test};
   }
-  function verify(record,j,hash,expected){
+  function verify(record,j,hash,expected,expectedAdapter=null){
     check(record&&record.manifest&&typeof expected==="string","DATASET_MANIFEST");
-    const m=manifest(j,record.train,record.test,hash);
+    check([1,2].includes(record.manifest.schemaVersion),'DATASET_SCHEMA');if(record.manifest.schemaVersion===2)check(expectedAdapter,'DATASET_ADAPTER_REQUIRED');
+    const m=manifest(j,record.train,record.test,hash,record.manifest.schemaVersion===2?expectedAdapter:null);
     check(hash(m)===record.manifestHash&&hash(record.manifest)===record.manifestHash&&record.manifestHash===expected,"DATASET_INTEGRITY");
     return {manifest:m,train:record.train,test:record.test,manifestHash:record.manifestHash};
   }

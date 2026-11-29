@@ -26,6 +26,8 @@ jobs:
         run: node tests/device-bench-v5.js
       - name: V5 regional network transport
         run: node tests/regional-tls-v5.js
+      - name: V5 all enabled industry-profile pipelines and data lifecycle
+        run: node tests/catalog-v5.js
       - name: Actual leased gateway CPU execution
         run: node tests/workset-compute.js
       - name: Existing fleet plus investor stack (mTLS)

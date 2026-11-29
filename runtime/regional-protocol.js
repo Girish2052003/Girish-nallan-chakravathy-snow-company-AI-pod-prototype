@@ -1,7 +1,7 @@
 'use strict';
 // Signed, expiring and monotonically fenced local regional IPC. No public network listener.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
-const OPS=new Set(['train','validate','deploy','infer']);
+const OPS=new Set(['train','validate','deploy','infer','purge']);
 const UUID=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
 const label=v=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$/.test(v);
 const hash=v=>crypto.createHash('sha256').update(JSON.stringify(v)).digest('hex');
