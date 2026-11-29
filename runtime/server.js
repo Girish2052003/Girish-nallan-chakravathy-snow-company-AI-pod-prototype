@@ -14,7 +14,8 @@ const {createWarnings} = require('./warnings');
 
 const ROOT = join(__dirname,'..');
 const STATIC = new Set(['/index.html','/engine.js','/model/scheduling.js','/model/exposure.js','/model/network.js','/dashboard.js','/dashboard.css','/README.md','/PLAN.md',
-  '/docs/wire.md','/docs/source-register.md','/docs/progress.md','/AGENTS.md']);
+  '/docs/wire.md','/docs/source-register.md','/docs/progress.md','/AGENTS.md',
+  '/company.html','/company-ui.js','/model/company.js','/tests/company.js','/docs/company-platform.md','/docs/company-coverage.md']);
 const MIME = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.md':'text/plain'};
 const MAX_BODY = 65536;
 
