@@ -4,6 +4,18 @@ A working, independent prototype for Snow's proposed farm-hosted AI network. Sta
 
 ![Central dashboard showing five simulated farm gateways and modeled heat and power](evidence/control-room.jpg)
 
+## Run the investor demonstration (V3 operational candidate)
+
+Requires Node.js 22.13+ and OpenSSL for the original mTLS gateways. No npm install or paid API.
+
+```sh
+node runtime/investor.js --showcase --mtls --state-dir .nexus-investor
+```
+
+The launcher opens two local services: the preserved fleet control room (normally port 8000) and the new investor control room (normally port 8001), with five existing simulated pod gateways and seven independent regional CPU worker processes. Open the investor URL printed in the terminal and enter the **viewer** token from the private access file it prints. The showcase executes eight generated-data learning, review, signed artifact delivery and inference workflows through the real authenticated API. Model training and persistence are real; locations, physical infrastructure, sector data, pricing and approvals are illustrative. These are not eight domain-validated AI products. The new company service reads fleet context but does not issue fleet workset leases or control hardware.
+
+See [launch and presentation guide](docs/investor-release.md) and [V3 verification evidence](evidence/investor-v3.md). Actual local HTTP/SQLite/worker checks and the eight-workflow showcase passed with a controlled fleet fixture. Full existing-fleet integration and real browser acceptance must be verified on the complete checkout; the recorded local Chromium attempt was blocked by administrator policy. Never publish the private access file or state directory.
+
 ## Run the interview demo
 
 Use Node.js **22.13 or later** with built-in SQLite. The default run uses local processes, synthetic data and the loopback network. No accounts, API keys or npm installation are needed.
