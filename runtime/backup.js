@@ -5,7 +5,7 @@ const {DatabaseSync}=require('node:sqlite'),{acquireState}=require('./state-lock
 const MAX_FILES=6000,MAX_BYTES=256*1024*1024,MAX_MANIFEST=2*1024*1024;
 const UUID='[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}';
 const regional=new RegExp('^regions/[A-Za-z0-9][A-Za-z0-9_.-]{0,95}/(?:worker-key\\.json|active\\.json|controller-trust\\.json|(?:dataset-)?'+UUID+'\\.json)$');
-const allowed=p=>['company.sqlite','demo-access.json','controller-state.json'].includes(p)||regional.test(p);
+const allowed=p=>['company.sqlite','demo-access.json','controller-state.json','evidence-key.json'].includes(p)||regional.test(p);
 const need=(c,m)=>{if(!c)throw Error(m);};
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const hash=v=>sha(JSON.stringify(v));

@@ -34,6 +34,10 @@ jobs:
         run: node tests/energy-fleet-backup-v5.js
       - name: V5 signed commissioning, hazard and electrical evidence gates
         run: node tests/commissioning-v5.js
+      - name: V5 local credential and signed commercial evidence
+        run: node tests/governance-v5.js
+      - name: V5 actual fleet HTTP and SQLite load
+        run: node tests/fleet-load-v5.js
       - name: Actual leased gateway CPU execution
         run: node tests/workset-compute.js
       - name: Existing fleet plus investor stack (mTLS)

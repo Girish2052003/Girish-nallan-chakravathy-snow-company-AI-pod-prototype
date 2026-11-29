@@ -20,3 +20,5 @@ __pycache__/
 **/.fleet-db.lock
 **/.fleet-supervisor.lock
 .fleet-backup*/
+
+**/evidence-key.json
