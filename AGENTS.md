@@ -36,3 +36,7 @@ A0 maintains the integration baseline. A9 independently reviews safety and secur
 
 ## Definition of done
 A task is complete only when requirements are traced, interfaces/versioning and security implications documented, relevant positive and negative tests pass with retained evidence, limitations stated, independent review where required, and integration instructions updated. A blocked task must list missing evidence, responsible reviewer and safe next action. Scope expansion or real-world control requires explicit human decision.
+
+
+## Company extension governance
+Read [company architecture](docs/company-platform.md), [C01–C16 source/requirements ledger](docs/company-coverage.md) and [extension evidence](evidence/company-extension.md). Select a C-T ticket from that architecture, cite its prerequisite artifacts and affected original R IDs, and claim one bounded task as above. Do not reinterpret the existing fleet API or loosen EEA admission, dedicated tenancy or local protection for federation. Company fixture roles, model evidence, rates and capacities are not real credentials, domain validation or offers. No actual billing, customer contact, patient data, unsafe industrial or clinical control, or native electrical import without authorized formats and review. The company page may read `GET /api/fleet`; keep it unable to issue fleet commands. Run `node tests/company.js`, `node tests/company-ui.js`, original `node tests/all.js` and applicable browser checks. Do not mark a production ticket complete from fixture evidence.
