@@ -13,6 +13,7 @@ const catalog=[
 ["fish-pack","fish","overnight","Robot simulation","pack patterns and simulator traces"],
 ["fish-cold","fish","future","Cold-store traceability","pallet sensors; data readiness required"],
 ["fish-freight","fish","future","Shipment advisory","carrier records; data readiness required"],
+["fish-salmon","fish","weekly","Salmon health observation review","pen-specific underwater footage and checked labels"],
 ["care-room","care","weekly","Assistive robot task simulation","synthetic room task traces"],
 ["care-intake","care","weekly","Food and fluid log review","authorized tray observations"],
 ["care-dose","care","weekly","Medicine check review","authorized synthetic check cases"],
@@ -50,12 +51,16 @@ const sites=[
 {id:"IS-FLEET",country:"IS",region:"EEA",kind:"farm",capacity:48,eligible:true},
 {id:"FI-FIXTURE",country:"FI",region:"EEA",kind:"regional-fixture",capacity:16,eligible:true},
 {id:"FR-CLINIC",country:"FR",region:"EEA",kind:"clinic-xs",capacity:8,eligible:true},
-{id:"ZA-MINE",country:"ZA",region:"SOUTHERN-AFRICA",kind:"mine-liquid",capacity:24,eligible:true},
+{id:"ZA-MINE",country:"ZA",region:"SOUTHERN-AFRICA",kind:"platinum-mine-liquid",capacity:24,eligible:true},
+{id:"ZM-MINE",country:"ZM",region:"SOUTHERN-AFRICA",kind:"copper-mine-liquid",capacity:24,eligible:true},
+{id:"ZA-COAL",country:"ZA",region:"SOUTHERN-AFRICA",kind:"coal-mine-liquid",capacity:24,eligible:true},
 {id:"KE-COMMUNITY",country:"KE",region:"EAST-AFRICA",kind:"community-edge",capacity:4,eligible:true}];
 const tenants=[
 {id:"fish-co",sector:"fish",countries:["IS"],site:null,region:"EEA",grant:true},
 {id:"care-is",sector:"care",countries:["IS"],site:null,region:"EEA",grant:true},
 {id:"mine-za",sector:"mine",countries:["ZA"],site:"ZA-MINE",region:"SOUTHERN-AFRICA",grant:true},
+{id:"mine-zm",sector:"mine",countries:["ZM"],site:"ZM-MINE",region:"SOUTHERN-AFRICA",grant:true},
+{id:"mine-coal",sector:"mine",countries:["ZA"],site:"ZA-COAL",region:"SOUTHERN-AFRICA",grant:true},
 {id:"vet-fr",sector:"vet",countries:["FR"],site:"FR-CLINIC",region:"EEA",grant:true},
 {id:"community-ke",sector:"community",countries:["KE"],site:"KE-COMMUNITY",region:"EAST-AFRICA",grant:true},
 {id:"compute-eea",sector:"compute",countries:["IS","FI"],site:null,region:"EEA",grant:true}];
@@ -98,7 +103,7 @@ function createPlatform(){
  function advance(steps=1){
    need(int(steps,1)&&int(time+steps)&&steps<=10000,"CLOCK");time+=steps;
    for(const m of models){if(m.state==="TRAINING"&&time>=m.finish){m.state=time>m.deadline?"EXPIRED":"CANDIDATE";m.artifact={id:m.id+"-candidate",synthetic:true,tenant:m.tenant,country:siteOf(m.site).country,site:m.site,dataset:m.dataset.id};auditEvent(m.state,m.tenant,m.id);}
-     else if(["QUEUED","CANDIDATE","VALIDATED"].includes(m.state)&&time>m.deadline){m.state="EXPIRED";auditEvent("DEADLINE_MISSED",m.tenant,m.id);}}
+     else if(["QUEUED","CANDIDATE","VALIDATED","HELD"].includes(m.state)&&time>m.deadline){m.state="EXPIRED";auditEvent("DEADLINE_MISSED",m.tenant,m.id);}}
  }
  function validate(a,id,evidence){
    const m=modelOf(a,id);actor(a,"REVIEWER",m.tenant);need(m.state==="CANDIDATE"&&a.id!==m.author&&time<=m.deadline,"REVIEW_GATE");
@@ -109,6 +114,7 @@ function createPlatform(){
  function deploy(a,id){
    const m=modelOf(a,id);actor(a,"APPROVER",m.tenant);need(m.state==="VALIDATED"&&m.review?.passed&&a.id!==m.author&&a.id!==m.review.reviewer&&time<=m.deadline,"RELEASE_GATE");
    const t=tenantOf(m.tenant),s=siteOf(m.site);need(t.grant&&s.eligible&&t.countries.includes(s.country)&&(!t.site||t.site===s.id),"RELEASE_SCOPE");
+   const current=models.find(x=>x.tenant===m.tenant&&x.profile===m.profile&&x.state==="DEPLOYED");need((current?.id??null)===m.previous,"STALE_MODEL_VERSION");
    for(const prior of models.filter(x=>x.tenant===m.tenant&&x.profile===m.profile&&x.state==="DEPLOYED"))prior.state="SUPERSEDED";
    m.state="DEPLOYED";auditEvent("SIMULATED_MODEL_DELIVERED",m.tenant,m.id);return copy(m);
  }
@@ -158,8 +164,10 @@ function createPlatform(){
  }
  function status(a){const t=tenantOf(a?.tenant);need(t&&a.role==="OWNER","ACTOR_SCOPE");return copy({time,models:models.filter(m=>m.tenant===t.id),reservations:reservations.filter(r=>r.tenant===t.id),usage:usage.filter(u=>u.tenant===t.id),audit:audit.filter(e=>e.tenant===t.id)});}
  function operatorView(){return copy({time,models:models.map(({id,tenant,profile,site,state,deadline})=>({id,tenant,profile,site,state,deadline})),reservations:reservations.map(({id,tenant,site,kind,state})=>({id,tenant,site,kind,state})),hosts,circuits:circuits.map(({revision,state,writesAllowed})=>({revision,state,writesAllowed})),offers,audit});}
+ // Demo-only consent withdrawal holds active work; regrant does not automatically resume it.
+ function setGrant(id,grant){const t=tenantOf(id);need(t&&typeof grant==="boolean","GRANT");t.grant=grant;auditEvent("SYNTHETIC_CONSENT_CHANGE",id,String(grant));if(!grant)for(const m of models.filter(x=>x.tenant===id&&["QUEUED","TRAINING","CANDIDATE","VALIDATED"].includes(x.state))){m.state="HELD";auditEvent("CONSENT_HOLD",id,m.id);}}
  function setOffer(id,eligible){const s=siteOf(id);need(s&&typeof eligible==="boolean","OFFER");s.eligible=eligible;auditEvent("SYNTHETIC_OFFER_CHANGE","fleet-fixture",id);if(!eligible)for(const m of models.filter(x=>x.site===id&&x.state==="TRAINING")){m.state="HELD";auditEvent("TRAINING_HELD",m.tenant,m.id);}}
- return {placement,propose,start,advance,validate,deploy,rollback,requestReservation,approveReservation,cancelReservation,recordUsage,hostIntake,importCircuit,status,operatorView,setOffer};
+ return {placement,propose,start,advance,validate,deploy,rollback,requestReservation,approveReservation,cancelReservation,recordUsage,hostIntake,importCircuit,status,operatorView,setOffer,setGrant};
 }
 const principal=(tenant,role)=>({tenant,role,id:tenant+"-"+role.toLowerCase()});
 function fixture(tenant,profile,site,deadline=12){const t=tenants.find(x=>x.id===tenant);return {profile,site,units:2,duration:2,deadline,dataset:{id:tenant+"-"+profile+"-data",owner:tenant,synthetic:true,permission:true,purpose:profile,countries:t.countries.slice()}};}
