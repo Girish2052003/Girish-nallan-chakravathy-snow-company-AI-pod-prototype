@@ -132,20 +132,22 @@ function createPlatform(){
    const r={id:"R-"+(++sequence),tenant:t.id,site,kind,servers,partner,state:"NON_BINDING",capacityAuthorized:false};
    reservations.push(r);auditEvent("NON_BINDING_REQUEST",t.id,r.id);return copy(r);
  }
- function approveReservation(a,id,{contract,inventoryRef,serverIds,capacityAuthorized}){
+ function approveReservation(a,id,{contract,inventoryRef,serverIds,capacityAuthorized,rateMicrosPerGpuSecond=null,limitMicros=null}){
    const r=reservations.find(x=>x.id===id);need(r&&a?.tenant===r.tenant,"TENANT_SCOPE");actor(a,"CONTRACT_REVIEWER",r.tenant);
    need(r.state==="NON_BINDING"&&label(contract)&&label(inventoryRef)&&capacityAuthorized===true,"CONTRACT_GATE");
    need(Array.isArray(serverIds)&&serverIds.length===r.servers&&serverIds.every(label)&&new Set(serverIds).size===serverIds.length,"INVENTORY_GATE");
    const t=tenantOf(r.tenant),s=siteOf(r.site);need(t.grant&&s.eligible&&r.servers<=s.capacity,"CAPACITY_OR_CONSENT");
    const active=reservations.filter(x=>x.state==="SIMULATED_APPROVED"&&x.site===r.site);
    need(active.reduce((n,x)=>n+x.servers,0)+r.servers<=s.capacity&&!active.some(x=>x.serverIds.some(id=>serverIds.includes(id))),"SERVER_ALREADY_RESERVED_OR_CAP");
-   r.state="SIMULATED_APPROVED";r.contract=contract;r.inventoryRef=inventoryRef;r.serverIds=copy(serverIds);r.capacityAuthorized=true;auditEvent("SIMULATED_CONTRACT_APPROVED",r.tenant,r.id);return copy(r);
+   need(r.kind==="ON_DEMAND"?int(rateMicrosPerGpuSecond,1)&&int(limitMicros,1):rateMicrosPerGpuSecond===null&&limitMicros===null,"RATE_OR_LIMIT_CONTRACT");
+   r.rate=rateMicrosPerGpuSecond;r.limit=limitMicros;r.state="SIMULATED_APPROVED";r.contract=contract;r.inventoryRef=inventoryRef;r.serverIds=copy(serverIds);r.capacityAuthorized=true;auditEvent("SIMULATED_CONTRACT_APPROVED",r.tenant,r.id);return copy(r);
  }
  function cancelReservation(a,id){const r=reservations.find(x=>x.id===id);need(r&&a?.tenant===r.tenant,"TENANT_SCOPE");actor(a,"OWNER",r.tenant);need(r.state==="NON_BINDING","NOT_FREE_CANCELLATION");r.state="CANCELLED";auditEvent("REQUEST_CANCELLED",r.tenant,id);}
  function recordUsage(a,{reservation,seconds,gpus,rateMicrosPerGpuSecond,limitMicros,eventId}){
    const r=reservations.find(x=>x.id===reservation);need(r&&a?.tenant===r.tenant,"TENANT_SCOPE");actor(a,"METER",r.tenant);
    need(r.state==="SIMULATED_APPROVED"&&r.kind==="ON_DEMAND"&&label(eventId),"USAGE_GATE");
-   need([seconds,gpus,rateMicrosPerGpuSecond,limitMicros].every(v=>int(v,1))&&gpus<=r.servers,"USAGE_VALUES"); // fixture: one GPU unit per synthetic reservation slot
+   need([seconds,gpus,rateMicrosPerGpuSecond,limitMicros].every(v=>int(v,1))&&gpus<=r.servers,"USAGE_VALUES");
+   need(rateMicrosPerGpuSecond===r.rate&&limitMicros===r.limit,"RATE_OR_LIMIT_CONTRACT"); // fixture: one GPU unit per synthetic reservation slot
    const existing=usage.find(u=>u.reservation===reservation&&u.eventId===eventId);
    if(existing){need(existing.seconds===seconds&&existing.gpus===gpus&&existing.rate===rateMicrosPerGpuSecond&&existing.limit===limitMicros,"USAGE_CONFLICT");return copy(existing);}
    const past=usage.filter(u=>u.reservation===reservation);need(past.every(u=>u.rate===rateMicrosPerGpuSecond&&u.limit===limitMicros),"RATE_OR_LIMIT_CHANGE");
