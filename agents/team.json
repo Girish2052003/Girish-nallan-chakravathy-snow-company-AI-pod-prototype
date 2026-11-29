@@ -77,7 +77,8 @@
       "task": "Trace the durable training, validation, signed artifact receipt, inference, rollback, recurrence, contract and budget paths. Check held-out evidence, stale versions, tenant/site restrictions, consent, worker failure and restart. Distinguish local CPU computation and logical regions from real geographic/GPU infrastructure and domain validity.",
       "checks": [
         "tests/company.js",
-        "tests/investor.js"
+        "tests/investor.js",
+        "tests/architecture-v4.js"
       ],
       "reviewer": "snow_security"
     },

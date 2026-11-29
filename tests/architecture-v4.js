@@ -1,0 +1,96 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto');
+const {DatabaseSync}=require('node:sqlite');
+const {startInvestor}=require('../runtime/investor'),{hash,dataset}=require('../runtime/investor-worker'),data=require('../runtime/site-data'),calendar=require('../runtime/calendar'),{summary,openHistory}=require('../runtime/fleet-history');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms)),pass=s=>console.log('PASS '+s),iso=t=>new Date(t).toISOString();
+function pureChecks(){
+ const next=(zone,hour,minute,after,days)=>iso(calendar.nextOccurrence({zone,hour,minute,...(days?{days}:{})},Date.parse(after)));
+ assert.equal(next('Atlantic/Reykjavik',2,30,'2026-11-29T02:30:00Z'),'2026-11-30T02:30:00.000Z');
+ assert.equal(next('America/New_York',2,30,'2026-03-08T00:00:00Z'),'2026-03-09T06:30:00.000Z');
+ assert.equal(next('America/New_York',1,30,'2026-11-01T00:00:00Z'),'2026-11-01T05:30:00.000Z');
+ assert.equal(next('America/New_York',1,30,'2026-11-01T05:45:00Z'),'2026-11-02T06:30:00.000Z');
+ assert.equal(next('Europe/Helsinki',8,0,'2026-11-29T21:00:00Z',[1]),'2026-11-30T06:00:00.000Z');
+ assert.equal(next('Asia/Kolkata',8,15,'2026-11-28T21:00:00Z'),'2026-11-29T02:45:00.000Z');
+ assert.throws(()=>calendar.normalize({zone:'Fake/Zone',hour:2,minute:0}),/CALENDAR_ZONE/);
+ assert.throws(()=>calendar.normalize({zone:'UTC',hour:24,minute:0}),/CALENDAR_TIME/);
+ assert.throws(()=>calendar.normalize({zone:'UTC',hour:0,minute:0,days:[1,1]}),/CALENDAR_DAYS/);
+ pass('IANA calendar: daily/weekly, half-hour offset, spring gap skipped, autumn fold once, invalid inputs denied');
+ const j={id:crypto.randomUUID(),tenant:'fish-co',site:'IS-FLEET',profile:'fish-sort',seed:37},d=data.build(j,dataset,hash);
+ assert.equal(d.train.length,512);assert.equal(d.test.length,192);assert.equal(data.verify(d,j,hash,d.manifestHash).manifest.tenant,j.tenant);
+ assert.throws(()=>data.verify(d,{...j,tenant:'other'},hash,d.manifestHash),/DATASET_INTEGRITY/);
+ const bad=structuredClone(d);bad.test[0][2]=1-bad.test[0][2];assert.throws(()=>data.verify(bad,j,hash,d.manifestHash),/DATASET_INTEGRITY/);
+ const overlap=structuredClone(d);overlap.test[0]=overlap.train[0];assert.throws(()=>data.verify(overlap,j,hash,d.manifestHash),/DATASET_SPLIT_OVERLAP/);
+ pass('Dataset manifest: exact row counts, cross-tenant denial, held-out split separation, tamper rejection');
+ const db=new DatabaseSync(':memory:');try{const h=openHistory(db,{maxRows:3,intervalMs:5000}),at=Date.now();
+ const f={mode:'distributed-simulation',central:true,step:2,pods:[{id:'P',power:100,heat:{direct:60,backup:5,unmet:1},store:12,edgeHealth:'HEALTHY',trip:false}],gateways:[{pod_id:'P',received_at_utc:new Date(at).toISOString()}]};
+ assert.equal(summary(f,at).powerKW,100);assert.equal(summary(f,at).healthy,1);assert.equal(summary({...f,gateways:[{pod_id:'P',received_at_utc:new Date(at+100000).toISOString()}]},at).healthy,0);
+ assert.equal(summary({...f,pods:[{...f.pods[0],power:null}]},at).powerKW,null);assert.equal(h.observe(f,at),true);assert.equal(h.observe(f,at+1),false);
+ h.observe(null,at+2,'offline');h.observe({...f,step:3},at+3);h.observe({...f,step:4},at+4);
+ assert.equal(h.list(10).length,3);assert.equal(h.list(10)[2].available,false);assert.equal(h.list(10)[2].powerKW,null);
+ assert.throws(()=>h.list(201),/HISTORY_LIMIT/);db.exec("UPDATE fleet_observations SET digest='bad' WHERE id=(SELECT MAX(id) FROM fleet_observations)");assert.throws(()=>h.list(),/HISTORY_INTEGRITY/);
+ }finally{db.close();}
+ pass('History: bounded retention, deduplication, future receipt rejection, unknown values and digest integrity');
+}
+async function run(){
+ pureChecks();const dir=fs.mkdtempSync(path.join(os.tmpdir(),'nexus-v4-'));let service,online=true,receiptOffset=0;
+ const fixture=http.createServer((req,res)=>{if(!online){res.writeHead(503);return res.end();}res.setHeader('Content-Type','application/json');res.end(JSON.stringify({mode:'distributed-simulation',central:true,step:1,pods:[{id:'L-03',trip:false,hazard:'CLEAR',links:[true,true],edgeHealth:'HEALTHY',heat:{need:100,direct:80,backup:10,unmet:10},store:120,power:120,status:'AVAILABLE'}],gateways:[{pod_id:'L-03',received_at_utc:new Date(Date.now()+receiptOffset).toISOString()}],receipts:[{}]}));});
+ await new Promise(r=>fixture.listen(0,'127.0.0.1',r));const fleetUrl='http://127.0.0.1:'+fixture.address().port;let keys;
+ async function boot(){service=await startInvestor({stateDir:dir,fleetUrl,intervalMs:100});keys=JSON.parse(fs.readFileSync(service.accessFile,'utf8'));}
+ const api=async(actor,route,body,expected=200)=>{const r=await fetch(service.url+'/api/v2/'+route,{method:body===undefined?'GET':'POST',headers:{Authorization:'Bearer '+keys[actor].token,...(body===undefined?{}:{Origin:service.url,'Content-Type':'application/json'})},...(body===undefined?{}:{body:JSON.stringify(body)})});const v=await r.json();assert.equal(r.status,expected,JSON.stringify(v));return v;};
+ const wait=async fn=>{for(let i=0;i<200;i++){const r=await fn();if(r)return r;await sleep(60);}throw Error('V4 wait timeout');};
+ const spec=(profile,site)=>({profile,site,synthetic:true,deadlineSeconds:120});
+ const state=(tenant,id,want)=>wait(async()=>{const j=(await api(tenant+':owner','overview')).jobs.find(j=>j.id===id);return j?.state===want?j:false;});
+ const infer=j=>api('fish-co:owner','jobs/'+j.id+'/infer',{features:[.5,-.5]});
+ try{
+  await boot();await wait(async()=>{const v=await api('operator','overview');return v.fleet.anchor&&v.workers.every(w=>w.ready);});
+  const fspec={...spec('fish-sort','IS-FLEET'),requestId:'one-logical-job'};
+  const fish=await api('fish-co:owner','jobs',fspec),dup=await api('fish-co:owner','jobs',fspec);assert.equal(fish.id,dup.id);
+  await api('fish-co:owner','jobs',{...fspec,deadlineSeconds:121},409);
+  const c=await state('fish-co',fish.id,'CANDIDATE');assert.ok(c.artifact.manifestHash);assert.equal(c.artifact.manifest.tenant,'fish-co');
+  assert.equal(c.artifact.manifest.trainCount,512);assert.equal(c.artifact.manifest.testCount,192);assert.equal(c.artifact.manifestHash,hash(c.artifact.manifest));
+  assert.ok(!Object.hasOwn(c.artifact,'train')&&!Object.hasOwn(c.artifact,'test'));
+  const df=path.join(dir,'regions','IS-FLEET','dataset-'+fish.id+'.json'),original=fs.readFileSync(df,'utf8');
+  const privateData=JSON.parse(original);assert.equal(privateData.train.length,512);assert.equal(privateData.test.length,192);
+  const publicKey=JSON.parse(fs.readFileSync(path.join(dir,'regions','IS-FLEET','worker-key.json'),'utf8')).publicKey;
+  assert.ok(crypto.verify(null,Buffer.from(JSON.stringify(c.artifact.receipt)),publicKey,Buffer.from(c.artifact.signature,'base64')));
+  await api('fish-co:reviewer','jobs/'+fish.id+'/validate',{accept:true});await api('fish-co:approver','jobs/'+fish.id+'/deploy',{});
+  const pred=await infer(fish);
+  pass('Real API: idempotent job creation, local dataset persistence, signed manifest and actual model delivery');
+  privateData.train[0][2]=1-privateData.train[0][2];fs.writeFileSync(df,JSON.stringify(privateData));await api('fish-co:owner','jobs/'+fish.id+'/infer',{features:[.5,-.5]},409);fs.writeFileSync(df,original);assert.equal((await infer(fish)).probability,pred.probability);
+  pass('Persisted data tamper rejects inference; exact restored file permits same prediction');
+  const contract=await api('care-is:owner','contracts',{site:'IS-FLEET',kind:'DEDICATED',requestId:'exclusive-reservation'});
+  assert.equal((await api('care-is:owner','contracts',{site:'IS-FLEET',kind:'DEDICATED',requestId:'exclusive-reservation'})).id,contract.id);
+  await api('care-is:contract','contracts/approve',{id:contract.id,reference:'LOCAL-EXCLUSIVE'});
+  await api('fish-co:owner','jobs/'+fish.id+'/infer',{features:[.5,-.5]},403);
+  await api('care-is:contract','contracts/release',{id:contract.id});assert.equal((await infer(fish)).probability,pred.probability);
+  pass('Exclusive logical CPU contract blocks another tenant inference until release');
+  const payload={...spec('care-note','IS-FLEET'),calendar:{zone:'Europe/Helsinki',hour:8,minute:0,days:[1,3,5]},requestId:'calendar-a'};
+  const wf=await api('care-is:owner','workflows',payload);assert.equal((await api('care-is:owner','workflows',payload)).id,wf.id);assert.equal(wf.periodSeconds,null);assert.deepEqual(wf.calendar.days,[1,3,5]);assert.ok(wf.next>Date.now());
+  await api('care-is:owner','workflows',{...payload,requestId:'bad-zone',calendar:{zone:'Nowhere/Nowhere',hour:1,minute:0}},400);
+  await api('care-is:owner','workflows',{...payload,requestId:'bad-mode',periodSeconds:60},400);
+  await api('fish-co:owner','workflows/state',{id:wf.id,enabled:false},404);assert.equal((await api('care-is:owner','workflows/state',{id:wf.id,enabled:false})).enabled,false);
+  assert.equal((await api('care-is:owner','workflows/state',{id:wf.id,enabled:true})).enabled,true);
+  pass('Durable calendar workflow create/replay, tenant-scoped pause/resume, invalid schedule modes denied');
+  const before=await api('operator','overview'),worker=before.workers.find(w=>w.site==='IS-FLEET');process.kill(worker.pid,'SIGKILL');
+  const replacement=await wait(async()=>{const w=(await api('operator','overview')).workers.find(w=>w.site==='IS-FLEET');return w.ready&&w.pid!==worker.pid&&w.restartCount===1?w:false;});
+  assert.equal(replacement.publicKeyFingerprint,worker.publicKeyFingerprint);assert.equal((await infer(fish)).probability,pred.probability);
+  pass('Killed regional subprocess is replaced, stable identity/artifact and matching inference');
+  receiptOffset=120000;await wait(async()=>!(await api('operator','overview')).fleet.anchor);await api('fish-co:owner','jobs/'+fish.id+'/infer',{features:[.5,-.5]},409);receiptOffset=0;await wait(async()=>(await api('operator','overview')).fleet.anchor);
+  online=false;await wait(async()=>!(await api('operator','overview')).fleet.available);
+  const history=await api('viewer','fleet-history?limit=20');assert.equal(history.scope,'MODELED_SNAPSHOT_NOT_METERED');assert.ok(history.observations.some(o=>o.available&&o.powerKW===120));assert.ok(history.observations.some(o=>!o.available&&o.powerKW===null));
+  await api('fish-co:owner','fleet-history',undefined,403);assert.equal((await api('fish-co:owner','overview')).fleet.history.length,0);
+  await api('viewer','fleet-history?limit=201',undefined,400);online=true;
+  pass('Future-dated receipt denied; durable modeled history records outage and enforces role/limit');
+  const beforeRestart=await api('viewer','fleet-history?limit=200');await service.close();service=null;await boot();
+  await wait(async()=>{const v=await api('operator','overview');return v.fleet.anchor&&v.workers.every(w=>w.ready);});
+  assert.ok((await api('viewer','fleet-history?limit=200')).observations.some(o=>o.id===beforeRestart.observations[0].id));
+  assert.ok((await api('care-is:owner','overview')).workflows.some(w=>w.id===wf.id&&w.enabled&&w.calendar.zone==='Europe/Helsinki'));
+  assert.equal((await api('fish-co:owner','jobs',fspec)).id,fish.id);
+  assert.equal((await infer(fish)).probability,pred.probability);
+  pass('Restart preserves calendar, idempotency ledger, history, model and inference');
+  await service.close();service=null;const db=new DatabaseSync(path.join(dir,'company.sqlite'));db.exec("UPDATE audit SET digest='tampered' WHERE seq=1");db.close();
+  await assert.rejects(()=>startInvestor({stateDir:dir,fleetUrl,intervalMs:100}),/AUDIT_INTEGRITY/);
+  pass('Corrupted local audit chain prevents startup rather than authorizing new work');
+ }finally{if(service)await service.close();await new Promise(r=>fixture.close(r));fs.rmSync(dir,{recursive:true,force:true});}
+}
+run().catch(e=>{console.error(e);process.exitCode=1;});
