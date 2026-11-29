@@ -51,3 +51,7 @@ For V3.1/V3.2 also run `node tests/workset-compute.js` and `node tests/investor-
 
 ## Engineering agent team
 Read [agent team](docs/agent-team.md) and [roster](agents/team.json) for specialist assignments. The first wave is a read-only audit; never confuse GitHub's deterministic specialist lanes with executed AI subagents. A0 coordinates native Codex roles (four concurrent at most), collects independent findings and uses isolated local branches only for explicitly approved changes. Preserve existing acceptance gates, no autonomous push/merge/deployment, and record actual execution evidence. No field or customer permissions are granted by agent configuration.
+
+
+## V4 scope and acceptance
+Read [V4 audit](docs/architecture-v4.md) and [requirement ledger](docs/architecture-status-v4.json). Use `node tests/architecture-v4.js` and `node tests/architecture-coverage-v4.js` in addition to all prior acceptance suites. Preserve the signature/sequence fence, tenant entitlement, state lock, dataset provenance and history labels. No raw data, tokens, private keys, state or backups in git. Never remove an orphan lock without verified process/ownership review. Do not mark any field requirement accepted from local checks. The remaining work has a named responsible role and scope in the ledger.

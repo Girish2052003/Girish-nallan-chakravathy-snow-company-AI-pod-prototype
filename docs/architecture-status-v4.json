@@ -1,0 +1,605 @@
+{
+  "version": 4,
+  "asOf": "2026-11-29",
+  "verifiedRuntimeCommit": "cf62078b1e23e427113fdecd0c765953fb345bbb",
+  "acceptanceRun": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/46210616105",
+  "specialistRun": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/46210616089",
+  "definitions": {
+    "prototype-exercised": "Software behavior exercised in stated local/synthetic environment; not production acceptance.",
+    "prototype-partial": "Executable demonstration or policy exists, but named implementation/integration gaps remain.",
+    "external-blocked": "Cannot close without authorized external evidence."
+  },
+  "requirements": [
+    {
+      "id": "R01",
+      "requirement": "Pod family and sink model",
+      "status": "prototype-exercised",
+      "implementation": [
+        "engine.js",
+        "runtime/devices.js"
+      ],
+      "checks": [
+        "tests/integration-model.js",
+        "tests/points.test.js"
+      ],
+      "owner": "Snow design owner / thermal engineer",
+      "remaining": "Approved XS revision, as-built air/liquid/optional chemical sink design, measured capture and rejection. No chemical-storage design invented.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "R02",
+      "requirement": "Point registry and read connectors",
+      "status": "prototype-partial",
+      "implementation": [
+        "runtime/devices.js",
+        "runtime/connectors.js",
+        "runtime/modbus.js"
+      ],
+      "checks": [
+        "tests/points.test.js",
+        "tests/modbus.js"
+      ],
+      "owner": "Snow equipment owner / controls engineer",
+      "remaining": "134 synthetic bindings; actual loopback Modbus FC04 frequency bench only; other protocol families use typed fixtures. OEM maps, calibration, installed inventory and additional approved live read adapters remain.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "R03",
+      "requirement": "Independent local protection",
+      "status": "prototype-exercised",
+      "implementation": [
+        "runtime/edge.js",
+        "runtime/worker.js",
+        "runtime/workset-compute.js"
+      ],
+      "checks": [
+        "tests/edge.test.js",
+        "tests/workset-compute.js",
+        "tests/investor-fleet.js"
+      ],
+      "owner": "Safety / controls engineer",
+      "remaining": "Simulated latch and local CPU shutdown; actual independent PLC, interlocks and hardware-in-loop tests required.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "R04",
+      "requirement": "Heat-aware and forecast placement",
+      "status": "prototype-exercised",
+      "implementation": [
+        "engine.js",
+        "model/scheduling.js"
+      ],
+      "checks": [
+        "tests/integration-model.js",
+        "tests/scheduling.js"
+      ],
+      "owner": "Thermal engineer / fleet owner",
+      "remaining": "Calibrated weather and demand forecasting, actual workload traces and optimization evaluation.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "R05",
+      "requirement": "Hierarchical electricity constraints",
+      "status": "prototype-exercised",
+      "implementation": [
+        "model/scheduling.js",
+        "engine.js"
+      ],
+      "checks": [
+        "tests/scheduling.js",
+        "tests/integration-model.js"
+      ],
+      "owner": "Utility / electrical engineer",
+      "remaining": "Actual contracted capacities, external loads, protection study, shared-inventory reservation concurrency at scale.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "R06",
+      "requirement": "Dedicated tenancy and workload mobility",
+      "status": "prototype-partial",
+      "implementation": [
+        "runtime/dispatch.js",
+        "runtime/investor.js",
+        "model/scheduling.js"
+      ],
+      "checks": [
+        "tests/dispatch.js",
+        "tests/architecture-v4.js"
+      ],
+      "owner": "Snow compute / tenant owners",
+      "remaining": "Existing synthetic job worksets and separate logical CPU contracts; actual whole-GPU-server inventory, customer entitlements, GPU scheduler, checkpoint migration and approved locality remain.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "R07",
+      "requirement": "Heat buffer and backup",
+      "status": "prototype-exercised",
+      "implementation": [
+        "engine.js"
+      ],
+      "checks": [
+        "tests/run.js",
+        "tests/integration-model.js"
+      ],
+      "owner": "Thermal engineer / farmer",
+      "remaining": "Physical storage, heat-transfer losses, backup source, calibration and qualified operating bounds.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "R08",
+      "requirement": "Official hazard intake and exercise",
+      "status": "prototype-partial",
+      "implementation": [
+        "runtime/hazards.js",
+        "model/exposure.js"
+      ],
+      "checks": [
+        "tests/hazards.test.js",
+        "tests/exposure.js"
+      ],
+      "owner": "Hazard authority / Snow operations",
+      "remaining": "Read-only IMO products and recorded exercises; authoritative real site footprints, roads, data agreements and ongoing operational monitoring.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "R09",
+      "requirement": "Volcanic exposure and cooling protection",
+      "status": "prototype-exercised",
+      "implementation": [
+        "runtime/edge.js",
+        "model/exposure.js",
+        "engine.js"
+      ],
+      "checks": [
+        "tests/edge.test.js",
+        "tests/exposure.js"
+      ],
+      "owner": "Safety / mechanical engineer",
+      "remaining": "Actual ash filtration and validated shutdown, cooling and restart procedures.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "R10",
+      "requirement": "Correlated grid, fibre and geographic failures",
+      "status": "prototype-exercised",
+      "implementation": [
+        "model/network.js",
+        "model/exposure.js"
+      ],
+      "checks": [
+        "tests/network.js",
+        "tests/exposure.js"
+      ],
+      "owner": "Carrier / utility / Snow operations",
+      "remaining": "Surveyed routes, electrical dependencies and authoritative geographic coverage.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "R11",
+      "requirement": "Authenticated communications and intent protocol",
+      "status": "prototype-exercised",
+      "implementation": [
+        "runtime/mtls.js",
+        "runtime/protocol.js",
+        "runtime/regional-protocol.js"
+      ],
+      "checks": [
+        "tests/mtls.js",
+        "tests/dispatch.js",
+        "tests/architecture-v4.js"
+      ],
+      "owner": "Security engineer / infrastructure owner",
+      "remaining": "Real deployment trust anchors, enrollment/revocation/rotation, remote service transport and broker or equivalent commissioning. V4 regional signing is local IPC.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "R12",
+      "requirement": "Warning delivery and acknowledgment",
+      "status": "prototype-exercised",
+      "implementation": [
+        "runtime/warnings.js",
+        "runtime/edge.js"
+      ],
+      "checks": [
+        "tests/warnings.test.js",
+        "tests/browser.js"
+      ],
+      "owner": "Snow operations / grower",
+      "remaining": "Real notification recipients, consent, escalation channels, delivery drill and site policy.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "R13",
+      "requirement": "Controlled recovery",
+      "status": "prototype-exercised",
+      "implementation": [
+        "runtime/edge.js",
+        "runtime/demo.js",
+        "engine.js"
+      ],
+      "checks": [
+        "tests/edge-process.test.js",
+        "tests/investor-launcher.js",
+        "tests/browser.js"
+      ],
+      "owner": "Safety / operations",
+      "remaining": "Qualified inspections and local reset rights, measured restart sequence.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "R14",
+      "requirement": "Control-plane failure, persistence, restore",
+      "status": "prototype-partial",
+      "implementation": [
+        "runtime/store.js",
+        "runtime/investor.js",
+        "runtime/backup.js",
+        "runtime/state-lock.js"
+      ],
+      "checks": [
+        "tests/service.test.js",
+        "tests/investor-fleet.js",
+        "tests/architecture-v4.js"
+      ],
+      "owner": "Infrastructure owner / reliability engineer",
+      "remaining": "Single-machine company ownership, worker recovery and offline company-state restore; no distributed HA/quorum, live failover or full fleet-state backup claim.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "R15",
+      "requirement": "Energy and useful-heat evidence",
+      "status": "prototype-partial",
+      "implementation": [
+        "engine.js",
+        "runtime/fleet-history.js"
+      ],
+      "checks": [
+        "tests/integration-model.js",
+        "tests/architecture-v4.js"
+      ],
+      "owner": "Metering / commercial owners",
+      "remaining": "Durable observations of modeled kW and buffer kWh; not physical meter readings, integrated actual energy, emissions savings or signed settlements.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "R16",
+      "requirement": "Security, governance and recoverability",
+      "status": "prototype-partial",
+      "implementation": [
+        "runtime/investor.js",
+        "runtime/regional-protocol.js",
+        "runtime/backup.js",
+        "runtime/state-lock.js"
+      ],
+      "checks": [
+        "tests/mtls.js",
+        "tests/architecture-v4.js"
+      ],
+      "owner": "Independent security / privacy reviewers",
+      "remaining": "Local credentials, signed envelopes, scoped access and restore; production role/credential lifecycle, OS isolation, independent assessment and external audit anchoring remain.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "R17",
+      "requirement": "Farm autonomy and independent heat",
+      "status": "prototype-exercised",
+      "implementation": [
+        "runtime/devices.js",
+        "runtime/edge.js",
+        "engine.js"
+      ],
+      "checks": [
+        "tests/edge.test.js",
+        "tests/integration-model.js"
+      ],
+      "owner": "Farm owner / controls engineer",
+      "remaining": "Real interfaces, farmer permissions, backup and measured heat acceptance.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "R18",
+      "requirement": "Fleet scale",
+      "status": "prototype-partial",
+      "implementation": [
+        "model/scheduling.js",
+        "runtime/demo.js"
+      ],
+      "checks": [
+        "tests/scheduling.js",
+        "tests/investor-fleet.js"
+      ],
+      "owner": "Reliability / infrastructure owner",
+      "remaining": "10,000 synthetic model sites and five real local gateway processes; sustained thousands-of-process/network/DB load and geographic faults not established.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "R19",
+      "requirement": "Operator and investor views",
+      "status": "prototype-exercised",
+      "implementation": [
+        "index.html",
+        "investor.html",
+        "investor-ui.js"
+      ],
+      "checks": [
+        "tests/browser.js",
+        "tests/investor-browser.py"
+      ],
+      "owner": "Operator / grower / customer reviewers",
+      "remaining": "Local UI tested; field usability and operational role acceptance needed.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "R20",
+      "requirement": "Authorized engineering and field acceptance",
+      "status": "external-blocked",
+      "implementation": [
+        "docs/source-register.md",
+        "docs/decisions.md"
+      ],
+      "checks": [
+        "tests/traceability.js"
+      ],
+      "owner": "Snow design owner / qualified engineers",
+      "remaining": "Restricted specifications, native electrical format, OEM maps, actual site documentation and signed field approval.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "C01",
+      "requirement": "Host intake",
+      "status": "prototype-exercised",
+      "implementation": [
+        "runtime/investor.js"
+      ],
+      "checks": [
+        "tests/investor.js"
+      ],
+      "owner": "Snow host commercial owner / grower",
+      "remaining": "Real survey, consent, approved heat and power infrastructure, commercial terms.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "C02",
+      "requirement": "Reservation and contract lifecycle",
+      "status": "prototype-exercised",
+      "implementation": [
+        "runtime/investor.js"
+      ],
+      "checks": [
+        "tests/investor.js",
+        "tests/architecture-v4.js"
+      ],
+      "owner": "Snow commercial owner",
+      "remaining": "Local nonbinding and illustrative contracts only; real agreements, legal terms and activation.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "C03",
+      "requirement": "Dedicated and colocated capacity",
+      "status": "prototype-partial",
+      "implementation": [
+        "runtime/investor.js",
+        "model/company.js"
+      ],
+      "checks": [
+        "tests/company.js",
+        "tests/architecture-v4.js"
+      ],
+      "owner": "Snow compute owner",
+      "remaining": "Logical exclusive CPU slots, not real GPU inventory or shared fleet reservations.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "C04",
+      "requirement": "Regional federation and locality",
+      "status": "prototype-partial",
+      "implementation": [
+        "runtime/investor.js",
+        "runtime/regional-protocol.js"
+      ],
+      "checks": [
+        "tests/investor-fleet.js",
+        "tests/architecture-v4.js"
+      ],
+      "owner": "Regional operators / privacy owner",
+      "remaining": "Seven logical site subprocesses on one machine; real network deployment, region-local keys/data and scheduler leases remain.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "C05",
+      "requirement": "On-demand, budget and partner channels",
+      "status": "prototype-partial",
+      "implementation": [
+        "runtime/investor.js"
+      ],
+      "checks": [
+        "tests/investor.js",
+        "tests/architecture-v4.js"
+      ],
+      "owner": "Commercial / finance / partner owners",
+      "remaining": "Actual local elapsed CPU meter and illustrative budget, not GPU billing, signed partner agreement, payment, invoice or marketplace integration.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "C06",
+      "requirement": "Dataset provenance and rights",
+      "status": "prototype-partial",
+      "implementation": [
+        "runtime/site-data.js",
+        "runtime/investor-worker.js",
+        "runtime/investor.js"
+      ],
+      "checks": [
+        "tests/architecture-v4.js"
+      ],
+      "owner": "Data owner / privacy engineer",
+      "remaining": "Site-local generated data, verified train/holdout hashes and signed provenance; licensed actual datasets, domain adapters, export/delete/retention and independent access control remain.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "C07",
+      "requirement": "Recurring training and deadlines",
+      "status": "prototype-exercised",
+      "implementation": [
+        "runtime/calendar.js",
+        "runtime/investor.js"
+      ],
+      "checks": [
+        "tests/investor.js",
+        "tests/architecture-v4.js"
+      ],
+      "owner": "Tenant / regional compute owner",
+      "remaining": "Interval and IANA schedules, missed windows and pause/resume; actual workload deadlines and GPU placement/economics remain.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "C08",
+      "requirement": "Governed model delivery",
+      "status": "prototype-exercised",
+      "implementation": [
+        "runtime/investor-worker.js",
+        "runtime/investor.js",
+        "runtime/regional-protocol.js"
+      ],
+      "checks": [
+        "tests/investor.js",
+        "tests/architecture-v4.js",
+        "tests/investor-browser.py"
+      ],
+      "owner": "Domain and security reviewers",
+      "remaining": "Actual generic CPU learning on generated data, held-out checks, signed delivery and rollback; real domain models, artifact attestation, independent validation, drift and customer deployment.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "C09",
+      "requirement": "Fisheries profiles",
+      "status": "prototype-partial",
+      "implementation": [
+        "model/company.js",
+        "runtime/investor-showcase.js"
+      ],
+      "checks": [
+        "tests/company.js",
+        "tests/investor-fleet.js"
+      ],
+      "owner": "Fisheries domain/data owners",
+      "remaining": "7 catalog profiles, selected generic learning exercised; vessel/plant/salmon adapters and validated domain models not implemented; two future data-dependent profiles disabled.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "C10",
+      "requirement": "Care and veterinary profiles",
+      "status": "prototype-partial",
+      "implementation": [
+        "model/company.js",
+        "runtime/investor-showcase.js"
+      ],
+      "checks": [
+        "tests/company.js",
+        "tests/investor-fleet.js"
+      ],
+      "owner": "Clinical/veterinary authorities",
+      "remaining": "6 care + 5 veterinary profiles, generic learning only; privacy, device approval, domain validation, human clinical controls. No treatment/diagnosis automation.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "C11",
+      "requirement": "Mine profiles and site heat",
+      "status": "prototype-partial",
+      "implementation": [
+        "model/company.js",
+        "runtime/investor-showcase.js"
+      ],
+      "checks": [
+        "tests/company.js",
+        "tests/investor-fleet.js"
+      ],
+      "owner": "Mine owners / qualified safety engineers",
+      "remaining": "17 catalog profiles with separate mine locality; two explosive/control profiles deliberately disabled. Actual mine data and validated safe integrations remain.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "C12",
+      "requirement": "Community compute",
+      "status": "prototype-partial",
+      "implementation": [
+        "model/company.js",
+        "runtime/investor-showcase.js"
+      ],
+      "checks": [
+        "tests/company.js",
+        "tests/investor-fleet.js"
+      ],
+      "owner": "Community / data owners",
+      "remaining": "4 workflow profiles, generic local CPU exercise; community consent, local energy, language and domain-specific evaluation.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "C13",
+      "requirement": "Electrical design interoperability",
+      "status": "prototype-partial",
+      "implementation": [
+        "runtime/investor.js"
+      ],
+      "checks": [
+        "tests/investor.js"
+      ],
+      "owner": "Snow electrical design owner",
+      "remaining": "Durable neutral topology review, not native Snow Power import or field protection. Approved schema/export, drawings and electrical review needed.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "C14",
+      "requirement": "Operational transparency and metering",
+      "status": "prototype-partial",
+      "implementation": [
+        "runtime/fleet-history.js",
+        "runtime/investor.js",
+        "investor-ui.js"
+      ],
+      "checks": [
+        "tests/architecture-v4.js",
+        "tests/investor.js"
+      ],
+      "owner": "Snow finance / metering / farmer",
+      "remaining": "Scoped modeled snapshots and actual local CPU duration; actual energy/heat, value distribution, public reporting and emissions baselines require evidence.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "C15",
+      "requirement": "Company API and roles",
+      "status": "prototype-exercised",
+      "implementation": [
+        "runtime/investor.js",
+        "investor-ui.js",
+        "runtime/regional-protocol.js"
+      ],
+      "checks": [
+        "tests/investor.js",
+        "tests/architecture-v4.js",
+        "tests/investor-browser.py"
+      ],
+      "owner": "Snow IT / security / commercial owner",
+      "remaining": "Local token roles and signed worker IPC; actual accounts, regional IAM, customer contact, internet-facing hardening and operator approval.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "C16",
+      "requirement": "Regression and field governance",
+      "status": "prototype-exercised",
+      "implementation": [
+        "AGENTS.md",
+        "PLAN.md",
+        "docs/architecture-status-v4.json",
+        ".github/workflows/investor-acceptance.yml"
+      ],
+      "checks": [
+        "tests/architecture-v4.js",
+        "tests/traceability.js"
+      ],
+      "owner": "Independent integration / assurance reviewers",
+      "remaining": "Full clean-checkout regression executed. Qualified independent safety/security reviews and field sign-offs remain open.",
+      "fieldAccepted": false
+    }
+  ]
+}

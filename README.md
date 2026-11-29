@@ -66,3 +66,8 @@ Start with [company architecture, protocol and agent packages](docs/company-plat
 
 ## Engineering agent team
 Eight native Codex specialists and eight deterministic GitHub Actions verification lanes are configured. See [agent team](docs/agent-team.md). Run `node agents/launch.js --prompt` to print the first-wave audit assignment, or `node agents/launch.js` from a trusted project with a compatible ChatGPT-signed-in Codex CLI. No model API key or cloud agent daemon is provisioned. The specialist workflow automatically runs the existing tests by domain, independent of Codex.
+
+
+## V4 architecture audit and resilience
+
+The existing investor launcher also includes site-local dataset manifests, IANA calendar workflows, durable idempotency, signed and sequence-fenced regional commands, worker restart, exclusive state ownership, history and offline company-state backup/restore. See [V4 architecture audit](docs/architecture-v4.md), [36-requirement status](docs/architecture-status-v4.json) and [actual CI output](evidence/architecture-v4-ci.txt). Run `node tests/architecture-v4.js` and `node tests/architecture-coverage-v4.js`. Stop the company service before backup; the backup contains private credentials and must stay outside the public repository. Field, GPU, geographic deployment and domain-validation gates remain open.

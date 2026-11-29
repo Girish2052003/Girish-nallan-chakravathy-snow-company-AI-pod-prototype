@@ -19,7 +19,9 @@ jobs:
       - name: Real company HTTP / SQLite / worker tests
         run: node tests/investor.js
       - name: V4 architecture and operational negative tests
-        run: node tests/architecture-v4.js
+        run: |
+          node tests/architecture-v4.js
+          node tests/architecture-coverage-v4.js
       - name: Actual leased gateway CPU execution
         run: node tests/workset-compute.js
       - name: Existing fleet plus investor stack (mTLS)

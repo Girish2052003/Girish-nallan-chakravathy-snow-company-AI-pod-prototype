@@ -121,7 +121,8 @@
       "checks": [
         "tests/investor-fleet.js",
         "tests/investor-launcher.js",
-        "tests/traceability.js"
+        "tests/traceability.js",
+        "tests/architecture-coverage-v4.js"
       ],
       "reviewer": "snow_security"
     }

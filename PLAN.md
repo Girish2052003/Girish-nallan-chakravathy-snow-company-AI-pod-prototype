@@ -238,3 +238,8 @@ Read [V3 verification evidence](evidence/investor-v3.md) before making any readi
 
 
 The V3.1 extension executes existing acknowledged synthetic pod worksets using actual bounded CPU worker threads and read-only IPC receipts. Default fleet behavior and wire 1.0 remain compatible. The [GitHub acceptance run](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/46207685081) passed the existing and new integration and browser checks at `7f1dd97`. The combined launcher also preserves the local recovery console; see the dedicated launcher test and V3 evidence. Field and commercial gates remain open.
+
+
+## 17. V4 architecture audit and operational hardening
+
+See [V4 architecture audit](docs/architecture-v4.md) and [36-requirement machine-readable ledger](docs/architecture-status-v4.json). V4 adds signed site-local data provenance, calendar scheduling and deadline handling, durable creation idempotency, site entitlement across model operations, bidirectional signed/fenced regional IPC, worker recovery, exclusive state ownership, offline company-state backup/restore, audit startup integrity and historical modeled fleet observations. All original R/C definitions, wire 1.0 and safety authority remain. These local capabilities do not establish actual field, GPU, native electrical or sector-model completion. The ledger expressly lists remaining software and external work with owners.
