@@ -1,0 +1,50 @@
+name: Delete integrated branches
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/delete-integrated-branches.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: snow-nexus-branch-cleanup
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Verify and remove only integrated branches
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin --prune '+refs/heads/*:refs/remotes/origin/*'
+          main_tip="$(git rev-parse refs/remotes/origin/main)"
+          branches=(nexus-company-platform-v2 nexus-investor-v3)
+          for branch in "${branches[@]}"; do
+            [[ "$branch" != main ]] || exit 1
+            if ! git show-ref --verify --quiet "refs/remotes/origin/$branch"; then
+              echo "Already absent: $branch"
+              continue
+            fi
+            tip="$(git rev-parse "refs/remotes/origin/$branch")"
+            if ! git merge-base --is-ancestor "$tip" "$main_tip"; then
+              echo "::error::Refusing to delete $branch: commits not incorporated into main."
+              exit 1
+            fi
+            git push --force-with-lease="refs/heads/$branch:$tip" origin ":refs/heads/$branch"
+            echo "Deleted integrated branch: $branch ($tip)"
+          done
+          echo 'Remaining remote branches:'
+          git ls-remote --heads origin
+          if [[ "$(git ls-remote --heads origin | cut -f2)" != refs/heads/main ]]; then
+            echo "::error::Unexpected branches remain; inspect them before any further deletion."
+            exit 1
+          fi
+          echo 'Verified: main is the only remote branch.'
