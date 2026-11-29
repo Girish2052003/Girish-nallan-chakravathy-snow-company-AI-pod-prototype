@@ -43,3 +43,10 @@ node runtime/hazards.js
 The first command runs the offline checks. The second prints the advisory fixture. Add `--live-hazards` to the launcher for a read-only request to the Icelandic Meteorological Office. In live mode the service checks both official products periodically. All available VALS and VONA entries can be inspected. A failed initial retrieval appears as unavailable; a later failure marks cached records stale. Official notices do not automatically operate the simulated farm. Browser testing has a separate optional runner documented in the verification evidence.
 
 All five pod profiles and their three host sites, equipment addresses, operating thresholds, portfolio jobs and site geometry are fictional. Snow's restricted engineering documents, calibrated devices and field acceptance remain necessary for any real installation.
+
+
+## Company-wide platform extension
+
+The original fleet demonstration is preserved. Open **Company platform** from the fleet navigation or visit `http://127.0.0.1:8000/company.html` with the same launcher. It also works standalone from `company.html`. This separate, simulation-only layer adds 39 sector profiles, regional/site locality policies, recurring model-delivery scenarios, approval/rollback, customer reservation and budget fixtures, farm screening and neutral electrical topology review. It reads the fleet's snapshot via GET only; it cannot dispatch workloads or reserve actual fleet capacity. The fixture catalog is not a set of trained AI models, and the electrical review is not a native Snow Power parser.
+
+Start with [company architecture, protocol and agent packages](docs/company-platform.md), [company source/requirements audit](docs/company-coverage.md) and [extension evidence](evidence/company-extension.md). Keep the original R01–R20 and all gateway contracts and safety gates. Run `node tests/company.js` and `node tests/company-ui.js`; the combined suite includes both. The original process/browser acceptance logs are baseline evidence, not a guarantee that a subsequent revision passes.
