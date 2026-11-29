@@ -5,7 +5,7 @@
  const {createPlatform:P,principal:A,fixture:F,evidence:E}=N;
  function train(p,t,profile,site,previous=null,passed=true){const m=p.propose(A(t,"OWNER"),{...F(t,profile,site,p.operatorView().time+12),previous});p.start(A(t,"OPERATOR"),m.id);p.advance(2);p.validate(A(t,"REVIEWER"),m.id,E(m,passed));return m;}
  const care="care-is",mine="mine-za",vet="vet-fr",compute="compute-eea";
- test("Catalog includes 38 article-derived use cases",()=>yes(N.catalog.length===38&&new Set(N.catalog.map(x=>x.id)).size===38));
+ test("Catalog includes 39 article-derived use cases",()=>yes(N.catalog.length===39&&new Set(N.catalog.map(x=>x.id)).size===39));
  test("EEA compute stays in EEA",()=>{const p=P();yes(p.placement(compute,"FI-FIXTURE",1,4,1,["FI"]).ok);yes(!p.placement(compute,"ZA-MINE",1,4,1,["ZA"]).ok);});
  test("Care is Iceland-only, not merely EEA",()=>{const p=P();yes(p.placement(care,"IS-FLEET",1,4,1,["IS"]).ok);yes(!p.placement(care,"FI-FIXTURE",1,4,1,["FI"]).ok);});
  test("Mine and clinic are on-site; global federation does not export data",()=>{const p=P();yes(p.placement(mine,"ZA-MINE",1,4,1,["ZA"]).ok);yes(!p.placement(mine,"IS-FLEET",1,4,1,["ZA"]).ok);yes(!p.placement(vet,"IS-FLEET",1,4,1,["FR"]).ok);});
@@ -33,5 +33,8 @@
  test("Neutral electrical import is advisory and rejects malformed graph",()=>{const p=P(),a=A("engineering-fixture","ELECTRICAL_REVIEWER"),d={format:"NEXUS_NEUTRAL_CIRCUIT_1",synthetic:true,revision:"R1",sourceRef:"export-fixture",nodes:[{id:"S",kind:"SUPPLY",parent:null,capKW:300},{id:"F",kind:"FEEDER",parent:"S",capKW:200},{id:"P",kind:"POD",parent:"F",capKW:89}]};yes(p.importCircuit(a,d).writesAllowed===false);d.nodes[1].parent="P";fail(()=>p.importCircuit(a,d),"CIRCUIT_TOPOLOGY");});
  test("Unknown native circuit format is not silently accepted",()=>fail(()=>P().importCircuit(A("engineering-fixture","ELECTRICAL_REVIEWER"),{format:"Snow-native"}),"CIRCUIT_FORMAT"));
  test("Metadata view excludes dataset, artifact and reviewer details",()=>{const p=P();p.propose(A(care,"OWNER"),F(care,"care-note","IS-FLEET"));const s=JSON.stringify(p.operatorView());yes(!s.includes("dataset")&&!s.includes("artifact"));});
+ test("Separate copper and coal sites cannot borrow another mine’s data placement",()=>{const p=P();yes(p.placement("mine-zm","ZM-MINE",1,4,1,["ZM"]).ok);yes(!p.placement("mine-coal","ZA-MINE",1,4,1,["ZA"]).ok);});
+ test("Consent withdrawal holds candidate and blocks release even after regrant",()=>{const p=P(),m=train(p,care,"care-note","IS-FLEET");p.setGrant(care,false);p.setGrant(care,true);fail(()=>p.deploy(A(care,"APPROVER"),m.id),"RELEASE_GATE");yes(p.status(A(care,"OWNER")).models[0].state==="HELD");});
+ test("Two candidates from the same prior version cannot both deploy",()=>{const p=P(),a=train(p,vet,"vet-pack","FR-CLINIC"),b=train(p,vet,"vet-pack","FR-CLINIC");p.deploy(A(vet,"APPROVER"),a.id);fail(()=>p.deploy(A(vet,"APPROVER"),b.id),"STALE_MODEL_VERSION");});
  return rows;
 });
