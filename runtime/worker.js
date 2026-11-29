@@ -2,14 +2,14 @@
 
 // A worker only holds synthetic job IDs. Its generation fence is scoped to the
 // lifetime of this gateway process; a new gateway starts with an empty workset.
-function createWorker({fetchImpl=fetch, monotonic=()=>performance.now()}={}) {
+function createWorker({fetchImpl=fetch, monotonic=()=>performance.now(), execution=null}={}) {
   let generation = null, revision = 0, work = [], busy = false, faultEpoch = 0;
   let leaseUntil=0, timer;
-  function stop() { clearTimeout(timer); leaseUntil=0; work=[]; }
+  function stop() { clearTimeout(timer); leaseUntil=0; work=[]; return execution?.stop(); }
   function protect() { faultEpoch++; stop(); }
   function snapshot() {
     if (monotonic() >= leaseUntil) stop();
-    return {generation, revision, work:[...work]};
+    return {generation, revision, work:[...work], ...(execution?{execution:execution.snapshot()}: {})};
   }
   async function sync({url, token, pod_id, boot_id, locallyHeld, isLocallyHeld = () => locallyHeld}) {
     if (busy) return;
@@ -27,10 +27,11 @@ function createWorker({fetchImpl=fetch, monotonic=()=>performance.now()}={}) {
           !Number.isSafeInteger(intent.revision) || intent.revision < Math.max(1, revision) || !Array.isArray(intent.work) ||
           intent.work.length > 256 || intent.work.some(id => typeof id !== 'string' || !/^J-[0-9A-Z-]+$/.test(id)) ||
           new Set(intent.work).size !== intent.work.length) throw Error('Invalid synthetic dispatch');
-      const held = locallyHeld || isLocallyHeld() || faultEpoch !== startEpoch;
+      let held = locallyHeld || isLocallyHeld() || faultEpoch !== startEpoch;
       generation = intent.generation;
       revision = intent.revision;
-      stop();
+      const stopped=stop();
+      if(execution){await stopped;held=held||isLocallyHeld()||faultEpoch!==startEpoch;}
       if (!held) {
         work=[...intent.work];
         const remaining=Math.min(expiry-Date.now(),5000);
@@ -41,9 +42,13 @@ function createWorker({fetchImpl=fetch, monotonic=()=>performance.now()}={}) {
       const result = await fetchImpl(url + '/api/result', {method:'POST', headers, redirect:'error', signal:AbortSignal.timeout(2500),
         body:JSON.stringify({version:1, pod_id, generation, revision, outcome:held?'LOCAL_HOLD':'APPLIED', applied:work})});
       if (!result.ok) throw Error('Dispatch readback returned ' + result.status);
+      if(execution&&!held){
+        if(isLocallyHeld()||faultEpoch!==startEpoch||monotonic()>=leaseUntil){await stop();return;}
+        execution.start({podId:pod_id,generation,revision,jobs:[...work],leaseUntil,expiresAt:intent.expires_at});
+      }
     } catch (error) {
       // Ambiguous delivery or a new restriction cannot authorize local work.
-      stop();
+      const stopped=stop();if(execution)await stopped;
       throw error;
     } finally { busy = false; }
   }

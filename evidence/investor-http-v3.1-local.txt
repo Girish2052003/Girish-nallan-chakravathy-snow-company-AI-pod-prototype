@@ -1,0 +1,14 @@
+(node:1721) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS seven actual worker processes ready; fresh fleet anchor
+PASS unauthenticated, cross-role, cross-origin, residency, same-country mine and excluded-control denials
+PASS actual training, held-out evaluation, scoped approval, signed artifact delivery and inference
+PASS rejected model preserves earlier version; approved real artifact rollback
+PASS fleet hazard and outage block Icelandic work; restoration permits queued training
+PASS real CPU duration meter and pre-admission budget exhaustion
+PASS durable host intake and neutral electrical graph rejection
+PASS real recurring scheduler and consent hold
+PASS SQLite and regional artifact state survive real shutdown/restart; inference matches
+PASS tampered artifact rejected by digest check
+PASS 32 deterministic learning fixtures; held-out accuracy range 0.9531–1.0000
+Investor integration checks passed (real local HTTP/IPC/SQLite, generated data; fleet API fixture).

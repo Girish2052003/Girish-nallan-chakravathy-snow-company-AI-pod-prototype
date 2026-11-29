@@ -255,7 +255,8 @@ function runChild() {
     try {
       if (msg.type === "start" && !edge) {
         // The worker keeps its generation fence and job history across a central restart.
-        const worker = require("./worker").createWorker({fetchImpl: (...args) => edge.fetch(...args)});
+        const execution = msg.config.executeCpu === true ? require('./workset-compute').createComputeExecutor() : null;
+        const worker = require("./worker").createWorker({fetchImpl: (...args) => edge.fetch(...args), execution});
         edge = new Gateway({...msg.config, worker});
         bench = await require("./modbus").createFrequencyBench();
         const sample = async () => {

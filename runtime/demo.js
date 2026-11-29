@@ -127,7 +127,7 @@ async function launch(opts) {
       });
       child.send({type: "start", config: {
         podId: pod.id, ...link(pod),
-        stateDir: path.join(dir, "gateways"), intervalMs: opts.intervalMs
+        stateDir: path.join(dir, "gateways"), intervalMs: opts.intervalMs, executeCpu:opts.executeCpu===true
       }});
     }
     return {url: service.url, sendCommand, close, startCentral, stopCentral, transport: relay ? "mTLS" : "loopback HTTP"};

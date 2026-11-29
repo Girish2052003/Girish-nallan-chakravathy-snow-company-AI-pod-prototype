@@ -1,0 +1,5 @@
+PASS real CPU results occur only after accepted workset readback; deterministic matrix digests
+PASS protective stop terminates optional CPU execution and clears lease
+PASS rejected and expired offers cannot execute
+PASS fault during readback prevents execution
+PASS replacement workset executes deterministic results; lease expires and stops
