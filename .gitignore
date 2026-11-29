@@ -16,3 +16,7 @@ __pycache__/
 **/.company-state.lock
 .nexus-backup*/
 **/backup-manifest.json
+
+**/.fleet-db.lock
+**/.fleet-supervisor.lock
+.fleet-backup*/

@@ -40,6 +40,7 @@ function options(args) {
 async function launch(opts) {
   const temp = !opts.stateDir;
   const dir = opts.stateDir || fs.mkdtempSync(path.join(os.tmpdir(), "snow-nexus-"));
+  const supervisorLock=require('./state-lock').acquireState(dir,'.fleet-supervisor.lock');
   const children = new Map();
   const requests = new Map();
   let closing = false;
@@ -82,6 +83,7 @@ async function launch(opts) {
       child.kill("SIGTERM");
     })));
     await stopCentral();
+    supervisorLock.release();
     if (temp) fs.rmSync(dir, {recursive: true, force: true});
   }
   async function startCentral() {

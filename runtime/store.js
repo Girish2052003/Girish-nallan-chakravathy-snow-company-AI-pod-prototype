@@ -6,6 +6,7 @@ const {mkdirSync} = require('node:fs');
 const {PODS, devicesFor, farmAvailability} = require('./devices');
 const {validateFrame, requireThat} = require('./protocol');
 const {createNexus} = require('../engine');
+const {openEnergyLedger}=require('./energy-ledger');
 
 function openState(stateDir, clock, staleMs) {
   mkdirSync(stateDir, {recursive:true, mode:0o700});
@@ -34,6 +35,7 @@ function openState(stateDir, clock, staleMs) {
     db.close();
     throw error;
   }
+  const energy=openEnergyLedger(db);
   const engine = createNexus({distributed:true});
   const health = new Map();
   const latest = new Map();
@@ -49,7 +51,7 @@ function openState(stateDir, clock, staleMs) {
     health.set(pod, value);
     engine.setEdgeHealth(pod, value);
   }
-  function apply(event) {
+  function apply(event,onTick) {
     if (event.type === 'farm') {
       farmSignals.set(event.pod,event.value);
       engine.setFarmAvailability(event.pod,event.value);
@@ -69,13 +71,13 @@ function openState(stateDir, clock, staleMs) {
         engine.setGreenhouseTemperature(pod,temperatures.get(pod));
       }
     } else if (event.id === 'tick' || event.id === 'advance') {
-      for (let i = 0; i < (event.id === 'tick' ? 1 : 12); i++) engine.tick();
+      for (let i = 0; i < (event.id === 'tick' ? 1 : 12); i++) {engine.tick();if(onTick)onTick(engine.snapshot());}
     } else {
       engine.scenario(event.id);
     }
   }
   function storeEvent(event) {
-    db.prepare('INSERT INTO model_events(event) VALUES (?)').run(JSON.stringify(event));
+    return Number(db.prepare('INSERT INTO model_events(event) VALUES (?)').run(JSON.stringify(event)).lastInsertRowid);
   }
   for (const record of db.prepare('SELECT event FROM model_events ORDER BY id').iterate()) {
     apply(JSON.parse(record.event));
@@ -143,8 +145,9 @@ function openState(stateDir, clock, staleMs) {
     const before = recordExercise && engine.snapshot();
     db.exec('BEGIN');
     try {
-      apply(event);
-      storeEvent(event);
+      const snapshots=[];apply(event,snapshot=>snapshots.push(snapshot));
+      const eventId=storeEvent(event);
+      for(const [i,snapshot] of snapshots.entries())energy.record(snapshot,eventId,i+1);
       if (recordExercise) recordExercise(id,before,engine.snapshot());
       db.exec('COMMIT');
     } catch (error) {
@@ -230,7 +233,7 @@ function openState(stateDir, clock, staleMs) {
     const receipts = db.prepare('SELECT pod AS pod_id, boot AS boot_id, seq AS sequence, msg AS message_id, received AS received_at_utc, gap, hold AS local_hold FROM receipts ORDER BY rowid DESC LIMIT 80')
       .all().map(r => ({...r,site_id:PODS.find(p => p.id === r.pod_id).siteId,local_hold:Boolean(r.local_hold)}));
     const incidents = db.prepare('SELECT pod AS pod_id, type, detail, time AS received_at_utc FROM incidents ORDER BY id DESC LIMIT 80').all();
-    return {...engine.snapshot(), mode:'distributed-simulation', gateways, devices, receipts, incidents};
+    return {...engine.snapshot(), mode:'distributed-simulation', gateways, devices, receipts, incidents,energy:energy.summary()};
   }
   function requireCurrentBoot(pod, boot) {
     const record = latest.get(pod);

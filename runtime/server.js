@@ -55,7 +55,11 @@ function parsePort(value) {
   return number;
 }
 
-async function startFleet({port=0, stateDir=join(tmpdir(),'snow-nexus-fleet'), clock=Date.now,
+async function startFleet(options={}) {
+  const stateDir=options.stateDir??join(tmpdir(),'snow-nexus-fleet'),lock=require('./state-lock').acquireState(stateDir,'.fleet-db.lock');
+  try{const service=await startFleetCore({...options,stateDir});let closing;return {...service,close(){if(!closing)closing=service.close().then(()=>lock.release());return closing;}};}catch(e){lock.release();throw e;}
+}
+async function startFleetCore({port=0, stateDir=join(tmpdir(),'snow-nexus-fleet'), clock=Date.now,
   staleMs=30_000, liveHazards=false, hazardPollMs=300_000, hazardOptions={}, onGatewayAction} = {}) {
   const listenPort = parsePort(port);
   requireThat(Number.isFinite(staleMs) && staleMs > 0, 'Invalid freshness window');
