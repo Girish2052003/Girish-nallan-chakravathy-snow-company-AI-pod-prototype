@@ -2,6 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),http=require('node:http'),crypto=require('node:crypto');
 const {DatabaseSync}=require('node:sqlite');
 const {startInvestor}=require('../runtime/investor'),{hash,dataset}=require('../runtime/investor-worker'),data=require('../runtime/site-data'),calendar=require('../runtime/calendar'),{summary,openHistory}=require('../runtime/fleet-history');
+const {createController,createVerifier}=require('../runtime/regional-protocol'),{exportBackup,verifyBackup,restoreBackup}=require('../runtime/backup');
 const sleep=ms=>new Promise(r=>setTimeout(r,ms)),pass=s=>console.log('PASS '+s),iso=t=>new Date(t).toISOString();
 function pureChecks(){
  const next=(zone,hour,minute,after,days)=>iso(calendar.nextOccurrence({zone,hour,minute,...(days?{days}:{})},Date.parse(after)));
@@ -30,6 +31,8 @@ function pureChecks(){
  assert.throws(()=>h.list(201),/HISTORY_LIMIT/);db.exec("UPDATE fleet_observations SET digest='bad' WHERE id=(SELECT MAX(id) FROM fleet_observations)");assert.throws(()=>h.list(),/HISTORY_INTEGRITY/);
  }finally{db.close();}
  pass('History: bounded retention, deduplication, future receipt rejection, unknown values and digest integrity');
+ const droot=fs.mkdtempSync(path.join(os.tmpdir(),'nexus-region-protocol-'));try{const wd=path.join(droot,'region');fs.mkdirSync(wd);let t=Date.now();const clock=()=>t,controller=createController(droot,{clock}),v=createVerifier(wd,'IS-FLEET',controller.publicKey,{clock}),j={id:crypto.randomUUID(),tenant:'fish-co',site:'IS-FLEET',profile:'fish-sort',seed:42};const req=()=>controller.sign('IS-FLEET',crypto.randomUUID(),'train',j,{});const a=req();assert.equal(v.verify(a).sequence,1);assert.throws(()=>v.verify(a),/REGIONAL_REPLAY/);const b=req(),tampered=structuredClone(b);tampered.body.job.seed++;assert.throws(()=>v.verify(tampered),/REGIONAL_SIGNATURE/);assert.equal(v.verify(b).sequence,2);const c=req();t+=10001;assert.throws(()=>v.verify(c),/REGIONAL_EXPIRY_OR_SEQUENCE/);const restart=createVerifier(wd,'IS-FLEET',controller.publicKey,{clock});assert.throws(()=>restart.verify(b),/REGIONAL_EXPIRY_OR_SEQUENCE/);const reloaded=createController(droot,{clock});const n=reloaded.sign('IS-FLEET',crypto.randomUUID(),'train',j,{});assert.equal(restart.verify(n).sequence,4);assert.throws(()=>createVerifier(wd,'IS-FLEET',crypto.generateKeyPairSync('ed25519').publicKey.export({type:'spki',format:'pem'}),{clock}),/CONTROLLER_TRUST_MISMATCH/);}finally{fs.rmSync(droot,{recursive:true,force:true});}
+ pass('Regional protocol: signed request, payload tamper, replay, expiry, persisted sequence across restarts and pinned controller key');
 }
 async function run(){
  pureChecks();const dir=fs.mkdtempSync(path.join(os.tmpdir(),'nexus-v4-'));let service,online=true,receiptOffset=0;
@@ -43,6 +46,8 @@ async function run(){
  const infer=j=>api('fish-co:owner','jobs/'+j.id+'/infer',{features:[.5,-.5]});
  try{
   await boot();await wait(async()=>{const v=await api('operator','overview');return v.fleet.anchor&&v.workers.every(w=>w.ready);});
+  await assert.rejects(()=>startInvestor({stateDir:dir,fleetUrl,intervalMs:100}),/STATE_DIR_LOCKED/);assert.throws(()=>exportBackup(dir,dir+'-backup'),/STATE_DIR_LOCKED/);
+  pass('Exclusive company state owner rejects duplicate launch and live-state backup');
   const fspec={...spec('fish-sort','IS-FLEET'),requestId:'one-logical-job'};
   const fish=await api('fish-co:owner','jobs',fspec),dup=await api('fish-co:owner','jobs',fspec);assert.equal(fish.id,dup.id);
   await api('fish-co:owner','jobs',{...fspec,deadlineSeconds:121},409);
@@ -52,7 +57,7 @@ async function run(){
   const df=path.join(dir,'regions','IS-FLEET','dataset-'+fish.id+'.json'),original=fs.readFileSync(df,'utf8');
   const privateData=JSON.parse(original);assert.equal(privateData.train.length,512);assert.equal(privateData.test.length,192);
   const publicKey=JSON.parse(fs.readFileSync(path.join(dir,'regions','IS-FLEET','worker-key.json'),'utf8')).publicKey;
-  assert.ok(crypto.verify(null,Buffer.from(JSON.stringify(c.artifact.receipt)),publicKey,Buffer.from(c.artifact.signature,'base64')));
+  assert.ok(crypto.verify(null,Buffer.from(JSON.stringify(c.artifact.receipt)),publicKey,Buffer.from(c.artifact.signature,'base64')));assert.ok(Number.isSafeInteger(c.artifact.receipt.sequence));assert.match(c.artifact.receipt.requestDigest,/^[a-f0-9]{64}$/);
   await api('fish-co:reviewer','jobs/'+fish.id+'/validate',{accept:true});await api('fish-co:approver','jobs/'+fish.id+'/deploy',{});
   const pred=await infer(fish);
   pass('Real API: idempotent job creation, local dataset persistence, signed manifest and actual model delivery');
@@ -88,9 +93,15 @@ async function run(){
   assert.equal((await api('fish-co:owner','jobs',fspec)).id,fish.id);
   assert.equal((await infer(fish)).probability,pred.probability);
   pass('Restart preserves calendar, idempotency ledger, history, model and inference');
-  await service.close();service=null;const db=new DatabaseSync(path.join(dir,'company.sqlite'));db.exec("UPDATE audit SET digest='tampered' WHERE seq=1");db.close();
+  await service.close();service=null;const backup=dir+'-backup',restored=dir+'-restored';
+  const exportResult=exportBackup(dir,backup);assert.ok(exportResult.files>10);assert.equal(verifyBackup(backup).files.length,exportResult.files);assert.throws(()=>exportBackup(dir,backup),/DESTINATION_EXISTS/);
+  restoreBackup(backup,restored);assert.throws(()=>restoreBackup(backup,restored),/DESTINATION_EXISTS/);
+  service=await startInvestor({stateDir:restored,fleetUrl,intervalMs:100});keys=JSON.parse(fs.readFileSync(service.accessFile));await wait(async()=>{const v=await api('operator','overview');return v.fleet.anchor&&v.workers.every(w=>w.ready);});assert.equal((await infer(fish)).probability,pred.probability);assert.equal((await api('operator','overview')).auditIntegrity,true);await service.close();service=null;
+  const damaged=path.join(backup,'data','demo-access.json');fs.appendFileSync(damaged,' ');assert.throws(()=>verifyBackup(backup),/BACKUP_CONTENT_INTEGRITY/);assert.throws(()=>restoreBackup(backup,dir+'-bad-restore'),/BACKUP_CONTENT_INTEGRITY/);
+  pass('Offline backup checkpoint, byte verification, fresh restore and same signed inference; modified backup denied');
+  const db=new DatabaseSync(path.join(dir,'company.sqlite'));db.exec("UPDATE audit SET digest='tampered' WHERE seq=1");db.close();
   await assert.rejects(()=>startInvestor({stateDir:dir,fleetUrl,intervalMs:100}),/AUDIT_INTEGRITY/);
   pass('Corrupted local audit chain prevents startup rather than authorizing new work');
- }finally{if(service)await service.close();await new Promise(r=>fixture.close(r));fs.rmSync(dir,{recursive:true,force:true});}
+ }finally{if(service)await service.close();await new Promise(r=>fixture.close(r));fs.rmSync(dir,{recursive:true,force:true});for(const suffix of ['-backup','-restored','-bad-restore'])fs.rmSync(dir+suffix,{recursive:true,force:true});}
 }
 run().catch(e=>{console.error(e);process.exitCode=1;});
