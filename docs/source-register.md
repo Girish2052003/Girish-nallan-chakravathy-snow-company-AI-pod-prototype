@@ -80,3 +80,7 @@ The ordinal follows the contents of [S2](https://snowpod.eu/blog/lessons-from-li
 A1 should record source URL, publication date, access date, section or document revision, affected R identifiers and the decision in each change. An approved vendor document should include revision and digest in the site evidence register, with publication rights checked before copying it into this public repository.
 
 Snow and the host farm still need to identify the deployed asset inventory, authoritative site topology, approved alarms and recipients, cooling and heat-transfer diagrams, device addresses and units, calibration, physical limit settings, storage and backup capabilities, installed route diversity, and workload contract rules. A2/A4 bind connector profiles after those records arrive. A5 verifies the power and tenancy models against approved inputs, A6 verifies hazard-source coverage and local exposure policy, and A9 reviews field evidence independently.
+
+
+## Company-wide elaboration
+The separate [company source and application ledger](company-coverage.md) expands all ten Harvest pieces and the public product/company pages into C01–C16, including sector-specific locality, recurring delivery, data ownership, host/commercial workflow, community compute, and the Power editor. It does not replace the preceding source inventory. The Harvest map returned no readable content, the detailed specifications remain unauthorized and the native electrical export is unverified; record these as limitations, not completed inspection.
