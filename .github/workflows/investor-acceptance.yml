@@ -22,6 +22,8 @@ jobs:
         run: |
           node tests/architecture-v4.js
           node tests/architecture-coverage-v4.js
+      - name: V5 read-only device transport
+        run: node tests/device-bench-v5.js
       - name: V5 regional network transport
         run: node tests/regional-tls-v5.js
       - name: Actual leased gateway CPU execution

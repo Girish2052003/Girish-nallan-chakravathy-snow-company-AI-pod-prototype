@@ -78,7 +78,7 @@ class Gateway {
   persist() { saveAtomic(this.file, this.state); }
 
   // Local read, trip and thermostat run even when no connection or token is usable.
-  capture() {
+  capture(benchSamples=null) {
     const state = this.state;
     const faulty = new Set(state.faulted);
     // A two-position synthetic farm thermostat, with hysteresis and one-cycle feedback.
@@ -88,7 +88,7 @@ class Gateway {
     if (faulty.has("greenhouse_temperature")) state.regulator = 0;
     else if (state.greenhouse <= target - 0.5) state.regulator = 100;
     else if (state.greenhouse >= target + 0.5) state.regulator = 0;
-    const readings = this.readPoints();
+    const readings = this.readPoints(benchSamples);
     const reasons = this.protectiveReasons(readings);
     if (reasons.length) {
       if (!state.held) state.alarmCount++;
@@ -123,11 +123,12 @@ class Gateway {
     return frame;
   }
 
-  readPoints() {
+  readPoints(benchSamples=null) {
     const state = this.state;
     const values = {...modelValues(this.model, state), ...state.overrides};
     return this.defs.map(def => {
       const failed = state.faulted.includes(def.id);
+      if (!failed && benchSamples && Object.hasOwn(benchSamples,def.id)) return {...benchSamples[def.id]};
       if (def.id === "grid_frequency" && this.frequencySample && !failed) return {...this.frequencySample};
       return readFixture(def, values[def.id] ?? def.fixtureValue, failed);
     });
@@ -258,11 +259,17 @@ function runChild() {
         const execution = msg.config.executeCpu === true ? require('./workset-compute').createComputeExecutor() : null;
         const worker = require("./worker").createWorker({fetchImpl: (...args) => edge.fetch(...args), execution});
         edge = new Gateway({...msg.config, worker});
-        bench = await require("./modbus").createFrequencyBench();
+        bench = await require('./device-bench').createDeviceBench(edge.defs);
+        let sampling=false;
         const sample = async () => {
-          edge.frequencySample = await bench.read();
-          edge.capture();
-          await edge.drain();
+          if(sampling)return; sampling=true;
+          try {
+            const readings=edge.readPoints().map(r=>r.quantity==='grid_frequency'&&r.quality==='SIMULATED'?{...r,value:49.9}:r);
+            const samples=await bench.readAll(readings);
+            edge.frequencySample=samples.grid_frequency||null;
+            edge.capture(samples);
+            await edge.drain();
+          } finally { sampling=false; }
         };
         await sample();
         if (process.connected) process.send({type: "ready", result: edge.snapshot()});
