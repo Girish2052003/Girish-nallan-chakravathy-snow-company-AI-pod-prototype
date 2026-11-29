@@ -1,0 +1,14 @@
+'use strict';
+const assert=require('node:assert/strict'),os=require('node:os'),fs=require('node:fs'),path=require('node:path');
+const P=require('../runtime/compute-provider');
+const uuid='GPU-12345678-1234-1234-1234-123456789abc';
+assert.deepEqual(P.parseInventory(uuid+', NVIDIA Demo, 8192, 550.54.15'),[{uuid,name:'NVIDIA Demo',memoryMiB:8192,driver:'550.54.15'}]);
+assert.throws(()=>P.parseInventory(uuid+', NVIDIA, bad, 550'),/FIELD/);assert.throws(()=>P.parseInventory(uuid+', A, 8192, 550\n'+uuid+', B, 8192, 550'),/DUPLICATE/);
+const cpu=P.hostCapacity(1);assert.equal(cpu.availableParallelism,os.availableParallelism());assert.equal(cpu.maxActiveSites,1);assert.throws(()=>P.hostCapacity(os.availableParallelism()+1),/LIMIT/);
+const workers=new Map(['A','B','C'].map(id=>[id,{health:()=>({busy:id==='A'})}])),state={jobs:[{site:'A',state:'RUNNING'}],contracts:[{site:'B',state:'APPROVED',kind:'DEDICATED'}]},active=new Set(['RUNNING']);
+assert.deepEqual([...P.occupiedSites(state,workers,active)].sort(),['A','B']);assert.equal(P.capacityPermit(state,workers,active,'C',2),false);assert.equal(P.capacityPermit(state,workers,active,'B',2),true);assert.equal(P.capacityPermit(state,workers,active,'A',2),false);
+assert.throws(()=>P.configureProvider({cudaSite:'IS-FLEET'},[{id:'IS-FLEET'}]),/REQUIRED/);
+const p=P.configureProvider({maxCpuSlots:1},[]);assert.equal(p.cuda,null);assert.equal(p.gpu.status,'NOT_PROBED');p.close();
+console.log('PASS actual host inventory and shared CPU concurrency/idle dedicated capacity rules; strict GPU inventory parsing and no implicit GPU claim');
+const py=require('node:child_process').spawnSync('python3',['-c','import ast, pathlib; ast.parse(pathlib.Path("runtime/cuda-train.py").read_text())'],{encoding:'utf8'});
+assert.equal(py.status,0,py.stderr);console.log('PASS CUDA provider Python syntax check; CUDA training requires approved physical GPU and is not executed in CI');
