@@ -37,7 +37,7 @@ Open the printed investor URL. Copy the `viewer` token from the private access f
 ```sh
 node tests/investor.js       # actual HTTP, SQLite, subprocesses, cryptographic receipts; controlled fleet API fixture
 node tests/investor-fleet.js # full existing launcher + new service, OpenSSL needed
-node tests/all.js            # original combined suite; separate new suite appended only if documented
+node tests/all.js            # original combined suite (preserved)
 ```
 
 For browser acceptance use `python -m pip install playwright` in an isolated QA environment, install its Chromium or set `CHROMIUM_PATH` to an authorized installed browser, then run `python tests/investor-browser.py`. Optional `NEXUS_SCREENSHOT` saves a screenshot. Run the original `node tests/browser.js` as well. Never publish private access files. See [V3 test evidence](../evidence/investor-v3.md).
