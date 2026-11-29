@@ -35,3 +35,7 @@ The reviewer column identifies an acceptance responsibility. It does not create 
 ## External acceptance
 
 W5 read-only bench and field work requires the approved equipment inventory, utility/carrier survey, and site authority relevant to that ticket. W6 bounded field control requires the applicable engineering and operational approvals and rollback procedure. The [acceptance table](decisions.md) names the responsible parties for G0–G8. Agents can prepare fixtures, tests, draft procedures and redacted evidence references in parallel. Only the named qualified parties can confirm the real installation, approve actuation, or sign the field release.
+
+
+## Company extension work queue
+The company-wide architecture and C-T01–C-T12 dependency/ownership table are in [company-platform.md](company-platform.md#9-agent-work-packages--additive-no-cyclic-prerequisites). Use the [C01–C16 ledger](company-coverage.md) alongside the unchanged R01–R20 ledger. The model, catalog and page are starting fixtures for C-T03/04/06/07/09/10; no production work package is accepted. C-T01 and C-T02 are the next contract/source tasks; independent fixtures can proceed without restricted documents. A0 coordinates original and extension boundaries. A9 and A10 review in the actual connected environment. Preserve baseline evidence and append new evidence, including failures.
