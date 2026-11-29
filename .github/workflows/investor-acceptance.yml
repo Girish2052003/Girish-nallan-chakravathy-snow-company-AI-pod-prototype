@@ -22,6 +22,8 @@ jobs:
         run: node tests/workset-compute.js
       - name: Existing fleet plus investor stack (mTLS)
         run: node tests/investor-fleet.js
+      - name: One-command investor launcher and local recovery console
+        run: node tests/investor-launcher.js
       - name: Browser acceptance prerequisites
         run: |
           npm install --no-save --package-lock=false playwright
