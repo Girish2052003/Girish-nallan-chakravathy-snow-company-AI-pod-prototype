@@ -2,7 +2,7 @@
 const {spawnSync}=require('node:child_process');
 const path=require('node:path');
 const suites=['run.js','scheduling.js','integration-model.js','network.js','exposure.js','hazards.test.js','warnings.test.js','points.test.js','modbus.js',
-  'dispatch.js','edge.test.js','service.test.js','mtls.js','edge-process.test.js','../verification/ownership.js','traceability.js'];
+  'dispatch.js','edge.test.js','service.test.js','mtls.js','edge-process.test.js','../verification/ownership.js','traceability.js','company.js','company-ui.js'];
 let failed=0;
 for(const name of suites){
   console.log('\n--- '+name+' ---');
