@@ -32,6 +32,8 @@ jobs:
         run: node tests/catalog-v5.js
       - name: V5 modeled energy ledger and full offline fleet restore
         run: node tests/energy-fleet-backup-v5.js
+      - name: V5 signed commissioning, hazard and electrical evidence gates
+        run: node tests/commissioning-v5.js
       - name: Actual leased gateway CPU execution
         run: node tests/workset-compute.js
       - name: Existing fleet plus investor stack (mTLS)
