@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "baseline": "82faea0a75fbed98a3d5fad37b824c6e020eb8dc",
+  "mode": "read-only-first-wave",
+  "max_parallel_ai": 4,
+  "roles": [
+    {
+      "id": "fleet",
+      "agent": "snow_fleet",
+      "owner": "A4/A7",
+      "title": "Fleet and edge reliability",
+      "scope": "runtime/edge.js, runtime/devices.js, runtime/connectors.js, runtime/modbus.js, runtime/store.js",
+      "req": "R02, R03, R11, R14, R17",
+      "task": "Trace the five actual gateway processes from sample to durable acknowledgement. Investigate stale and invalid telemetry, outbox bounds, reconnect ordering, actuator readback, local safety and restart. Return concrete failure witnesses or test gaps; never authorize a hardware command.",
+      "checks": [
+        "tests/points.test.js",
+        "tests/modbus.js",
+        "tests/edge.test.js",
+        "tests/edge-process.test.js",
+        "tests/service.test.js"
+      ],
+      "reviewer": "snow_security"
+    },
+    {
+      "id": "lease",
+      "agent": "snow_lease",
+      "owner": "A2/A5",
+      "title": "Protocol, lease and compute execution",
+      "scope": "runtime/dispatch.js, runtime/worker.js, runtime/workset-compute.js, runtime/protocol.js, schemas/, verification/ownership.js",
+      "req": "R05, R06, R11, R14, R16",
+      "task": "Audit accepted readback, lease expiry, duplicate execution, fault races, source release, generation and revision fencing. Seek counterexamples with a minimal reproducible sequence and review the bounds of the existing ownership model. Preserve wire compatibility. Do not equate CPU tasks with GPU execution.",
+      "checks": [
+        "tests/dispatch.js",
+        "tests/workset-compute.js",
+        "verification/ownership.js"
+      ],
+      "reviewer": "snow_security"
+    },
+    {
+      "id": "thermal",
+      "agent": "snow_thermal",
+      "owner": "A3/A5",
+      "title": "Thermal, grid and scheduling",
+      "scope": "engine.js, model/scheduling.js, model/network.js",
+      "req": "R01, R04, R05, R07, R10, R15, R17, R18",
+      "task": "Audit conservation, units, air/water distinctions, shared grid ancestors, network common causes, forecast placement, pinned jobs, storage and backup. Recompute at least one heat/power case. Check adverse combined faults and the 10,000-site synthetic experiment scope; do not invent qualified physical limits.",
+      "checks": [
+        "tests/run.js",
+        "tests/scheduling.js",
+        "tests/integration-model.js",
+        "tests/network.js"
+      ],
+      "reviewer": "snow_lease"
+    },
+    {
+      "id": "hazard",
+      "agent": "snow_hazard",
+      "owner": "A6",
+      "title": "Hazards and notification resilience",
+      "scope": "runtime/hazards.js, runtime/warnings.js, model/exposure.js, docs/hazards.md",
+      "req": "R08, R09, R10, R12, R13",
+      "task": "Review the recorded official-source fixture semantics, VALS versus VONA, expiry and source failure, scope and shared-infrastructure exposure, alert delivery and acknowledgement versus protective release. Use offline fixtures; no actual warning, evacuation advice or remote physical action.",
+      "checks": [
+        "tests/exposure.js",
+        "tests/hazards.test.js",
+        "tests/warnings.test.js"
+      ],
+      "reviewer": "snow_fleet"
+    },
+    {
+      "id": "mlops",
+      "agent": "snow_mlops",
+      "owner": "A5/A7",
+      "title": "Company backend and MLOps",
+      "scope": "runtime/investor.js, runtime/investor-worker.js, runtime/investor-showcase.js, model/company.js",
+      "req": "C02–C12, C15",
+      "task": "Trace the durable training, validation, signed artifact receipt, inference, rollback, recurrence, contract and budget paths. Check held-out evidence, stale versions, tenant/site restrictions, consent, worker failure and restart. Distinguish local CPU computation and logical regions from real geographic/GPU infrastructure and domain validity.",
+      "checks": [
+        "tests/company.js",
+        "tests/investor.js"
+      ],
+      "reviewer": "snow_security"
+    },
+    {
+      "id": "security",
+      "agent": "snow_security",
+      "owner": "A9",
+      "title": "Independent security and assurance",
+      "scope": "runtime/mtls.js, runtime/server.js, runtime/investor.js, runtime/investor-worker.js, runtime/dispatch.js, docs/assurance.md",
+      "req": "R03, R06, R11, R13, R14, R16, C04, C06, C08, C15, C16",
+      "task": "Perform adversarial read-only review: authentication, role scope, tenant boundaries, replay/fencing, origin and loopback controls, artifact tampering, local credential handling and durable recovery. Prioritize reproducible defects, state assumptions and limitations. Never test against a real service or publish secrets; independently review proposed diffs without editing.",
+      "checks": [
+        "tests/mtls.js",
+        "tests/traceability.js"
+      ],
+      "reviewer": "snow_qa"
+    },
+    {
+      "id": "ui",
+      "agent": "snow_ui",
+      "owner": "A8/A11",
+      "title": "Investor experience and operator dashboard",
+      "scope": "index.html, dashboard.js, dashboard.css, investor.html, investor-ui.js, investor.css, company.html, company-ui.js",
+      "req": "R12, R19, C14, C15, C16",
+      "task": "Check all primary UI workflows, mobile accessibility, stale status, read-only roles, controlled fault/restore, actual model and CPU evidence displays, and truthful synthetic versus measured labeling. Preserve the fleet dashboard; use only synthetic loopback services. Report exact selectors and reproduction steps.",
+      "checks": [
+        "tests/company-ui.js"
+      ],
+      "browser": true,
+      "reviewer": "snow_qa"
+    },
+    {
+      "id": "qa",
+      "agent": "snow_qa",
+      "owner": "A0/A10/A11",
+      "title": "Independent integration and release evidence",
+      "scope": "tests/, evidence/, docs/progress.md, docs/investor-release.md, docs/source-register.md, docs/company-coverage.md, PLAN.md",
+      "req": "R18–R20, C01–C16",
+      "task": "Check traceability and reproducibility across both R/C ledgers, run full integrated launcher and five-gateway/seven-worker acceptance, and compare the latest evidence against actual code. Identify missing requirements, unsupported claims and blocked commissioning inputs. Maintain an independent release verdict, not a self-approval.",
+      "checks": [
+        "tests/investor-fleet.js",
+        "tests/investor-launcher.js",
+        "tests/traceability.js"
+      ],
+      "reviewer": "snow_security"
+    }
+  ]
+}

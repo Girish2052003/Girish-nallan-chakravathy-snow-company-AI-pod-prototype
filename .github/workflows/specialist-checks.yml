@@ -1,0 +1,74 @@
+name: Snow Nexus specialist verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.codex/**'
+      - 'agents/**'
+      - '.github/workflows/specialist-checks.yml'
+      - 'runtime/**'
+      - 'model/**'
+      - 'tests/**'
+      - 'verification/**'
+      - 'schemas/**'
+      - '*.js'
+      - '*.html'
+      - '*.css'
+      - 'docs/**'
+      - 'PLAN.md'
+      - 'AGENTS.md'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: snow-specialist-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  specialist:
+    name: Specialist · ${{ matrix.role }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        role: [fleet, lease, thermal, hazard, mlops, security, ui, qa]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Execute role-specific checks
+        run: node agents/run-checks.js "${{ matrix.role }}"
+      - name: Browser prerequisites
+        if: matrix.role == 'ui'
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          python3 -m venv /tmp/snow-browser-qa
+          /tmp/snow-browser-qa/bin/pip install playwright
+          /tmp/snow-browser-qa/bin/python -m playwright install chromium
+      - name: Original and investor browser acceptance
+        if: matrix.role == 'ui'
+        run: |
+          node tests/browser.js
+          /tmp/snow-browser-qa/bin/python tests/investor-browser.py
+  integration-verdict:
+    name: Coordinator · verification verdict
+    needs: specialist
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Require every specialist lane
+        env:
+          RESULT: ${{ needs.specialist.result }}
+        run: |
+          echo "Specialist matrix result: $RESULT"
+          test "$RESULT" = success
+          echo "All deterministic specialist lanes passed; this is not an independent AI review or field approval."
