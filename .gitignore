@@ -1,0 +1,9 @@
+# Private local investor and fleet state
+.nexus-investor/
+**/demo-access.json
+**/worker-key.json
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+node_modules/
+__pycache__/
