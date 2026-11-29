@@ -71,3 +71,8 @@ Eight native Codex specialists and eight deterministic GitHub Actions verificati
 ## V4 architecture audit and resilience
 
 The existing investor launcher also includes site-local dataset manifests, IANA calendar workflows, durable idempotency, signed and sequence-fenced regional commands, worker restart, exclusive state ownership, history and offline company-state backup/restore. See [V4 architecture audit](docs/architecture-v4.md), [36-requirement status](docs/architecture-status-v4.json) and [actual CI output](evidence/architecture-v4-ci.txt). Run `node tests/architecture-v4.js` and `node tests/architecture-coverage-v4.js`. Stop the company service before backup; the backup contains private credentials and must stay outside the public repository. Field, GPU, geographic deployment and domain-validation gates remain open.
+
+
+## V5 remaining architecture implementation
+
+Run `node runtime/investor.js --showcase-all --mtls --ha --state-dir .nexus-investor` for the expanded local demo. [V5 runbook and remaining architecture audit](docs/architecture-v5.md), [36-requirement ledger](docs/architecture-status-v5.json), and [actual CI evidence](evidence/architecture-v5-ci.txt) describe executable increments for all 18 previously partial/blocked items. Actual CUDA hardware, geographic deployment, native Snow Power, domain validation and authorized commissioning remain separate; never claim them from local tests.

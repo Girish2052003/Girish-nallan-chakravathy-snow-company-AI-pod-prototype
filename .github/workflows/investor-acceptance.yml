@@ -38,6 +38,8 @@ jobs:
         run: node tests/governance-v5.js
       - name: V5 actual fleet HTTP and SQLite load
         run: node tests/fleet-load-v5.js
+      - name: V5 architecture coverage ledger
+        run: node tests/architecture-coverage-v5.js
       - name: V5 supervised central process crash and recovery
         run: node tests/fleet-ha-v5.js
       - name: Actual leased gateway CPU execution

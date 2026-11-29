@@ -59,3 +59,8 @@ V3.1 clean-checkout acceptance at `7f1dd97` is recorded in [GitHub run 462076850
 
 ## V4 increment
 See [V4 audit](architecture-v4.md) for executable additions to C02–C08 and C14–C16, including atomic request replay, site-scoped entitlement, persisted data provenance, timezone calendar, signed/fenced commands, local worker recovery, history and backup/restore. Existing sector profiles still use generic generated-data learning. No real GPU, international infrastructure, actual commercial contract, physical meter, field interface or domain-specific product is claimed. The [36-requirement ledger](architecture-status-v4.json) preserves every remaining obligation.
+
+
+## V5 implementation increment
+
+See [V5 audit](architecture-v5.md) and [requirement ledger](architecture-status-v5.json): all 35 enabled catalog profiles plus compute benchmark complete actual generic synthetic learning and delivery; site-specific datasets and approved local purge, regional TLS, actual host capacity, optional unverified physical CUDA path, partner scopes, signed local usage and audit evidence, and neutral design/evidence review. These are not 35 trained domain products, actual geographically deployed GPU pools, native Snow Power import or real commercial operations.

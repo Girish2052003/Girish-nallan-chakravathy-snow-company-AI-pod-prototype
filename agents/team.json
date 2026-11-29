@@ -17,7 +17,9 @@
         "tests/modbus.js",
         "tests/edge.test.js",
         "tests/edge-process.test.js",
-        "tests/service.test.js"
+        "tests/service.test.js",
+        "tests/device-bench-v5.js",
+        "tests/fleet-ha-v5.js"
       ],
       "reviewer": "snow_security"
     },
@@ -32,7 +34,9 @@
       "checks": [
         "tests/dispatch.js",
         "tests/workset-compute.js",
-        "verification/ownership.js"
+        "verification/ownership.js",
+        "tests/regional-tls-v5.js",
+        "tests/compute-provider-v5.js"
       ],
       "reviewer": "snow_security"
     },
@@ -48,7 +52,8 @@
         "tests/run.js",
         "tests/scheduling.js",
         "tests/integration-model.js",
-        "tests/network.js"
+        "tests/network.js",
+        "tests/energy-fleet-backup-v5.js"
       ],
       "reviewer": "snow_lease"
     },
@@ -63,7 +68,8 @@
       "checks": [
         "tests/exposure.js",
         "tests/hazards.test.js",
-        "tests/warnings.test.js"
+        "tests/warnings.test.js",
+        "tests/commissioning-v5.js"
       ],
       "reviewer": "snow_fleet"
     },
@@ -78,7 +84,8 @@
       "checks": [
         "tests/company.js",
         "tests/investor.js",
-        "tests/architecture-v4.js"
+        "tests/architecture-v4.js",
+        "tests/catalog-v5.js"
       ],
       "reviewer": "snow_security"
     },
@@ -92,7 +99,8 @@
       "task": "Perform adversarial read-only review: authentication, role scope, tenant boundaries, replay/fencing, origin and loopback controls, artifact tampering, local credential handling and durable recovery. Prioritize reproducible defects, state assumptions and limitations. Never test against a real service or publish secrets; independently review proposed diffs without editing.",
       "checks": [
         "tests/mtls.js",
-        "tests/traceability.js"
+        "tests/traceability.js",
+        "tests/governance-v5.js"
       ],
       "reviewer": "snow_qa"
     },
@@ -122,7 +130,9 @@
         "tests/investor-fleet.js",
         "tests/investor-launcher.js",
         "tests/traceability.js",
-        "tests/architecture-coverage-v4.js"
+        "tests/architecture-coverage-v4.js",
+        "tests/fleet-load-v5.js",
+        "tests/architecture-coverage-v5.js"
       ],
       "reviewer": "snow_security"
     }

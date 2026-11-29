@@ -56,3 +56,8 @@ The combined launcher enables `runtime/workset-compute.js` at each of the five e
 
 ## V4 operational increment
 See [V4 architecture audit and backup runbook](architecture-v4.md). V4 preserves the existing launcher and demo while adding private site-local generated-data manifests and verification, IANA calendar workflows, idempotent creation, stricter exclusive logical capacity, signed and replay-fenced regional IPC, worker recovery, local company-state lock, offline company-only backup/restore and modeled fleet history. Do not use a backup on a live state directory. New regional commands use a persistent controller key and per-site sequence; migration from older local state occurs on start, legacy artifacts retain their previous validation path. The new [actual acceptance run](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/46210616105) passed both existing and new integration/browser tests. See [36 requirement residuals](architecture-status-v4.json); no production field gate is closed.
+
+
+## V5 extended walkthrough
+
+Use `node runtime/investor.js --showcase-all --mtls --ha --state-dir .nexus-investor` for all enabled profiles, actual regional TLS and supervised local central process recovery. See [V5 audit and runbook](architecture-v5.md) for device bench, host/GPU provider options, modeled energy, both offline backups, access lifecycle, signed partner/usage/audit evidence and commissioning review. The optional CUDA provider is not physically CI-tested. The 35 profile adapters use synthetic numeric features; field and domain gates remain.

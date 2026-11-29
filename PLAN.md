@@ -243,3 +243,8 @@ The V3.1 extension executes existing acknowledged synthetic pod worksets using a
 ## 17. V4 architecture audit and operational hardening
 
 See [V4 architecture audit](docs/architecture-v4.md) and [36-requirement machine-readable ledger](docs/architecture-status-v4.json). V4 adds signed site-local data provenance, calendar scheduling and deadline handling, durable creation idempotency, site entitlement across model operations, bidirectional signed/fenced regional IPC, worker recovery, exclusive state ownership, offline company-state backup/restore, audit startup integrity and historical modeled fleet observations. All original R/C definitions, wire 1.0 and safety authority remain. These local capabilities do not establish actual field, GPU, native electrical or sector-model completion. The ledger expressly lists remaining software and external work with owners.
+
+
+## 18. V5 implementation of remaining prototype gaps
+
+See [V5 audit and runbook](docs/architecture-v5.md) and [all 36 requirements](docs/architecture-status-v5.json). V5 adds actual regional TLS and expanded read-only device transports, host-aware capacity and optional authorized CUDA, 35 enabled sector learning workflows plus compute benchmark, distinct synthetic provenance and local purge, modeled energy journal, offline full fleet backup, supervised local central crash recovery, partner and credential controls, signed evidence exports, typed design and signed commissioning dossier review, and actual local load test. Original interfaces and local protective authority remain. Physical and production gates remain open; the grey document gate is executable but cannot supply Snow's restricted materials.

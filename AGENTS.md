@@ -55,3 +55,8 @@ Read [agent team](docs/agent-team.md) and [roster](agents/team.json) for special
 
 ## V4 scope and acceptance
 Read [V4 audit](docs/architecture-v4.md) and [requirement ledger](docs/architecture-status-v4.json). Use `node tests/architecture-v4.js` and `node tests/architecture-coverage-v4.js` in addition to all prior acceptance suites. Preserve the signature/sequence fence, tenant entitlement, state lock, dataset provenance and history labels. No raw data, tokens, private keys, state or backups in git. Never remove an orphan lock without verified process/ownership review. Do not mark any field requirement accepted from local checks. The remaining work has a named responsible role and scope in the ledger.
+
+
+## V5 remaining architecture work
+
+Read [V5 audit](docs/architecture-v5.md) and [status ledger](docs/architecture-status-v5.json). Maintain V5 tests listed in the runbook and independent acceptance workflows. Keep regional TLS certificate and signed envelope checks, actual host-capacity admission, purge dependencies, review-only commissioning, private backups, supervisor ownership and protective latch constraints. No fabricated GPU, actual field, clinical or sector model evidence. Never publish keys, documents, runtime state or private checkpoints. Only a positively identified terminated child may have its lock recovered by the local supervisor; no unknown orphan lock deletion. All 36 field acceptance flags remain false.

@@ -1,0 +1,189 @@
+2026-11-29T01:48:36.2031666Z PASS — Normal fleet: power, slot and thermal balances
+2026-11-29T01:48:36.2033117Z PASS — Cold-front placement changes and remains feasible
+2026-11-29T01:48:36.2034132Z PASS — Regional severe event isolates both affected pods
+2026-11-29T01:48:36.2035022Z PASS — Pinned capacity is interrupted, never reassigned
+2026-11-29T01:48:36.2036076Z PASS — Single fibre failure retains reachability
+2026-11-29T01:48:36.2037041Z PASS — Dual fibre failure holds prior portable jobs without duplicate assignment
+2026-11-29T01:48:36.2037671Z PASS — Shared power curtailment never oversubscribes
+2026-11-29T01:48:36.2038282Z PASS — Invalid critical sensor triggers modeled local hold
+2026-11-29T01:48:36.2040460Z PASS — Ash affects XS air path; no remote vent command
+2026-11-29T01:48:36.2041053Z PASS — Stale hazard data blocks new portable work
+2026-11-29T01:48:36.2041670Z PASS — Thermal buffer empties and unavailable backup exposes deficit
+2026-11-29T01:48:36.2042321Z PASS — Restored inputs never automatically clear protective holds
+2026-11-29T01:48:36.2042922Z PASS — Simulated review cannot clear active severe event
+2026-11-29T01:48:36.2043496Z PASS — Explicit simulated review releases cleared modeled hold
+2026-11-29T01:48:36.2044151Z PASS — Central partition holds existing jobs and local failure still trips
+2026-11-29T01:48:36.2044811Z PASS — Combined fault sequence conserves modeled heat and power
+2026-11-29T01:48:36.2045381Z PASS — Reset reproducibility
+2026-11-29T01:48:36.3998105Z PASS — Tenant consent and EEA plus country-specific restrictions
+2026-11-29T01:48:36.4000814Z PASS — Whole server occupies every slot; dedicated and colocated hardware respect owner
+2026-11-29T01:48:36.4002775Z PASS — No split of tightly coupled work; independent units can be separately placed
+2026-11-29T01:48:36.4004515Z PASS — Move requires source release and a ready checkpoint where required
+2026-11-29T01:48:36.4006406Z PASS — Global demand windows, clock boundaries and finish deadline
+2026-11-29T01:48:36.4008265Z PASS — Invalid inventory, conflicting risk domains and invalid request are rejected
+2026-11-29T01:48:36.4010247Z PASS — Four-level capacity accumulates local base loads and withholds upstream reserve
+2026-11-29T01:48:36.4011662Z PASS — Shared-risk curtailment and upstream overload remain local to impacted branches
+2026-11-29T01:48:36.4012606Z PASS — Malformed topology and malformed capacity fail closed
+2026-11-29T01:48:36.4014180Z PASS — Bounded exhaustive capacity transitions agree with a separate arithmetic oracle
+2026-11-29T01:48:36.4017317Z PASS — Seeded fleet scaling and independent versus correlated load variation
+2026-11-29T01:48:39.2660867Z PASS Modbus/TCP frequency bench: byte-exact read, units, parallel reads, fragmented reply, invalid frames, exception, disconnect, deadline and closure.
+2026-11-29T01:48:44.0172359Z PASS exclusive applied job and local trip dominance across 56 reachable states and 536 transitions
+2026-11-29T01:48:44.0174432Z PASS early-release mutation exposes duplicate execution: offer 0 -> move desired job -> apply latest offer 0 -> offer 0 -> offer 1 -> apply latest offer 1
+2026-11-29T01:48:44.0553859Z PASS All 12 original request clauses resolve to the 20 requirements. Each requirement names owners, evidence scopes, files and open field obligations; links and 134 profile bindings verified.
+2026-11-29T01:48:44.0906069Z PASS Catalog includes 39 article-derived use cases
+2026-11-29T01:48:44.0907828Z PASS EEA compute stays in EEA
+2026-11-29T01:48:44.0908478Z PASS Care is Iceland-only, not merely EEA
+2026-11-29T01:48:44.0909385Z PASS Mine and clinic are on-site; global federation does not export data
+2026-11-29T01:48:44.0910354Z PASS Community locality remains independent of EEA
+2026-11-29T01:48:44.0911170Z PASS Artifact location independently checked
+2026-11-29T01:48:44.0911920Z PASS Invalid consent/dataset ownership rejected
+2026-11-29T01:48:44.0912816Z PASS Future data-dependent fish stage and blasting control excluded
+2026-11-29T01:48:44.0913695Z PASS Admission rejects impossible deadline
+2026-11-29T01:48:44.0914601Z PASS Training admission rechecks capacity, not just queued proposal
+2026-11-29T01:48:44.0915619Z PASS Offer loss holds active training and rejects new placement
+2026-11-29T01:48:44.0916848Z PASS Independent review and approval before synthetic release
+2026-11-29T01:48:44.0917686Z PASS Candidate cannot deploy before validation
+2026-11-29T01:48:44.0918525Z PASS Author cannot self-review; incorrect evidence rejected
+2026-11-29T01:48:44.0919286Z PASS Reviewer cannot also approve
+2026-11-29T01:48:44.0919981Z PASS Failed candidate preserves last known good
+2026-11-29T01:48:44.0920829Z PASS Approved rollback restores previous approved artifact
+2026-11-29T01:48:44.0921720Z PASS Missed delivery window expires instead of releasing
+2026-11-29T01:48:44.0922770Z PASS Cross-tenant model access fails
+2026-11-29T01:48:44.0923584Z PASS Non-binding reservation cannot consume capacity or meter usage
+2026-11-29T01:48:44.0924530Z PASS Contract review requires explicit capacity and inventory
+2026-11-29T01:48:44.0925364Z PASS Reserved whole-server inventory cannot double book
+2026-11-29T01:48:44.0926443Z PASS Partner route requires explicit partner identifier
+2026-11-29T01:48:44.0927327Z PASS Per-second synthetic metering deduplicates and enforces budget
+2026-11-29T01:48:44.0928210Z PASS Farm intake never commissions a site
+2026-11-29T01:48:44.0929117Z PASS Neutral electrical import is advisory and rejects malformed graph
+2026-11-29T01:48:44.0930130Z PASS Unknown native circuit format is not silently accepted
+2026-11-29T01:48:44.0931113Z PASS Metadata view excludes dataset, artifact and reviewer details
+2026-11-29T01:48:44.0933017Z PASS Separate copper and coal sites cannot borrow another mine’s data placement
+2026-11-29T01:48:44.0934352Z PASS Consent withdrawal holds candidate and blocks release even after regrant
+2026-11-29T01:48:44.0935533Z PASS Two candidates from the same prior version cannot both deploy
+2026-11-29T01:48:44.1393282Z PASS Catalog and empty model table mount
+2026-11-29T01:48:44.1395462Z PASS Portfolio actions produce seven reviewed deliveries
+2026-11-29T01:48:44.1396488Z PASS Retraining and rollback restore previous version
+2026-11-29T01:48:44.1397335Z PASS Request, approval, usage and budget rejection display
+2026-11-29T01:48:44.1398046Z PASS Host and electrical reviews remain non-operational
+2026-11-29T01:48:44.1398823Z PASS Fleet read uses GET only and clears unavailable snapshot
+2026-11-29T01:48:44.1399422Z PASS Model check button renders 31 passing checks
+2026-11-29T01:48:44.1400020Z PASS Reset clears company fixtures without another fleet request
+2026-11-29T01:48:44.1435844Z 18 / 18 offline verification suites passed. Browser acceptance is a separate run.
+2026-11-29T01:48:44.4032547Z PASS seven actual worker processes ready; fresh fleet anchor
+2026-11-29T01:48:44.4262797Z PASS unauthenticated, cross-role, cross-origin, residency, same-country mine and excluded-control denials
+2026-11-29T01:48:44.6218887Z PASS actual training, held-out evaluation, scoped approval, signed artifact delivery and inference
+2026-11-29T01:48:44.8551323Z PASS rejected model preserves earlier version; approved real artifact rollback
+2026-11-29T01:48:45.5943916Z PASS fleet hazard and outage block Icelandic work; restoration permits queued training
+2026-11-29T01:48:46.0461588Z PASS real CPU duration meter and pre-admission budget exhaustion
+2026-11-29T01:48:46.0516887Z PASS durable host intake and neutral electrical graph rejection
+2026-11-29T01:48:46.1230279Z PASS real recurring scheduler and consent hold
+2026-11-29T01:48:46.2722089Z PASS SQLite and regional artifact state survive real shutdown/restart; inference matches
+2026-11-29T01:48:46.2801294Z PASS tampered artifact rejected by digest check
+2026-11-29T01:48:46.4118858Z PASS 32 deterministic learning fixtures; held-out accuracy range 0.9531–1.0000
+2026-11-29T01:48:46.4119700Z Investor integration checks passed (real local HTTP/IPC/SQLite, generated data; fleet API fixture).
+2026-11-29T01:48:46.5298405Z PASS IANA calendar: daily/weekly, half-hour offset, spring gap skipped, autumn fold once, invalid inputs denied
+2026-11-29T01:48:46.5379346Z PASS Dataset manifest: exact row counts, cross-tenant denial, held-out split separation, tamper rejection
+2026-11-29T01:48:46.5394358Z PASS History: bounded retention, deduplication, future receipt rejection, unknown values and digest integrity
+2026-11-29T01:48:46.5518519Z PASS Regional protocol: signed request, payload tamper, replay, expiry, persisted sequence across restarts and pinned controller key
+2026-11-29T01:48:46.7378674Z PASS Exclusive company state owner rejects duplicate launch and live-state backup
+2026-11-29T01:48:46.9158203Z PASS Real API: idempotent job creation, local dataset persistence, signed manifest and actual model delivery
+2026-11-29T01:48:46.9291611Z PASS Persisted data tamper rejects inference; exact restored file permits same prediction
+2026-11-29T01:48:46.9498307Z PASS Exclusive logical CPU contract blocks another tenant inference until release
+2026-11-29T01:48:46.9612595Z PASS Durable calendar workflow create/replay, tenant-scoped pause/resume, invalid schedule modes denied
+2026-11-29T01:48:47.0996376Z PASS Killed regional subprocess is replaced, stable identity/artifact and matching inference
+2026-11-29T01:48:47.4187147Z PASS Future-dated receipt denied; durable modeled history records outage and enforces role/limit
+2026-11-29T01:48:47.5587889Z PASS Restart preserves calendar, idempotency ledger, history, model and inference
+2026-11-29T01:48:47.7170649Z PASS Offline backup checkpoint, byte verification, fresh restore and same signed inference; modified backup denied
+2026-11-29T01:48:47.7213384Z PASS Corrupted local audit chain prevents startup rather than authorizing new work
+2026-11-29T01:48:47.7666787Z PASS V4 audit resolves all 36 established R/C requirements, implementation and check paths, scope, residual obligation and owner; no field acceptance claimed.
+2026-11-29T01:48:47.9290680Z PASS actual read-only TCP Modbus and HTTP Redfish fixture transport for 35 registered pod-point bindings; signed scaling, quality, invalid frames and write denial
+2026-11-29T01:48:48.1648277Z PASS TLS 1.3 per-site leaf pinning both directions, missing certificate denial, signed tamper and replay rejection
+2026-11-29T01:48:48.7690879Z PASS seven actual regional TLS worker listeners and signed authenticated training, review, delivery and inference
+2026-11-29T01:48:48.8426809Z PASS actual host inventory and shared CPU concurrency/idle dedicated capacity rules; strict GPU inventory parsing and no implicit GPU claim
+2026-11-29T01:48:48.8697589Z PASS CUDA provider Python syntax check; CUDA training requires approved physical GPU and is not executed in CI
+2026-11-29T01:48:49.9211420Z CATALOG {"tenant":"fish-co","profile":"fish-route","site":"IS-FLEET","state":"DEPLOYED","accuracy":0.9791666666666666,"trainingMs":17.647727,"digest":"af3faeb14cea65bc6db4c47f2ff2e71e6fba115893a1c5c316e8f173f1e5b00e","probability":0.9864743404880908,"manifestHash":"d113c01c0d9904abb9232ab1d47bc2525dea25a33a0393ebdb378a22faca7222","adapter":"synthetic-domain-numeric-v1:fish-route"}
+2026-11-29T01:48:50.2135467Z CATALOG {"tenant":"fish-co","profile":"fish-sort","site":"IS-FLEET","state":"DEPLOYED","accuracy":0.9895833333333334,"trainingMs":6.789994,"digest":"9f05fcecb52ba4e4df7c789442d4ff42137f2d7d087d0faf8c094cd42eb3ef00","probability":0.989713633960057,"manifestHash":"a8e7623072ab2346b71d450bb997a9881aa0a78f0f71f899f6a40353c40366f2","adapter":"synthetic-domain-numeric-v1:fish-sort"}
+2026-11-29T01:48:50.5065338Z CATALOG {"tenant":"fish-co","profile":"fish-fillet","site":"IS-FLEET","state":"DEPLOYED","accuracy":0.984375,"trainingMs":6.759908,"digest":"94f873573a00e6dd2a8b703f7fb8ae3eb3fd545cf762e0a102668bed1a124c01","probability":0.989565778479484,"manifestHash":"ed055e50aed4d034cc75251ab6f1f234de353ed235f0ab899511c5d991ff2ff1","adapter":"synthetic-domain-numeric-v1:fish-fillet"}
+2026-11-29T01:48:50.7961801Z CATALOG {"tenant":"fish-co","profile":"fish-pack","site":"IS-FLEET","state":"DEPLOYED","accuracy":0.9947916666666666,"trainingMs":8.662723,"digest":"6fc4ae66fb537c45e29acca7fb29f78c432f9473b209c6ba7f7950d10e79aa93","probability":0.987148913292578,"manifestHash":"5945a9d93bb811fcf9f8928703411ffccb868c4b2680fbbd25470cc9f30ba11e","adapter":"synthetic-domain-numeric-v1:fish-pack"}
+2026-11-29T01:48:51.0894789Z CATALOG {"tenant":"fish-co","profile":"fish-salmon","site":"IS-FLEET","state":"DEPLOYED","accuracy":1,"trainingMs":6.576536,"digest":"86655a91403088ed178d3d99d5de8de9cb9bbfaefcdf4293a946732f6f85285a","probability":0.9893386814968108,"manifestHash":"75ade2291b3a817e6ee54f69683aee6167e8e2bee95ecd17ee9230cb9557a794","adapter":"synthetic-domain-numeric-v1:fish-salmon"}
+2026-11-29T01:48:51.3750527Z CATALOG {"tenant":"care-is","profile":"care-room","site":"IS-FLEET","state":"DEPLOYED","accuracy":0.9895833333333334,"trainingMs":5.956617,"digest":"009d68040dbec35ddcd1c3a4065978ff78bfed1dcdffdf266528669ac93cee15","probability":0.9879402987935091,"manifestHash":"308042c15a84bd5eaa7f19a90bf5b01205fcccd112007d3eb0cb8eaa0feb96fd","adapter":"synthetic-domain-numeric-v1:care-room"}
+2026-11-29T01:48:51.6615259Z CATALOG {"tenant":"care-is","profile":"care-intake","site":"IS-FLEET","state":"DEPLOYED","accuracy":0.9947916666666666,"trainingMs":8.02434,"digest":"c5c8dc9ebfc23cef324dd3abd2aceb66ac4570ed20689921a5db0d1a1f9331db","probability":0.9894574709148077,"manifestHash":"6e30a989d2da070fd023d58565c1405b624e1534a72ff2b19f0b1c14ae1b6dc9","adapter":"synthetic-domain-numeric-v1:care-intake"}
+2026-11-29T01:48:51.9499407Z CATALOG {"tenant":"care-is","profile":"care-dose","site":"IS-FLEET","state":"DEPLOYED","accuracy":0.984375,"trainingMs":5.852904,"digest":"5f47553c9f60c632ad9cdc44f6731f661abd00b8d221bd211c3f7a6e37cfadd1","probability":0.9871854604557687,"manifestHash":"b487100c4ce14028118d29de96771c5e3b3ddde85f9606d3ee7b081223f18738","adapter":"synthetic-domain-numeric-v1:care-dose"}
+2026-11-29T01:48:52.2425345Z CATALOG {"tenant":"care-is","profile":"care-night","site":"IS-FLEET","state":"DEPLOYED","accuracy":0.9635416666666666,"trainingMs":6.111828,"digest":"281456f38be8f9b07e3b3a2deb064be4098787cfc24ac357de2a04a3fca78f57","probability":0.989278451930441,"manifestHash":"ddf948b9e570d25f5feb0bbf583fd21e6b1a3bfacf1f72c06027c3699e4d00ce","adapter":"synthetic-domain-numeric-v1:care-night"}
+2026-11-29T01:48:52.5353606Z CATALOG {"tenant":"care-is","profile":"care-note","site":"IS-FLEET","state":"DEPLOYED","accuracy":0.984375,"trainingMs":6.05424,"digest":"e76a73d31b99dda38382f4ecd0339df48c536973cdca756e87732369521e64ef","probability":0.9891996147286947,"manifestHash":"206cd229103f8e6bc709f7051218c1db59db321c55ba287ce706a37e076dbfbc","adapter":"synthetic-domain-numeric-v1:care-note"}
+2026-11-29T01:48:52.8249830Z CATALOG {"tenant":"care-is","profile":"care-stock","site":"IS-FLEET","state":"DEPLOYED","accuracy":0.9895833333333334,"trainingMs":7.702148,"digest":"7a404e25360fe5bcb373bbbbe660c73b3483eeb1fd50647a14a73567e5596162","probability":0.9876147606266887,"manifestHash":"55c4474a9e549e99acbae92356ccd5f628deda6b9e30c12618e8e3e4626bc2d5","adapter":"synthetic-domain-numeric-v1:care-stock"}
+2026-11-29T01:48:53.1164076Z CATALOG {"tenant":"mine-za","profile":"mine-core","site":"ZA-MINE","state":"DEPLOYED","accuracy":0.9791666666666666,"trainingMs":20.500897,"digest":"26f0a2252854b5567191c9459147852be2694d26fa229312abf03110824ec221","probability":0.9887764279654861,"manifestHash":"eb52e993f1f6d39e417dc6ac3b719001f00128a2df48db448befb6be31ce510e","adapter":"synthetic-domain-numeric-v1:mine-core"}
+2026-11-29T01:48:53.4080123Z CATALOG {"tenant":"mine-za","profile":"mine-seismic","site":"ZA-MINE","state":"DEPLOYED","accuracy":0.9791666666666666,"trainingMs":6.671242,"digest":"1bed1a8828cdb902fd5617af39257e12ee5feaf83ed7621c5cdcf2a34b49257d","probability":0.9887979870822808,"manifestHash":"1c8234148b6ab6306eef650b69a56965247bbb600adf4001e9e3b919fcac0f90","adapter":"synthetic-domain-numeric-v1:mine-seismic"}
+2026-11-29T01:48:53.6984808Z CATALOG {"tenant":"mine-za","profile":"mine-stope","site":"ZA-MINE","state":"DEPLOYED","accuracy":0.9791666666666666,"trainingMs":6.56864,"digest":"57f41e595845d13a52e47272640b75ec9c09438c1292ad1a20ea7e1fd0c6ecbf","probability":0.9899120432591259,"manifestHash":"f81e2ae84cae6138e972a08d585463cb1f8e24c37f2822ea1168714d15c57eb4","adapter":"synthetic-domain-numeric-v1:mine-stope"}
+2026-11-29T01:48:53.9865230Z CATALOG {"tenant":"mine-za","profile":"mine-haul","site":"ZA-MINE","state":"DEPLOYED","accuracy":0.9375,"trainingMs":6.595727,"digest":"b0b49bd58ebbcc4137f5faeac0cfdbf72f939d222b337cda3bb3f7f057a9bbc9","probability":0.9860396426171908,"manifestHash":"c89bcf95d5bbcecf45845ef6eb9f48765e0b567c3f84d582ce53cdb306950339","adapter":"synthetic-domain-numeric-v1:mine-haul"}
+2026-11-29T01:48:54.2757029Z CATALOG {"tenant":"mine-za","profile":"mine-scan","site":"ZA-MINE","state":"DEPLOYED","accuracy":0.9947916666666666,"trainingMs":8.237538,"digest":"411af582bfd7dcdf21468acecd5b9e0858bff3c61451f18ba2349ec2b680375f","probability":0.9885906864188094,"manifestHash":"8be5f14e58cd613cc13badbccf131c964748adb9ac6efddc975188d9de2d96d1","adapter":"synthetic-domain-numeric-v1:mine-scan"}
+2026-11-29T01:48:54.5655113Z CATALOG {"tenant":"mine-za","profile":"mine-air","site":"ZA-MINE","state":"DEPLOYED","accuracy":0.9895833333333334,"trainingMs":6.110878,"digest":"f0472f22dac62e7c4a3c5c173fc65f41334ab71ce950cb761d3159e97c1acb6b","probability":0.9892258136235851,"manifestHash":"096aec2896cf5ea9c1738a77343f1d12acfe017f95019b61901e68d6189164ab","adapter":"synthetic-domain-numeric-v1:mine-air"}
+2026-11-29T01:48:54.8540646Z CATALOG {"tenant":"mine-za","profile":"mine-patrol","site":"ZA-MINE","state":"DEPLOYED","accuracy":0.9895833333333334,"trainingMs":6.183474,"digest":"3617cc45194005d6ac94260b92a62383d45584f119417d3aa143555c7e5d64e9","probability":0.9849286279443884,"manifestHash":"67a3414762d4209d3bcabdde5a322a70c50756f944302b2050747c43eaeb0c11","adapter":"synthetic-domain-numeric-v1:mine-patrol"}
+2026-11-29T01:48:55.1510250Z CATALOG {"tenant":"mine-zm","profile":"mine-grade","site":"ZM-MINE","state":"DEPLOYED","accuracy":0.9947916666666666,"trainingMs":17.767009,"digest":"1dfadc5fb21f98b113880537a745d701981598851f62ee0f54486703d78d58b9","probability":0.9883636839483801,"manifestHash":"38c3fc3b718488a6233f0bcfbcf17134f73ebd7fc56bbdd9a697ec713ae245e9","adapter":"synthetic-domain-numeric-v1:mine-grade"}
+2026-11-29T01:48:55.4414366Z CATALOG {"tenant":"mine-zm","profile":"mine-froth","site":"ZM-MINE","state":"DEPLOYED","accuracy":0.9895833333333334,"trainingMs":6.670484,"digest":"6e9acdae29b0b2299e335bbc51615526a6f3a8b6f721f99a7bd57104f59bab67","probability":0.9894059722714276,"manifestHash":"4f198e9fce9f6e7eaf4a7c6aa868480b6237e6fd4f4fde04d80a460f5750098d","adapter":"synthetic-domain-numeric-v1:mine-froth"}
+2026-11-29T01:48:55.7321028Z CATALOG {"tenant":"mine-zm","profile":"mine-cell","site":"ZM-MINE","state":"DEPLOYED","accuracy":0.9739583333333334,"trainingMs":7.09102,"digest":"2491ba0d0c6e224038aa95589ce3bbafde7efc01280c362b01fbab3d2ad2aca7","probability":0.9891773949092892,"manifestHash":"fa15943b9282b96af70e8af8da4e739e3bdaef6870597a66430edadd927505ad","adapter":"synthetic-domain-numeric-v1:mine-cell"}
+2026-11-29T01:48:56.0229235Z CATALOG {"tenant":"mine-zm","profile":"mine-tailings","site":"ZM-MINE","state":"DEPLOYED","accuracy":0.9947916666666666,"trainingMs":7.18191,"digest":"35b475179f13b3bf5e31b7e025bba5ed57b9276dccc855b7d62e6b6dced7a192","probability":0.9876751233522747,"manifestHash":"f37e28f0a2371fb1ccc26e35d412c2e9e1772df9dce4b8ab5c06317bb247f8e7","adapter":"synthetic-domain-numeric-v1:mine-tailings"}
+2026-11-29T01:48:56.3158331Z CATALOG {"tenant":"mine-zm","profile":"mine-drone","site":"ZM-MINE","state":"DEPLOYED","accuracy":0.9791666666666666,"trainingMs":6.258264,"digest":"a2cec2673794674b975ca264914361fd6216f688867e00c3046b4e9e03f357f3","probability":0.9900184597171536,"manifestHash":"20ed3cea4746ce725fe579bb32866bd8e2a4b70ee45cdc2c89036e62fc063d49","adapter":"synthetic-domain-numeric-v1:mine-drone"}
+2026-11-29T01:48:56.6083323Z CATALOG {"tenant":"mine-coal","profile":"mine-coal","site":"ZA-COAL","state":"DEPLOYED","accuracy":0.984375,"trainingMs":16.936475,"digest":"78f4e5dd6300fcec2d08fdbbbe5ac64a405f46bb3f9268ca7da05adaeb5d8407","probability":0.9831338872228893,"manifestHash":"f1f442bd1008fd3fe949a1cf533e63f549fb20c9534b1fb4e62c6c74be684c0a","adapter":"synthetic-domain-numeric-v1:mine-coal"}
+2026-11-29T01:48:56.9007405Z CATALOG {"tenant":"mine-coal","profile":"mine-belt","site":"ZA-COAL","state":"DEPLOYED","accuracy":0.9739583333333334,"trainingMs":6.667338,"digest":"b8fe39aee155fbdffb2a9668dc143fa95a60a462cd34f79b9e45d1f6b532dbb8","probability":0.9901757266842441,"manifestHash":"684b21cdbf3089a6849857a7b6c34dbf70fdffa2da9bfd0486e3140d5028e7ac","adapter":"synthetic-domain-numeric-v1:mine-belt"}
+2026-11-29T01:48:57.1945144Z CATALOG {"tenant":"mine-coal","profile":"mine-blend","site":"ZA-COAL","state":"DEPLOYED","accuracy":0.9739583333333334,"trainingMs":6.592198,"digest":"2886773668650f123293bf31dcbf59d04576ebad4cba625fc2e49deca79927c9","probability":0.9891523685023084,"manifestHash":"79cd1bf5cae5cffc77ee5299e99e89b4b7001967bad2eb0260d59d4424eb464f","adapter":"synthetic-domain-numeric-v1:mine-blend"}
+2026-11-29T01:48:57.4901201Z CATALOG {"tenant":"vet-fr","profile":"vet-swab","site":"FR-CLINIC","state":"DEPLOYED","accuracy":0.9947916666666666,"trainingMs":16.938561,"digest":"8b5cbf6b56f85270b701959999334d996f34597b0dec45a7ec1b9ac9086950e7","probability":0.9890518329637711,"manifestHash":"5724fd930cb697733b424b9999c89a4aa28606ffa74f7c7b78758bbd1f9550f9","adapter":"synthetic-domain-numeric-v1:vet-swab"}
+2026-11-29T01:48:57.7843832Z CATALOG {"tenant":"vet-fr","profile":"vet-pack","site":"FR-CLINIC","state":"DEPLOYED","accuracy":0.9947916666666666,"trainingMs":6.998224,"digest":"c140d33976068490475bf1dda946201e4ae2c2f06309b2d01d14f72477306046","probability":0.985567963956684,"manifestHash":"fe08b1db46d8a606ac63fd404574b72b9c9eade8db2e79b005434a158ec51539","adapter":"synthetic-domain-numeric-v1:vet-pack"}
+2026-11-29T01:48:58.0797912Z CATALOG {"tenant":"vet-fr","profile":"vet-dispense","site":"FR-CLINIC","state":"DEPLOYED","accuracy":0.9583333333333334,"trainingMs":6.693768,"digest":"b514dd5388cd6a78638299a474ff88129f36af022a6f115ec3065da60324f045","probability":0.9880969786266695,"manifestHash":"ceb20c58f0f71539e3e0ce198a22d3e2e0d9801a35352c61684a513f194d135f","adapter":"synthetic-domain-numeric-v1:vet-dispense"}
+2026-11-29T01:48:58.3780233Z CATALOG {"tenant":"vet-fr","profile":"vet-vial","site":"FR-CLINIC","state":"DEPLOYED","accuracy":0.9739583333333334,"trainingMs":7.148855,"digest":"b6257d22463d53e5ecde03511039063bc39c82df9ed318969b89907b8f2981e7","probability":0.9876225164983499,"manifestHash":"e1c5eb35694752e6c387e7c54031d298dfe19b87b9be46de441213a3957a617c","adapter":"synthetic-domain-numeric-v1:vet-vial"}
+2026-11-29T01:48:58.6718057Z CATALOG {"tenant":"vet-fr","profile":"vet-lump","site":"FR-CLINIC","state":"DEPLOYED","accuracy":1,"trainingMs":6.463886,"digest":"a7c28429c8d6cffac5585b9c2d1ae1b0a82339c1d45506b778b1ecd0d3243086","probability":0.9868824138090843,"manifestHash":"2d2e37dacd912bee89f53a060904282dce51afd458368dfab76d38bda0d1981f","adapter":"synthetic-domain-numeric-v1:vet-lump"}
+2026-11-29T01:48:58.9747288Z CATALOG {"tenant":"community-ke","profile":"community-farm","site":"KE-COMMUNITY","state":"DEPLOYED","accuracy":0.984375,"trainingMs":17.960049,"digest":"522e6a01e8d53676af6e1fba2930682f0c6368d6f1e78a6f737a172c9632f17e","probability":0.9910335275965644,"manifestHash":"94202d9f9a419e667b1d5fcc31f39151be21a371540f6df1671de48046a6c35d","adapter":"synthetic-domain-numeric-v1:community-farm"}
+2026-11-29T01:48:59.2709656Z CATALOG {"tenant":"community-ke","profile":"community-voice","site":"KE-COMMUNITY","state":"DEPLOYED","accuracy":0.9947916666666666,"trainingMs":6.62026,"digest":"61591ef9f5837ee9dc59347ff947d4dd70bed5851a6df61b40953d477a8b97b7","probability":0.9893228959594411,"manifestHash":"e0067aa97d68cc3a9b3c4d3070b872206743d4a9cbc2886255ba5bf9a345cc41","adapter":"synthetic-domain-numeric-v1:community-voice"}
+2026-11-29T01:48:59.5723316Z CATALOG {"tenant":"community-ke","profile":"community-wild","site":"KE-COMMUNITY","state":"DEPLOYED","accuracy":1,"trainingMs":6.619629,"digest":"0a7af218615000908e7aba1080c7e9e5bbca8fc8fdfdd22b5451131f8b09f93d","probability":0.9858153977759787,"manifestHash":"4a4def057a9e96ec68e750ca07cf015c8eafccf6d18971b52b79b080a0062f6d","adapter":"synthetic-domain-numeric-v1:community-wild"}
+2026-11-29T01:48:59.8677475Z CATALOG {"tenant":"community-ke","profile":"community-edge","site":"KE-COMMUNITY","state":"DEPLOYED","accuracy":1,"trainingMs":8.008625,"digest":"371ac35759cf3f7ad508a42a017c87307d739aff3d50c77fa4f218ad2688fe58","probability":0.9876622807780701,"manifestHash":"9a220be60d5cf5052e941bb3fcfb42880042804f02238d3412a2e6bd46004bc7","adapter":"synthetic-domain-numeric-v1:community-edge"}
+2026-11-29T01:49:00.1643578Z CATALOG {"tenant":"compute-eea","profile":"compute-benchmark","site":"FI-FIXTURE","state":"DEPLOYED","accuracy":0.96875,"trainingMs":20.776972,"digest":"03a9ff1c18ebff392c26355fca28183e10def50a1c7734913c2b63f08ebdd453","probability":0.9895352256304818,"manifestHash":"df86286b8b7b167f042c5d0137150b434817c6e30c41a4891587b568bdfd85dd","adapter":"synthetic-domain-numeric-v1:compute-benchmark"}
+2026-11-29T01:49:00.1646259Z CATALOG Showcase finished: 36 actual generated-data CPU models delivered. Scripted fixture approvals are not independent human approval or domain validation. Sign in using the viewer token in the private access file.
+2026-11-29T01:49:00.1647876Z PASS all 35 enabled application profiles and CPU benchmark trained, validated, deployed and inferred over mTLS with distinct synthetic dataset adapters; four disabled profiles excluded
+2026-11-29T01:49:00.2787284Z PASS separate owner/approver purge, cross-tenant and active-model denial, actual local file removal and retained approved inference
+2026-11-29T01:49:01.0225106Z PASS transactional per-tick modeled energy, 13 committed ticks, conservation, no poll double count and reset retains history
+2026-11-29T01:49:01.2931356Z PASS offline complete fleet DB + five gateway backup, fresh restore with protective latch and energy history retained, tampered backup rejected
+2026-11-29T01:49:01.3657349Z PASS signed private evidence dossier, role-pinned trust, all 19 document categories, signed geometry intersection and expiry; no field enablement
+2026-11-29T01:49:01.3850964Z PASS missing, modified, expired and wrong-role documents and incompatible trust are rejected
+2026-11-29T01:49:01.3855794Z PASS typed neutral electrical graph, reserve accounting and source mapping validation; native format and write authority never invented
+2026-11-29T01:49:01.9674873Z PASS scoped partner approval, viewer denial, revocation blocks new reservations and active entitlement
+2026-11-29T01:49:02.0401825Z PASS actual metered signed tenant statement, cross-scope isolation, tamper rejection and signed local audit checkpoint
+2026-11-29T01:49:02.1728370Z PASS offline token rotation and revocation survive restart; old credentials denied and signing identity retained
+2026-11-29T01:49:06.4439229Z PASS {"scope":"LOCAL_REAL_HTTP_SQLITE_LOAD_NOT_FLEET_SCALE","gatewayIdentities":5,"authenticatedTelemetryWrites":500,"readRequests":1024,"concurrentReaderLoops":32,"elapsedMs":4176,"p50ReadMs":87,"p95ReadMs":120,"p99ReadMs":578,"errors":0}
+2026-11-29T01:49:07.6517525Z PASS forced SIGKILL of actual central child, exact owner-fenced local restart on same port, five mTLS gateways reconnect, prior protective hold and energy history preserved
+2026-11-29T01:49:08.5697500Z PASS intentional central stop is not auto-restarted; explicit restart still works
+2026-11-29T01:49:08.8861453Z PASS real CPU results occur only after accepted workset readback; deterministic matrix digests
+2026-11-29T01:49:08.8863885Z PASS protective stop terminates optional CPU execution and clears lease
+2026-11-29T01:49:08.8870792Z PASS rejected and expired offers cannot execute
+2026-11-29T01:49:09.0371264Z PASS fault during readback prevents execution
+2026-11-29T01:49:10.6784230Z PASS replacement workset executes deterministic results; lease expires and stops
+2026-11-29T01:49:11.4477358Z PASS existing five gateway processes and seven new regional CPU workers visible together
+2026-11-29T01:49:12.2042718Z PASS actual acknowledged workset CPU batches visible through gateway process IPC
+2026-11-29T01:49:12.7705445Z SHOWCASE {"tenant":"fish-co","profile":"fish-sort","site":"IS-FLEET","state":"DEPLOYED","accuracy":0.96875,"trainingMs":103.591397,"digest":"bd3e3744cd3312df30420f38f9dbc5e3a46db70073955e3367c2184972975ad7","probability":0.9881415722691202,"manifestHash":"34c369b9381f2511c0c7397227b222d78b18b51676fb873e1abddf67756e8627","adapter":"synthetic-domain-numeric-v1:fish-sort"}
+2026-11-29T01:49:13.0618834Z SHOWCASE {"tenant":"care-is","profile":"care-note","site":"IS-FLEET","state":"DEPLOYED","accuracy":0.984375,"trainingMs":7.465073,"digest":"b862af1e2782cf9d69dcac8afe3e316db108dae019c569fcecb682c94d118e88","probability":0.988539518967326,"manifestHash":"8ce0e8183598c0831748f82725408b5d9c8b0ded538f11937fcd141089b8ae52","adapter":"synthetic-domain-numeric-v1:care-note"}
+2026-11-29T01:49:13.3352598Z SHOWCASE {"tenant":"mine-za","profile":"mine-core","site":"ZA-MINE","state":"DEPLOYED","accuracy":0.984375,"trainingMs":18.405883,"digest":"c4713fb52e0b43aebc2ad9fdef5640873bb2c4e650ff2127a71433409d6f042a","probability":0.9887642862185375,"manifestHash":"53bd9443186b158fa35d079e1371e46bbfca468860f52201ec53e0df9742bdf1","adapter":"synthetic-domain-numeric-v1:mine-core"}
+2026-11-29T01:49:13.6167060Z SHOWCASE {"tenant":"mine-zm","profile":"mine-froth","site":"ZM-MINE","state":"DEPLOYED","accuracy":0.984375,"trainingMs":46.653809,"digest":"ade8afc883b794871a911c31ad3da1f966101b52be55d9c23c7a3b8cf4929cf1","probability":0.9915472828975702,"manifestHash":"10a2d6eecde1e20175d509dc4e6e386e587e92fe2a300d84dc98b1fbb87a7209","adapter":"synthetic-domain-numeric-v1:mine-froth"}
+2026-11-29T01:49:13.8980721Z SHOWCASE {"tenant":"mine-coal","profile":"mine-belt","site":"ZA-COAL","state":"DEPLOYED","accuracy":0.984375,"trainingMs":18.831621,"digest":"1b33c07a3d742e2e25634cf15327803c7a436a13107876053ebfada2113ba10f","probability":0.9895137271596296,"manifestHash":"9aaf85c56f504383ca9dba93416e24a9f62806e020765dfe6215ccd22ff77167","adapter":"synthetic-domain-numeric-v1:mine-belt"}
+2026-11-29T01:49:14.1799848Z SHOWCASE {"tenant":"vet-fr","profile":"vet-pack","site":"FR-CLINIC","state":"DEPLOYED","accuracy":1,"trainingMs":24.459263,"digest":"36ac1c242666ed0a183d6df600c5f397d31a2a62ab20593165cecf7095a4002f","probability":0.9857510045787529,"manifestHash":"8d9e7b25e6da6eb58a253e1d4ed39c094ba334b4b9337cccc3a11b0b81a1ccfc","adapter":"synthetic-domain-numeric-v1:vet-pack"}
+2026-11-29T01:49:14.4872644Z SHOWCASE {"tenant":"community-ke","profile":"community-voice","site":"KE-COMMUNITY","state":"DEPLOYED","accuracy":0.9791666666666666,"trainingMs":19.866498,"digest":"056018d9b7fd7227ffd6e0221414a4b26868458b45121afefbe3eac934b63fab","probability":0.9900222817411827,"manifestHash":"52532a29ffee8f9db8ad1b44ed59b0205f10b9d36b5369c0f77dfcea3a23cf7d","adapter":"synthetic-domain-numeric-v1:community-voice"}
+2026-11-29T01:49:14.7656776Z SHOWCASE {"tenant":"compute-eea","profile":"compute-benchmark","site":"FI-FIXTURE","state":"DEPLOYED","accuracy":0.9947916666666666,"trainingMs":18.148798,"digest":"8080b62dbc20cf8dba355821e17d00d8227017573f2704c40ae1bf5b08f24390","probability":0.9880376035164443,"manifestHash":"ce134784c33cc0fc890dc539e59ffe91919b20f366e5e8419513ee37852e68cf","adapter":"synthetic-domain-numeric-v1:compute-benchmark"}
+2026-11-29T01:49:14.7660103Z SHOWCASE Showcase finished: 8 actual generated-data CPU models delivered. Scripted fixture approvals are not independent human approval or domain validation. Sign in using the viewer token in the private access file.
+2026-11-29T01:49:14.7683892Z PASS eight authenticated training/validation/delivery/inference workflows with actual existing fleet context
+2026-11-29T01:49:15.0260939Z PASS fleet central outage prevents Iceland-site inference; original independent gateways remain available for status
+2026-11-29T01:49:20.5852492Z PASS all five gateway CPU leases and worker threads stop after central outage
+2026-11-29T01:49:21.2187348Z PASS original fleet restoration restores permitted CPU inference
+2026-11-29T01:49:22.3441165Z PASS documented one-command launcher provides actual authenticated company endpoint
+2026-11-29T01:49:22.6945577Z PASS investor launcher retains local fault, repair and separate review console
+2026-11-29T01:49:23.0464180Z PASS investor launcher exposes central stop/start without losing local console
+2026-11-29T01:49:23.0841416Z PASS documented quit shuts down both services
+2026-11-29T01:49:55.0203322Z PASS — standalone file, scenarios, latched recovery, self-checks and mobile layout
+2026-11-29T01:49:57.7767684Z PASS — every ground and aviation record is available, including late entries and single-product systems
+2026-11-29T01:50:00.4385695Z PASS — operator and farm-cabinet warnings, gateway delivery, durable acknowledgement and independent protection
+2026-11-29T01:50:02.4750864Z PASS — distributed HTTP dashboard, five gateways, device registry, exercise advisories, local sensor fault and two-stage recovery
+2026-11-29T01:50:04.3904108Z PASS — service loss preserves last snapshot and disables commands
+2026-11-29T01:50:07.3468674Z PASS browser owner signs in and queues actual worker training
+2026-11-29T01:50:07.3469647Z PASS independent reviewer token exercises held-out evaluation
+2026-11-29T01:50:07.3470371Z PASS approver token publishes real artifact
+2026-11-29T01:50:07.3470987Z PASS browser receives real signed prediction
+2026-11-29T01:50:07.3471767Z PASS viewer sees fleet and durable model ledger without write actions
+2026-11-29T01:50:07.3472501Z PASS mobile layout and no uncaught page errors
