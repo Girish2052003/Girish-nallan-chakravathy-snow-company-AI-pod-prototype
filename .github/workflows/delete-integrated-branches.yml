@@ -26,7 +26,7 @@ jobs:
           set -euo pipefail
           git fetch origin --prune '+refs/heads/*:refs/remotes/origin/*'
           main_tip="$(git rev-parse refs/remotes/origin/main)"
-          branches=(nexus-company-platform-v2 nexus-investor-v3)
+          branches=(nexus-company-platform-v2 nexus-investor-v3 nexus-v4-completion)
           for branch in "${branches[@]}"; do
             [[ "$branch" != main ]] || exit 1
             if ! git show-ref --verify --quiet "refs/remotes/origin/$branch"; then
