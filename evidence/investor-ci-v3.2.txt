@@ -1,0 +1,119 @@
+2026-11-29T00:46:31.9169062Z PASS — Normal fleet: power, slot and thermal balances
+2026-11-29T00:46:31.9172505Z PASS — Cold-front placement changes and remains feasible
+2026-11-29T00:46:31.9175605Z PASS — Regional severe event isolates both affected pods
+2026-11-29T00:46:31.9178749Z PASS — Pinned capacity is interrupted, never reassigned
+2026-11-29T00:46:31.9180890Z PASS — Single fibre failure retains reachability
+2026-11-29T00:46:31.9183682Z PASS — Dual fibre failure holds prior portable jobs without duplicate assignment
+2026-11-29T00:46:31.9186234Z PASS — Shared power curtailment never oversubscribes
+2026-11-29T00:46:31.9189762Z PASS — Invalid critical sensor triggers modeled local hold
+2026-11-29T00:46:31.9193162Z PASS — Ash affects XS air path; no remote vent command
+2026-11-29T00:46:31.9196205Z PASS — Stale hazard data blocks new portable work
+2026-11-29T00:46:31.9199739Z PASS — Thermal buffer empties and unavailable backup exposes deficit
+2026-11-29T00:46:31.9203136Z PASS — Restored inputs never automatically clear protective holds
+2026-11-29T00:46:31.9205536Z PASS — Simulated review cannot clear active severe event
+2026-11-29T00:46:31.9208290Z PASS — Explicit simulated review releases cleared modeled hold
+2026-11-29T00:46:31.9210868Z PASS — Central partition holds existing jobs and local failure still trips
+2026-11-29T00:46:31.9213106Z PASS — Combined fault sequence conserves modeled heat and power
+2026-11-29T00:46:31.9214807Z PASS — Reset reproducibility
+2026-11-29T00:46:32.1004770Z PASS — Tenant consent and EEA plus country-specific restrictions
+2026-11-29T00:46:32.1008744Z PASS — Whole server occupies every slot; dedicated and colocated hardware respect owner
+2026-11-29T00:46:32.1012015Z PASS — No split of tightly coupled work; independent units can be separately placed
+2026-11-29T00:46:32.1014437Z PASS — Move requires source release and a ready checkpoint where required
+2026-11-29T00:46:32.1017026Z PASS — Global demand windows, clock boundaries and finish deadline
+2026-11-29T00:46:32.1019991Z PASS — Invalid inventory, conflicting risk domains and invalid request are rejected
+2026-11-29T00:46:32.1023089Z PASS — Four-level capacity accumulates local base loads and withholds upstream reserve
+2026-11-29T00:46:32.1026677Z PASS — Shared-risk curtailment and upstream overload remain local to impacted branches
+2026-11-29T00:46:32.1030715Z PASS — Malformed topology and malformed capacity fail closed
+2026-11-29T00:46:32.1033532Z PASS — Bounded exhaustive capacity transitions agree with a separate arithmetic oracle
+2026-11-29T00:46:32.1041165Z PASS — Seeded fleet scaling and independent versus correlated load variation
+2026-11-29T00:46:34.6182513Z PASS Modbus/TCP frequency bench: byte-exact read, units, parallel reads, fragmented reply, invalid frames, exception, disconnect, deadline and closure.
+2026-11-29T00:46:38.3430777Z PASS exclusive applied job and local trip dominance across 56 reachable states and 536 transitions
+2026-11-29T00:46:38.3432575Z PASS early-release mutation exposes duplicate execution: offer 0 -> move desired job -> apply latest offer 0 -> offer 0 -> offer 1 -> apply latest offer 1
+2026-11-29T00:46:38.3789911Z PASS All 12 original request clauses resolve to the 20 requirements. Each requirement names owners, evidence scopes, files and open field obligations; links and 134 profile bindings verified.
+2026-11-29T00:46:38.4138413Z PASS Catalog includes 39 article-derived use cases
+2026-11-29T00:46:38.4139807Z PASS EEA compute stays in EEA
+2026-11-29T00:46:38.4140337Z PASS Care is Iceland-only, not merely EEA
+2026-11-29T00:46:38.4147545Z PASS Mine and clinic are on-site; global federation does not export data
+2026-11-29T00:46:38.4148346Z PASS Community locality remains independent of EEA
+2026-11-29T00:46:38.4148808Z PASS Artifact location independently checked
+2026-11-29T00:46:38.4149174Z PASS Invalid consent/dataset ownership rejected
+2026-11-29T00:46:38.4149624Z PASS Future data-dependent fish stage and blasting control excluded
+2026-11-29T00:46:38.4150023Z PASS Admission rejects impossible deadline
+2026-11-29T00:46:38.4150443Z PASS Training admission rechecks capacity, not just queued proposal
+2026-11-29T00:46:38.4150916Z PASS Offer loss holds active training and rejects new placement
+2026-11-29T00:46:38.4151376Z PASS Independent review and approval before synthetic release
+2026-11-29T00:46:38.4151771Z PASS Candidate cannot deploy before validation
+2026-11-29T00:46:38.4152331Z PASS Author cannot self-review; incorrect evidence rejected
+2026-11-29T00:46:38.4152883Z PASS Reviewer cannot also approve
+2026-11-29T00:46:38.4153435Z PASS Failed candidate preserves last known good
+2026-11-29T00:46:38.4153962Z PASS Approved rollback restores previous approved artifact
+2026-11-29T00:46:38.4154388Z PASS Missed delivery window expires instead of releasing
+2026-11-29T00:46:38.4155044Z PASS Cross-tenant model access fails
+2026-11-29T00:46:38.4155517Z PASS Non-binding reservation cannot consume capacity or meter usage
+2026-11-29T00:46:38.4156005Z PASS Contract review requires explicit capacity and inventory
+2026-11-29T00:46:38.4156481Z PASS Reserved whole-server inventory cannot double book
+2026-11-29T00:46:38.4157219Z PASS Partner route requires explicit partner identifier
+2026-11-29T00:46:38.4157727Z PASS Per-second synthetic metering deduplicates and enforces budget
+2026-11-29T00:46:38.4158191Z PASS Farm intake never commissions a site
+2026-11-29T00:46:38.4158644Z PASS Neutral electrical import is advisory and rejects malformed graph
+2026-11-29T00:46:38.4159161Z PASS Unknown native circuit format is not silently accepted
+2026-11-29T00:46:38.4159660Z PASS Metadata view excludes dataset, artifact and reviewer details
+2026-11-29T00:46:38.4160696Z PASS Separate copper and coal sites cannot borrow another mine’s data placement
+2026-11-29T00:46:38.4161394Z PASS Consent withdrawal holds candidate and blocks release even after regrant
+2026-11-29T00:46:38.4161992Z PASS Two candidates from the same prior version cannot both deploy
+2026-11-29T00:46:38.4614258Z PASS Catalog and empty model table mount
+2026-11-29T00:46:38.4615693Z PASS Portfolio actions produce seven reviewed deliveries
+2026-11-29T00:46:38.4616448Z PASS Retraining and rollback restore previous version
+2026-11-29T00:46:38.4617319Z PASS Request, approval, usage and budget rejection display
+2026-11-29T00:46:38.4618082Z PASS Host and electrical reviews remain non-operational
+2026-11-29T00:46:38.4618865Z PASS Fleet read uses GET only and clears unavailable snapshot
+2026-11-29T00:46:38.4619611Z PASS Model check button renders 31 passing checks
+2026-11-29T00:46:38.4620397Z PASS Reset clears company fixtures without another fleet request
+2026-11-29T00:46:38.4649734Z 18 / 18 offline verification suites passed. Browser acceptance is a separate run.
+2026-11-29T00:46:38.6936934Z PASS seven actual worker processes ready; fresh fleet anchor
+2026-11-29T00:46:38.7147583Z PASS unauthenticated, cross-role, cross-origin, residency, same-country mine and excluded-control denials
+2026-11-29T00:46:38.8828584Z PASS actual training, held-out evaluation, scoped approval, signed artifact delivery and inference
+2026-11-29T00:46:39.0968856Z PASS rejected model preserves earlier version; approved real artifact rollback
+2026-11-29T00:46:39.8920688Z PASS fleet hazard and outage block Icelandic work; restoration permits queued training
+2026-11-29T00:46:40.3393788Z PASS real CPU duration meter and pre-admission budget exhaustion
+2026-11-29T00:46:40.3450951Z PASS durable host intake and neutral electrical graph rejection
+2026-11-29T00:46:40.4174273Z PASS real recurring scheduler and consent hold
+2026-11-29T00:46:40.5412325Z PASS SQLite and regional artifact state survive real shutdown/restart; inference matches
+2026-11-29T00:46:40.5437019Z PASS tampered artifact rejected by digest check
+2026-11-29T00:46:40.6764628Z PASS 32 deterministic learning fixtures; held-out accuracy range 0.9531–1.0000
+2026-11-29T00:46:40.6766231Z Investor integration checks passed (real local HTTP/IPC/SQLite, generated data; fleet API fixture).
+2026-11-29T00:46:40.9826855Z PASS real CPU results occur only after accepted workset readback; deterministic matrix digests
+2026-11-29T00:46:40.9828778Z PASS protective stop terminates optional CPU execution and clears lease
+2026-11-29T00:46:40.9834970Z PASS rejected and expired offers cannot execute
+2026-11-29T00:46:41.1337098Z PASS fault during readback prevents execution
+2026-11-29T00:46:42.7759523Z PASS replacement workset executes deterministic results; lease expires and stops
+2026-11-29T00:46:43.6592771Z PASS existing five gateway processes and seven new regional CPU workers visible together
+2026-11-29T00:46:44.4334668Z PASS actual acknowledged workset CPU batches visible through gateway process IPC
+2026-11-29T00:46:44.7563402Z SHOWCASE {"tenant":"fish-co","profile":"fish-sort","site":"IS-FLEET","state":"DEPLOYED","accuracy":0.984375,"trainingMs":16.246014,"digest":"0fb63c6b613e9a4b8ef2fe9bcd37b7f0e0528456389c281b806a45d9722e8836","probability":0.9901018980864672}
+2026-11-29T00:46:45.0447685Z SHOWCASE {"tenant":"care-is","profile":"care-note","site":"IS-FLEET","state":"DEPLOYED","accuracy":0.9739583333333334,"trainingMs":5.471238,"digest":"7f7ae55c4af53599c8dfa7df43d88d3c84038a8dca4f280d4543697d995d405d","probability":0.9905896905101917}
+2026-11-29T00:46:45.3107468Z SHOWCASE {"tenant":"mine-za","profile":"mine-core","site":"ZA-MINE","state":"DEPLOYED","accuracy":0.9895833333333334,"trainingMs":16.427132,"digest":"2f73366f94a5a0323625f20d2235ff6f2e4b5621114e1adc766cfd1fa2e9fd5f","probability":0.9886393717976463}
+2026-11-29T00:46:45.5748380Z SHOWCASE {"tenant":"mine-zm","profile":"mine-froth","site":"ZM-MINE","state":"DEPLOYED","accuracy":0.9635416666666666,"trainingMs":39.486945,"digest":"5584cf17391134417d1f463bc0cc2b8bc04b36450b71c1efa5cc5c750c4dfcd6","probability":0.9884350001715897}
+2026-11-29T00:46:45.8468967Z SHOWCASE {"tenant":"mine-coal","profile":"mine-belt","site":"ZA-COAL","state":"DEPLOYED","accuracy":0.9947916666666666,"trainingMs":16.162212,"digest":"8facf9084a94034376f98b7baf9c7e9f381c50f28f5aceffe36a289418424412","probability":0.9898412598754023}
+2026-11-29T00:46:46.1116140Z SHOWCASE {"tenant":"vet-fr","profile":"vet-pack","site":"FR-CLINIC","state":"DEPLOYED","accuracy":0.9791666666666666,"trainingMs":15.198668,"digest":"12134faf749fd6f1e18e36dee2cb05516315ba53442b8be5c6a0b24250540e3f","probability":0.9895265736152422}
+2026-11-29T00:46:46.3758869Z SHOWCASE {"tenant":"community-ke","profile":"community-voice","site":"KE-COMMUNITY","state":"DEPLOYED","accuracy":0.9895833333333334,"trainingMs":15.927113,"digest":"ba870d704e7c4c8a5844f66bf942482257d1978e228f79251cb0d6d6a9fd2f47","probability":0.9893355972018606}
+2026-11-29T00:46:46.6427506Z SHOWCASE {"tenant":"compute-eea","profile":"compute-benchmark","site":"FI-FIXTURE","state":"DEPLOYED","accuracy":0.9739583333333334,"trainingMs":54.824498,"digest":"8da1e5ac56b3f689945e009164175eafb23efca33b182b5ddc21ec1bb6abde8c","probability":0.9889914211098579}
+2026-11-29T00:46:46.6429893Z SHOWCASE Showcase finished: 8 actual generated-data CPU models delivered. Scripted fixture approvals are not independent human approval or domain validation. Sign in using the viewer token in the private access file.
+2026-11-29T00:46:46.6444395Z PASS eight authenticated training/validation/delivery/inference workflows with actual existing fleet context
+2026-11-29T00:46:46.9027700Z PASS fleet central outage prevents Iceland-site inference; original independent gateways remain available for status
+2026-11-29T00:46:51.6997608Z PASS all five gateway CPU leases and worker threads stop after central outage
+2026-11-29T00:46:52.2497352Z PASS original fleet restoration restores permitted CPU inference
+2026-11-29T00:46:52.8885915Z PASS documented one-command launcher provides actual authenticated company endpoint
+2026-11-29T00:46:53.2430498Z PASS investor launcher retains local fault, repair and separate review console
+2026-11-29T00:46:53.5945082Z PASS investor launcher exposes central stop/start without losing local console
+2026-11-29T00:46:53.6221923Z PASS documented quit shuts down both services
+2026-11-29T00:47:19.5288779Z PASS — standalone file, scenarios, latched recovery, self-checks and mobile layout
+2026-11-29T00:47:22.2314075Z PASS — every ground and aviation record is available, including late entries and single-product systems
+2026-11-29T00:47:24.8413310Z PASS — operator and farm-cabinet warnings, gateway delivery, durable acknowledgement and independent protection
+2026-11-29T00:47:26.8657972Z PASS — distributed HTTP dashboard, five gateways, device registry, exercise advisories, local sensor fault and two-stage recovery
+2026-11-29T00:47:28.8007230Z PASS — service loss preserves last snapshot and disables commands
+2026-11-29T00:47:31.6682021Z PASS browser owner signs in and queues actual worker training
+2026-11-29T00:47:31.6683134Z PASS independent reviewer token exercises held-out evaluation
+2026-11-29T00:47:31.6684006Z PASS approver token publishes real artifact
+2026-11-29T00:47:31.6684883Z PASS browser receives real signed prediction
+2026-11-29T00:47:31.6685713Z PASS viewer sees fleet and durable model ledger without write actions
+2026-11-29T00:47:31.6686973Z PASS mobile layout and no uncaught page errors

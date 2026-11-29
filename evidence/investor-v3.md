@@ -13,3 +13,15 @@ Executed locally with Node v22.16.0, built-in SQLite and operating-system child 
 | Original combined and browser suites | **NOT RERUN** in this container. Original evidence remains a baseline only. | Original evidence/verification.md |
 
 Reviewers must execute the full checkout tests before treating this candidate as an accepted investor release. The service is a real local software stack exercising generated-data learning and operational state; no production, safety, commercial or domain-validation claim is made. Preserve actual failure outputs. Do not mark a test as passed because the file exists.
+
+
+## Subsequent clean-checkout GitHub verification
+
+The earlier local restrictions are historical evidence, not the final test status. The actual repository was checked out on GitHub runners and the following complete acceptance campaigns executed:
+
+- [Run 46207252581](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/46207252581), implementation `da952832310dee558ad9e19531b68304e87d8cd3`: all workflow steps succeeded, including the 18 original offline suites, new HTTP/SQLite/IPC integration, actual existing fleet mTLS integration with eight delivered/inferred workflows, and both Chromium acceptance suites.
+- [Run 46207685081](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/46207685081), implementation `7f1dd9794aca8dd7fea1cd574fc18d35ee992b74`: all workflow steps succeeded, adding actual lease-bound CPU workset execution, gateway batch receipts, and all five gateway compute leases stopping on central loss.
+- [Run 46207998356](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/46207998356), final runtime implementation `3ad1f66fcc4c79118bee59469b45feecad8baec1`: the recorded output and every listed workflow step succeeded. The new launcher test verified the documented startup, authenticated endpoint, local fault/repair/review, central stop/start and clean shutdown. The original 18 offline suites, actual company HTTP/SQLite/worker tests, five workset tests, integrated mTLS test and both Chromium suites passed again. [Selected actual output](investor-ci-v3.2.txt).
+- Documentation revision `dca28cefff7b8ff12aefce6a1e892acd318eab4c` changes no runtime or test code. [Its acceptance run](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/46208058856) is recorded independently by GitHub.
+
+These results establish local software integration within the declared test environment. They are not physical hardware validation, domain model accuracy, actual GPU capacity, proof of international data residency, production security review, or real customer deployment. Field obligations remain open. Preserve all earlier failure evidence.
