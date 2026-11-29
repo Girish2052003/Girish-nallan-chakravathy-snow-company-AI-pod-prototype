@@ -1,0 +1,33 @@
+name: Investor acceptance
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Existing offline regression
+        run: node tests/all.js
+      - name: Real company HTTP / SQLite / worker tests
+        run: node tests/investor.js
+      - name: Existing fleet plus investor stack (mTLS)
+        run: node tests/investor-fleet.js
+      - name: Browser acceptance prerequisites
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+          python3 -m venv .browser-qa
+          .browser-qa/bin/pip install playwright
+          .browser-qa/bin/python -m playwright install chromium
+      - name: Existing browser regression
+        run: node tests/browser.js
+      - name: Investor browser acceptance
+        run: .browser-qa/bin/python tests/investor-browser.py
