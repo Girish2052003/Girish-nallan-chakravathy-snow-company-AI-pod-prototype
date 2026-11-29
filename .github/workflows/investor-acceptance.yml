@@ -22,6 +22,8 @@ jobs:
         run: |
           node tests/architecture-v4.js
           node tests/architecture-coverage-v4.js
+      - name: V5 regional network transport
+        run: node tests/regional-tls-v5.js
       - name: Actual leased gateway CPU execution
         run: node tests/workset-compute.js
       - name: Existing fleet plus investor stack (mTLS)

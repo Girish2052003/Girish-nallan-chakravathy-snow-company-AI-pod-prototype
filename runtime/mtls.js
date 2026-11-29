@@ -13,7 +13,8 @@ const MAX_BODY = 65536;
 const TLS13 = {minVersion:'TLSv1.3', maxVersion:'TLSv1.3'};
 
 // The ephemeral directory is private even while OpenSSL creates its key files.
-function issueIdentities() {
+function issueIdentities(clientNames=PODS.map(p=>p.id), serverNames=['nexus-server']) {
+  if(!Array.isArray(clientNames)||!Array.isArray(serverNames)||!clientNames.length||!serverNames.length||clientNames.length+serverNames.length>64||new Set([...clientNames,...serverNames]).size!==clientNames.length+serverNames.length||![...clientNames,...serverNames].every(n=>typeof n==='string'&&/^[A-Za-z0-9][A-Za-z0-9-]{0,60}$/.test(n)))throw Error('Invalid demo certificate names');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'snow-sim-pki-'));
   try {
     fs.chmodSync(dir, 0o700);
@@ -35,10 +36,9 @@ function issueIdentities() {
         '-sha256','-days','1','-extfile','leaf.ext','-out',name+'.pem']);
       return {ca, key:read(name+'.key'), cert:read(name+'.pem')};
     }
-    const server = issue('nexus-server',1,['extendedKeyUsage=serverAuth','subjectAltName=IP:'+LOOPBACK]);
-    const clients = Object.fromEntries(PODS.map((pod, i) => [pod.id,
-      issue(pod.id,i+2,['extendedKeyUsage=clientAuth'])]));
-    return {server, clients};
+    const servers=Object.fromEntries(serverNames.map((name,i)=>[name,issue(name,i+1,['extendedKeyUsage=serverAuth','subjectAltName=IP:'+LOOPBACK])]));
+    const clients=Object.fromEntries(clientNames.map((name,i)=>[name,issue(name,i+serverNames.length+1,['extendedKeyUsage=clientAuth'])]));
+    return {server:servers[serverNames[0]],servers,clients};
   } catch (error) {
     if (error.code === 'ENOENT') throw Error('The --mtls demo requires openssl in PATH');
     throw error;
@@ -134,4 +134,4 @@ async function startSecureRelay(service) {
     }};
 }
 
-module.exports = {startSecureRelay,createSecureFetch};
+module.exports = {startSecureRelay,createSecureFetch,issueIdentities};
