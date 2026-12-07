@@ -1,0 +1,472 @@
+﻿2026-12-07T22:45:47.9431898Z Current runner version: '2.338.2'
+2026-12-07T22:45:47.9454810Z ##[group]Runner Image Provisioner
+2026-12-07T22:45:47.9455680Z Hosted Compute Agent
+2026-12-07T22:45:47.9456193Z Version: 20261111.635
+2026-12-07T22:45:47.9456828Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T22:45:47.9457486Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T22:45:47.9458132Z Worker ID: {2de9cb04-78e5-4e1a-9d80-c005fef5087b}
+2026-12-07T22:45:47.9458816Z Region: centralus
+2026-12-07T22:45:47.9459316Z Cloud: Azure
+2026-12-07T22:45:47.9459854Z ##[endgroup]
+2026-12-07T22:45:47.9461088Z ##[group]Operating System
+2026-12-07T22:45:47.9461630Z Ubuntu
+2026-12-07T22:45:47.9462264Z 24.04.5
+2026-12-07T22:45:47.9462736Z LTS
+2026-12-07T22:45:47.9463291Z ##[endgroup]
+2026-12-07T22:45:47.9463792Z ##[group]Runner Image
+2026-12-07T22:45:47.9464515Z Image: ubuntu-24.04
+2026-12-07T22:45:47.9465126Z Version: 20261129.29.1
+2026-12-07T22:45:47.9466400Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-07T22:45:47.9467789Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-07T22:45:47.9468648Z ##[endgroup]
+2026-12-07T22:45:47.9469744Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T22:45:47.9471342Z Contents: read
+2026-12-07T22:45:47.9471986Z Metadata: read
+2026-12-07T22:45:47.9472489Z ##[endgroup]
+2026-12-07T22:45:47.9474693Z Secret source: Actions
+2026-12-07T22:45:47.9475614Z Cache mode: write
+2026-12-07T22:45:47.9476254Z Prepare workflow directory
+2026-12-07T22:45:47.9807648Z Prepare all required actions
+2026-12-07T22:45:47.9866692Z Getting action download info
+2026-12-07T22:45:48.2412935Z Download action repository 'actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-07T22:45:48.5466804Z Download action repository 'actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38' (SHA:249970729cb0ef3589644e2896645e5dc5ba9c38)
+2026-12-07T22:45:48.8697594Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-07T22:45:49.3115202Z Complete job name: Disposable kind, enforced NetworkPolicy and durable CPU ownership
+2026-12-07T22:45:49.3954581Z ##[group]Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+2026-12-07T22:45:49.3956118Z with:
+2026-12-07T22:45:49.3956892Z   persist-credentials: false
+2026-12-07T22:45:49.3958303Z   repository: Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype
+2026-12-07T22:45:49.3966280Z   token: ***
+2026-12-07T22:45:49.3967040Z   ssh-strict: true
+2026-12-07T22:45:49.3967822Z   ssh-user: git
+2026-12-07T22:45:49.3968581Z   clean: true
+2026-12-07T22:45:49.3969392Z   sparse-checkout-cone-mode: true
+2026-12-07T22:45:49.3970349Z   fetch-depth: 1
+2026-12-07T22:45:49.3971124Z   fetch-tags: false
+2026-12-07T22:45:49.3971922Z   show-progress: true
+2026-12-07T22:45:49.3972791Z   lfs: false
+2026-12-07T22:45:49.3973552Z   submodules: false
+2026-12-07T22:45:49.3974606Z   set-safe-directory: true
+2026-12-07T22:45:49.3975536Z   allow-unsafe-pr-checkout: false
+2026-12-07T22:45:49.3976704Z env:
+2026-12-07T22:45:49.3977411Z   CI: true
+2026-12-07T22:45:49.3978145Z ##[endgroup]
+2026-12-07T22:45:50.3028029Z Syncing repository: Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype
+2026-12-07T22:45:50.3029976Z ##[group]Getting Git version info
+2026-12-07T22:45:50.3031083Z Working directory is '/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype'
+2026-12-07T22:45:50.3032445Z [command]/usr/bin/git version
+2026-12-07T22:45:50.3080662Z git version 2.56.1
+2026-12-07T22:45:50.3102400Z ##[endgroup]
+2026-12-07T22:45:50.3116350Z Temporarily overriding HOME='/home/runner/work/_temp/125bbcb0-e7ac-4259-a20e-68a0b34b3902' before making global git config changes
+2026-12-07T22:45:50.3117495Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T22:45:50.3121134Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype
+2026-12-07T22:45:50.3168317Z Deleting the contents of '/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype'
+2026-12-07T22:45:50.3172604Z ##[group]Determining repository object format
+2026-12-07T22:45:50.3178117Z ##[endgroup]
+2026-12-07T22:45:50.3178652Z ##[group]Initializing the repository
+2026-12-07T22:45:50.3180713Z [command]/usr/bin/git init /home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype
+2026-12-07T22:45:50.3286394Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T22:45:50.3287161Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T22:45:50.3287752Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T22:45:50.3288113Z hint: call:
+2026-12-07T22:45:50.3288373Z hint:
+2026-12-07T22:45:50.3288695Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T22:45:50.3288998Z hint:
+2026-12-07T22:45:50.3289265Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T22:45:50.3289697Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T22:45:50.3290069Z hint:
+2026-12-07T22:45:50.3290330Z hint: 	git branch -m <name>
+2026-12-07T22:45:50.3290625Z hint:
+2026-12-07T22:45:50.3291044Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T22:45:50.3292664Z Initialized empty Git repository in /home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/.git/
+2026-12-07T22:45:50.3303356Z [command]/usr/bin/git remote add origin https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype
+2026-12-07T22:45:50.3354294Z ##[endgroup]
+2026-12-07T22:45:50.3354684Z ##[group]Disabling automatic garbage collection
+2026-12-07T22:45:50.3359185Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T22:45:50.3399858Z ##[endgroup]
+2026-12-07T22:45:50.3400513Z ##[group]Setting up auth
+2026-12-07T22:45:50.3401853Z Removing SSH command configuration
+2026-12-07T22:45:50.3408065Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T22:45:50.3453143Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T22:45:50.5346542Z Removing HTTP extra header
+2026-12-07T22:45:50.5353051Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T22:45:50.5392190Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T22:45:50.5592055Z Removing includeIf entries pointing to credentials config files
+2026-12-07T22:45:50.5597726Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T22:45:50.5634528Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T22:45:50.5838733Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-6189b5cb-a5b6-41ba-94f6-10c9046125e5.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T22:45:50.5881492Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/.git.path /home/runner/work/_temp/git-credentials-6189b5cb-a5b6-41ba-94f6-10c9046125e5.config
+2026-12-07T22:45:50.5925812Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-6189b5cb-a5b6-41ba-94f6-10c9046125e5.config
+2026-12-07T22:45:50.5960951Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-6189b5cb-a5b6-41ba-94f6-10c9046125e5.config
+2026-12-07T22:45:50.5997683Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-6189b5cb-a5b6-41ba-94f6-10c9046125e5.config
+2026-12-07T22:45:50.6030652Z ##[endgroup]
+2026-12-07T22:45:50.6031020Z ##[group]Fetching the repository
+2026-12-07T22:45:50.6039069Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +536f0d5619f8fd0b67b827fb247b42000fa4299c:refs/remotes/pull/5/merge
+2026-12-07T22:45:51.2158776Z From https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype
+2026-12-07T22:45:51.2160202Z  * [new ref]         536f0d5619f8fd0b67b827fb247b42000fa4299c -> pull/5/merge
+2026-12-07T22:45:51.2165412Z ##[endgroup]
+2026-12-07T22:45:51.2165958Z ##[group]Determining the checkout info
+2026-12-07T22:45:51.2166641Z ##[endgroup]
+2026-12-07T22:45:51.2172467Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T22:45:51.2299938Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T22:45:51.2337099Z ##[group]Checking out the ref
+2026-12-07T22:45:51.2340284Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/5/merge
+2026-12-07T22:45:51.2649842Z Note: switching to 'refs/remotes/pull/5/merge'.
+2026-12-07T22:45:51.2650083Z 
+2026-12-07T22:45:51.2650269Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T22:45:51.2650690Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T22:45:51.2651133Z state without impacting any branches by switching back to a branch.
+2026-12-07T22:45:51.2651377Z 
+2026-12-07T22:45:51.2651683Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T22:45:51.2652351Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T22:45:51.2652569Z 
+2026-12-07T22:45:51.2652674Z   git switch -c <new-branch-name>
+2026-12-07T22:45:51.2652828Z 
+2026-12-07T22:45:51.2652921Z Or undo this operation with:
+2026-12-07T22:45:51.2653059Z 
+2026-12-07T22:45:51.2653135Z   git switch -
+2026-12-07T22:45:51.2653274Z 
+2026-12-07T22:45:51.2653706Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T22:45:51.2654276Z 
+2026-12-07T22:45:51.2654908Z HEAD is now at 536f0d5 Merge 66ace2355ccba6e77eee98cbb4abebb9b561a574 into 7021425cc08297d6edfc8d6bbfbd1e42615bee49
+2026-12-07T22:45:51.2659421Z ##[endgroup]
+2026-12-07T22:45:51.2704746Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T22:45:51.2736216Z 536f0d5619f8fd0b67b827fb247b42000fa4299c
+2026-12-07T22:45:51.2745269Z ##[group]Removing auth
+2026-12-07T22:45:51.2745656Z Removing SSH command configuration
+2026-12-07T22:45:51.2749076Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T22:45:51.2786055Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T22:45:51.3005958Z Removing HTTP extra header
+2026-12-07T22:45:51.3011143Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T22:45:51.3049196Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T22:45:51.3265987Z Removing includeIf entries pointing to credentials config files
+2026-12-07T22:45:51.3269615Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T22:45:51.3303719Z includeif.gitdir:/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/.git.path
+2026-12-07T22:45:51.3305918Z includeif.gitdir:/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/.git/worktrees/*.path
+2026-12-07T22:45:51.3307433Z includeif.gitdir:/github/workspace/.git.path
+2026-12-07T22:45:51.3308279Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-07T22:45:51.3313703Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/.git.path
+2026-12-07T22:45:51.3345179Z /home/runner/work/_temp/git-credentials-6189b5cb-a5b6-41ba-94f6-10c9046125e5.config
+2026-12-07T22:45:51.3359667Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/.git.path /home/runner/work/_temp/git-credentials-6189b5cb-a5b6-41ba-94f6-10c9046125e5.config
+2026-12-07T22:45:51.3402152Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/.git/worktrees/*.path
+2026-12-07T22:45:51.3431155Z /home/runner/work/_temp/git-credentials-6189b5cb-a5b6-41ba-94f6-10c9046125e5.config
+2026-12-07T22:45:51.3441565Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-6189b5cb-a5b6-41ba-94f6-10c9046125e5.config
+2026-12-07T22:45:51.3576260Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-07T22:45:51.3584920Z /github/runner_temp/git-credentials-6189b5cb-a5b6-41ba-94f6-10c9046125e5.config
+2026-12-07T22:45:51.3586847Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-6189b5cb-a5b6-41ba-94f6-10c9046125e5.config
+2026-12-07T22:45:51.3588474Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-07T22:45:51.3615868Z /github/runner_temp/git-credentials-6189b5cb-a5b6-41ba-94f6-10c9046125e5.config
+2026-12-07T22:45:51.3621883Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-6189b5cb-a5b6-41ba-94f6-10c9046125e5.config
+2026-12-07T22:45:51.3659118Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T22:45:51.3867310Z Removing credentials config '/home/runner/work/_temp/git-credentials-6189b5cb-a5b6-41ba-94f6-10c9046125e5.config'
+2026-12-07T22:45:51.3876459Z ##[endgroup]
+2026-12-07T22:45:51.4126761Z ##[group]Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+2026-12-07T22:45:51.4127111Z with:
+2026-12-07T22:45:51.4127303Z   node-version: 24.22.3
+2026-12-07T22:45:51.4127533Z   package-manager-cache: false
+2026-12-07T22:45:51.4127755Z   check-latest: false
+2026-12-07T22:45:51.4129960Z   token: ***
+2026-12-07T22:45:51.4130145Z env:
+2026-12-07T22:45:51.4130321Z   CI: true
+2026-12-07T22:45:51.4130494Z ##[endgroup]
+2026-12-07T22:45:51.5339809Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-07T22:45:51.5343082Z ##[group]Environment details
+2026-12-07T22:45:52.0757059Z node: v24.22.3
+2026-12-07T22:45:52.0757416Z npm: 11.19.1
+2026-12-07T22:45:52.0757682Z yarn: 1.22.22
+2026-12-07T22:45:52.0758992Z ##[endgroup]
+2026-12-07T22:45:52.0900443Z ##[group]Run bash scripts/snow-v62-ci-cluster.sh "$RUNNER_TEMP/snow-v62-cluster-evidence"
+2026-12-07T22:45:52.0901223Z [36;1mbash scripts/snow-v62-ci-cluster.sh "$RUNNER_TEMP/snow-v62-cluster-evidence"[0m
+2026-12-07T22:45:52.0951545Z shell: /usr/bin/bash -e {0}
+2026-12-07T22:45:52.0951791Z env:
+2026-12-07T22:45:52.0951969Z   CI: true
+2026-12-07T22:45:52.0952139Z ##[endgroup]
+2026-12-07T22:45:52.2033031Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-12-07T22:45:52.2034002Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-12-07T22:45:52.2034451Z 
+2026-12-07T22:45:52.2913715Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-07T22:45:52.2914410Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-07T22:45:52.4530413Z 
+2026-12-07T22:45:52.4878390Z  19 10.0M   19 1976k    0     0  7891k      0  0:00:01 --:--:--  0:00:01 7891k
+2026-12-07T22:45:52.4879478Z 100 10.0M  100 10.0M    0     0  35.2M      0 --:--:-- --:--:-- --:--:--  238M
+2026-12-07T22:45:52.5024462Z /home/runner/work/_temp/snow-v62-cluster-private.tYClMo/bin/kind: OK
+2026-12-07T22:45:52.5092012Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-12-07T22:45:52.5094155Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-12-07T22:45:52.5094518Z 
+2026-12-07T22:45:52.8318548Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-07T22:45:52.8319326Z 100 56.3M  100 56.3M    0     0   174M      0 --:--:-- --:--:-- --:--:--  175M
+2026-12-07T22:45:52.8789381Z /home/runner/work/_temp/snow-v62-cluster-private.tYClMo/bin/kubectl: OK
+2026-12-07T22:45:52.8856461Z   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+2026-12-07T22:45:52.8857481Z                                  Dload  Upload   Total   Spent    Left  Speed
+2026-12-07T22:45:52.8858046Z 
+2026-12-07T22:45:52.9789345Z   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+2026-12-07T22:45:52.9790036Z 100  714k  100  714k    0     0  7660k      0 --:--:-- --:--:-- --:--:-- 7688k
+2026-12-07T22:45:52.9834765Z /home/runner/work/_temp/snow-v62-cluster-evidence/calico.yaml: OK
+2026-12-07T22:45:52.9887982Z kind v0.33.0 go1.26.7 linux/amd64
+2026-12-07T22:45:53.0235163Z {
+2026-12-07T22:45:53.0235481Z   "clientVersion": {
+2026-12-07T22:45:53.0235943Z     "major": "1",
+2026-12-07T22:45:53.0236230Z     "minor": "35",
+2026-12-07T22:45:53.0236514Z     "gitVersion": "v1.35.8",
+2026-12-07T22:45:53.0236989Z     "gitCommit": "1c2e10a409eb1b03f2f28f401ce935312e20d9fb",
+2026-12-07T22:45:53.0237444Z     "gitTreeState": "clean",
+2026-12-07T22:45:53.0237811Z     "buildDate": "2026-08-20T15:19:06Z",
+2026-12-07T22:45:53.0238230Z     "goVersion": "go1.26.5",
+2026-12-07T22:45:53.0238553Z     "compiler": "gc",
+2026-12-07T22:45:53.0238858Z     "platform": "linux/amd64"
+2026-12-07T22:45:53.0239173Z   },
+2026-12-07T22:45:53.0239504Z   "kustomizeVersion": "v5.7.1"
+2026-12-07T22:45:53.0239837Z }
+2026-12-07T22:45:53.1394883Z Client: Docker Engine - Community
+2026-12-07T22:45:53.1395471Z  Version:           28.0.4
+2026-12-07T22:45:53.1395809Z  API version:       1.48
+2026-12-07T22:45:53.1396116Z  Go version:        go1.23.7
+2026-12-07T22:45:53.1396435Z  Git commit:        b8034c0
+2026-12-07T22:45:53.1396800Z  Built:             Tue Mar 25 15:07:16 2025
+2026-12-07T22:45:53.1397190Z  OS/Arch:           linux/amd64
+2026-12-07T22:45:53.1397509Z  Context:           default
+2026-12-07T22:45:53.1397707Z 
+2026-12-07T22:45:53.1397901Z Server: Docker Engine - Community
+2026-12-07T22:45:53.1398224Z  Engine:
+2026-12-07T22:45:53.1398486Z   Version:          28.0.4
+2026-12-07T22:45:53.1398860Z   API version:      1.48 (minimum version 1.24)
+2026-12-07T22:45:53.1399236Z   Go version:       go1.23.7
+2026-12-07T22:45:53.1399559Z   Git commit:       6430e49
+2026-12-07T22:45:53.1399887Z   Built:            Tue Mar 25 15:07:16 2025
+2026-12-07T22:45:53.1400432Z   OS/Arch:          linux/amd64
+2026-12-07T22:45:53.1400671Z   Experimental:     false
+2026-12-07T22:45:53.1401030Z  containerd:
+2026-12-07T22:45:53.1401221Z   Version:          v2.4.2
+2026-12-07T22:45:53.1401516Z   GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+2026-12-07T22:45:53.1401796Z  runc:
+2026-12-07T22:45:53.1401972Z   Version:          1.5.3
+2026-12-07T22:45:53.1402208Z   GitCommit:        v1.5.3-0-g46365c62
+2026-12-07T22:45:53.1402445Z  docker-init:
+2026-12-07T22:45:53.1402627Z   Version:          0.19.0
+2026-12-07T22:45:53.1402839Z   GitCommit:        de40ad0
+2026-12-07T22:45:53.1789767Z No kind clusters found.
+2026-12-07T22:45:53.6404217Z docker.io/library/node@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530: Pulling from library/node
+2026-12-07T22:45:53.8976534Z b1dd3d113aab: Pulling fs layer
+2026-12-07T22:45:53.8977439Z b65f2e54b23e: Pulling fs layer
+2026-12-07T22:45:53.8982043Z fa47c2d97c6f: Pulling fs layer
+2026-12-07T22:45:53.8982807Z 1b1d337d4a7c: Pulling fs layer
+2026-12-07T22:45:53.8983246Z bfaf5d99692a: Pulling fs layer
+2026-12-07T22:45:53.8983619Z 1b1d337d4a7c: Waiting
+2026-12-07T22:45:53.8984079Z bfaf5d99692a: Waiting
+2026-12-07T22:45:54.0344198Z b65f2e54b23e: Verifying Checksum
+2026-12-07T22:45:54.0344959Z b65f2e54b23e: Download complete
+2026-12-07T22:45:54.1908113Z b1dd3d113aab: Verifying Checksum
+2026-12-07T22:45:54.1908532Z b1dd3d113aab: Download complete
+2026-12-07T22:45:54.2125995Z 1b1d337d4a7c: Verifying Checksum
+2026-12-07T22:45:54.2126471Z 1b1d337d4a7c: Download complete
+2026-12-07T22:45:54.2711176Z fa47c2d97c6f: Verifying Checksum
+2026-12-07T22:45:54.2712720Z fa47c2d97c6f: Download complete
+2026-12-07T22:45:54.3255045Z bfaf5d99692a: Verifying Checksum
+2026-12-07T22:45:54.3255516Z bfaf5d99692a: Download complete
+2026-12-07T22:45:55.0895816Z b1dd3d113aab: Pull complete
+2026-12-07T22:45:56.5376955Z b65f2e54b23e: Pull complete
+2026-12-07T22:45:58.8038459Z fa47c2d97c6f: Pull complete
+2026-12-07T22:45:59.3703978Z 1b1d337d4a7c: Pull complete
+2026-12-07T22:45:59.3855856Z bfaf5d99692a: Pull complete
+2026-12-07T22:45:59.3890621Z Digest: sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+2026-12-07T22:45:59.3899980Z Status: Downloaded newer image for node@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+2026-12-07T22:45:59.3907782Z docker.io/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+2026-12-07T22:46:09.9034155Z #0 building with "default" instance using docker driver
+2026-12-07T22:46:09.9034525Z 
+2026-12-07T22:46:09.9034790Z #1 [internal] load build definition from Dockerfile
+2026-12-07T22:46:09.9035460Z #1 transferring dockerfile: 282B 0.0s done
+2026-12-07T22:46:09.9035821Z #1 DONE 0.0s
+2026-12-07T22:46:09.9035977Z 
+2026-12-07T22:46:09.9036348Z #2 [internal] load metadata for docker.io/library/node:24.22.3-bookworm-slim
+2026-12-07T22:46:09.9036854Z #2 DONE 0.0s
+2026-12-07T22:46:09.9036992Z 
+2026-12-07T22:46:09.9037222Z #3 [internal] load .dockerignore
+2026-12-07T22:46:09.9037624Z #3 transferring context: 2B done
+2026-12-07T22:46:09.9037952Z #3 DONE 0.0s
+2026-12-07T22:46:09.9038096Z 
+2026-12-07T22:46:09.9038349Z #4 [1/5] FROM docker.io/library/node:24.22.3-bookworm-slim
+2026-12-07T22:46:09.9038632Z #4 DONE 0.0s
+2026-12-07T22:46:09.9038731Z 
+2026-12-07T22:46:09.9038854Z #5 [internal] load build context
+2026-12-07T22:46:09.9039133Z #5 transferring context: 589.59kB 0.0s done
+2026-12-07T22:46:09.9039371Z #5 DONE 0.0s
+2026-12-07T22:46:09.9039475Z 
+2026-12-07T22:46:09.9039564Z #6 [2/5] WORKDIR /app
+2026-12-07T22:46:09.9039758Z #6 DONE 0.0s
+2026-12-07T22:46:10.1094524Z 
+2026-12-07T22:46:10.1095257Z #7 [3/5] COPY --chown=1000:1000 runtime ./runtime
+2026-12-07T22:46:10.1095700Z #7 DONE 0.0s
+2026-12-07T22:46:10.1095842Z 
+2026-12-07T22:46:10.1096101Z #8 [4/5] COPY --chown=1000:1000 model ./model
+2026-12-07T22:46:10.1096468Z #8 DONE 0.0s
+2026-12-07T22:46:10.1096627Z 
+2026-12-07T22:46:10.1096869Z #9 [5/5] COPY --chown=1000:1000 engine.js ./engine.js
+2026-12-07T22:46:10.1097772Z #9 DONE 0.0s
+2026-12-07T22:46:10.1097949Z 
+2026-12-07T22:46:10.1098324Z #10 exporting to image
+2026-12-07T22:46:10.1098645Z #10 exporting layers
+2026-12-07T22:46:10.3227093Z #10 exporting layers 0.4s done
+2026-12-07T22:46:10.5050160Z #10 writing image sha256:5e90f60549c2ec2dca66c80b44385f02753af69d6febf64b97ca8844278f2e75 done
+2026-12-07T22:46:10.5050701Z #10 naming to docker.io/library/snow-v62:local done
+2026-12-07T22:46:10.5050979Z #10 DONE 0.4s
+2026-12-07T22:46:14.4740974Z Creating cluster "snow-v62-ci" ...
+2026-12-07T22:46:14.4741730Z  • Ensuring node image (kindest/node:v1.35.8) 🖼️  ...
+2026-12-07T22:46:26.8207275Z  ✓ Ensuring node image (kindest/node:v1.35.8) 🖼️
+2026-12-07T22:46:26.8207680Z  • Preparing nodes 📦   ...
+2026-12-07T22:46:30.7960330Z  ✓ Preparing nodes 📦 
+2026-12-07T22:46:30.8231292Z  • Writing configuration 📜  ...
+2026-12-07T22:46:31.0058840Z  ✓ Writing configuration 📜
+2026-12-07T22:46:31.0059372Z  • Starting control-plane 🕹️  ...
+2026-12-07T22:46:41.7529231Z  ✓ Starting control-plane 🕹️
+2026-12-07T22:46:41.7547001Z  • Installing StorageClass 💾  ...
+2026-12-07T22:46:42.5059509Z  ✓ Installing StorageClass 💾
+2026-12-07T22:46:42.6719744Z Set kubectl context to "kind-snow-v62-ci"
+2026-12-07T22:46:42.6720249Z You can now use your cluster with:
+2026-12-07T22:46:42.6720475Z 
+2026-12-07T22:46:42.6720694Z kubectl cluster-info --context kind-snow-v62-ci
+2026-12-07T22:46:42.6720954Z 
+2026-12-07T22:46:42.6721360Z Thanks for using kind! 😊
+2026-12-07T22:46:42.9775885Z poddisruptionbudget.policy/calico-kube-controllers created
+2026-12-07T22:46:42.9817982Z serviceaccount/calico-kube-controllers created
+2026-12-07T22:46:42.9854079Z serviceaccount/calico-node created
+2026-12-07T22:46:42.9890040Z serviceaccount/calico-cni-plugin created
+2026-12-07T22:46:42.9931019Z configmap/calico-config created
+2026-12-07T22:46:43.0044928Z customresourcedefinition.apiextensions.k8s.io/bgpconfigurations.crd.projectcalico.org created
+2026-12-07T22:46:43.0273011Z customresourcedefinition.apiextensions.k8s.io/bgpfilters.crd.projectcalico.org created
+2026-12-07T22:46:43.0379639Z customresourcedefinition.apiextensions.k8s.io/bgppeers.crd.projectcalico.org created
+2026-12-07T22:46:43.0430265Z customresourcedefinition.apiextensions.k8s.io/blockaffinities.crd.projectcalico.org created
+2026-12-07T22:46:43.0608513Z customresourcedefinition.apiextensions.k8s.io/caliconodestatuses.crd.projectcalico.org created
+2026-12-07T22:46:43.0791663Z customresourcedefinition.apiextensions.k8s.io/clusterinformations.crd.projectcalico.org created
+2026-12-07T22:46:43.1162227Z customresourcedefinition.apiextensions.k8s.io/felixconfigurations.crd.projectcalico.org created
+2026-12-07T22:46:43.1608967Z customresourcedefinition.apiextensions.k8s.io/globalnetworkpolicies.crd.projectcalico.org created
+2026-12-07T22:46:43.1695613Z customresourcedefinition.apiextensions.k8s.io/globalnetworksets.crd.projectcalico.org created
+2026-12-07T22:46:43.1864827Z customresourcedefinition.apiextensions.k8s.io/hostendpoints.crd.projectcalico.org created
+2026-12-07T22:46:43.1965825Z customresourcedefinition.apiextensions.k8s.io/ipamblocks.crd.projectcalico.org created
+2026-12-07T22:46:43.2076098Z customresourcedefinition.apiextensions.k8s.io/ipamconfigs.crd.projectcalico.org created
+2026-12-07T22:46:43.2561377Z customresourcedefinition.apiextensions.k8s.io/ipamhandles.crd.projectcalico.org created
+2026-12-07T22:46:43.2707375Z customresourcedefinition.apiextensions.k8s.io/ippools.crd.projectcalico.org created
+2026-12-07T22:46:43.2774726Z customresourcedefinition.apiextensions.k8s.io/ipreservations.crd.projectcalico.org created
+2026-12-07T22:46:43.2862801Z customresourcedefinition.apiextensions.k8s.io/kubecontrollersconfigurations.crd.projectcalico.org created
+2026-12-07T22:46:43.3155034Z customresourcedefinition.apiextensions.k8s.io/networkpolicies.crd.projectcalico.org created
+2026-12-07T22:46:43.3203011Z customresourcedefinition.apiextensions.k8s.io/networksets.crd.projectcalico.org created
+2026-12-07T22:46:43.4802269Z customresourcedefinition.apiextensions.k8s.io/stagedglobalnetworkpolicies.crd.projectcalico.org created
+2026-12-07T22:46:43.4911921Z customresourcedefinition.apiextensions.k8s.io/stagedkubernetesnetworkpolicies.crd.projectcalico.org created
+2026-12-07T22:46:43.5329112Z customresourcedefinition.apiextensions.k8s.io/stagednetworkpolicies.crd.projectcalico.org created
+2026-12-07T22:46:43.5439395Z customresourcedefinition.apiextensions.k8s.io/tiers.crd.projectcalico.org created
+2026-12-07T22:46:43.5826973Z customresourcedefinition.apiextensions.k8s.io/clusternetworkpolicies.policy.networking.k8s.io created
+2026-12-07T22:46:43.6112657Z clusterrole.rbac.authorization.k8s.io/calico-kube-controllers created
+2026-12-07T22:46:43.7234185Z clusterrole.rbac.authorization.k8s.io/calico-node created
+2026-12-07T22:46:43.7261459Z clusterrole.rbac.authorization.k8s.io/calico-cni-plugin created
+2026-12-07T22:46:43.7289964Z clusterrole.rbac.authorization.k8s.io/calico-tier-getter created
+2026-12-07T22:46:43.7320978Z clusterrolebinding.rbac.authorization.k8s.io/calico-kube-controllers created
+2026-12-07T22:46:43.7350914Z clusterrolebinding.rbac.authorization.k8s.io/calico-node created
+2026-12-07T22:46:43.7377519Z clusterrolebinding.rbac.authorization.k8s.io/calico-cni-plugin created
+2026-12-07T22:46:43.7421571Z clusterrolebinding.rbac.authorization.k8s.io/calico-tier-getter created
+2026-12-07T22:46:43.7485143Z daemonset.apps/calico-node created
+2026-12-07T22:46:43.7538541Z deployment.apps/calico-kube-controllers created
+2026-12-07T22:46:43.8162661Z Waiting for daemon set spec update to be observed...
+2026-12-07T22:46:47.1467660Z Waiting for daemon set "calico-node" rollout to finish: 0 of 1 updated pods are available...
+2026-12-07T22:47:20.5958695Z daemon set "calico-node" successfully rolled out
+2026-12-07T22:47:20.6665872Z deployment "calico-kube-controllers" successfully rolled out
+2026-12-07T22:47:20.8454267Z node/snow-v62-ci-control-plane condition met
+2026-12-07T22:47:22.0380090Z deployment "coredns" successfully rolled out
+2026-12-07T22:47:22.0932889Z deployment "local-path-provisioner" successfully rolled out
+2026-12-07T22:47:22.5751755Z Image: "snow-v62:local" with ID "sha256:5e90f60549c2ec2dca66c80b44385f02753af69d6febf64b97ca8844278f2e75" not yet present on node "snow-v62-ci-control-plane", loading...
+2026-12-07T22:47:31.4649311Z {"directory":"/home/runner/work/_temp/snow-v62-cluster-private.tYClMo/credentials","scope":"EPHEMERAL_ISOLATED_FIXTURE_KEYS_ONLY","expires":"TLS certificates valid for one day; do not reuse for production"}
+2026-12-07T22:47:32.2118776Z namespace/snow-v62-fixture created
+2026-12-07T22:47:32.2169569Z service/snow-v62-noc created
+2026-12-07T22:47:32.2247848Z statefulset.apps/snow-v62-noc created
+2026-12-07T22:47:32.2294954Z service/snow-v62-xs created
+2026-12-07T22:47:32.2375532Z statefulset.apps/snow-v62-xs created
+2026-12-07T22:47:32.2468050Z service/snow-v62-p40 created
+2026-12-07T22:47:32.2602041Z statefulset.apps/snow-v62-p40 created
+2026-12-07T22:47:32.4277394Z networkpolicy.networking.k8s.io/default-deny created
+2026-12-07T22:47:32.4425831Z networkpolicy.networking.k8s.io/edge-to-noc-ingress created
+2026-12-07T22:47:32.4515019Z networkpolicy.networking.k8s.io/edge-outbound-only created
+2026-12-07T22:47:32.7168046Z secret/snow-v62-noc-credentials created
+2026-12-07T22:47:32.7215541Z secret/snow-v62-xs-credentials created
+2026-12-07T22:47:32.7263674Z secret/snow-v62-p40-credentials created
+2026-12-07T22:47:32.9278741Z Waiting for 1 pods to be ready...
+2026-12-07T22:47:40.1354432Z partitioned roll out complete: 1 new pods have been updated...
+2026-12-07T22:47:40.2177118Z partitioned roll out complete: 1 new pods have been updated...
+2026-12-07T22:47:42.0852865Z PASS one XS and one NOC: actual signed reporting and actual synthetic CPU work
+2026-12-07T22:47:42.1410072Z pod/snow-v62-xs-0 unlabeled
+2026-12-07T22:47:45.9711280Z 3faa9862-99ff-419d-bb78-693f93f694e5
+2026-12-07T22:47:47.6112609Z pod "snow-v62-noc-0" deleted from snow-v62-fixture namespace
+2026-12-07T22:47:50.1375783Z pod/snow-v62-noc-0 condition met
+2026-12-07T22:47:50.3176421Z PASS replacement NOC retained exact projection and owner reservations while the source remained unreachable
+2026-12-07T22:47:50.3777983Z pod/snow-v62-xs-0 labeled
+2026-12-07T22:47:54.3460911Z statefulset.apps/snow-v62-p40 scaled
+2026-12-07T22:47:54.4154764Z Waiting for 1 pods to be ready...
+2026-12-07T22:47:59.2694990Z partitioned roll out complete: 1 new pods have been updated...
+2026-12-07T22:48:00.8211278Z d5b90222-8136-4a49-a1e0-0b1f93961702
+2026-12-07T22:48:04.7792702Z PASS second P40 CPU execution after exclusive source release; pinned ownership remains at XS
+2026-12-07T22:48:05.0265255Z pod "snow-v62-xs-0" deleted from snow-v62-fixture namespace
+2026-12-07T22:48:08.1875092Z pod/snow-v62-xs-0 condition met
+2026-12-07T22:48:08.3921059Z PASS replaced edge preserves telemetry origin/ash; new CPU boot remains fenced from old ownership
+2026-12-07T22:48:08.4494962Z NAME                            READY   AGE   CONTAINERS   IMAGES
+2026-12-07T22:48:08.4495652Z statefulset.apps/snow-v62-noc   1/1     36s   noc          snow-v62:local
+2026-12-07T22:48:08.4496343Z statefulset.apps/snow-v62-p40   1/1     36s   edge         snow-v62:local
+2026-12-07T22:48:08.4497013Z statefulset.apps/snow-v62-xs    1/1     36s   edge         snow-v62:local
+2026-12-07T22:48:08.4500081Z 
+2026-12-07T22:48:08.4500670Z NAME                 READY   STATUS    RESTARTS   AGE   IP              NODE                        NOMINATED NODE   READINESS GATES
+2026-12-07T22:48:08.4501554Z pod/snow-v62-noc-0   1/1     Running   0          20s   192.168.79.73   snow-v62-ci-control-plane   <none>           <none>
+2026-12-07T22:48:08.4502571Z pod/snow-v62-p40-0   1/1     Running   0          14s   192.168.79.75   snow-v62-ci-control-plane   <none>           <none>
+2026-12-07T22:48:08.4503657Z pod/snow-v62-xs-0    1/1     Running   0          2s    192.168.79.76   snow-v62-ci-control-plane   <none>           <none>
+2026-12-07T22:48:08.4512645Z 
+2026-12-07T22:48:08.4514532Z NAME                                         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+2026-12-07T22:48:08.4517390Z persistentvolumeclaim/state-snow-v62-noc-0   Bound    pvc-f15c5869-bf30-453c-9abe-4ae6aa953da9   1Gi        RWO            standard       <unset>                 36s   Filesystem
+2026-12-07T22:48:08.4519188Z persistentvolumeclaim/state-snow-v62-p40-0   Bound    pvc-d8bc776b-0699-466b-b253-22aad0b8390e   1Gi        RWO            standard       <unset>                 14s   Filesystem
+2026-12-07T22:48:08.4520878Z persistentvolumeclaim/state-snow-v62-xs-0    Bound    pvc-10969171-5688-4d18-842e-fab8959f0f3a   1Gi        RWO            standard       <unset>                 36s   Filesystem
+2026-12-07T22:48:08.4521580Z 
+2026-12-07T22:48:08.4522096Z NAME                                                  POD-SELECTOR                    AGE
+2026-12-07T22:48:08.4522888Z networkpolicy.networking.k8s.io/default-deny          <none>                          36s
+2026-12-07T22:48:08.4523990Z networkpolicy.networking.k8s.io/edge-outbound-only    fixture-wan=enabled,role=edge   36s
+2026-12-07T22:48:08.4525022Z networkpolicy.networking.k8s.io/edge-to-noc-ingress   role=noc                        36s
+2026-12-07T22:48:08.5363676Z Exercise retained in kind-snow-v62-ci/snow-v62-fixture. No cleanup or production operation was performed.
+2026-12-07T22:48:08.5365643Z Old CPU-owner recovery remains open; a telemetry reconnect is not authorization to release it.
+2026-12-07T22:48:08.5679498Z Private exercise evidence retained at /home/runner/work/_temp/snow-v62-cluster-evidence/acceptance (exit 0).
+2026-12-07T22:48:08.9038350Z Cluster command sequence exited 0; sealing the complete setup log.
+2026-12-07T22:48:08.9803756Z Disposable CI evidence retained at /home/runner/work/_temp/snow-v62-cluster-evidence; exit 0. The runner owns this temporary cluster.
+2026-12-07T22:48:08.9912303Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-07T22:48:08.9912657Z with:
+2026-12-07T22:48:08.9912846Z   name: snow-v62-cluster-47937458882-1
+2026-12-07T22:48:08.9913134Z   path: /home/runner/work/_temp/snow-v62-cluster-evidence/
+2026-12-07T22:48:08.9913624Z   if-no-files-found: error
+2026-12-07T22:48:08.9914021Z   retention-days: 30
+2026-12-07T22:48:08.9914227Z   compression-level: 6
+2026-12-07T22:48:08.9914422Z   overwrite: false
+2026-12-07T22:48:08.9914607Z   include-hidden-files: false
+2026-12-07T22:48:08.9914809Z   archive: true
+2026-12-07T22:48:08.9914975Z env:
+2026-12-07T22:48:08.9915133Z   CI: true
+2026-12-07T22:48:08.9915289Z ##[endgroup]
+2026-12-07T22:48:09.1494134Z With the provided path, there will be 42 files uploaded
+2026-12-07T22:48:09.1499899Z Artifact name is valid!
+2026-12-07T22:48:09.1500684Z Root directory input is valid!
+2026-12-07T22:48:09.4443624Z Uploading artifact: snow-v62-cluster-47937458882-1.zip
+2026-12-07T22:48:09.4475549Z Beginning upload of artifact content to blob storage
+2026-12-07T22:48:09.8457589Z Uploaded bytes 201412
+2026-12-07T22:48:09.8974240Z Finished uploading artifact content to blob storage!
+2026-12-07T22:48:09.8976002Z SHA256 digest of uploaded artifact is 8257aca9675850dc0e5977fb244208ff575be9e0200b7d83b00542b20bd5315d
+2026-12-07T22:48:09.8976995Z Finalizing artifact upload
+2026-12-07T22:48:10.3165687Z Artifact snow-v62-cluster-47937458882-1 successfully finalized. Artifact ID 16111584235
+2026-12-07T22:48:10.3166656Z Artifact snow-v62-cluster-47937458882-1 has been successfully uploaded! Final size is 201412 bytes. Artifact ID is 16111584235
+2026-12-07T22:48:10.3169742Z Artifact download URL: https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/47937458882/artifacts/16111584235
+2026-12-07T22:48:10.3368905Z Post job cleanup.
+2026-12-07T22:48:10.4682153Z Post job cleanup.
+2026-12-07T22:48:10.6034927Z [command]/usr/bin/git version
+2026-12-07T22:48:10.6082892Z git version 2.56.1
+2026-12-07T22:48:10.6184184Z Temporarily overriding HOME='/home/runner/work/_temp/2d62b049-e4c9-4cbf-9609-56224ff29f98' before making global git config changes
+2026-12-07T22:48:10.6185848Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T22:48:10.6187709Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype
+2026-12-07T22:48:10.6189864Z Removing SSH command configuration
+2026-12-07T22:48:10.6196004Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T22:48:10.6286204Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T22:48:10.6911931Z Removing HTTP extra header
+2026-12-07T22:48:10.6913088Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T22:48:10.7022092Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T22:48:10.7333723Z Removing includeIf entries pointing to credentials config files
+2026-12-07T22:48:10.7342691Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T22:48:10.7395037Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T22:48:10.7759041Z Cleaning up orphan processes

@@ -4,11 +4,14 @@ This package runs the new signed reporting path and the V5-backed CPU dispatcher
 in separate edge and NOC processes. It adds packaging beside V6/V6.1; the older
 fixtures remain available.
 
-**Current evidence: verified in simulation with actual local processes, TLS,
-SQLite and CPU threads. The image has not been built and these manifests have
-not been executed in Kubernetes. No authorized cluster or hardware result is
-claimed.** Run the cluster procedure only in a dedicated, explicitly authorized,
-disposable environment.
+**Current evidence, 8 December 2026: verified in simulation and in an authorized
+isolated Kubernetes cluster.** The fixture image was built and executed on one
+kind node with Kubernetes 1.35.8, Calico 3.33.1 and Node 24.22.3. The
+[independent review](../../evidence/snow-v62/github-acceptance/47937458882/cluster-independent-review.md)
+records the actual result and its limits. The run covers synthetic CPU work,
+signed reporting, network isolation and persistent fixture state. Hardware,
+multi-host availability and production acceptance remain open. Use the cluster
+procedure only in a dedicated, authorized disposable environment.
 
 ## What actually runs
 
@@ -61,7 +64,8 @@ The NOC keeps possible ownership until the current authenticated source worker
 stops and acknowledges its current workset revision.
 
 A NOC replacement retains its reporting projection and workload reservations on
-its volume. The process test checks those values while the edge remains
+its volume. Both the local process test and executed cluster exercise check
+those values while the edge remains
 unreachable, so a fresh database cannot pass by reconstructing them from a
 reachable source. The same still-running edge can subsequently reconnect and
 renew its fenced workset.
@@ -81,6 +85,40 @@ are bounded. The default simulator advances one second per one-second cycle;
 this timing is not physical plant timing. The packaged NOC's three-second
 freshness limit is an exercise policy. Long outages can exhaust the retained
 history and must not be reported as a complete reconnect history.
+
+## Executed isolated cluster evidence
+
+[GitHub run 47937458882](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/47937458882),
+cluster job `147041801216`, passed on 8 December 2026 Helsinki time. The tested
+PR merge commit is `536f0d5619f8fd0b67b827fb247b42000fa4299c`, with exact source
+tree `4a8f74d34e7b38c07fcaa791b47caf8672af4263`. The retained
+[CI result](../../evidence/snow-v62/github-acceptance/47937458882/cluster/ci-result.json),
+[acceptance result](../../evidence/snow-v62/github-acceptance/47937458882/cluster/acceptance/result.json)
+and [raw job log](../../evidence/snow-v62/github-acceptance/47937458882/cluster-job.log)
+record the actual execution. Independent review recomputed all 41 evidence-file
+hashes and all 504 source hashes against that tree; the checkout was clean and
+unchanged.
+
+| Check | Observed result |
+|---|---|
+| Image, CNI and storage | The image was built and loaded, Calico/CoreDNS/storage reached readiness, and all three fixture pods ended Running/Ready with Bound PVCs. |
+| One XS and one NOC | Signed reporting and two actual synthetic CPU jobs ran before the second site started. |
+| Actual NetworkPolicy cut | The worker timed out and stopped; the NOC marked its last observation stale. Local ash state and queued reports progressed while the simulated transport still said `FIBRE`. |
+| NOC replacement while disconnected | A different Pod/process retained the exact source origin, cursor, history, snapshot, receipt timestamp and workload reservations before the edge reconnected. |
+| Second P40 and portable work | Source release at audit sequence 48 preceded the destination offer at sequence 50. P40 produced a 32,768-multiply-accumulate CPU result; pinned work remained at XS. |
+| Cold XS replacement | Telemetry was acknowledged and its cursor advanced from 19 to 20. The new worker boot remained `OBSERVATION_REJECTED_409`, with no active CPU lease or completed job. |
+
+The [structured review](../../evidence/snow-v62/github-acceptance/47937458882/cluster-independent-review.json)
+links these conclusions to retained snapshots and records one canceled readiness
+probe on the old XS Pod at its deliberate deletion; the replacement was Ready.
+The [privacy review](../../evidence/snow-v62/github-acceptance/47937458882/cluster-privacy-review.json)
+cleared all 42 artifact files for public fixture evidence. Credential files,
+Secret values, kubeconfig and state databases are excluded.
+
+**Historical boundary:** before this authorized CI run, the initial handoff had
+local process/TLS/CPU evidence and shell-syntax checks only. Earlier evidence
+keeps that original scope. This cluster result also does not determine the
+outcome of the separate regression or browser jobs.
 
 ## Reproduce the local process acceptance
 
@@ -103,9 +141,12 @@ volume or probe works.
 
 ## Prepare a disposable cluster exercise
 
-These commands are a manual runbook. They have not been executed for this
-delivery. The context must refer to a real dedicated exercise cluster; the name
-prefix is an additional guard, not proof of authorization.
+The guarded acceptance procedure below was executed by the
+[dedicated workflow](../../.github/workflows/snow-v62.yml), using the
+[disposable CI setup](../../scripts/snow-v62-ci-cluster.sh). These manual commands
+reproduce the fixture in another authorized disposable environment. The context
+must refer to a dedicated exercise cluster; the name prefix is an additional
+guard, not proof of authorization.
 
 The environment needs a NetworkPolicy-enforcing CNI, the documented kube-system
 DNS labels, a default StorageClass with POSIX file locking and SQLite-compatible
@@ -174,10 +215,12 @@ independently.
 
 ## Remaining acceptance gates
 
-An actual authorized isolated-cluster run, image build, CNI enforcement, DNS,
-secret projection, volume persistence/locking and pod replacement must still be
-observed and logged. Cold-edge old-owner recovery needs the explicit fencing
+The retained run establishes image build, CNI traffic isolation, DNS, credential
+projection, persistent fixture state and pod replacement on one kind node. It
+does not establish multi-host storage/failover or geographic availability.
+Cold-edge previous-owner recovery still needs the explicit, authorized fencing
 protocol described above. Production identity management, router/switch/BMC
 provisioning, actual WAN carriers, physical sensor/actuator behavior, GPU work,
-tenant checkpoint transfer and all original field gates remain outside this
-package's demonstrated scope.
+tenant checkpoint transfer and all original physical field gates remain outside
+this package's demonstrated scope. The cluster job cannot substitute for the
+separate final-checkout browser, operator or accessibility acceptance.

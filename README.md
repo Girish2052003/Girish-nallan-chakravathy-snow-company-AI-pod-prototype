@@ -84,7 +84,7 @@ Run node runtime/snow-v6/demo.js for the one-XS/one-NOC timeline and second-site
 
 Run `node runtime/snow-v6/review-demo.js` for one XS reporting to one NOC, followed by a second P40 site. It executes local protocol reads, signed durable reporting and enrollment, real CPU stop/ownership acknowledgments, all 42 alarm groups plus the separate IRC condition, capture-configured meters, 14 named XS sensors and quality-aware accounting. Plant values, links and power timing remain simulated. See the [reproducible runbook](docs/snow-v62.md), [171-row source-to-test mapping](docs/snow-v62-requirements.json), [complete inventoried source corpus](docs/snow-v62-source-register.json) and [remaining evidence gates](docs/snow-v62-field-gates.md). The full verifier records raw current-checkout results; it never substitutes historical CI, YAML validation or a mock for a real cluster or hardware test. V5 commands and its 36 field-acceptance flags remain unchanged.
 
-The runbook also covers the self-contained read-only HTML report and the [isolated V6.2 deployment package](deploy/snow-v62/README.md). Local process/TLS/CPU evidence is separate from the still-open image build, actual cluster, browser layout and field acceptance gates.
+The runbook also covers the self-contained read-only HTML report and the [isolated V6.2 deployment package](deploy/snow-v62/README.md). The [executed isolated cluster fixture](evidence/snow-v62/github-acceptance/47937458882/cluster-independent-review.md) adds actual image, CNI and PVC evidence. Browser results are tracked per run; operator, physical and production acceptance remain separate gates.
 
 ### V6.2 verification evidence and publication
 

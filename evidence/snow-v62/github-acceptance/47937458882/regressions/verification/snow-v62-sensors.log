@@ -1,0 +1,7 @@
+{"command":["/opt/hostedtoolcache/node/24.22.3/x64/bin/node","tests/snow-v62-sensors.js"],"cwd":"/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype","startedAt":"2026-12-07T22:53:47.510Z"}
+PASS W18 all 14 XS tags, independent rack readings, explicit normalized units and all-required fixture policy; P40 rejected and missing values never zero
+PASS W18 exact >32, <10, >30 and >=150 boundaries; simultaneous hot/cold racks retained; P2 alone degrades without a work hold; no ash/storm threshold invented
+PASS W18 every missing tag, bad quality, malformed/nonfinite/range/unit value and aged capture holds work; successful duplicate arrival cannot renew freshness
+PASS W18 late frames, duplicate counters, sticky conflicting captures, immutable version/hash binding and original per-tag configuration survive actual SQLite close/reopen; later capture permits recovery
+PASS W18 malformed tags/frames/time/config/state rejected without mutation; bounded 64-frame receipt history and 256 immutable configuration hashes
+VERIFIED IN SIMULATION: tagged normalized observations and actual local persistence only; no physical sensor map, calibration, protective actuation or qualified recovery proof.

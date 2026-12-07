@@ -1,0 +1,18 @@
+{
+  "name": "snow-v62-js",
+  "dependencies": {
+    "playwright": {
+      "version": "1.58.0",
+      "resolved": "https://registry.npmjs.org/playwright/-/playwright-1.58.0.tgz",
+      "overridden": false,
+      "dependencies": {
+        "fsevents": {},
+        "playwright-core": {
+          "version": "1.58.0",
+          "resolved": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.58.0.tgz",
+          "overridden": false
+        }
+      }
+    }
+  }
+}

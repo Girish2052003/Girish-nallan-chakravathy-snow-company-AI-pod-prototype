@@ -1,0 +1,172 @@
+{
+  "schema": "snow-v62-independent-cluster-review-1",
+  "reviewedAt": "2026-12-07T22:53:17.176Z",
+  "reviewer": "baseline_review",
+  "result": "PASSED_WITH_EXPLICIT_SCOPE",
+  "verificationLevel": "verified in an isolated cluster",
+  "workflowRunId": 47937458882,
+  "jobId": 147041801216,
+  "artifactId": 16111584235,
+  "runUrl": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/47937458882",
+  "publishedHead": "66ace2355ccba6e77eee98cbb4abebb9b561a574",
+  "testedCommit": "536f0d5619f8fd0b67b827fb247b42000fa4299c",
+  "testedTree": "4a8f74d34e7b38c07fcaa791b47caf8672af4263",
+  "integrity": {
+    "archiveSha256": "8257aca9675850dc0e5977fb244208ff575be9e0200b7d83b00542b20bd5315d",
+    "evidenceFiles": 42,
+    "verifiedEvidenceHashes": 41,
+    "verifiedSourceHashes": 504,
+    "sourceHashComparison": "Every source hash recomputed from the exact published Git tree, independent of the current working tree.",
+    "cleanCheckout": true,
+    "sourceUnchanged": true,
+    "rawJobLogSha256": "c71a72cd5db671759ae3d4c420f58877f306bcbb4fa4460a4d9de30f4dc9e149"
+  },
+  "execution": {
+    "scope": "ISOLATED_CLUSTER_FIXTURE",
+    "status": "PASSED",
+    "startedAt": "2026-12-07T22:47:31Z",
+    "completedAt": "2026-12-07T22:48:08.563Z",
+    "nodeCount": 1,
+    "nodeRuntime": "24.22.3",
+    "kubernetes": "v1.35.8",
+    "calico": [
+      {
+        "name": "calico-kube-controllers-7746f9797c-d8v9h",
+        "images": [
+          "quay.io/calico/calico:v3.33.1"
+        ],
+        "ready": true
+      },
+      {
+        "name": "calico-node-k5z5m",
+        "images": [
+          "quay.io/calico/node:v3.33.1"
+        ],
+        "ready": true
+      }
+    ],
+    "dockerImageConfigDigest": "sha256:5e90f60549c2ec2dca66c80b44385f02753af69d6febf64b97ca8844278f2e75",
+    "podImageManifestDigests": [
+      "docker.io/library/import-2026-12-07@sha256:ad6a894878c7f924899b722b9d442f644252233091a51f1bf50953bf3478f230"
+    ],
+    "imageDigestNote": "Docker image configuration and containerd manifest digests identify different objects; build/load commands and imagePullPolicy Never bind the exercised fixture to this local build.",
+    "initialXsCompletedCpuJobs": 2,
+    "trafficCut": {
+      "actualNetworkPolicy": true,
+      "simulatorTransport": "FIBRE",
+      "lastWorkloadError": "The operation was aborted due to timeout",
+      "activeLease": null,
+      "localAsh": true,
+      "queuedRows": 2,
+      "nocQuality": "STALE_OBSERVATION"
+    },
+    "nocReplacement": {
+      "differentProcessBoot": true,
+      "sourceUnreachableDuringComparison": true,
+      "equalFields": [
+        "origin",
+        "cursor",
+        "head",
+        "saved",
+        "snapshot",
+        "snapshotReceivedAt"
+      ],
+      "reservationsPreserved": true
+    },
+    "move": {
+      "sourceReleaseSequence": 48,
+      "destinationOfferSequence": 50,
+      "actualCpuResult": {
+        "job": "J-KUBE-MOVE",
+        "digest": "486bb2631adfc10303eb6246487b71a34a74e5334d93b1b7dff3ec51c5ceae70",
+        "multiplyAccumulates": 32768
+      },
+      "finalReservations": [
+        {
+          "pod": "P40-02",
+          "jobs": [
+            "J-KUBE-MOVE"
+          ]
+        },
+        {
+          "pod": "XS-01",
+          "jobs": [
+            "J-KUBE-PIN"
+          ]
+        }
+      ],
+      "pinnedStayedAtXs": true
+    },
+    "coldEdge": {
+      "sameTelemetryOrigin": true,
+      "localAshPreserved": true,
+      "newProcessBoot": true,
+      "error": "OBSERVATION_REJECTED_409",
+      "telemetryAcknowledged": true,
+      "previousCursor": 19,
+      "newCursor": 20,
+      "completedJobs": 0,
+      "activeLease": null
+    },
+    "podReplacements": [
+      {
+        "name": "snow-v62-noc-0",
+        "observedPodUids": [
+          "dac9a101-779a-411a-8b20-e57c43cb9d5b",
+          "bcf23d94-0943-49be-adae-9248e01a1d69"
+        ]
+      },
+      {
+        "name": "snow-v62-xs-0",
+        "observedPodUids": [
+          "949a02a4-de3b-4b1a-b92a-1f8aad0c676a",
+          "b89035c2-5305-4e9c-8c3c-aa7d074d10fd"
+        ]
+      }
+    ],
+    "pvcs": [
+      {
+        "name": "state-snow-v62-noc-0",
+        "uid": "f15c5869-bf30-453c-9abe-4ae6aa953da9",
+        "volume": "pvc-f15c5869-bf30-453c-9abe-4ae6aa953da9",
+        "phase": "Bound"
+      },
+      {
+        "name": "state-snow-v62-p40-0",
+        "uid": "d8bc776b-0699-466b-b253-22aad0b8390e",
+        "volume": "pvc-d8bc776b-0699-466b-b253-22aad0b8390e",
+        "phase": "Bound"
+      },
+      {
+        "name": "state-snow-v62-xs-0",
+        "uid": "10969171-5688-4d18-842e-fab8959f0f3a",
+        "volume": "pvc-10969171-5688-4d18-842e-fab8959f0f3a",
+        "phase": "Bound"
+      }
+    ]
+  },
+  "retainedWarnings": [
+    {
+      "reason": "Unhealthy",
+      "message": "Readiness probe errored and resulted in unknown state: rpc error: code = Canceled desc = context canceled",
+      "pod": "snow-v62-xs-0",
+      "uid": "949a02a4-de3b-4b1a-b92a-1f8aad0c676a",
+      "firstTimestamp": "2026-12-07T22:48:05Z",
+      "lastTimestamp": "2026-12-07T22:48:05Z",
+      "count": 1
+    }
+  ],
+  "warningInterpretation": "One canceled readiness probe belongs to the old XS Pod at the same second as its deliberate deletion; the replacement is separately Ready. The warning is retained, not erased.",
+  "privacy": {
+    "separateReview": "cluster-47937458882-privacy-review.json",
+    "artifactBoundary": "No Secret object/value, credential file, private key, kubeconfig or persistent state database is included; generated fixture identifiers and public CNI configuration remain."
+  },
+  "remainingLimits": [
+    "One kind node only: no multi-host, physical-site or geographic availability proof.",
+    "Workloads are actual synthetic CPU calculations; no GPU, tenant dataset or real checkpoint migration was performed.",
+    "Local plant state and outbox continue during loss; NOC-leased CPU work stops conservatively.",
+    "The new edge boot remains fenced. Authorized recovery of previous ownership is still open.",
+    "Hardware, carrier, vendor sensor/actuator, production identity and physical protection acceptance remain open.",
+    "A passed cluster job does not imply the separate full regression/browser job passed."
+  ]
+}

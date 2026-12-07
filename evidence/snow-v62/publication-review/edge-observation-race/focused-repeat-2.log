@@ -1,0 +1,20 @@
+Gateway L-03 started; telemetry acknowledged.
+Gateway XS-01 started; telemetry acknowledged.
+Gateway XS-04 started; telemetry acknowledged.
+Gateway L-05 started; telemetry acknowledged.
+Gateway L-02 started; telemetry acknowledged.
+✔ five child gateways deliver measured bench data, keep local authority offline and reconcile (488.84498ms)
+Gateway L-05 started; telemetry acknowledged.
+Gateway L-02 started; telemetry acknowledged.
+Gateway L-03 started; telemetry acknowledged.
+Gateway XS-01 started; telemetry acknowledged.
+Gateway XS-04 started; telemetry acknowledged.
+✔ five gateways reconcile through mutual TLS (890.419354ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1459.63241

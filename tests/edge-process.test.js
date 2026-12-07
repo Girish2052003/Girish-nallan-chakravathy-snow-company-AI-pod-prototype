@@ -3,16 +3,36 @@
 const {test} = require("node:test");
 const assert = require("node:assert/strict");
 const {setTimeout: delay} = require("node:timers/promises");
+const {performance} = require("node:perf_hooks");
 const {launch} = require("../runtime/demo");
 const {PODS, devicesFor} = require("../runtime/devices");
 
 async function exerciseFleet(t, mtls) {
   const demo = await launch({port:0, intervalMs:250, liveHazards:false, mtls});
   t.after(() => demo.close());
-  async function fleet() {
-    const r = await fetch(demo.url + "/api/fleet");
+  async function fleet(signal) {
+    const r = await fetch(demo.url + "/api/fleet", {signal});
     assert.equal(r.status,200);
     return r.json();
+  }
+  async function observedSignal(pod, quantity, value, sequence, boot) {
+    // A command may join a drain already awaiting worker.sync; its new frame
+    // then reaches the NOC on the next sampling cycle. Wait for that evidence,
+    // not for the derived heat/trip result which the assertions below test.
+    const deadline = performance.now() + 3_000;
+    let gateway, point;
+    do {
+      const remaining = Math.max(1, Math.ceil(deadline - performance.now()));
+      const snapshot = await fleet(AbortSignal.timeout(remaining));
+      gateway = snapshot.gateways.find(g => g.pod_id === pod);
+      point = snapshot.devices.find(d => d.pod_id === pod && d.quantity === quantity);
+      if (gateway?.boot_id === boot && gateway.sequence >= sequence &&
+          point?.quality === "SIMULATED" && point.value === value) return snapshot;
+      await delay(Math.min(25, Math.max(0, deadline - performance.now())));
+    } while (performance.now() < deadline);
+    assert.fail("Central signal observation timed out: " + JSON.stringify({
+      pod, quantity, expected: {value, minimumSequence: sequence, boot}, gateway, point
+    }));
   }
   async function operator(route, body) {
     const r = await fetch(demo.url + route, {method:"POST",
@@ -55,13 +75,14 @@ async function exerciseFleet(t, mtls) {
 
   // Loss of the farm-owned loop with a working dry cooler suppresses credited heat
   // while allowing compute. Loss of the dry cooler then triggers local protection.
-  await demo.sendCommand(pod,"signal","farm_pump_running","false");
-  let site=(await fleet()).pods.find(p=>p.id===pod);
+  const boot=s.gateways.find(g=>g.pod_id===pod).boot_id;
+  const pump=await demo.sendCommand(pod,"signal","farm_pump_running","false");
+  let site=(await observedSignal(pod,"farm_pump_running",false,pump.sequence,boot)).pods.find(p=>p.id===pod);
   assert.equal(site.trip,false);
   assert.equal(site.heat.direct+site.heat.charge+site.heat.discharge+site.heat.backup,0);
   assert(site.heat.unmet>0);
-  await demo.sendCommand(pod,"signal","dry_cooler_available","false");
-  site=(await fleet()).pods.find(p=>p.id===pod);
+  const cooler=await demo.sendCommand(pod,"signal","dry_cooler_available","false");
+  site=(await observedSignal(pod,"dry_cooler_available",false,cooler.sequence,boot)).pods.find(p=>p.id===pod);
   assert.equal(site.trip,true); assert.equal(site.power,0);
   local=await demo.sendCommand(pod,"status");
   assert.equal(local.localHold,true); assert.deepEqual(local.worker.work,[]);

@@ -1,0 +1,73 @@
+{
+  "schema": "snow-v5-edge-observation-race-review-1",
+  "scope": "TEST_ONLY_FIX_AND_LOCAL_SIMULATION",
+  "originalCI": {
+    "run": 47937458872,
+    "job": 147041800056,
+    "candidateHead": "66ace235",
+    "log": "../investor-failure-147041800056.log",
+    "sha256": "d8f3eaffd5464b97ce793fa899642659778d59c4ab01074321acd0cbf012df01",
+    "assertion": "credited heat sum strictly equals0",
+    "actual": 122.39999999999999
+  },
+  "diagnosis": "A signal command appended during the worker.sync tail of an existing Gateway.flush awaits that existing inflight drain, which does not revisit the pending queue. IPC completion can precede NOC observation until the next sample/drain.",
+  "fix": "Only tests/edge-process.test.js changed. Wait at most3000ms for matching central boot, sequence at least the command reply sequence, SIMULATED effective quality and expected boolean. Return that same fleet snapshot, then retain all previous strict heat/trip/power/local-worker assertions.",
+  "bounds": {
+    "waitMs": 3000,
+    "pollMs": 25,
+    "fetchDeadline": "Remaining monotonic deadline passed to AbortSignal.timeout",
+    "suiteTimeoutMs": 20000,
+    "runtimeUnchanged": true
+  },
+  "checks": [
+    {
+      "command": [
+        "node",
+        "--no-warnings",
+        "/workspace/scratch/e846d02d3ab4/research/ci-independent/edge-observation-race/witness.js"
+      ],
+      "exitCode": 0,
+      "result": "Deterministic controlled worker-sync tail reproduced old central sequence/heat after command reply; next real HTTP telemetry acceptance yielded heat0."
+    },
+    {
+      "command": [
+        "node",
+        "--no-warnings",
+        "--test",
+        "tests/edge-process.test.js"
+      ],
+      "exitCode": 0,
+      "result": "Both HTTP and mTLS integration cases passed; initial after-fix run plus five bounded repeat runs."
+    },
+    {
+      "command": [
+        "node",
+        "--no-warnings",
+        "/workspace/scratch/e846d02d3ab4/research/ci-independent/edge-observation-race/observation-fence-negative.js"
+      ],
+      "exitCode": 0,
+      "result": "Test-helper fixture check rejects old sequence, stale quality, different boot and wrong boolean. Incorrect source evidence times out despite zero heat in fixture data. Matching source evidence does not itself bless deliberately wrong heat."
+    }
+  ],
+  "sourceHashes": {
+    "tests/edge-process.test.js": "faef2f013b3bc3004febdcdb15db3fd5eb6fdecdd4399178728bbf4abffe144b",
+    "runtime/edge.js": "d97abeb4d6e6f469813318c2a3b937decd88abf0779830f03ac3d5406b526326",
+    "runtime/demo.js": "f4c27d58a299939aa3f6dc1a210971eb84bcc8b4b63ec7b75eb3bb8966fca4bc",
+    "runtime/store.js": "b3a051f8085228a961709259ff226a55c0805fa481ac0ec32ebf0195199ae5a6",
+    "runtime/server.js": "47c1efcac7da9b78149b58cd33f98e783aa5a2d188cb738415bcd4d85b3b3e7f"
+  },
+  "artifactHashes": {
+    "observation-fence-negative.log": "1a84e57a55e3950bf8d43ac1ed5e50cfc473a70e1e0a6252c709572a322a34b0",
+    "focused-repeat-5.log": "d0167d11074251133f8a664888798616f92d29277f4eedfd0aeba5787975763c",
+    "observation-fence-negative.js": "edfb4077737b6525c23c15baded1fa6737530c303b8ac642feb181c7f56e6682",
+    "focused-repeat-2.log": "1d29f2b9e81611bf34a059cb938726ed229f1a32fd2df007851d4f9372244187",
+    "witness.log": "c91e411714ad4926f43e0766d2c13e1074b9658b15ba2f7a8494c099a16401c1",
+    "focused-repeats.json": "db3a3790c8acf0ca6072e5110e69b8cab17c212c27d2e9a47d1fb96d9867fa69",
+    "test-only-fix.patch": "0d103256b10edaff66d87c5e50f48857f9d4d415943b7a96f89c0a5fbdca3e6a",
+    "focused-repeat-1.log": "b6491b5bfa87c217dda8e1528d0583acfa67ccd55b0f8283a1bcd7c0c789f81b",
+    "witness.js": "4469ae4095b26ac160611abc85d9605cdcd125edb94d8e05c25dcb80376793ce",
+    "focused-repeat-3.log": "169ab61d03a4dad32f76a5c47b38b7cb678318ed87a8675e59c9def0ca4100da",
+    "focused-after.log": "645f8aa777540d7d21f66416e7f5934ce8d167f86dbc1ce4ef7da7784f2eb7e4",
+    "focused-repeat-4.log": "eae79373ee01930f09e6c7b5c0de27a73a383b727fbd74dc82aa6a8479d5df92"
+  }
+}

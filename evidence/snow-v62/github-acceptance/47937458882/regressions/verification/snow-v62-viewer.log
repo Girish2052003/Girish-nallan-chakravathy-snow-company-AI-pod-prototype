@@ -1,0 +1,4 @@
+{"command":["/opt/hostedtoolcache/node/24.22.3/x64/bin/node","tests/snow-v62-viewer.js"],"cwd":"/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype","startedAt":"2026-12-07T22:53:54.447Z"}
+PASS static V6.2 viewer: real integrated report, all9 requirements, all14 historical sensor tags, priority shapes/lifecycle and explicit accounting/PUE gaps
+PASS HTML escaping, schema/quality/scope rejection, deterministic output and exclusive-file CLI
+STILL OPEN: actual browser layout, accessibility and operator usability acceptance; no browser or cluster executed by this test

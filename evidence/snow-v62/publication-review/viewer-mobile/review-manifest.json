@@ -1,0 +1,30 @@
+{
+  "scope": "MINIMAL_CSS_FIX_STATIC_VERIFICATION_ONLY",
+  "originalChromiumRun": 47937458882,
+  "originalFailure": {
+    "viewport": 390,
+    "documentWidth": 622,
+    "bodyWidth": 622,
+    "internallyScrollingTables": 3,
+    "logSha256": "6fc4f14508f1006e2d79c5c3ede5103e32aeaa632ba2d6cff0b8e65ec9c88997"
+  },
+  "cause": "The narrow-screen rule replaced explicit zero-minimum grid tracks with bare1fr, whose automatic minimum can follow grid-item content size.",
+  "primarySource": "https://www.w3.org/TR/css-grid-1/#valdef-grid-template-columns-flex",
+  "changes": {
+    ".panel{margin:16px 0}": ".panel{min-width:0;overflow-wrap:anywhere;margin:16px 0}",
+    ".columns{grid-template-columns:1fr}": ".columns{grid-template-columns:minmax(0,1fr)}"
+  },
+  "exactReversalRestoresOriginalSource": true,
+  "tableInternalScrollingPreserved": true,
+  "pageOverflowNotHidden": true,
+  "browserAssertionsUnchanged": true,
+  "localStaticCommand": [
+    "node",
+    "--no-warnings",
+    "tests/snow-v62-viewer.js"
+  ],
+  "localStaticExitCode": 0,
+  "browserExecutionAfterFix": "STILL_OPEN_PENDING_REAL_GITHUB_CHROMIUM_RERUN",
+  "rendererSha256": "c83da272465c657438a17311f67e5468a2f67322bce52ab9788e4bd7c42a9558",
+  "browserTestSha256": "f45246045c4e51fcfef3ed27a84a8b48b3a847b4b9cc32ebef68758276e1e2bb"
+}
