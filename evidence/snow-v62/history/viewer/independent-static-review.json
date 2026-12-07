@@ -1,0 +1,26 @@
+{
+  "command": "Independent Node rendering plus Python HTMLParser inspection; no browser launched",
+  "results": [
+    {
+      "case": "normal",
+      "htmlBytes": 36603,
+      "parsedElements": 868,
+      "tables": 16,
+      "svgElements": 17,
+      "scriptsFormsNetworkAssets": 0,
+      "explicitNoBrowserAcceptance": true
+    },
+    {
+      "case": "hostile",
+      "htmlBytes": 37623,
+      "parsedElements": 868,
+      "tables": 16,
+      "svgElements": 17,
+      "scriptsFormsNetworkAssets": 0,
+      "explicitNoBrowserAcceptance": true
+    }
+  ],
+  "attackFields": 8,
+  "actualBrowserExecuted": false,
+  "scope": "STATIC_PARSE_AND_ESCAPING_ONLY"
+}

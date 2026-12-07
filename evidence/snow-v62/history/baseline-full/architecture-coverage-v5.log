@@ -1,0 +1,4 @@
+$ node tests/architecture-coverage-v5.js
+PASS V5 ledger maps all 36 original requirements and executable increments for all 18 previous yellow/grey items; preserves residual scope and no field acceptance.
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.064

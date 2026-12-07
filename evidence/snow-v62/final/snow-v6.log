@@ -1,0 +1,2 @@
+{"command":["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","tests/snow-v6.js"],"cwd":"/workspace/scratch/e846d02d3ab4/snow-v62-clean-final","startedAt":"2026-12-07T21:09:02.359Z"}
+PASS Snow V6 boundary, identities, alarms, meters, fleet, three protocol fixtures and demo; 32208 bounded plant transitions + 1865 bounded ownership transitions (length <=4, 160 s steps)

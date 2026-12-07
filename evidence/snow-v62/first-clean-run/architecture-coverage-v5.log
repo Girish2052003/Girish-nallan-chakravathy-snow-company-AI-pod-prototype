@@ -1,0 +1,2 @@
+{"command":["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","tests/architecture-coverage-v5.js"],"cwd":"/workspace/scratch/e846d02d3ab4/snow-v62-clean","startedAt":"2026-12-07T21:06:07.445Z"}
+PASS V5 ledger maps all 36 original requirements and executable increments for all 18 previous yellow/grey items; preserves residual scope and no field acceptance.

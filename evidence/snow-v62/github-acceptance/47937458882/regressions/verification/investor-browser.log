@@ -1,0 +1,8 @@
+{"command":["python3","tests/investor-browser.py"],"cwd":"/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype","startedAt":"2026-12-07T22:54:20.410Z"}
+PASS browser owner signs in and queues actual worker training
+PASS independent reviewer token exercises held-out evaluation
+PASS approver token publishes real artifact
+PASS browser receives real signed prediction
+PASS browser shows scoped signed local usage statement
+PASS viewer sees fleet and durable model ledger without write actions
+PASS mobile layout and no uncaught page errors

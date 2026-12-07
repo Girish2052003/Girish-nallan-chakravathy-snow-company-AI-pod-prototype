@@ -1,0 +1,635 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "name": "snow-v62-fixture",
+        "labels": {
+          "pod-security.kubernetes.io/enforce": "restricted"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "snow-v62-noc",
+        "namespace": "snow-v62-fixture"
+      },
+      "spec": {
+        "clusterIP": "None",
+        "selector": {
+          "app": "snow-v62-noc"
+        },
+        "ports": [
+          {
+            "port": 8443,
+            "targetPort": 8443
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "StatefulSet",
+      "metadata": {
+        "name": "snow-v62-noc",
+        "namespace": "snow-v62-fixture"
+      },
+      "spec": {
+        "serviceName": "snow-v62-noc",
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "snow-v62-noc"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "snow-v62-noc",
+              "role": "noc"
+            }
+          },
+          "spec": {
+            "automountServiceAccountToken": false,
+            "enableServiceLinks": false,
+            "terminationGracePeriodSeconds": 10,
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 1000,
+              "runAsGroup": 1000,
+              "fsGroup": 1000,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "noc",
+                "image": "snow-v62:local",
+                "imagePullPolicy": "Never",
+                "command": [
+                  "node",
+                  "runtime/snow-v6/deployment-process.js"
+                ],
+                "args": [
+                  "start",
+                  "/fixture/credential.json",
+                  "/state"
+                ],
+                "env": [
+                  {
+                    "name": "SNOW_V62_ISOLATED_CLUSTER",
+                    "value": "yes"
+                  },
+                  {
+                    "name": "NODE_NO_WARNINGS",
+                    "value": "1"
+                  }
+                ],
+                "readinessProbe": {
+                  "exec": {
+                    "command": [
+                      "node",
+                      "runtime/snow-v6/deployment-process.js",
+                      "health",
+                      "/state"
+                    ]
+                  },
+                  "initialDelaySeconds": 2,
+                  "periodSeconds": 5
+                },
+                "livenessProbe": {
+                  "exec": {
+                    "command": [
+                      "node",
+                      "runtime/snow-v6/deployment-process.js",
+                      "health",
+                      "/state"
+                    ]
+                  },
+                  "initialDelaySeconds": 10,
+                  "periodSeconds": 10
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "readOnlyRootFilesystem": true,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "128Mi"
+                  },
+                  "limits": {
+                    "cpu": "1000m",
+                    "memory": "512Mi"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "state",
+                    "mountPath": "/state"
+                  },
+                  {
+                    "name": "credentials",
+                    "mountPath": "/fixture",
+                    "readOnly": true
+                  }
+                ],
+                "ports": [
+                  {
+                    "containerPort": 8443
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "credentials",
+                "secret": {
+                  "secretName": "snow-v62-noc-credentials",
+                  "defaultMode": 288
+                }
+              }
+            ]
+          }
+        },
+        "volumeClaimTemplates": [
+          {
+            "metadata": {
+              "name": "state"
+            },
+            "spec": {
+              "accessModes": [
+                "ReadWriteOnce"
+              ],
+              "resources": {
+                "requests": {
+                  "storage": "1Gi"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "snow-v62-xs",
+        "namespace": "snow-v62-fixture"
+      },
+      "spec": {
+        "clusterIP": "None",
+        "selector": {
+          "app": "snow-v62-xs"
+        },
+        "ports": [
+          {
+            "port": 8443,
+            "targetPort": 8443
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "StatefulSet",
+      "metadata": {
+        "name": "snow-v62-xs",
+        "namespace": "snow-v62-fixture"
+      },
+      "spec": {
+        "serviceName": "snow-v62-xs",
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "snow-v62-xs"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "snow-v62-xs",
+              "role": "edge",
+              "fixture-wan": "enabled"
+            }
+          },
+          "spec": {
+            "automountServiceAccountToken": false,
+            "enableServiceLinks": false,
+            "terminationGracePeriodSeconds": 10,
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 1000,
+              "runAsGroup": 1000,
+              "fsGroup": 1000,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "edge",
+                "image": "snow-v62:local",
+                "imagePullPolicy": "Never",
+                "command": [
+                  "node",
+                  "runtime/snow-v6/deployment-process.js"
+                ],
+                "args": [
+                  "start",
+                  "/fixture/credential.json",
+                  "/state"
+                ],
+                "env": [
+                  {
+                    "name": "SNOW_V62_ISOLATED_CLUSTER",
+                    "value": "yes"
+                  },
+                  {
+                    "name": "NODE_NO_WARNINGS",
+                    "value": "1"
+                  }
+                ],
+                "readinessProbe": {
+                  "exec": {
+                    "command": [
+                      "node",
+                      "runtime/snow-v6/deployment-process.js",
+                      "health",
+                      "/state"
+                    ]
+                  },
+                  "initialDelaySeconds": 2,
+                  "periodSeconds": 5
+                },
+                "livenessProbe": {
+                  "exec": {
+                    "command": [
+                      "node",
+                      "runtime/snow-v6/deployment-process.js",
+                      "health",
+                      "/state"
+                    ]
+                  },
+                  "initialDelaySeconds": 10,
+                  "periodSeconds": 10
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "readOnlyRootFilesystem": true,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "128Mi"
+                  },
+                  "limits": {
+                    "cpu": "1000m",
+                    "memory": "512Mi"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "state",
+                    "mountPath": "/state"
+                  },
+                  {
+                    "name": "credentials",
+                    "mountPath": "/fixture",
+                    "readOnly": true
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "credentials",
+                "secret": {
+                  "secretName": "snow-v62-xs-credentials",
+                  "defaultMode": 288
+                }
+              }
+            ]
+          }
+        },
+        "volumeClaimTemplates": [
+          {
+            "metadata": {
+              "name": "state"
+            },
+            "spec": {
+              "accessModes": [
+                "ReadWriteOnce"
+              ],
+              "resources": {
+                "requests": {
+                  "storage": "1Gi"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "snow-v62-p40",
+        "namespace": "snow-v62-fixture"
+      },
+      "spec": {
+        "clusterIP": "None",
+        "selector": {
+          "app": "snow-v62-p40"
+        },
+        "ports": [
+          {
+            "port": 8443,
+            "targetPort": 8443
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "StatefulSet",
+      "metadata": {
+        "name": "snow-v62-p40",
+        "namespace": "snow-v62-fixture"
+      },
+      "spec": {
+        "serviceName": "snow-v62-p40",
+        "replicas": 0,
+        "selector": {
+          "matchLabels": {
+            "app": "snow-v62-p40"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "snow-v62-p40",
+              "role": "edge",
+              "fixture-wan": "enabled"
+            }
+          },
+          "spec": {
+            "automountServiceAccountToken": false,
+            "enableServiceLinks": false,
+            "terminationGracePeriodSeconds": 10,
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 1000,
+              "runAsGroup": 1000,
+              "fsGroup": 1000,
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "containers": [
+              {
+                "name": "edge",
+                "image": "snow-v62:local",
+                "imagePullPolicy": "Never",
+                "command": [
+                  "node",
+                  "runtime/snow-v6/deployment-process.js"
+                ],
+                "args": [
+                  "start",
+                  "/fixture/credential.json",
+                  "/state"
+                ],
+                "env": [
+                  {
+                    "name": "SNOW_V62_ISOLATED_CLUSTER",
+                    "value": "yes"
+                  },
+                  {
+                    "name": "NODE_NO_WARNINGS",
+                    "value": "1"
+                  }
+                ],
+                "readinessProbe": {
+                  "exec": {
+                    "command": [
+                      "node",
+                      "runtime/snow-v6/deployment-process.js",
+                      "health",
+                      "/state"
+                    ]
+                  },
+                  "initialDelaySeconds": 2,
+                  "periodSeconds": 5
+                },
+                "livenessProbe": {
+                  "exec": {
+                    "command": [
+                      "node",
+                      "runtime/snow-v6/deployment-process.js",
+                      "health",
+                      "/state"
+                    ]
+                  },
+                  "initialDelaySeconds": 10,
+                  "periodSeconds": 10
+                },
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "readOnlyRootFilesystem": true,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "128Mi"
+                  },
+                  "limits": {
+                    "cpu": "1000m",
+                    "memory": "512Mi"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "state",
+                    "mountPath": "/state"
+                  },
+                  {
+                    "name": "credentials",
+                    "mountPath": "/fixture",
+                    "readOnly": true
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "credentials",
+                "secret": {
+                  "secretName": "snow-v62-p40-credentials",
+                  "defaultMode": 288
+                }
+              }
+            ]
+          }
+        },
+        "volumeClaimTemplates": [
+          {
+            "metadata": {
+              "name": "state"
+            },
+            "spec": {
+              "accessModes": [
+                "ReadWriteOnce"
+              ],
+              "resources": {
+                "requests": {
+                  "storage": "1Gi"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "default-deny",
+        "namespace": "snow-v62-fixture"
+      },
+      "spec": {
+        "podSelector": {},
+        "policyTypes": [
+          "Ingress",
+          "Egress"
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "edge-to-noc-ingress",
+        "namespace": "snow-v62-fixture"
+      },
+      "spec": {
+        "podSelector": {
+          "matchLabels": {
+            "role": "noc"
+          }
+        },
+        "policyTypes": [
+          "Ingress"
+        ],
+        "ingress": [
+          {
+            "from": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "role": "edge",
+                    "fixture-wan": "enabled"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "protocol": "TCP",
+                "port": 8443
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "networking.k8s.io/v1",
+      "kind": "NetworkPolicy",
+      "metadata": {
+        "name": "edge-outbound-only",
+        "namespace": "snow-v62-fixture"
+      },
+      "spec": {
+        "podSelector": {
+          "matchLabels": {
+            "role": "edge",
+            "fixture-wan": "enabled"
+          }
+        },
+        "policyTypes": [
+          "Egress"
+        ],
+        "egress": [
+          {
+            "to": [
+              {
+                "podSelector": {
+                  "matchLabels": {
+                    "role": "noc"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "protocol": "TCP",
+                "port": 8443
+              }
+            ]
+          },
+          {
+            "to": [
+              {
+                "namespaceSelector": {
+                  "matchLabels": {
+                    "kubernetes.io/metadata.name": "kube-system"
+                  }
+                },
+                "podSelector": {
+                  "matchLabels": {
+                    "k8s-app": "kube-dns"
+                  }
+                }
+              }
+            ],
+            "ports": [
+              {
+                "protocol": "UDP",
+                "port": 53
+              },
+              {
+                "protocol": "TCP",
+                "port": 53
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

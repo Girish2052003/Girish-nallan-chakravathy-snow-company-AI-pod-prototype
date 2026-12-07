@@ -1,0 +1,9 @@
+{"command":["/opt/hostedtoolcache/node/24.22.3/x64/bin/node","tests/fleet-ha-v5.js"],"cwd":"/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype","startedAt":"2026-12-07T23:02:07.248Z"}
+Gateway XS-01 started; telemetry acknowledged.
+Gateway XS-04 started; telemetry acknowledged.
+Gateway L-02 started; telemetry acknowledged.
+Gateway L-03 started; telemetry acknowledged.
+Gateway L-05 started; telemetry acknowledged.
+PASS forced SIGKILL of actual central child, exact owner-fenced local restart on same port, five mTLS gateways reconnect, prior protective hold and energy history preserved
+Supervised central process restored; gateway protective states remain authoritative.
+PASS intentional central stop is not auto-restarted; explicit restart still works

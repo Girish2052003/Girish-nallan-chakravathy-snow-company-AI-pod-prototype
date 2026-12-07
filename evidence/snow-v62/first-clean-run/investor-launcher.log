@@ -1,0 +1,5 @@
+{"command":["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","tests/investor-launcher.js"],"cwd":"/workspace/scratch/e846d02d3ab4/snow-v62-clean","startedAt":"2026-12-07T21:06:20.697Z"}
+PASS documented one-command launcher provides actual authenticated company endpoint
+PASS investor launcher retains local fault, repair and separate review console
+PASS investor launcher exposes central stop/start without losing local console
+PASS documented quit shuts down both services

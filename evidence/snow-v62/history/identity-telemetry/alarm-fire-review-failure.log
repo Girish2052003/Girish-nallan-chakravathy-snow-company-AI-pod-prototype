@@ -1,0 +1,86 @@
+✔ catalog retains all 42 source table rows and one separately labelled supplemental row (9.483391ms)
+✔ grid-lost: positive, negative, recovery, provenance and stale cases (6.409323ms)
+✔ incomer-trip: positive, negative, recovery, provenance and stale cases (4.642148ms)
+✔ inlet-hot: positive, negative, recovery, provenance and stale cases (11.883903ms)
+✔ inlet-cold: positive, negative, recovery, provenance and stale cases (8.128097ms)
+✔ sustained-low-air: positive, negative, recovery, provenance and stale cases (6.953418ms)
+✔ supply-fan-failed: positive, negative, recovery, provenance and stale cases (5.880321ms)
+✔ feed-lost: positive, negative, recovery, provenance and stale cases (5.899068ms)
+✔ ups-prolonged: positive, negative, recovery, provenance and stale cases (5.17693ms)
+✔ ups-output-off: positive, negative, recovery, provenance and stale cases (3.021932ms)
+✔ server-trip: positive, negative, recovery, provenance and stale cases (2.7915ms)
+✔ room-hot: positive, negative, recovery, provenance and stale cases (6.804367ms)
+✔ coolant-hot: positive, negative, recovery, provenance and stale cases (3.813633ms)
+✔ coolant-flow-or-level: positive, negative, recovery, provenance and stale cases (3.382494ms)
+✔ glycol-flow: positive, negative, recovery, provenance and stale cases (3.653916ms)
+✔ bms-unavailable: positive, negative, recovery, provenance and stale cases (3.295916ms)
+✔ transformer-overload: positive, negative, recovery, provenance and stale cases (2.869025ms)
+✔ no-protective-earth: positive, negative, recovery, provenance and stale cases (2.925419ms)
+✔ touch-hazard: positive, negative, recovery, provenance and stale cases (4.696959ms)
+✔ intrusion: positive, negative, recovery, provenance and stale cases (3.506027ms)
+✔ fire-escalation: positive, negative, recovery, provenance and stale cases (2.782687ms)
+✔ suppression-depleted: positive, negative, recovery, provenance and stale cases (2.531445ms)
+✔ branch-trip: positive, negative, recovery, provenance and stale cases (2.868695ms)
+✔ inlet-warning: positive, negative, recovery, provenance and stale cases (2.741366ms)
+✔ fan-signal: positive, negative, recovery, provenance and stale cases (3.74448ms)
+✔ ups-initial: positive, negative, recovery, provenance and stale cases (3.128739ms)
+✔ ups-bypass: positive, negative, recovery, provenance and stale cases (3.027479ms)
+✔ server-capped: positive, negative, recovery, provenance and stale cases (2.639385ms)
+✔ thermal-warning: positive, negative, recovery, provenance and stale cases (3.669679ms)
+✔ liquid-redundancy: positive, negative, recovery, provenance and stale cases (3.252642ms)
+✔ dry-cooler-fault: positive, negative, recovery, provenance and stale cases (3.526597ms)
+✔ pcp-unavailable: positive, negative, recovery, provenance and stale cases (3.245182ms)
+✔ server-single-feed: positive, negative, recovery, provenance and stale cases (2.552837ms)
+✔ pdu-current: positive, negative, recovery, provenance and stale cases (3.679414ms)
+✔ blocked-intake: positive, negative, recovery, provenance and stale cases (2.636621ms)
+✔ ash-mode: positive, negative, recovery, provenance and stale cases (3.066437ms)
+✔ controller-battery: positive, negative, recovery, provenance and stale cases (3.099556ms)
+✔ transformer-warning: positive, negative, recovery, provenance and stale cases (2.564885ms)
+✔ fire-panel-absent: positive, negative, recovery, provenance and stale cases (3.078995ms)
+✔ smoke-prealarm: positive, negative, recovery, provenance and stale cases (3.102339ms)
+✔ storm: positive, negative, recovery, provenance and stale cases (2.635379ms)
+✔ cellular: positive, negative, recovery, provenance and stale cases (3.044845ms)
+✔ source-offline: positive, negative, recovery, provenance and stale cases (2.89305ms)
+✔ strict numeric boundaries follow source above/below wording, including inclusive 150 Pa (10.542578ms)
+✔ UPS moves from P2 to P1 at 120 s; fresh sampled continuity survives restart (6.239973ms)
+✔ low air requires more than 15 s continuously and resets on recovery or a freshness gap (4.94093ms)
+✔ missing, invalid, suspect, bad units and malformed values are unknown, never healthy zero (15.104117ms)
+✔ late samples and conflicting duplicates cannot clear a newer fault or refresh capture time (1.657032ms)
+✔ each grouped source condition is separately observable and missing siblings stay disclosed (12.859225ms)
+✔ profile-specific detection and supplementary all-IRC-off are separate from physical controls (3.775756ms)
+✔ all three IRCs reported failed remains P1 even if running count conflicts (141.805067ms)
+✖ ASD Fire1 or Fire2 is a single-device P1 even if the FACP summary contradicts it (6.88766ms)
+✔ compound negatives prevent fabricated feed, intrusion, signal or cellular alarms (5.779421ms)
+✔ envelope and range rejection are deterministic and do not mutate caller state (1.140507ms)
+✔ bounded quality sequences never infer a healthy inlet from absent or malformed evidence (98.522719ms)
+ℹ tests 55
+ℹ suites 0
+ℹ pass 54
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 500.057176
+
+✖ failing tests:
+
+test at tests/snow-v62-alarms.js:220:1
+✖ ASD Fire1 or Fire2 is a single-device P1 even if the FACP summary contradicts it (6.88766ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(alarm)
+  
+      at TestContext.<anonymous> (/workspace/scratch/e846d02d3ab4/snow-nexus/tests/snow-v62-alarms.js:225:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

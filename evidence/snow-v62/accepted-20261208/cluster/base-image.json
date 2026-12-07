@@ -1,0 +1,68 @@
+[
+    {
+        "Id": "sha256:bf02aa31cbbc82abe0aa534d4cb1be22ea108bd3afd9087dfac4deb691be30d0",
+        "RepoTags": [
+            "node:24.22.3-bookworm-slim"
+        ],
+        "RepoDigests": [
+            "node@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530"
+        ],
+        "Parent": "",
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-11-24T04:43:04.892565233Z",
+        "DockerVersion": "",
+        "Author": "",
+        "Config": {
+            "Hostname": "",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NODE_VERSION=24.22.3",
+                "YARN_VERSION=1.22.22"
+            ],
+            "Cmd": [
+                "node"
+            ],
+            "Image": "",
+            "Volumes": null,
+            "WorkingDir": "",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "OnBuild": null,
+            "Labels": null
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 230385624,
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/577cf898d51a3fa6f6b2152e6994db05e831882ee8e65c4cf7bb578fcff779fe/diff:/var/lib/docker/overlay2/fbde4b90c8bac6d2bb3818e5ba35903c9d4f7964ee31754541d0bb37dbc219bf/diff:/var/lib/docker/overlay2/6c535c9452a8faa172f717bab147d74b5fc9fa50876d93e9dd7b204f16be22be/diff:/var/lib/docker/overlay2/7ea8144145406896b6ab5317804d35d5363b441ca94551106c50acc6cda4017c/diff",
+                "MergedDir": "/var/lib/docker/overlay2/a240ded34dcd636eaec02a47c0f1054d9142447a74e2f2829238592c01abfc53/merged",
+                "UpperDir": "/var/lib/docker/overlay2/a240ded34dcd636eaec02a47c0f1054d9142447a74e2f2829238592c01abfc53/diff",
+                "WorkDir": "/var/lib/docker/overlay2/a240ded34dcd636eaec02a47c0f1054d9142447a74e2f2829238592c01abfc53/work"
+            },
+            "Name": "overlay2"
+        },
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:606229031e76a82c486df00d2565c45a89bb848a4df0fb315d9c4c47b3682530",
+                "sha256:544f881af7a2a9f25338bb275a0f3b7e09b06ea587fb113aba521928e43121bb",
+                "sha256:59d0eb3a6df14e587188c0faaca8de211c50f837925550067e43fbe2ea044ba1",
+                "sha256:9e31f09af6d6091655a6a92970818690f5c6b3c5e47b0b483aae53f205b9d1a4",
+                "sha256:79bcef9c2df5526dc963107a5878aa25ea492e88ae626c8c2e615b394bb3a469"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-07T23:17:23.6510501Z"
+        }
+    }
+]

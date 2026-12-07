@@ -1,0 +1,5 @@
+$ node tests/compute-provider-v5.js
+PASS actual host inventory and shared CPU concurrency/idle dedicated capacity rules; strict GPU inventory parsing and no implicit GPU claim
+PASS CUDA provider Python syntax check; CUDA training requires approved physical GPU and is not executed in CI
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.117

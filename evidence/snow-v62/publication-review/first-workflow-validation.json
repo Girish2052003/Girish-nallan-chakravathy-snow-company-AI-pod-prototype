@@ -1,0 +1,15 @@
+{
+  "schema": "snow-v62-github-attempt-1",
+  "runId": 47937060818,
+  "runUrl": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/47937060818",
+  "headSha": "68ef4f6c09e87e953a89303993ba2c061fbb87e8",
+  "path": ".github/workflows/snow-v62.yml",
+  "status": "completed",
+  "conclusion": "failure",
+  "executedJobs": 0,
+  "scope": "Workflow was rejected before tests executed. This is not a runtime test failure or a cluster result.",
+  "diagnosis": "runner is unavailable in jobs.<job_id>.env. Browser cache setup moved to a preparation step using GITHUB_ENV.",
+  "source": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#context-availability",
+  "exactGitHubAnnotation": "Not retrieved; diagnostic is based on the published expression-context rules and workflow source.",
+  "hardware": "NOT_ATTEMPTED"
+}

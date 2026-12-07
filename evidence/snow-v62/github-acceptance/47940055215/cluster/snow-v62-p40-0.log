@@ -1,0 +1,1 @@
+error: error from server (NotFound): pods "snow-v62-p40-0" not found in namespace "snow-v62-fixture"

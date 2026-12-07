@@ -1,0 +1,18 @@
+{
+  "scope": "SYNTHETIC_REPORTING_HELPER_WITNESSES_ONLY_NOT_PRODUCT_ACCEPTANCE",
+  "results": [
+    {
+      "check": "embedded software manifest path",
+      "pointer": "manifest.json",
+      "pointerExistsFromCombinedMatrix": false,
+      "actualCopiedManifestExists": true
+    },
+    {
+      "check": "output parent symlink into input directory",
+      "accepted": true,
+      "error": null,
+      "outputCreatedInsideSoftwareInput": true
+    }
+  ],
+  "cleanup": "All synthetic input/output files removed in finally; only this witness log retained."
+}

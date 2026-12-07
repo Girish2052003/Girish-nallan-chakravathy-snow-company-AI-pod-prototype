@@ -1,0 +1,632 @@
+{
+  "schema": "snow.release-evidence-allowlist.v1",
+  "reviewedAt": "2026-12-07",
+  "baseDirectory": "research",
+  "scope": "Historical reviewed files only; exclude all private email and all copied webpage material except the explicitly included alarm test log. New viewer/deployment evidence requires its own audit.",
+  "fileCount": 124,
+  "totalBytes": 547677,
+  "inventorySha256": "863e55b73d4540fd5d08c669b7a00bf4364100dc8090a540d095b482dac39b88",
+  "inventoryHashMethod": "SHA-256 over UTF-8 concatenation of sorted `<sha256>  <relative path>\\n` records",
+  "files": [
+    {
+      "path": "baseline-file-review-coverage.csv",
+      "sha256": "cf1ff3ee9dcc2a39188046fae08921670234975ccbb845d3466d0b3a60a05e26",
+      "bytes": 41078
+    },
+    {
+      "path": "baseline-full/all.log",
+      "sha256": "7993a033b18acb7d9a5765d4857c3fc1c6131fac0bf092c3291f174ebd2dfd8d",
+      "bytes": 14855
+    },
+    {
+      "path": "baseline-full/architecture-coverage-v4.log",
+      "sha256": "87684d86c18aa2debc46e2e4f344c1fbf7de364922d66522e7df8bf796f405de",
+      "bytes": 235
+    },
+    {
+      "path": "baseline-full/architecture-coverage-v5.log",
+      "sha256": "8584b181b97860e9b63a1e998b24c36c9a1a6be577e43630bfb1b7c963fa741a",
+      "bytes": 240
+    },
+    {
+      "path": "baseline-full/architecture-v4.log",
+      "sha256": "c826f7dfee8e180b799d8ce8200dc0a65753571e9f391bd8e9f06c804b32f69d",
+      "bytes": 1465
+    },
+    {
+      "path": "baseline-full/catalog-v5.log",
+      "sha256": "18e61cbb7a878207ec65f05278e5705fbe8254e3a81ed770f215273afd96ca8f",
+      "bytes": 14289
+    },
+    {
+      "path": "baseline-full/commissioning-v5.log",
+      "sha256": "e75e3891b4f930ca63c965a24c84de4dc69b4f88cd6a4852a2a4fb08fe5bd51f",
+      "bytes": 443
+    },
+    {
+      "path": "baseline-full/compute-provider-v5.log",
+      "sha256": "815f83b3cebafefcc15d61309cf3feb41526eba3955255e2991457bc75c2f54c",
+      "bytes": 322
+    },
+    {
+      "path": "baseline-full/device-bench-v5.log",
+      "sha256": "af33fddded8b864515fc97e54c0695e64e7bb6c4cba8f3f2169c25698ad14bcb",
+      "bytes": 230
+    },
+    {
+      "path": "baseline-full/energy-fleet-backup-v5.log",
+      "sha256": "eadd8d26a72de1f648da5582c504d6dd3e88e2a8b3f79f4883ed9a78559a2f83",
+      "bytes": 575
+    },
+    {
+      "path": "baseline-full/fleet-ha-v5.log",
+      "sha256": "7cc6f8380b8ace975896a62a966d00eaf5aad9c41a36396f6f0c7366b3b0a80f",
+      "bytes": 634
+    },
+    {
+      "path": "baseline-full/fleet-load-v5.log",
+      "sha256": "15bd593bfebb842b786d4192f6584cf32e0707d6e37d559542eb7428559871b6",
+      "bytes": 305
+    },
+    {
+      "path": "baseline-full/governance-v5.log",
+      "sha256": "389baf757dee2329d63cf0ef78fa3aa0386faa54a05aa616b3c9e6b1805fe4d2",
+      "bytes": 400
+    },
+    {
+      "path": "baseline-full/investor-fleet.log",
+      "sha256": "82830716276a6138328b24425684e9aeebce44162302fcb7c1207149dcccb3b9",
+      "bytes": 4083
+    },
+    {
+      "path": "baseline-full/investor-launcher.log",
+      "sha256": "61caf4958dda4741beb1b174c4502461cd44c8310fb36d8a02328348201d2006",
+      "bytes": 357
+    },
+    {
+      "path": "baseline-full/investor.log",
+      "sha256": "2cb4599a34a2bd60bcf0e081618e80d0031a8a401a6fe4de60df67de4c2383ed",
+      "bytes": 986
+    },
+    {
+      "path": "baseline-full/regional-tls-v5.log",
+      "sha256": "cda32d08c486243b98877954dbbcbf49e6c231ee7ceb01579b3dc2b244648ad8",
+      "bytes": 296
+    },
+    {
+      "path": "baseline-full/results.json",
+      "sha256": "1d59c9ede7c484768dff2c7b99061a0c9a3d8c0456b10c992538c4d8e1147547",
+      "bytes": 4528
+    },
+    {
+      "path": "baseline-full/snow-v6-placement.log",
+      "sha256": "029bd8f6961dcf6b3de7995e99770c6d33cd31144bc9e5769cb7989f51d1edb6",
+      "bytes": 163
+    },
+    {
+      "path": "baseline-full/snow-v6.log",
+      "sha256": "3190854411487b3afff7a6befe29e42a934b713184f4e8a39110b260bfa5edae",
+      "bytes": 246
+    },
+    {
+      "path": "baseline-full/snow-v61-advisories.log",
+      "sha256": "cf49f60bcff0837f41207ee35676f351184185e4c812b60f3c9e00857a97464b",
+      "bytes": 216
+    },
+    {
+      "path": "baseline-full/snow-v61-meters.log",
+      "sha256": "a596375cf0b5f3f2dc4ca902cbfcfb677b1671253675ed94727ba2352c680c07",
+      "bytes": 217
+    },
+    {
+      "path": "baseline-full/snow-v61-recovery.log",
+      "sha256": "cc2cd9f0f55a67eda6b9e20944beef1ea768953f1612b16e7d18e26199ec5fa5",
+      "bytes": 340
+    },
+    {
+      "path": "baseline-full/workset-compute.log",
+      "sha256": "60239b608b0aafccc3eb436d3f1663fcbb43caec475fddc98aa66213b728a034",
+      "bytes": 409
+    },
+    {
+      "path": "baseline-review.md",
+      "sha256": "f6c76f08f64b98892dbbc99c137c61d1e6e3fd43a8d4d3dcdbef74b252a3e3c4",
+      "bytes": 28287
+    },
+    {
+      "path": "baseline/completed-code-content-reads.json",
+      "sha256": "d2fa899883271e9f8587cbc567a48ed32af462e01cb2f0f8b8c87f7e02fda62d",
+      "bytes": 2474
+    },
+    {
+      "path": "baseline/independent-final-snow-v62-alarm-integration.log",
+      "sha256": "7b26fda4ec18eb50876ff3b6e38dfc442ecbf2b00878500a1bab763bceb2b965",
+      "bytes": 377
+    },
+    {
+      "path": "baseline/independent-final-snow-v62-power.log",
+      "sha256": "8be20631071a1c31f35b9c6cbdae3132726ee661a52dc6a6b5ba09bb8ada77da",
+      "bytes": 351
+    },
+    {
+      "path": "baseline/independent-final-snow-v62-provenance.log",
+      "sha256": "12dc849159c9d2c84920f277c10f8b7b294836e08cad284931349ed15417c92e",
+      "bytes": 502
+    },
+    {
+      "path": "baseline/independent-final-snow-v62-workloads.log",
+      "sha256": "45b000d04212ddde3780bf1460506845fccd72cae29600c0e51615bc32bcd503",
+      "bytes": 720
+    },
+    {
+      "path": "baseline/independent-focused-results.json",
+      "sha256": "391b9ed99d0be87e39002202671768d20e216503a5ddd526a19d39fa9695d70a",
+      "bytes": 1002
+    },
+    {
+      "path": "baseline/independent-review-fixes-results.json",
+      "sha256": "12d18f5c776d505efc12bd74644e1feb52ce36e9f7b8ff2662fb52b45cfd994c",
+      "bytes": 774
+    },
+    {
+      "path": "baseline/independent-review-fixes-snow-v62-alarm-integration.log",
+      "sha256": "f2144a5ab2e9eeead70a0840182ec80aec2d16bcf4309568bc05bdc03f7614d6",
+      "bytes": 377
+    },
+    {
+      "path": "baseline/independent-review-fixes-snow-v62-provenance.log",
+      "sha256": "b9eb89de5ad5476f4279634df9b3c6a52b01ceb91fe785900c51fab732e516c3",
+      "bytes": 502
+    },
+    {
+      "path": "baseline/independent-review-fixes-snow-v62-sync.log",
+      "sha256": "ed4e7e27d605f162a3d9d98580607d762f5adf8d201ee86a159764989d401319",
+      "bytes": 1215
+    },
+    {
+      "path": "baseline/independent-signed-push.log",
+      "sha256": "7617f60e1c7f7fb67b53b435c40db5a93583163bc3003ce044f2ab422da42bc6",
+      "bytes": 1215
+    },
+    {
+      "path": "baseline/independent-tagged-sensor-integration.log",
+      "sha256": "c7921c54935c251ff696b5cc77e1ce4b9f8bc17699343006bee44465358d9d05",
+      "bytes": 536
+    },
+    {
+      "path": "baseline/manual-sensors-first.log",
+      "sha256": "50cc5ebb85b1e8dacad828e5d3deffd866b54390e8afa1b9c0b743143fa26201",
+      "bytes": 1057
+    },
+    {
+      "path": "baseline/manual-sensors-reviewed.log",
+      "sha256": "50cc5ebb85b1e8dacad828e5d3deffd866b54390e8afa1b9c0b743143fa26201",
+      "bytes": 1057
+    },
+    {
+      "path": "baseline/owned-files-sha256.json",
+      "sha256": "0d78812c9f35a590c548faf86ffb689606777210f65654bf9f2c5eea607088cd",
+      "bytes": 1141
+    },
+    {
+      "path": "baseline/parent-review-pre-fix-witnesses.log",
+      "sha256": "f441b63ff978ca67cbf4c23493dcb1aa9fc7af13c91658c2bdcd3d1985027693",
+      "bytes": 1201
+    },
+    {
+      "path": "baseline/reset-before.log",
+      "sha256": "bc56db4ad2ee8854d6877ff3588ba98a879de35cc2429323058746bfb817a54c",
+      "bytes": 535
+    },
+    {
+      "path": "baseline/reviewed-working-sha256.json",
+      "sha256": "5de9f4a79d6cf7bbfae9198bcd4a6d3559248161f67946e7d8025648f04942f3",
+      "bytes": 1021
+    },
+    {
+      "path": "baseline/tagged-sensor-review-probes-after.log",
+      "sha256": "133b979f561bbc478fbd1220a8fb6d676659c1e456a15fab280c83b962fd7397",
+      "bytes": 649
+    },
+    {
+      "path": "baseline/tagged-sensor-review-probes-before.log",
+      "sha256": "1aadba3b0fe5301163c05f2aea7904dfaad45fc9e74515a952efe130ff952a32",
+      "bytes": 622
+    },
+    {
+      "path": "baseline/tagged-sensor-review-probes-final.log",
+      "sha256": "133b979f561bbc478fbd1220a8fb6d676659c1e456a15fab280c83b962fd7397",
+      "bytes": 649
+    },
+    {
+      "path": "baseline/tagged-sensor-review-probes.js",
+      "sha256": "dc2bc685d8f8c4420bd0ba73c6c673b3352182318eab1f29c1404e76d3931a7c",
+      "bytes": 2640
+    },
+    {
+      "path": "baseline/thermal-reference-final.log",
+      "sha256": "513ed72547d90973432778608eff6e39c0c6e0876863a4ef0214759d43214f4f",
+      "bytes": 1062
+    },
+    {
+      "path": "baseline/thermal-reference-first.log",
+      "sha256": "c366aaedcc95788782e33efcd8b7b576cdaf85a1e89c3bdc965796348774ed4d",
+      "bytes": 713
+    },
+    {
+      "path": "baseline/thermal-reference-integrated.log",
+      "sha256": "3909be168bf9d279f4226a72f1a34d164e7589cc2c23a07cd8f1c6001632d488",
+      "bytes": 913
+    },
+    {
+      "path": "baseline/v61-negative-witnesses.log",
+      "sha256": "16e8ccfe50d4c1a94c95c8d7e85f0d3b84c1de5dc7cd792828c456d340db71aa",
+      "bytes": 892
+    },
+    {
+      "path": "baseline/workload-bridge-first.log",
+      "sha256": "60210e7c0748390f6d80adf58fa0119dd6e5d37716fd3ca5e603ee46a5b57e22",
+      "bytes": 648
+    },
+    {
+      "path": "baseline/workload-bridge-reviewed.log",
+      "sha256": "60210e7c0748390f6d80adf58fa0119dd6e5d37716fd3ca5e603ee46a5b57e22",
+      "bytes": 648
+    },
+    {
+      "path": "baseline/workload-bridge-shared-validation.log",
+      "sha256": "5ac46d13c159838d7b77f5b9502566b35084119b825bf9243508be845dd4456b",
+      "bytes": 663
+    },
+    {
+      "path": "demo/01-initial-assertion-failure.log",
+      "sha256": "cd729ad451fd2d1192c8f11910b0e097a1ad2f9f5635c2521a49a26b1484fd08",
+      "bytes": 615
+    },
+    {
+      "path": "demo/02-successful-full-run.log",
+      "sha256": "a4bcb3f59f87c000ffd3e7fba00c5816ebb73b26d7fbb1d3e9eca78e4b082ced",
+      "bytes": 68234
+    },
+    {
+      "path": "demo/HANDOFF.md",
+      "sha256": "aea6e87e01b3f0802aa70cb283b64789fb9d48284c0131fdb33e9ee9cacf6ed5",
+      "bytes": 6023
+    },
+    {
+      "path": "demo/final-demo-manifest.json",
+      "sha256": "a34aa77e40772573001c047a13ec7ce486928db0b3dbc8bb041c6f72fdf7a5f2",
+      "bytes": 1675
+    },
+    {
+      "path": "demo/review-demo-before-sensors-reporting.json",
+      "sha256": "8cb8080b52be743db9ae8f1b4df05861a5f14607d9f69ae786aafccd490bbb9e",
+      "bytes": 67735
+    },
+    {
+      "path": "demo/review-demo-before-sensors-reporting.stderr.log",
+      "sha256": "bfedabcec41f5aeff7b965cd14a3ef0a0fc470ad05908d1e47e1f2b33a8c4b2f",
+      "bytes": 499
+    },
+    {
+      "path": "demo/review-demo-reporting-test.log",
+      "sha256": "9790fd4013b308c6c1e989c0643770ca5ff84aaf32516f2af40b92afa5f057e4",
+      "bytes": 699
+    },
+    {
+      "path": "demo/review-demo-sensors-test.log",
+      "sha256": "9e28417cb5b101bbff77132c533a9ea2fc7c6fb76206479e6d38bfcf6d95ce0f",
+      "bytes": 562
+    },
+    {
+      "path": "demo/review-demo-test.log",
+      "sha256": "acf4e34f59255ed923712681d3fe8870fa4c4da2a6b625c9f8b47381f98f5c61",
+      "bytes": 562
+    },
+    {
+      "path": "demo/review-demo.json",
+      "sha256": "97f4b0a2f9378e57da365a86e5d70b24053b4e3e6be0cac55e93303b1d45b44a",
+      "bytes": 134945
+    },
+    {
+      "path": "demo/review-demo.stderr.log",
+      "sha256": "36dfdb922b6e68154336bb405eb7cbdf7a678c61974730e10ffd579f25631f2b",
+      "bytes": 644
+    },
+    {
+      "path": "identity-telemetry/HANDOFF.md",
+      "sha256": "66ba0aa2c9b4bd90d79a51f8100d0b419d1dc99f157008b4c7e7b5e4bb582563",
+      "bytes": 7950
+    },
+    {
+      "path": "identity-telemetry/alarm-fire-review-counterexample.log",
+      "sha256": "f06b1f276ae6384310275016c59a07c7f8a7989d38efab2699924437da4e168b",
+      "bytes": 112
+    },
+    {
+      "path": "identity-telemetry/alarm-fire-review-failure.log",
+      "sha256": "611a4b55072d4b887e171ff58945d15c6c782abd39ed6d8ca28b19b4ac97ea11",
+      "bytes": 6103
+    },
+    {
+      "path": "identity-telemetry/alarm-fire-review-fixed.log",
+      "sha256": "cb028f231dac057873cd533ac8f4583c843e64afb693024e7faedbc3478496d8",
+      "bytes": 5194
+    },
+    {
+      "path": "identity-telemetry/alarm-review-fix-final.log",
+      "sha256": "4a189f9390b274295652d2f5d7034b72fd1a972535df39b3f7138cf34c99bc82",
+      "bytes": 5099
+    },
+    {
+      "path": "identity-telemetry/alarm-review-fix.log",
+      "sha256": "7bbe96250801a349ea90dbd8034c023913b6d813eee4f9232358c9e07cedf13e",
+      "bytes": 5871
+    },
+    {
+      "path": "identity-telemetry/baseline-snow-v6.log",
+      "sha256": "f83303d96ad4ff1d844f6b53eb5b504d320dbc557ab94e7d327516e9eb674ef6",
+      "bytes": 187
+    },
+    {
+      "path": "identity-telemetry/bench-first.json",
+      "sha256": "7684846750f043c19a704c92a55fe106290fb509374d2c2c66bffb2218b7250f",
+      "bytes": 1556
+    },
+    {
+      "path": "identity-telemetry/identity-capacity-review-failure.log",
+      "sha256": "ea76713634a6fff7b6031efc29f4d58c1554a9197181167876f7458a5e007df3",
+      "bytes": 1936
+    },
+    {
+      "path": "identity-telemetry/identity-final.log",
+      "sha256": "24878c0c41f6ef3fdad7350b1c3f16eba340f72eaedd3318432353ea8d2eba45",
+      "bytes": 1145
+    },
+    {
+      "path": "identity-telemetry/identity-first.log",
+      "sha256": "cc385e743c4c828b3fa40964525c809e9025a683f100ae9b7717041179049634",
+      "bytes": 1003
+    },
+    {
+      "path": "identity-telemetry/identity-independent-review-failure.log",
+      "sha256": "b7fd419a7820283ef3c2505eb8931f278a74f5b8b7188e8442c8ca7b63eeddad",
+      "bytes": 1827
+    },
+    {
+      "path": "identity-telemetry/identity-independent-review-fixed.log",
+      "sha256": "6f7ce8510c6c19c8e12b6fc423d3f2dd9545591c4adfb3e7d2fb655abd702d35",
+      "bytes": 1365
+    },
+    {
+      "path": "identity-telemetry/manifest.final.json",
+      "sha256": "e29069d605bbb580c0fa77aadcdd6886be10668e2000b2dd107a9cc258a6dd4c",
+      "bytes": 1498
+    },
+    {
+      "path": "identity-telemetry/manifest.json",
+      "sha256": "c868547e18a1d5388b67bbdb8fcfc4d98b2b8d89f051736d7bdb18ccf00b7019",
+      "bytes": 1910
+    },
+    {
+      "path": "identity-telemetry/regression-snow-v6-final.log",
+      "sha256": "f83303d96ad4ff1d844f6b53eb5b504d320dbc557ab94e7d327516e9eb674ef6",
+      "bytes": 187
+    },
+    {
+      "path": "identity-telemetry/regression-snow-v6-independent-review.log",
+      "sha256": "f83303d96ad4ff1d844f6b53eb5b504d320dbc557ab94e7d327516e9eb674ef6",
+      "bytes": 187
+    },
+    {
+      "path": "identity-telemetry/regression-snow-v6.log",
+      "sha256": "ec98b0775e26b75b0640803f51a968842b723c45a7ef9e2a1b7c4201f61a0679",
+      "bytes": 494
+    },
+    {
+      "path": "identity-telemetry/regression-v61-meters-final.log",
+      "sha256": "c08cc66b1e29fde54b0b8805d7745d42a8017c7440ad728228ce84e3c50476cd",
+      "bytes": 150
+    },
+    {
+      "path": "identity-telemetry/regression-v61-meters.log",
+      "sha256": "c08cc66b1e29fde54b0b8805d7745d42a8017c7440ad728228ce84e3c50476cd",
+      "bytes": 150
+    },
+    {
+      "path": "identity-telemetry/telemetry-final.log",
+      "sha256": "2abff2aad8f894967f0a51a879bcffe425983e0b699909294cdb2c7845b0aafd",
+      "bytes": 1561
+    },
+    {
+      "path": "identity-telemetry/telemetry-first.log",
+      "sha256": "fe6bc06b9ef6d7da55542cb0a92934db7f45292348f6f7750e2cbc6c233c98f2",
+      "bytes": 1386
+    },
+    {
+      "path": "identity-telemetry/telemetry-independent-review-failure.log",
+      "sha256": "363d9c8ef124a0eb8a6921d70aa64a62685de9d8c266ff86a45982bb82ce4ada",
+      "bytes": 907
+    },
+    {
+      "path": "identity-telemetry/telemetry-independent-review-fixed.log",
+      "sha256": "7dd8d656fa77adb9212c9c59bb5daa7a2faef8a69cd3110e9dfb42be1f199057",
+      "bytes": 1715
+    },
+    {
+      "path": "identity-telemetry/website-independent-alarm-predicates.json",
+      "sha256": "c2dace51fb99ac0020b511e865a7bf7cb10b2c45312679a5e0194bd0b63fb1e0",
+      "bytes": 831
+    },
+    {
+      "path": "identity-telemetry/website-independent-exact-witnesses.json",
+      "sha256": "5ce70c1d6931c9ead324ba28901270a369d98e60daa82541301e77d1f0dd2a46",
+      "bytes": 752
+    },
+    {
+      "path": "identity-telemetry/website-independent-identity-rerun.log",
+      "sha256": "6f7ce8510c6c19c8e12b6fc423d3f2dd9545591c4adfb3e7d2fb655abd702d35",
+      "bytes": 1365
+    },
+    {
+      "path": "identity-telemetry/website-independent-meter-rerun.log",
+      "sha256": "832f21ce5c89368ec7b3bbad7706e039bb3d37e3ffc6f483c59a4861ee6f0c15",
+      "bytes": 299
+    },
+    {
+      "path": "identity-telemetry/website-independent-reviewed-hashes.json",
+      "sha256": "44a74022f6cf32e099e731863d41ba9305869222514ab5a38f78c7b98edba2cf",
+      "bytes": 1760
+    },
+    {
+      "path": "identity-telemetry/website-independent-telemetry-rerun.log",
+      "sha256": "7dd8d656fa77adb9212c9c59bb5daa7a2faef8a69cd3110e9dfb42be1f199057",
+      "bytes": 1715
+    },
+    {
+      "path": "matrix-review/FINAL-REVIEW.md",
+      "sha256": "e931d9f28080fb0e3cc03c15ba1fc86f303645a7cf1dbd4392c26b01f913b0bd",
+      "bytes": 2853
+    },
+    {
+      "path": "matrix-review/FINDINGS.md",
+      "sha256": "ef7efc6e123a89b20b1fb454b5c3e67cf041fd6f8de756574dbfb6fdc4c0af88",
+      "bytes": 5914
+    },
+    {
+      "path": "matrix-review/reviewed-hashes.final.json",
+      "sha256": "4ae757cf6c067a166c6d83b4a2ae7a9b5958e34170e0a73b934f439ba7e03c87",
+      "bytes": 1558
+    },
+    {
+      "path": "matrix-review/reviewed-hashes.json",
+      "sha256": "7159a4afb4057c1c4abb94b3cafa2dbcf8ce8514084e65fc7d8da410b22e80ab",
+      "bytes": 1293
+    },
+    {
+      "path": "push-sync/HANDOFF.md",
+      "sha256": "dad2ffc2d2d112adb88823a22483613afd05c09e9cecd9d1e1b540605cf051b9",
+      "bytes": 6890
+    },
+    {
+      "path": "push-sync/final-run.log",
+      "sha256": "6cf84ecc041baba80fd0ee13a03ed177f91761108796da7a82c73b80bcd3e4e3",
+      "bytes": 1163
+    },
+    {
+      "path": "push-sync/first-run.log",
+      "sha256": "6cf84ecc041baba80fd0ee13a03ed177f91761108796da7a82c73b80bcd3e4e3",
+      "bytes": 1163
+    },
+    {
+      "path": "push-sync/manifest.json",
+      "sha256": "328b9f8099c841ad3a97c798e482805d5b09b382c32c26d54f28142e28cfab8a",
+      "bytes": 655
+    },
+    {
+      "path": "reporting/HANDOFF.md",
+      "sha256": "d56e36cfad19604454311e55bdd2741f74b7d86334f2f1bac928a3136f1a1dfd",
+      "bytes": 5867
+    },
+    {
+      "path": "reporting/final-run.log",
+      "sha256": "de3a554b6226e7a9300a67084fefac16ebe55d0231e04f2382f3115f06f678a8",
+      "bytes": 2454
+    },
+    {
+      "path": "reporting/first-run.log",
+      "sha256": "d58544352f54634586aae407c8e1200b06228937b0cdb5d40be318a155bc5e93",
+      "bytes": 2453
+    },
+    {
+      "path": "reporting/manifest.json",
+      "sha256": "a419a2d90839687ea54a224d7abd8962575eec2c330616ecf9f580d21ece29e0",
+      "bytes": 587
+    },
+    {
+      "path": "root-checks/alarm-integration-first.log",
+      "sha256": "34a88dfc0744ae137bffafb1b06969092bd4a88bac235157bb7b445fde19809f",
+      "bytes": 11832
+    },
+    {
+      "path": "root-checks/alarm-integration-review-fixes.log",
+      "sha256": "1d84fe0e45ad4dee4c8d205d20b397385381a60944b4da499e0602aea4c6e2ce",
+      "bytes": 312
+    },
+    {
+      "path": "root-checks/alarm-integration-second.log",
+      "sha256": "1d84fe0e45ad4dee4c8d205d20b397385381a60944b4da499e0602aea4c6e2ce",
+      "bytes": 312
+    },
+    {
+      "path": "root-checks/alarms-integrated.log",
+      "sha256": "5ac716f5a57519edf53ffc78abee65da7181b229e17ff8e8c16323bfb33a2b66",
+      "bytes": 5010
+    },
+    {
+      "path": "root-checks/browser-attempt.log",
+      "sha256": "d0311994ccab4259b6530645a9aca37c00411c4d4d9b83bd699bc8e835537542",
+      "bytes": 1142
+    },
+    {
+      "path": "root-checks/browser-install.log",
+      "sha256": "94bc0eac93665f656e8440716160d99b04426a75382f488347d3d6c8116618bb",
+      "bytes": 5101
+    },
+    {
+      "path": "root-checks/investor-browser-attempt.log",
+      "sha256": "d0960ec2bb7ccf0aa3c148d379898eb1ee13834639ef9b2cc1e18147f50eb11d",
+      "bytes": 2436
+    },
+    {
+      "path": "root-checks/meter-quantities-first.log",
+      "sha256": "832f21ce5c89368ec7b3bbad7706e039bb3d37e3ffc6f483c59a4861ee6f0c15",
+      "bytes": 299
+    },
+    {
+      "path": "root-checks/power-first.log",
+      "sha256": "a4f1be09edf731051248cf8539ab8f02397531676a3841fbabd955c89ed1cc36",
+      "bytes": 298
+    },
+    {
+      "path": "root-checks/provenance-first.log",
+      "sha256": "6372a706f32fcc979fcef3e2ac7465a9124174d218b8932a6f34234e06837fd5",
+      "bytes": 444
+    },
+    {
+      "path": "root-checks/provenance-review-fixes.log",
+      "sha256": "6372a706f32fcc979fcef3e2ac7465a9124174d218b8932a6f34234e06837fd5",
+      "bytes": 444
+    },
+    {
+      "path": "root-checks/provenance-review.log",
+      "sha256": "6372a706f32fcc979fcef3e2ac7465a9124174d218b8932a6f34234e06837fd5",
+      "bytes": 444
+    },
+    {
+      "path": "root-checks/tagged-sensor-history-fix.log",
+      "sha256": "e7b79844f43814b014bdde6f1908f803704034c179e50eb5e18d38db8cdebd78",
+      "bytes": 471
+    },
+    {
+      "path": "root-checks/tagged-sensor-integration-first.log",
+      "sha256": "e7b79844f43814b014bdde6f1908f803704034c179e50eb5e18d38db8cdebd78",
+      "bytes": 471
+    },
+    {
+      "path": "root-checks/thermal-consistency-fix.log",
+      "sha256": "4dd1798ed949a874d3ede9e1c2fb0edf3e92ab89e10957eaf93104cdc24ee474",
+      "bytes": 858
+    },
+    {
+      "path": "root-checks/v6-after-integration.log",
+      "sha256": "f83303d96ad4ff1d844f6b53eb5b504d320dbc557ab94e7d327516e9eb674ef6",
+      "bytes": 187
+    },
+    {
+      "path": "web/alarm-observations-test.log",
+      "sha256": "32fa4f8864cdcfaa82c240194aa14f0be2a659880f34632e9abebd6aa47ab961",
+      "bytes": 5003
+    }
+  ]
+}

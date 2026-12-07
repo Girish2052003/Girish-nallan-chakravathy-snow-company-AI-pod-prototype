@@ -1,0 +1,4 @@
+.github/workflows/snow-v62.yml d7f03e5526eb370916ca0f42c578d09a475be41a21d5a26b1353459450310001
+scripts/snow-v62-ci-cluster.sh 1bc5934e5d48ee81033a77c0210c3d1e8a4e1938e894805da61357bcb98a8923
+PASS YAML structure, triggers, read-only permissions, pinned action commits and all embedded Bash syntax
+NOT EXECUTED: GitHub Actions, browser installation, Docker build, Kubernetes/CNI acceptance

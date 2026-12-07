@@ -1,0 +1,894 @@
+{
+  "schema": "snow-v62-verification-1",
+  "startedAt": "2026-12-07T21:05:38.747Z",
+  "cwd": "/workspace/scratch/e846d02d3ab4/snow-v62-clean",
+  "commit": "71d3ae7597003dbbd48f8f0567977d3949f76c74",
+  "tree": "de3ef5b23a606b7fb5976a852493d6efdacd4686",
+  "cleanCheckout": true,
+  "gitStatus": "",
+  "node": "v24.22.3",
+  "platform": "linux",
+  "arch": "x64",
+  "openssl": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+  "environment": {
+    "NODE_NO_WARNINGS": "1",
+    "NODE_PATH": "<runtime-managed>"
+  },
+  "limits": {
+    "perCommandTimeoutMs": 180000,
+    "network": "loopback fixtures only; no package download",
+    "hardware": "not attempted",
+    "cluster": "not attempted"
+  },
+  "tools": {
+    "kubectl": null,
+    "docker": null,
+    "podman": null,
+    "kind": null,
+    "k3d": null,
+    "k3s": null
+  },
+  "results": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/all.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 7.127,
+      "log": "all.log",
+      "sha256": "ac755cd2902f3f75c0a4838ae40183de05a0300ba6de13a803d43861ff43fec0",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/investor.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 2.383,
+      "log": "investor.log",
+      "sha256": "dced149fb5079dfa320a9f5e7ce3efc39cc61ce71f6a1edd85859a94e4b323b2",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/architecture-v4.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 1.084,
+      "log": "architecture-v4.log",
+      "sha256": "cbfb71b6fee7d880440b59ba1d7069fa204e5eb34ad6427818fbc084ea249e37",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/architecture-coverage-v4.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 0.066,
+      "log": "architecture-coverage-v4.log",
+      "sha256": "048d95b66a43c2d4f9e9409d63026df3bfb62974d99ed71c21e0c22ef42c3c2a",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/device-bench-v5.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 0.132,
+      "log": "device-bench-v5.log",
+      "sha256": "0fdef5e55b215054e0a3a1421c5e255dbfb3f73d37b037909a05706b75c43d0c",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/regional-tls-v5.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 0.757,
+      "log": "regional-tls-v5.log",
+      "sha256": "d34a7a039d47a5eaf81e1a54eca773c5599d07cfc72d63adc35363b07566fe84",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/compute-provider-v5.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 0.098,
+      "log": "compute-provider-v5.log",
+      "sha256": "9b6415316580098f0fe05a4f091e94d521a62404b2290d5b32cbd342a9833256",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/catalog-v5.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 11.587,
+      "log": "catalog-v5.log",
+      "sha256": "0cb230549fa7219d16ece7e1dde1d610757f74407c4de9de2c403aac5c478dbb",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/energy-fleet-backup-v5.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 0.522,
+      "log": "energy-fleet-backup-v5.log",
+      "sha256": "f876d01729f266c1a2ea54eb31e2fd132ff14fc0ddf0a900a474d62e5c5a9e10",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/commissioning-v5.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 0.246,
+      "log": "commissioning-v5.log",
+      "sha256": "39bc48c78d0cb0653065ad3fdddeca9055c77f218c7744615a72fd8aacac17ab",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/governance-v5.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 0.838,
+      "log": "governance-v5.log",
+      "sha256": "755746e0aa3993a0df90e0ea4f0e46e97a962a98ae775356fa9584b945dfe97d",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/fleet-load-v5.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 3.808,
+      "log": "fleet-load-v5.log",
+      "sha256": "a413268c7e542f5aa4c33f9e3f4fdba73c210b8c64161417ed52796c23171971",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/architecture-coverage-v5.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 0.072,
+      "log": "architecture-coverage-v5.log",
+      "sha256": "ac9267659c56494cc0a44127e0bcf8e31ffba25a1a68a81ef8c26350f1ad7bb2",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/fleet-ha-v5.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 1.763,
+      "log": "fleet-ha-v5.log",
+      "sha256": "c68db1b6c40ff70d1fc0691b8c8b72c6625bb88f1a09286ef9ed459c11e1ac90",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/workset-compute.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 2.168,
+      "log": "workset-compute.log",
+      "sha256": "71cd9dc91e8be385bbba25d090877d376e245fefb8c1136b0e6400e9ea918d04",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/investor-fleet.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 9.245,
+      "log": "investor-fleet.log",
+      "sha256": "0c1ec0fd6aa2e259ec6df0ce6fc4b9c38641d8c8332f2f31fbec9b96da05fe0a",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/investor-launcher.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 1.4,
+      "log": "investor-launcher.log",
+      "sha256": "5cced8376c80565a02207bca79d93dd4b38bc2235a6009eb4013b7dea4efd3b2",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/snow-v6.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 10.25,
+      "log": "snow-v6.log",
+      "sha256": "9bad700d4905a5cc405c5fcd15489147ff1aa180cd94c81457312f8f7d0372e6",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/snow-v6-placement.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 0.185,
+      "log": "snow-v6-placement.log",
+      "sha256": "2a7f0ddab18758826c5713f4025067b39964c1df3a514dc338da25d0858688d5",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/snow-v61-recovery.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 4.091,
+      "log": "snow-v61-recovery.log",
+      "sha256": "ab5ea27dbaffe5b6daa79703d33c0d232503bcbc4440df7d2c6038a1ef2cbf96",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/snow-v61-meters.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 0.109,
+      "log": "snow-v61-meters.log",
+      "sha256": "efacb2c0678c57023aff50b0bba76bb67bb2221c0065511ae9ece1a8bddf7df7",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/snow-v61-advisories.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 0.063,
+      "log": "snow-v61-advisories.log",
+      "sha256": "590967dfc02b35df3bc02c8c1f0cf7f79ad0ac6c466bba12a07d18dba08200c6",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/snow-v62-identity.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 3.705,
+      "log": "snow-v62-identity.log",
+      "sha256": "3a7aee3ee66afe5fb2c8b105a2e2310b90e094fe0106ca2d42736ee537f542a7",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/snow-v62-telemetry.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 0.557,
+      "log": "snow-v62-telemetry.log",
+      "sha256": "9969a03b76ee79f198f8fb19a934c70024c82c7f6d9f52538e7bcefd3278c00c",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/snow-v62-alarms.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 0.901,
+      "log": "snow-v62-alarms.log",
+      "sha256": "e7525bbfdb3edad011a165d991caba86b4aa8590c653922287bb1d2dfddd04ea",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/snow-v62-power.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 0.613,
+      "log": "snow-v62-power.log",
+      "sha256": "a60d6a233117d5e54654b7aeb8bef01ee3d5007f4e1ecb2d6a67984f83615921",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/snow-v62-provenance.js"
+      ],
+      "exitCode": 1,
+      "signal": null,
+      "status": "FAILED",
+      "elapsedSeconds": 0.086,
+      "log": "snow-v62-provenance.log",
+      "sha256": "5ecc6359262c2c7dfb01fecc8dd848b845484d3f8f839fa2c38fbc0d3a11b833",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/snow-v62-alarm-integration.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 14.828,
+      "log": "snow-v62-alarm-integration.log",
+      "sha256": "994ca40013e5144c9b125d438a7e2a3b883e57840e59f85691f33612e5a6b5be",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/snow-v62-workloads.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 0.319,
+      "log": "snow-v62-workloads.log",
+      "sha256": "ea38021ffbf25b1a9c4536141ab8314250a601c0c79f0636af1e682625112a9f",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/snow-v62-sync.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 1.403,
+      "log": "snow-v62-sync.log",
+      "sha256": "e2e866a4d07fbefa301a7f0c8847615801be7228040a42e17b4e32619c1e0ca1",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/snow-v62-meter-quantities.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 0.377,
+      "log": "snow-v62-meter-quantities.log",
+      "sha256": "a65dd37b9d8053b9c121ef7d94bf4c1dd726bb236c89151e924317bcd9ef73e9",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/snow-v62-sensors.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 0.149,
+      "log": "snow-v62-sensors.log",
+      "sha256": "317e5d0013a6951a05214e8d8d3e19a0a5ab0a981270f58bcbbc6ceb166df20a",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/snow-v62-thermal.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 0.47,
+      "log": "snow-v62-thermal.log",
+      "sha256": "3cb97c91f02dcf2298178bf489ac936b88542fa27889567b1c94475b8e9ed74e",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/snow-v62-reporting.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 0.127,
+      "log": "snow-v62-reporting.log",
+      "sha256": "0f45c6a530fa3e122e196167e89d900b7530a68f0fb4d1451cfa67eec2cf7154",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/snow-v62-demo.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 3.539,
+      "log": "snow-v62-demo.log",
+      "sha256": "0fa3e218ca2a8a2ecb099c03a11c3d3a3382e4034cc0e5bd6b0033536db8ec48",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/snow-v62-viewer.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 3.811,
+      "log": "snow-v62-viewer.log",
+      "sha256": "4efbb4b0c26a9a77b4c26a9b1feda2412f0eaa2adf7eadfdb29360df06d40136",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/snow-v62-deployment.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 5.611,
+      "log": "snow-v62-deployment.log",
+      "sha256": "a3db25dcbdc6048a43e3f3c6d812bb557d91a99800688e00a2f8373bfe680e6e",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/snow-v62-traceability.js"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 0.083,
+      "log": "snow-v62-traceability.log",
+      "sha256": "a88acc948ac7c3cdb7ef03e518c53fbd4168ef5b40140dac4a8bc33ae55ee7da",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "bash",
+        "-n",
+        "deploy/snow-v61/check-cluster.sh"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 0.005,
+      "log": "cluster-script-syntax.log",
+      "sha256": "353b61d1ee96fb0c6637eac545915d2010eb489046638ee4ac8fc8c5e70f76e0",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "bash",
+        "-n",
+        "deploy/snow-v62/check-cluster.sh"
+      ],
+      "exitCode": 0,
+      "signal": null,
+      "status": "PASSED",
+      "elapsedSeconds": 0.005,
+      "log": "v62-cluster-script-syntax.log",
+      "sha256": "4237337ae6de37e22baa6716dd8971ddc92a2df9be700dee312c4db50b822ce6",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+        "tests/browser.js"
+      ],
+      "exitCode": 1,
+      "signal": null,
+      "status": "BLOCKED",
+      "elapsedSeconds": 0.366,
+      "log": "browser.log",
+      "sha256": "44fac1db01f41efe82a2038d61dcb021317eb408875b327ee3fcd14566cc4b6a",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": "Required local browser dependency is unavailable."
+    },
+    {
+      "command": [
+        "python3",
+        "tests/investor-browser.py"
+      ],
+      "exitCode": 1,
+      "signal": null,
+      "status": "BLOCKED",
+      "elapsedSeconds": 0.562,
+      "log": "investor-browser.log",
+      "sha256": "f4b8e9f99bd4ac0c7702da2ab8f3ade845092fa89c4bd8439d35b707ee35d726",
+      "timedOut": false,
+      "spawnError": null,
+      "blockedReason": "Required local browser dependency is unavailable."
+    }
+  ],
+  "sourceHashes": {
+    ".codex/agents/snow_fleet.toml": "fe4a2461acbd3bb1714288c52218a0bd308b1e06f22314fd4aa81230d8883533",
+    ".codex/agents/snow_hazard.toml": "7a1d2821ac939e6c6e947b838b00f59c4a1c8e90ec5cfcbcafe797ecfed71c0a",
+    ".codex/agents/snow_lease.toml": "af4180991331f71d5a716191550c1f04f6db32212873b3398abf17d4b8b99cd3",
+    ".codex/agents/snow_mlops.toml": "95e2e368edbf5aea771d4ac470e4066105487d5da8e15e3c456452cc86313fcd",
+    ".codex/agents/snow_qa.toml": "944351c0af97245ce2fc56d034a1cf8cb69bc302dd6287db93152d01f662e5c8",
+    ".codex/agents/snow_security.toml": "004ed652b434815eb62fb9bb3609ddcc763a551868b5060892abea8e4304d2af",
+    ".codex/agents/snow_thermal.toml": "a48ee23f7aff3473b76d7b4fad0e65a4a315813b5dcf37f7517f05c7cdc7e522",
+    ".codex/agents/snow_ui.toml": "f24e0772196b1bb8a6d6d020e68c39ff48f33017b7b5e8d51479f7cc9fc6c0db",
+    ".codex/config.toml": "22aef778ae0b41782e00b7b5a0e80e8624868968b5e310f660551d288f8447c6",
+    ".github/workflows/delete-integrated-branches.yml": "b96fe87da6dd947ee72b74c064da27d6ac5fc39a971359f8a33aaaf67b3f15ec",
+    ".github/workflows/investor-acceptance.yml": "00b834e810184a91cfc40cf7240bac613184b665c2f04de24b6ea99157607856",
+    ".github/workflows/specialist-checks.yml": "54fceff6e4ee2f8585510be7f3e0912387c514a03685b007b18d95573543bc50",
+    ".gitignore": "fc9ce0c0266caf31563ff105e717835260622f69a48f1aa1c47135cac9af1f9a",
+    "AGENTS.md": "120e125169ddfe3ca307bd8b5a653d1df90d31fe88013443618308b91a48aed4",
+    "PLAN.md": "5288977309c3e44ef7aa57f62575aa21e2e7bafedb48db8dca725b4947da1e5c",
+    "README.md": "201e71d98c461b7afb2a766e3c4d9f16c6c66f2919a32fa1291e6ae852dcb6bc",
+    "agents/launch.js": "c2ba55388a082be36462cbc1be89773424ffcb06e1b5b9d26638d4719ed23c63",
+    "agents/run-checks.js": "8df68400418f93f00857aa370605cab37017189d9f179fa2ebfb84aa080fbfad",
+    "agents/team.json": "95cd08e9baf4203f2f462c84376fe7252d1d6fe251d0df17c65e12f9e9a65a5b",
+    "company-ui.js": "6c805241f97bc3313e935572e7771dc42094911c1ff1b4a645d0e4e3f5ec340a",
+    "company.html": "4986f7a23636eb5d9865743568d2b6a49b45ba43fc400c78ce1f0beff9a55257",
+    "dashboard.css": "ce7ea979e1461e454dac003126882678032b872ca008dc72f93428c5c0d2afce",
+    "dashboard.js": "1ae9fa31ce09fcfdc486ae58657f69219f806dff0cb0c11bc3a4e55b87a81e24",
+    "deploy/snow-v6/Dockerfile": "461660ab184426ba6733c663fa3f4589f620e8a7d01d59398f2722f22e73e183",
+    "deploy/snow-v6/fixture.yaml": "8cd61344f68de45c65297e4ec99d063b63d28d4005b11ed8cc584e920286e038",
+    "deploy/snow-v61/Dockerfile": "4bf85f7fe380006783d8bfd7c8747bf2ab8bbedeceb9d96db5968c0f11924278",
+    "deploy/snow-v61/check-cluster.sh": "4057d60595e886941df8f2510779a88fbbcbfc9ce692e84132c057a884cfa4e4",
+    "deploy/snow-v61/fixture.yaml": "42af1215aa4829475943555972d7b52a4a439b18a8689a3b786b6c8ca72478af",
+    "deploy/snow-v62/Dockerfile": "8f0a69046abd9b9863a64dd6d62f372c605b5b5bd403277e68028ef5bcacc97a",
+    "deploy/snow-v62/README.md": "c281c1f4bfb9f4c4f732898a2eea498273e31e22723815808cd2d7c897e0c1cd",
+    "deploy/snow-v62/check-cluster.sh": "6fed34402bc8bfdcfe1a557cd6e6eb9b7c80a9db46740dc88860971b3829dd72",
+    "deploy/snow-v62/fixture.json": "3a725e095b89cfc211cddd9ecee088d1165bfc273419edb7b77ee3602668cc9a",
+    "docs/agent-team.md": "1692997ff02c7cb4ddad8bc2db737d519bc735b4f3d6b0dad17036ede43405d9",
+    "docs/architecture-status-v4.json": "bdb060b30ce002485bae761dda769bb5d61d3924de09d79179acac4c23133775",
+    "docs/architecture-status-v5.json": "4a5f1182823d4beae6ed4a69649c85a5e20d3f68a76212efcfab5ef1c57231e4",
+    "docs/architecture-v4.md": "d5cb288bb49e140ede74d4e15208a256a0a77738709a3f376bf02be0178d1444",
+    "docs/architecture-v5.md": "816e4925886bc9d2ef9bb41147488baee1fedc2c6c0b16997d0667fcb925197e",
+    "docs/assurance.md": "ad12db02d42faeea51369b99c7727f8f0c6f2c1705e3a7bc1e0db9c00f2bdc2d",
+    "docs/company-coverage.md": "ba9931c4a6dc425fb750162513b84dae0d5d45010b0cee9cdfd97ce4c80d5000",
+    "docs/company-platform.md": "0fe18295e85838c77529c4b16670c1c90d73b36a916b6019863f73aabb5290b6",
+    "docs/connector-bench.md": "62d36cf6270e15c70ac99a5eeaef4cb7917eab4f1b71d06c9a1efb6d0f97b2f3",
+    "docs/coverage.json": "8cf08fe7a84c3f49023c154dc86a3b8adae65e7c72671dd6f2533b1030fb1874",
+    "docs/decisions.md": "c8dd2080414fc1a9835b6d7c893319b4c5e5960b32772a44180c46d1862f474f",
+    "docs/devices.md": "1df4808a6f98ec7380b027d834993402b567c1237d7ebe8d2da417fc34c3ebd1",
+    "docs/hazards.md": "bcc55fbee9ed77cd40aab07e2b391aeb95f47f962157d4cfaffbaab7cace2781",
+    "docs/investor-release.md": "21d7bc1e4e76958b5fafd12acb6a5882737f60be67645fa841435ab628b9054d",
+    "docs/network.md": "94e91aacd2b9b1ccafe6721abb0d00acf8c6db1bf599009da5e6e978700b57a1",
+    "docs/points.json": "27692a21511bbf804d45b7cee35122724e18887ef24ac58045239ff4301fc4a9",
+    "docs/progress.md": "17c8f517a81dfbf8085157928f0d930fe81d51f6eee6472e656984a64179141c",
+    "docs/snow-v6-source-ledger.md": "e642466cec8d5d6d45a5c3cbabe22ba3059398138d3dd5d376fcef2c8d737675",
+    "docs/snow-v6.md": "1ee61f688a4a1c75277c4aac172901119f718951d058d3d8e41c7ee228adaff9",
+    "docs/snow-v61-field-gates.md": "f21beb8c0446d565b43ed96388dd48236e7d3061e636361e1fff224760e0fd1e",
+    "docs/snow-v61.md": "edcffefab31939828c0be0a991a3bfd2b658099f162e8d4601dc3cd459f0dbe2",
+    "docs/snow-v62-field-gates.md": "19d48b7ef6b9acd4b32fbd1a83e3c8e72ff45520463880e54a4a5bf91564d827",
+    "docs/snow-v62-requirements.json": "d68fa556c815f71a7dbcbd184431ef52f8315190a91f1299861c8f3f927f3b13",
+    "docs/snow-v62-source-register.json": "9a7419cb7962e465d6d64463ca5bedf82c2d3fb1dbad5b65dd79888b55f4b935",
+    "docs/snow-v62-work-log.md": "56c30a677a30ad690eeafdc4deef3f2511ecd04b37bd71d294d7668454ac87c5",
+    "docs/snow-v62.md": "aad7b83bbc1d9a0ea244cef2e3068d59f58755958fe85d91a0caf81bc232dff5",
+    "docs/source-register.md": "11e5f0f51ccad7d3b52ffb7f611d8eef14219cca818a4639f3aa03b658b7102e",
+    "docs/transport.md": "63c137afaf31debdde493409a1437c3c3ba5c72429004c56aed67897f464cb00",
+    "docs/wire.md": "f8d7dd10a4fe001e99547d2b58a44cc98b5394ea5110192708c8cd4c25323d42",
+    "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b",
+    "evidence/architecture-v4-ci.txt": "8a4d16bb77bb4c1d1dd0ee21d4c4b7cf5d1005d502c73c562efa850a50ecdeaf",
+    "evidence/architecture-v5-ci.txt": "74fade7a9226562479f22098c276c1cb03144ff00813866285f56478c53192cc",
+    "evidence/browser-run.txt": "ffe71a50c2cd28823bcb0a383ff3b6751bc57520082005454b8d15d47e4ead28",
+    "evidence/company-extension.md": "e597ed2c04c73a05dd8772d6a9b932a6aba1c10aabbb3740a19f9c31be90dcc4",
+    "evidence/control-room.jpg": "60ff70c66e08f8bc0b54c0f25eba3215685e08af3c962dbad7a0dfd277233df9",
+    "evidence/imo-retrieval.json": "b3245d9c3ae4457946e3abc1a5af6dec228b983351c5fdaac234ebbeb323b1a3",
+    "evidence/investor-browser-local.txt": "119d92625586735233c4a114e542b8bf3817267af45dc5f6d35df18101218a45",
+    "evidence/investor-ci-v3.2.txt": "f175f33a2371040fa1008c17457a7195e22a8bf93d157aa236e2ba82501889ff",
+    "evidence/investor-http-local.txt": "9ea79feea79e9ea31c4e05ab466dae8ed8661dc916c3dbeee5bf62331f24f8ce",
+    "evidence/investor-http-v3.1-local.txt": "27dce4dabb502e7708c83e3febb11973448615cd8a72e6192f98c46e68c73e74",
+    "evidence/investor-http-v3.2-local.txt": "36dfe1a58ec2fc8617c9b0f2cd23f0f863d68248656b89eddd7746ebc362da21",
+    "evidence/investor-showcase-local.txt": "1b7bc252a9d4fef8944dc515157af9febea8dccf0e4e4f674a4922156b39c9d6",
+    "evidence/investor-v3.md": "adf57a29ba83cb6eb25ee05683e120cfa83c7dd3762aab68a9806b559609138f",
+    "evidence/offline-run.txt": "058f630f45f7a0361b989dce214160d96aa159dc0641ea78ab715748ef5c16fc",
+    "evidence/verification.md": "79c7c7677c75f95d719bb8b4245a863c7ffad6a4d8bfa0b3f45e4964146f86b2",
+    "evidence/workset-compute-local.txt": "bc93401c7df6e47c23a86c290cb1b2cec37f65e891fb7894214dfff2b549ff27",
+    "index.html": "09a9da19936d175e9d3ebe35de61928e0796f00d06a092afc27929c5dd4375a4",
+    "investor-ui.js": "9135e5c2d90c31206d9abf8f7b47c839f2a1cc3a982d933a7a5293bc60d65b98",
+    "investor.css": "fc7f63ef68dd322b57b77eaa476baeeb452217c2a36d7d9728ea920719bdee3a",
+    "investor.html": "9953920a3454cc685e58768fc4490f217b6771e1c500ee4c7afde85a0851a175",
+    "model/company.js": "30e6df3138d9553aef3341c3a9068e871163cbdb5d5f6dfa274d1f4d52482cc7",
+    "model/exposure.js": "12ffe4cea0e5bc96e656f53c735a0cdb10ae4bc705dfaa529840350205b2cee6",
+    "model/network.js": "304ef341bb4bfb36ab0790ab4b8b9bbd2aa4ea32de5adb87307f8ad180de253f",
+    "model/scheduling.js": "2dc9773c3d7650621cdb80965af8101303e41883b4e4929a5f5507b0552346fc",
+    "runtime/backup.js": "1266cb7301be2ec13122c333c18d7a109982ace4f56aa6140bb36b94b90a3650",
+    "runtime/calendar.js": "464237dc0587786176892d0d95b4227f1213de8a6bb3391f9adf00ea8d460a67",
+    "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639",
+    "runtime/compute-provider.js": "b13457a4bda8a52afc94a7f753e647d10638df134897e9f591994eb51e2b2e2c",
+    "runtime/connectors.js": "7b42c61eb8783d2d18ff32feb9485531eea8f96ce4627176ca99761400365c38",
+    "runtime/cuda-train.py": "c8e8271cf81c8f8c597f14cee2875aa25fdb25b31bafbf33d7a383c802985489",
+    "runtime/demo.js": "f4c27d58a299939aa3f6dc1a210971eb84bcc8b4b63ec7b75eb3bb8966fca4bc",
+    "runtime/device-bench.js": "aa11f896ab7b6476dadeb1d4a4929c82484c0bfc15f72ff250397d190253573e",
+    "runtime/devices.js": "ef63395091b0b5815486943aafca3cbc9e5e5950288a588ae83e67af05d2e662",
+    "runtime/dispatch.js": "e3b52ebf37593637f2b1f3bf9ee9ce691516cb8204e5867b8403747eac0c8bfe",
+    "runtime/domain-data.js": "66330b13aa84272bb38578f8c20f3c92ee3bb492116da74ea63bb60ee6548b87",
+    "runtime/edge.js": "d97abeb4d6e6f469813318c2a3b937decd88abf0779830f03ac3d5406b526326",
+    "runtime/energy-ledger.js": "93cf9bcc4f79d72e7e8a1567f4c43bcb7257c33c8161e90b9941072a8e1e8786",
+    "runtime/evidence-signing.js": "f643a9a57f0ddcc219213635a0d3119b52657de94e36915e717a0a953629c996",
+    "runtime/fleet-backup.js": "7a6875289ac3d7618e7b12be343adc9192f70e8ea7af4bf07a8c6f2c026b574d",
+    "runtime/fleet-ha.js": "8d1a3bbdc4bc1c0d6cc221c236e649d0ff99f01b6ff453136c4e7b510e94fe06",
+    "runtime/fleet-history.js": "91abae1b8cf93875b45dd497ec6af22499a13c1e0f09f52336d61e03afbd922e",
+    "runtime/hazards.js": "f25882b968ee7d3b9624456d89cf34ea8ed74230b5859bb56a04bd43011cbce2",
+    "runtime/investor-showcase.js": "fa9d0652a792be9b0b04de80c11677c85f0a47da67cdb41c8ccb26be85a6c86d",
+    "runtime/investor-worker.js": "1a5eb4d5b021e00d1491a76f0dadb12fc4f0d7cb4159cb777bffc60de452e11a",
+    "runtime/investor.js": "4a1916daa0d3314c578b8363c82e89fe8acc0756527574ef0cba91e65b4d3c9e",
+    "runtime/local-access.js": "53ee5e36410ab287cce6daeecfb3db6c52b4431a578981e85d1389d1e2c93fee",
+    "runtime/modbus.js": "3ccf1a076c61fd502e1bbcf2c2e380b19407ab143efc2d83eba48b810f3dbb19",
+    "runtime/mtls.js": "788e12df4991841b6039834fc82c1560b3ae04aafc218598e05a5cefb191e427",
+    "runtime/protocol.js": "a4e26e2a4915228bc75227384d690cb2f4a3f7290872224fceba096600541f64",
+    "runtime/regional-protocol.js": "2c32e010a227372d3016c2b44aaba3cfbb48dd3b9dd5efed2cd2e84f67abe039",
+    "runtime/regional-tls.js": "6fb6f0583e235c1ada04d3e94e82f803fe4455a6cd7837fb600f2fb97b0df34e",
+    "runtime/server.js": "47c1efcac7da9b78149b58cd33f98e783aa5a2d188cb738415bcd4d85b3b3e7f",
+    "runtime/site-data.js": "c4acea92afe442d9a61aff10cd1d6ddfdcad4d87c711a04a1a88fe29ac133153",
+    "runtime/snow-v6/advisories.js": "e6a02c2ef104f037401c28e164c8200c7e0f611db4d3af67762410dff1e1cc35",
+    "runtime/snow-v6/alarm-observations.js": "4570bf09f2660279aeec343410c1a28ca9a9ea3fa491daf295fa0e7a327894aa",
+    "runtime/snow-v6/alarm-source-catalog.json": "631c4c5d170aca1888804580bb6b324392c965ad1e410b32b2ce85dfd41a46e0",
+    "runtime/snow-v6/alarms.js": "b5bba78481f31bba7d0875418c5f8ea469e7dd61ad3b6416f2de25a8a12b686e",
+    "runtime/snow-v6/bench.js": "2c94388586857778f688c607ee4cfb1fde5a1706bc3ee6159144ef62b69b8c95",
+    "runtime/snow-v6/demo.js": "c6b55089f9099faa335470225ae345f8c738750ad09c11af2e81de1ac0d91e30",
+    "runtime/snow-v6/deployment-config.js": "b18cf6ff45cae6e690b68d1461675c964023a1e997506d13537f97a9bc09bc50",
+    "runtime/snow-v6/deployment-process.js": "4f6fddd1005689d2609ff54d61ee26ade605dffacc6ffdf80b98cd8e8b4667a1",
+    "runtime/snow-v6/fixture-network.js": "dca4d2b75c7ac41b610e6767d4f2ef617c5ba21cc6b0a11b5916c28cb0dc78bd",
+    "runtime/snow-v6/fleet.js": "4bc2355b25990f59bfc9517b77468ef19876ecfb6b858613204f07e6af7ca4b5",
+    "runtime/snow-v6/identity.js": "46fdbb322cd67071316d73113c812c9f76db7e61b2ecfceb7099f3cbe72c3358",
+    "runtime/snow-v6/journal.js": "097d19ea791747d38284cf881908d2c0c4cd520a4aad43605e37b04609407421",
+    "runtime/snow-v6/manual-sensors.js": "a730d5ee94e38817fb2f333a8c47245036e9663066af4936c48ba1498bf58ad5",
+    "runtime/snow-v6/meter-schema.js": "68936a8f96bb6d06e702b72e79e6ed8c411911cb0c10380e9b7ac141b94c4210",
+    "runtime/snow-v6/model.js": "d89e9171cebc1e4c25bca23f5a150cc4c64a74e27750cf19f92cf8c3af4d6a3f",
+    "runtime/snow-v6/observation-fixture.js": "0c55e44c97ebf0576ed413fce9da6b882a8331d10efc4ba249aa77cb9f8f5849",
+    "runtime/snow-v6/placement.js": "9628bac9cbaea9a80d2673414865975a7475827cf8069623feb9c99ebfc2fb7c",
+    "runtime/snow-v6/push-sync.js": "737d30df8107c82f0e5c67dd094f74ea6db3b10988d3826d03185b2b4b01429b",
+    "runtime/snow-v6/recovery.js": "13e93c0e1ca7bdaff8daca3ad2746c73d37e5cb3483e0f9cebcbc84ccc094d17",
+    "runtime/snow-v6/report-viewer.js": "ea4d28618fbdef9e915b7a7d630d54de86e2f6cdfc4f1e1a0fc0e0589a5a74b5",
+    "runtime/snow-v6/reporting.js": "928d46ca94ca0c55387a857df3585d732f851b0a1ab7fb247e1d1a29dc1ecc03",
+    "runtime/snow-v6/review-demo-fixtures.js": "ad651b7075dbeebbb33ab5de2549d8ccb18e8ddaf07b774a4d950c029e617361",
+    "runtime/snow-v6/review-demo.js": "32dd80210627e15c2fda9aa2217aba7b07087558b8dbf2ed12eae60e60019bd5",
+    "runtime/snow-v6/telemetry.js": "3a7825c8aefe19cb322cc78fa3bdeb213f7d6c79be49f133551f397987e7b5e7",
+    "runtime/snow-v6/thermal-reference.js": "837f3c4509e2ea61c491488acec843e857dbd6ed01967907ec93bf57e84c5465",
+    "runtime/snow-v6/validation.js": "8193fb8cd955970aac78462997f5aac9af3ad8939a7aa8075072f8eb8ce27419",
+    "runtime/snow-v6/workload-bridge.js": "0217364256d3807aadc435dc0e87d29eb8b31d999f78161953ffa29220b58e08",
+    "runtime/state-lock.js": "9268c14dce5ad0e2fe190c3deff63f65582d9edacfa6c7b1555b990ff991274e",
+    "runtime/store.js": "b3a051f8085228a961709259ff226a55c0805fa481ac0ec32ebf0195199ae5a6",
+    "runtime/warnings.js": "17ff50bcfe74a261c57e2e1ebd3f17208d01759839031d05bfe906ad8a93fe49",
+    "runtime/worker.js": "48cf1ec6274ee03a39b7022316f70127f8fd5e8fe842d60faf3b23cea0be2e73",
+    "runtime/workset-compute.js": "5ef76ee4cde057f05497a322113a023418d7e1543691524f240c0e086a7405f3",
+    "schemas/telemetry-1.0.json": "80a9d2cca0c25b518c3633ca0126f1d084b82021fa8bfc26fd09985f01a89ebe",
+    "schemas/workset-1.0.json": "a78c284e517bdc922072f95402e1ea60600e25b0f55beddec55b87e02ad0942b",
+    "scripts/render-snow-v62-evidence.js": "28e8c058c9a8af1e0a886ab2b7f8ef07f9f433361e4966e5ad7cbdda4117aef1",
+    "scripts/verify-snow-v62.js": "3d15bdc4feb5eece381137812d8de0e18d57d50106bd98b98e8d15c0a5953648",
+    "tests/all.js": "f16d1f2742622692386a9600b5b2f7e47d2cdb649e52e797121b140f8f491ef4",
+    "tests/architecture-coverage-v4.js": "a4751da8ab7b95015814e499270a6c75c679135b716779c42519437c865d428e",
+    "tests/architecture-coverage-v5.js": "e6dc624834f039653128993ab8401b9fcfd2481860a73c60e32bea69e5175d53",
+    "tests/architecture-v4.js": "5c7b6ab537166817617ec1fb38c7d84706b4a185a3659beb790e38e7138a1115",
+    "tests/browser.js": "93363bdbab19878f0ed7e6c5b2967a4fff9ead2f4ff4f9ecb6f52c12dbc38f2b",
+    "tests/catalog-v5.js": "33d8cdb4c02a3065085b721bfa50315bdcd087cf4369dea8db2d887036798341",
+    "tests/commissioning-v5.js": "95c2506a62875d2a445d863656a5ab19ffe82984e5fd59bd0906ba235e2c5967",
+    "tests/company-ui.js": "3229f037f0fe3dbd0b55ac19ab87396260c4028dbe4dfd59012a8eac97c723f0",
+    "tests/company.js": "4df7ef0f59e6c95946928878c43b3365b6750bb6402624b7553d742471288243",
+    "tests/compute-provider-v5.js": "73d8f2154c247804694f933e29da7949b33e9b676164dfeeec794c4a2037892e",
+    "tests/device-bench-v5.js": "2f5c7edfc3153b513462f9f3d66d9c8e7693e01a3025938bccfce51b5e1d7720",
+    "tests/dispatch.js": "4c9a4bef7afdd141bc676d77385d4d75ceabcce446dc5722cc3286ae7a4b6b18",
+    "tests/edge-process.test.js": "2ce248afe0d51a1f4762a50f802e49457d82129b2e4ee41f6ab210e14f0aff07",
+    "tests/edge.test.js": "cf1a5d4cd6a204a0b9d80444580482e817c28f24d20ec3b6c75d89640cb53502",
+    "tests/energy-fleet-backup-v5.js": "186800766e3de43be32fda85f970fdeeec9790dd998de040e88eb63e05c1fb71",
+    "tests/exposure.js": "13cfdf6329622ab6f86d7de8498c2791a4dfc10849c0ab64e7875c868500f7e0",
+    "tests/fleet-ha-v5.js": "3122fef39612905c75643a564bc36be6290063cb586aed8a909afff2abdddd61",
+    "tests/fleet-load-v5.js": "202e8116a83be4969f48bf551a2cac7ea6215f2ac1fd44eb9a6c141006a7f24c",
+    "tests/governance-v5.js": "d070d6deb71f5607bc72ff7508dc18989d473381b96696ed96bd36f848ffa1f7",
+    "tests/hazards.test.js": "55cb12a6ec8d4a5c4df83cc5201be7f8a6e1019579c3cd183cbd987b78ca4a6f",
+    "tests/integration-model.js": "918b2dbce60e37c389d3befd33312d7ecf84927c40436673e37e87732e22df76",
+    "tests/investor-browser.py": "26cfcada49578adc1e660a98dc7ce4030bdaf0836d940f0de24edf4ebbaa03a7",
+    "tests/investor-fixture.js": "5539a0b3b0a57761744324749f95b8f6d9960be5a78da804b7400bb11d852046",
+    "tests/investor-fleet.js": "62c1d6e946e0c2941e7f4a34d27eef84c4f5dd62f86aa379cc6dbee910ec1621",
+    "tests/investor-launcher.js": "f3902b72839d564705c8b7c9ecc8d4feb2ca4860113030751bf9178693109001",
+    "tests/investor.js": "8e448f825c8ac2f8b351cb841df250d58cabaf7b405e62b961976724e6d8cf8c",
+    "tests/modbus.js": "1fab36260ad010a681a934d7f5514ccc486ed2df1439fc556715d4ac0f69a215",
+    "tests/mtls.js": "48e681c82177633eb51cac490f7decfa7e3a1eb4d581b5dd771420da48c24e4f",
+    "tests/network.js": "3a807f8a796c1b0a1d26b4f315d7defbe0958e33d05365384591e5393c4fba06",
+    "tests/points.test.js": "9f2c1584cb6ba475ae5094cd4dc2b5c534f4ad049cb758ba0795936b5a159805",
+    "tests/regional-tls-v5.js": "46d53bc67a517ce495a55b1f8daa9a03c46d18bee7f57456c3fa5bd57d0638c9",
+    "tests/run.js": "20a0b25a085b5cedea9f7c09f757d6533cc4063c51d58edbd7948c9a5e74d2ef",
+    "tests/scheduling.js": "977f56341920c52966887bf5232301a382935f9fc53efe2139aefd7ae5d5a23b",
+    "tests/service.test.js": "cde2dfee3f165af74c08839fe23068882f779ecbef23b32525242401aa853c49",
+    "tests/snow-v6-placement.js": "a275584908b34b58d77242472649390cd2ac141105d9149e341c82900856b100",
+    "tests/snow-v6.js": "2d63d2f32d651b857811ac589e2c9cae34dcb626a695621784e9aed4203b5ab4",
+    "tests/snow-v61-advisories.js": "d85c3d973a51d47f39b7703eda0bd9802b89a080054e02473f5422dc115e8340",
+    "tests/snow-v61-meters.js": "c0be296a5bc5cd8246596980eb2479bf64387ea311e6367e502aeaafd1b9a520",
+    "tests/snow-v61-recovery.js": "0f22d86a687ffb92f32b740e74a5d3bc1138bc58edc946449bfcfe2a7b37d2b2",
+    "tests/snow-v62-alarm-integration.js": "81cac660640f9c4ea95fa8dcf2b24bd8c5b09d13c157ba11d016e8bfa9ef97b8",
+    "tests/snow-v62-alarms.js": "d64cc65ffb5b4f317826f6ad95f2965f8ead01a339b28aeac35a0c1bde5146aa",
+    "tests/snow-v62-demo.js": "0f7e78ba550ac6f12702b50816ca41c18412daad9f3d5de4d6b457168767244b",
+    "tests/snow-v62-deployment.js": "b303219c97e7203eb52757d96fe7093e0ff9f2d6b1ad8daa67eaf2ddc6359f60",
+    "tests/snow-v62-identity.js": "a857aefba17409ecafef9a3155158a6c73b79cbce547d1b8a62687acee358e6b",
+    "tests/snow-v62-meter-quantities.js": "36bbd2c85ece99fabab03aea893d7c8e5696c2d621ee2517302049f6782211f5",
+    "tests/snow-v62-power.js": "1ee11f49077c06022f8571b15604df41f6f89613a933f710e4d1c459bd4e391c",
+    "tests/snow-v62-provenance.js": "7fb5e3b9a67494d369841e7c13c8f1e25308743900470d4e0b1a67d72c1004a8",
+    "tests/snow-v62-reporting.js": "505c0f1b0b69abfbc1365645fb7994350fa8ab09f9fbe572fd01b9cab554e447",
+    "tests/snow-v62-sensors.js": "b7c743fc49db039f2ab47fadf0f08c4ca34b5c89fe1798ba3a9fec23e8cc9e91",
+    "tests/snow-v62-sync.js": "fe877b646ab27588f0402fe76dc2cc0cca0d6d03c5e4428032ee1ba4f13cc014",
+    "tests/snow-v62-telemetry.js": "afce2ba9ddb22eb8369a3c87fa23c2eb489f157dd02c17e2d053622eb15d4f60",
+    "tests/snow-v62-thermal.js": "59a7a54d911de396d3d389599af4b01ab85d3b45ca19a3ccb808dbd5a08bede0",
+    "tests/snow-v62-traceability.js": "4945090767b942ab560ff1b7ba95d5000b161cb7c6fc74690ea25d59a1e26962",
+    "tests/snow-v62-viewer.js": "88ab58a12dca18a7ddc95cc70900b4fdb9937a0238f8ca8ebee6d89556cd82df",
+    "tests/snow-v62-workloads.js": "cd736c978bbc5d6f76584f2e985abb7f7a3e050da2c44d04b0491d578f24288f",
+    "tests/traceability.js": "44ee05fde2fdf98968ad826ed86a2e94afa77981dd75189676e6b51004f9fc5d",
+    "tests/warnings.test.js": "8ca666888d9ae8ea81a283c02e95a631ea63ae1786dcbe860b284b02671a490d",
+    "tests/workset-compute.js": "72ee78a65c1d795ddfeaca934c6e213a22585e4dcf49d0b68a381b1126b71900",
+    "verification/ownership.js": "794b8d6d922418fcb3854c79299a33dad35be903bec79bcf73a630502f65b574"
+  },
+  "gitStatusAfter": "",
+  "sourceChanges": [],
+  "sourceUnchanged": true,
+  "completedAt": "2026-12-07T21:07:14.344Z",
+  "counts": {
+    "PASSED": 39,
+    "FAILED": 1,
+    "BLOCKED": 2
+  },
+  "cluster": {
+    "status": "STILL_OPEN",
+    "reason": "No dedicated authorized cluster was used. YAML or loopback success is not a cluster result."
+  },
+  "hardware": {
+    "status": "STILL_OPEN",
+    "reason": "No authorized device or physical write was used."
+  }
+}

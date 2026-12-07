@@ -1,0 +1,59 @@
+{
+  "scope": "PARAGRAPH_WRAPPING_AND_FAILURE_DIAGNOSTICS; ACTUAL_BROWSER_RERUN_STILL_REQUIRED",
+  "previousAttempt": {
+    "run": 47940055215,
+    "rendererSha256": "c83da272465c657438a17311f67e5468a2f67322bce52ab9788e4bd7c42a9558",
+    "viewport": 390,
+    "documentWidth": 622,
+    "bodyWidth": 622,
+    "logSha256": "66fd53c5396b73fa5980a16c47f92f22d70b4470666ad8002666279f1672ce32",
+    "result": "FAILED; first panel/grid fix did not resolve actual overflow"
+  },
+  "staticFinding": {
+    "selector": "section > p.muted",
+    "text": "CONSERVATIVE_FIXTURE_POLICY_NOT_SNOW_CRITICALITY_OR_COMMISSIONING.",
+    "characters": 66,
+    "outsidePanelAndTableScroller": true,
+    "exactBrowserTextWidth": "NOT_MEASURED"
+  },
+  "rendererChange": "Add overflow-wrap:anywhere to the existing p rule; retain prior panel/grid rules and table scrolling.",
+  "rendererReversalExactlyRestoresPreviousSource": true,
+  "noContentOrSchemaChanges": true,
+  "noOverflowHidingOrClipping": true,
+  "browserChange": "Emit bounded DOM/style/direct-text-bound diagnostics only if either original width limit fails.",
+  "diagnosticBounds": {
+    "maxElements": 4000,
+    "maxDirectTextNodesPerElement": 8,
+    "maxRectsPerDirectTextNode": 256,
+    "outsideTableRows": 24,
+    "insideTableRows": 8,
+    "textPrefixCharacters": 160,
+    "ancestors": 4
+  },
+  "removingDiagnosticBlockExactlyRestoresPreviousBrowserTest": true,
+  "allOriginalAssertionsUnchanged": true,
+  "syntaxCheck": {
+    "command": [
+      "node",
+      "--check",
+      "tests/snow-v62-viewer-browser.js"
+    ],
+    "exitCode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "staticViewerCheck": {
+    "command": [
+      "node",
+      "--no-warnings",
+      "tests/snow-v62-viewer.js"
+    ],
+    "exitCode": 0,
+    "rawLog": "paragraph-static-after.log"
+  },
+  "sourceHashes": {
+    "runtime/snow-v6/report-viewer.js": "3505f6d98dd110c62fe52ff316c138395ffd2be0de8477ada4489dbbe4864c3d",
+    "tests/snow-v62-viewer-browser.js": "9043f5287de5e7a0e7f6d532146c4502b711b8db82c596f21bcf2f14a7bb4f3e"
+  },
+  "actualPostFixBrowserStatus": "STILL_OPEN_PENDING_GITHUB_RUN"
+}

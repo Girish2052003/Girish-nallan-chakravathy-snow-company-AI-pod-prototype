@@ -1,0 +1,29 @@
+✔ W25 header and every priority carry the manual text and shape from the same alarm list (2.920863ms)
+✔ unknown or unclassified evidence and retained local holds cannot display Normal (0.55524ms)
+✔ observed model timeline records UPS raised, 120-second escalation and recovery without double counting (13.131049ms)
+✔ same-priority fire stage escalation is visible and does not synthesize detector states (0.672784ms)
+✔ missing evidence never clears an alarm and JSON restart retains the unresolved condition (1.141055ms)
+✔ stale snapshots cannot lower saved alarm severity; restored fresh evidence remains explicit (0.570332ms)
+✔ same snapshot retry is idempotent and clock, identity, sequence and same-time conflicts reject atomically (1.222755ms)
+✔ invalid priority, duplicate IDs and malformed snapshot metadata never render a normal header (0.48084ms)
+✔ window means are time weighted: irregular samples yield 19 kW, not the 55 kW sample average (1.499775ms)
+✔ constant power integrates to energy in hours, and a measured zero is complete usable data (0.520999ms)
+✔ late arrivals and exact retries preserve capture time and cannot extend validity (0.708806ms)
+✔ stale intervals are explicit gaps, with partial energy separate from a complete-window statistic (0.351409ms)
+✔ missing, invalid, suspect, NaN and infinite power break coverage instead of becoming zero or bridging a gap (1.073105ms)
+✔ configuration transitions terminate the old hold and need a new-version capture (0.654917ms)
+✔ unknown configuration time, conflicting sample IDs and conflicting same-capture values stay unresolved (0.543783ms)
+✔ power reports reject cross-device, cross-pod, wrong-unit, future, unbounded and nonfinite arithmetic inputs (0.673074ms)
+✔ actual model meter receipts feed reporting with their exact capture configuration (3.867872ms)
+✔ thermal power retains thermal energy units and cannot become the electrical PUE denominator (0.676949ms)
+✔ PUE uses separate matching facility and IT+network energy windows, and missing denominator stays unavailable (0.395234ms)
+✔ PUE rejects overlap, mismatched time/configuration, gaps and inconsistent electrical boundaries (0.489523ms)
+✔ bounded independent one-second oracle checks 81 power/quality sequences across a configuration transition (2.146249ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 43.050317

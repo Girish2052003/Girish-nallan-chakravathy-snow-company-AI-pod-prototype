@@ -1,0 +1,47 @@
+Command: node scripts/verify-snow-v62.js /workspace/scratch/e846d02d3ab4/research/final-clean
+Working directory: /workspace/scratch/e846d02d3ab4/snow-v62-clean
+Runner exit code: 1
+
+PASSED all 7.127s
+PASSED investor 2.383s
+PASSED architecture-v4 1.084s
+PASSED architecture-coverage-v4 0.066s
+PASSED device-bench-v5 0.132s
+PASSED regional-tls-v5 0.757s
+PASSED compute-provider-v5 0.098s
+PASSED catalog-v5 11.587s
+PASSED energy-fleet-backup-v5 0.522s
+PASSED commissioning-v5 0.246s
+PASSED governance-v5 0.838s
+PASSED fleet-load-v5 3.808s
+PASSED architecture-coverage-v5 0.072s
+PASSED fleet-ha-v5 1.763s
+PASSED workset-compute 2.168s
+PASSED investor-fleet 9.245s
+PASSED investor-launcher 1.400s
+PASSED snow-v6 10.250s
+PASSED snow-v6-placement 0.185s
+PASSED snow-v61-recovery 4.091s
+PASSED snow-v61-meters 0.109s
+PASSED snow-v61-advisories 0.063s
+PASSED snow-v62-identity 3.705s
+PASSED snow-v62-telemetry 0.557s
+PASSED snow-v62-alarms 0.901s
+PASSED snow-v62-power 0.613s
+FAILED snow-v62-provenance 0.086s
+PASSED snow-v62-alarm-integration 14.828s
+PASSED snow-v62-workloads 0.319s
+PASSED snow-v62-sync 1.403s
+PASSED snow-v62-meter-quantities 0.377s
+PASSED snow-v62-sensors 0.149s
+PASSED snow-v62-thermal 0.470s
+PASSED snow-v62-reporting 0.127s
+PASSED snow-v62-demo 3.539s
+PASSED snow-v62-viewer 3.811s
+PASSED snow-v62-deployment 5.611s
+PASSED snow-v62-traceability 0.083s
+PASSED cluster-script-syntax 0.005s
+PASSED v62-cluster-script-syntax 0.005s
+BLOCKED browser 0.366s
+BLOCKED investor-browser 0.562s
+{"commit":"71d3ae7597003dbbd48f8f0567977d3949f76c74","cleanCheckout":true,"sourceUnchanged":true,"PASSED":39,"FAILED":1,"BLOCKED":2}

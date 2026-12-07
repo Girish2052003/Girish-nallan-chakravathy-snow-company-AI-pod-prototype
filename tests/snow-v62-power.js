@@ -1,0 +1,68 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {create,step,snapshot,LIMITS}=require('../runtime/snow-v6/model');
+const go=(s,at,kind,fields={})=>step(s,{at,kind,...fields});
+let s=create('XS','XS-01');
+s=go(s,0,'job',{id:'portable',portable:true,checkpoint:true,watts:14000});
+s=go(s,1,'feeds',{count:1});
+assert(s.capEvidence.every(x=>x.requestedW===11700&&x.appliedW===11700&&x.elapsedSimSeconds<=10&&x.basis==='SIMULATED_READBACK'&&x.measuredHardwareMilliseconds===null));
+assert.equal(s.jobs[0].owner,'THROTTLED');
+s=go(s,2,'feeds',{count:0});s=go(s,3,'feeds',{count:2});
+s=go(s,302,'clock');assert.equal(s.servers[0].capW,11700);
+s=go(s,303,'clock');assert.equal(s.servers[0].capW,null);assert.equal(s.jobs[0].owner,'LOCAL');
+s=go(s,304,'fan',{failed:true});assert.equal(s.servers[0].capW,12200);
+s=go(s,305,'cap-link',{available:false});assert.equal(s.jobs[0].owner,'THROTTLED');
+assert.throws(()=>go(s,305,'job',{id:'new',portable:true,checkpoint:true,watts:1000}),/ADMISSION/);
+s=go(s,305,'server-priority',{server:1,priority:100});
+s=go(s,305,'server-priority',{server:2,priority:10});
+s=go(s,305,'server-priority',{server:3,priority:1});
+s=go(s,305,'pdu-observation',{id:'SYNTHETIC-PDU',servers:[1,2,3],currentA:25.6,quality:'SIMULATED',observedAt:305});
+s=go(s,315,'clock');assert.equal(s.powerEvents.length,0);
+s=go(s,316,'pdu-observation',{id:'SYNTHETIC-PDU',servers:[1,2,3],currentA:25.61,quality:'SIMULATED',observedAt:316});
+s=go(s,324,'clock');assert.equal(s.powerEvents.length,0);
+s=go(s,325,'clock');assert.equal(s.powerEvents.length,1);assert.equal(s.powerEvents[0].server,1);
+s=go(s,335,'clock');assert.equal(s.powerEvents.length,2);assert.equal(s.powerEvents[1].server,2);
+s=go(s,336,'pdu-observation',{id:'SYNTHETIC-PDU',servers:[1,2,3],currentA:24,quality:'SIMULATED',observedAt:336});
+s=go(s,345,'clock');assert.equal(s.powerEvents.length,2);
+assert.equal(s.servers[0].on,false);assert.equal(s.servers[2].on,true);
+s=go(s,346,'cap-link',{available:true});s=go(s,347,'fan',{failed:false});
+assert.equal(s.servers[0].on,true);
+let stale=create();stale=go(stale,0,'feeds',{count:1});stale=go(stale,0,'cap-link',{available:false});
+stale=go(stale,61,'pdu-observation',{id:'OLD',servers:[1],currentA:30,quality:'SIMULATED',observedAt:0});
+stale=go(stale,71,'clock');assert.equal(stale.powerEvents.length,0);assert.equal(stale.powerHold,true);
+for(const quality of ['INVALID','MISSING','STALE']){
+  let x=go(create(),0,'feeds',{count:1});x=go(x,0,'cap-link',{available:false});
+  x=go(x,1,'pdu-observation',{id:'UNKNOWN',servers:[1],currentA:null,quality,observedAt:1});x=go(x,11,'clock');
+  assert.equal(x.powerEvents.length,0);assert(x.powerHold);
+}
+let p40=go(create('P40','L1'),0,'feeds',{count:1});p40=go(p40,1,'cap-link',{available:false});
+assert(p40.servers.every(x=>x.capW===null&&x.on));assert.equal(p40.powerHold,false);
+let fanOnly=go(create(),0,'fan',{failed:true});fanOnly=go(fanOnly,0,'cap-link',{available:false});
+fanOnly=go(fanOnly,0,'pdu-observation',{id:'FAN-PDU',servers:[1],currentA:30,quality:'SIMULATED',observedAt:0});
+fanOnly=go(fanOnly,10,'clock');fanOnly=go(fanOnly,11,'cap-link',{available:true});fanOnly=go(fanOnly,12,'fan',{failed:false});
+fanOnly=go(fanOnly,400,'clock');assert.equal(fanOnly.servers[0].on,false);
+assert.equal(snapshot(fanOnly).shedRecoveryRequired,true);assert.equal(snapshot(fanOnly).shedRecoveryBasis,'LOCAL_RECOVERY_POLICY_REQUIRED');
+for(const profile of ['XS','P40']){
+  let battery=go(create(profile,profile==='XS'?'XS-BATTERY':'L-BATTERY'),0,'grid',{up:false});
+  battery=go(battery,14399,'clock');assert.equal(snapshot(battery).bmsPower,'BATTERY');
+  assert.equal(snapshot(battery).management,false);assert.equal(snapshot(battery).running,0);
+  battery=go(battery,14400,'clock');assert.equal(snapshot(battery).bmsPower,'UNAVAILABLE');
+  battery=go(battery,14401,'grid',{up:true});assert.equal(snapshot(battery).bmsPower,'MAINS');
+  assert.equal(snapshot(battery).running,0); // independent stable-return interval still applies
+}
+// Exhaustive short faults with boundary clocks; bounded state exploration, not field proof.
+let transitions=0;
+const actions=[{kind:'feeds',count:1},{kind:'feeds',count:2},{kind:'cap-link',available:false},{kind:'cap-link',available:true},{kind:'fan',failed:true},{kind:'trip'},{kind:'clock'}];
+function walk(state,depth){if(!depth)return;for(const a of actions){
+  const x=go(state,state.now+10,a.kind,a);transitions++;
+  if(x.trip)assert.equal(snapshot(x).running,0);
+  if(x.powerHold)assert(x.jobs.every(j=>j.owner!=='LOCAL'));
+  assert(x.capEvidence.every(e=>e.measuredHardwareMilliseconds===null));
+  for(let i=1;i<x.powerEvents.length;i++)assert(x.powerEvents[i].at-x.powerEvents[i-1].at>=LIMITS.shedSpacingS);
+  walk(x,depth-1);
+}}
+let seed=go(create(),0,'job',{id:'j',portable:true,checkpoint:true,watts:9000});
+seed=go(seed,0,'pdu-observation',{id:'P',servers:[1,2,3],currentA:30,quality:'SIMULATED',observedAt:0});walk(seed,4);
+console.log('PASS T06 XS caps, interrupted-feed recovery, fan cap, simulated readback labels, exact PDU threshold, priority shedding every 10s, stale/invalid hold and 40ft exception');
+console.log('PASS '+transitions+' bounded power-policy transitions (7 actions, depth 4, 10s steps, one job, one synthetic PDU); no hardware timing claim');
+console.log('PASS W12 BMS simulated four-hour battery boundary in both profiles; no FACP autonomy time or physical battery result inferred');

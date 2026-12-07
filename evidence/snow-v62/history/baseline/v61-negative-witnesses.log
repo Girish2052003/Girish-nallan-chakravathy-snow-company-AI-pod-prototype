@@ -1,0 +1,5 @@
+COUNTEREXAMPLE snapshot accepted incompatible trip/running state: {"pod":"XS-01","at":0,"transport":"FIBRE","running":999,"trip":true}
+COUNTEREXAMPLE meter accepted unregistered id/negative value/unrecognized unit: {"observedAt":0,"sampleId":"example","configHash":"0000000000000000000000000000000000000000000000000000000000000000","id":"unregistered","value":-99,"unit":"bananas"}
+COUNTEREXAMPLE catch-up local advisory display: {"cursor":1,"head":5,"display":"OBSERVED_SIMULATED"}
+SOURCE-DEPENDENT ash-mode behavior (confirm engineered recirculation): {"intake":"CLOSED_SIMULATED","running":9,"jobs":[{"id":"pinned","owner":"LOCAL","server":1,"watts":9000,"portable":false,"checkpoint":false}]}
+SOURCE-DEPENDENT zero-feed behavior (confirm management supply split): {"management":true,"bmsPower":"MAINS","fabric":true,"running":0,"alarms":[{"id":"ash-mode","priority":2,"profile":"both"}]}

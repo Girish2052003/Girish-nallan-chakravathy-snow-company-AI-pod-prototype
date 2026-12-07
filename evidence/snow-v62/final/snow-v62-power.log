@@ -1,0 +1,4 @@
+{"command":["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","tests/snow-v62-power.js"],"cwd":"/workspace/scratch/e846d02d3ab4/snow-v62-clean-final","startedAt":"2026-12-07T21:09:23.042Z"}
+PASS T06 XS caps, interrupted-feed recovery, fan cap, simulated readback labels, exact PDU threshold, priority shedding every 10s, stale/invalid hold and 40ft exception
+PASS 2800 bounded power-policy transitions (7 actions, depth 4, 10s steps, one job, one synthetic PDU); no hardware timing claim
+PASS W12 BMS simulated four-hour battery boundary in both profiles; no FACP autonomy time or physical battery result inferred

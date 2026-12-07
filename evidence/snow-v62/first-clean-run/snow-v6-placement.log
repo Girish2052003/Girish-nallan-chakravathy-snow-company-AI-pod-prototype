@@ -1,0 +1,2 @@
+{"command":["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","tests/snow-v6-placement.js"],"cwd":"/workspace/scratch/e846d02d3ab4/snow-v62-clean","startedAt":"2026-12-07T21:06:32.348Z"}
+PASS isolated loopback edge/NOC HTTP, write rejection, stale view, reconnect (not Kubernetes)

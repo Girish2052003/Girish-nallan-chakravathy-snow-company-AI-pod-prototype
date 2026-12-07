@@ -1,0 +1,31 @@
+{
+  "scope": "Chromium rendering smoke preflight; actual rendering blocked locally until dependency is present",
+  "source": "tests/snow-v62-viewer-browser.js",
+  "sha256": "f45246045c4e51fcfef3ed27a84a8b48b3a847b4b9cc32ebef68758276e1e2bb",
+  "results": [
+    {
+      "name": "syntax",
+      "command": [
+        "node",
+        "--check",
+        "tests/snow-v62-viewer-browser.js"
+      ],
+      "exitCode": 0,
+      "log": "/workspace/scratch/e846d02d3ab4/research/viewer-browser/syntax.log",
+      "sha256": "a350bfa9fa8fb6a4dd8c9ab59e4251e46b564b4a9a04d330affbf4328d9b0073"
+    },
+    {
+      "name": "local-render-attempt",
+      "command": [
+        "node",
+        "tests/snow-v62-viewer-browser.js"
+      ],
+      "exitCode": 2,
+      "log": "/workspace/scratch/e846d02d3ab4/research/viewer-browser/local-render-attempt.log",
+      "sha256": "2c63529a2db98f7c92022623aa321ae6fa9cf8fbdcd62e7753690f129f749907"
+    }
+  ],
+  "renderingAccepted": false,
+  "accessibilityCertification": false,
+  "operatorAcceptance": false
+}

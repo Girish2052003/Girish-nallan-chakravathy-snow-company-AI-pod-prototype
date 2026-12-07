@@ -1,0 +1,31 @@
+PASS T03 approved pod/profile; distinct router/switch/BMC keys; signed single-use enrollment; cross-pod, cross-role, bad-proof and reuse denied
+PASS T03 challenge scope and identity bound; pending challenge survives restart, consumed challenge cannot replay after restart
+PASS T03 all three device roles rotate with old/new key proof; version fencing and retired-key denial persist across restart
+PASS T03 signed self-revocation and local administrator revocation persist; revoked challenges and historical key reuse denied
+PASS T03 permit/challenge/key expiry exact boundaries; backwards clock denied within process and after restart
+PASS T03 both profile inventories: 9 XS and 21 P40 BMCs plus separate routers/switches; every key proves possession, BMC impersonation denied
+PASS actual fresh process loads revoked router/switch/BMC state
+PASS T03 SQLite stores public keys/token digests only; concurrent authority denied; no private key or runtime state retained in repository
+PASS T03 durable authority cannot opt out of signed enrollment or rotation, including an explicit false compatibility flag
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Missing expected exception.
+    at Object.<anonymous> (/workspace/scratch/e846d02d3ab4/snow-nexus/tests/snow-v62-identity.js:152:12)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: /DEVICE_LIMIT/,
+  operator: 'throws',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

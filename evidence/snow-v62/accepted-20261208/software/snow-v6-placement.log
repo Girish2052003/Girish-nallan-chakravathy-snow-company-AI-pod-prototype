@@ -1,0 +1,2 @@
+{"command":["/opt/hostedtoolcache/node/24.22.3/x64/bin/node","tests/snow-v6-placement.js"],"cwd":"/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype","startedAt":"2026-12-07T23:19:16.691Z"}
+PASS isolated loopback edge/NOC HTTP, write rejection, stale view, reconnect (not Kubernetes)

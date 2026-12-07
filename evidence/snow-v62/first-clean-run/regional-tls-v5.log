@@ -1,0 +1,3 @@
+{"command":["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","tests/regional-tls-v5.js"],"cwd":"/workspace/scratch/e846d02d3ab4/snow-v62-clean","startedAt":"2026-12-07T21:05:49.585Z"}
+PASS TLS 1.3 per-site leaf pinning both directions, missing certificate denial, signed tamper and replay rejection
+PASS seven actual regional TLS worker listeners and signed authenticated training, review, delivery and inference

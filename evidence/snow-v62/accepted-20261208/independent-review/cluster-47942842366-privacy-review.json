@@ -1,0 +1,244 @@
+{
+  "runId": 47942842366,
+  "artifactId": 16114777549,
+  "zipSha256": "09ba8c45f8179047c7987114e4c3b33b5c4152145c1b2f66d84d875fc1cc3901",
+  "reviewResult": "SAFE_FOR_PUBLIC_ISOLATED_FIXTURE_EVIDENCE_INCLUSION",
+  "fileCount": 42,
+  "totalBytes": 1834132,
+  "unsafeFiles": [],
+  "privacyPatternHits": [],
+  "SecretObjects": [],
+  "unsafeZipEntries": [],
+  "archiveByteMismatches": [],
+  "manifestHashMismatches": [],
+  "manifestHashesVerified": 41,
+  "commit": "1881911b60a15efc381a5fbc44b9ec186b601cf5",
+  "tree": "f40ebfc23ffb17b81347b8a266f8a2f5351fd379",
+  "sourceUnchanged": true,
+  "status": "PASSED",
+  "reviewedFixHashes": {
+    "runtime/snow-v6/report-viewer.js": "3505f6d98dd110c62fe52ff316c138395ffd2be0de8477ada4489dbbe4864c3d",
+    "runtime/snow-v6/workload-bridge.js": "06b02d686c3a16a578d684cdb320a12636ff0e1129165ea785e4b69f0c156f1c",
+    "tests/snow-v62-viewer-browser.js": "9043f5287de5e7a0e7f6d532146c4502b711b8db82c596f21bcf2f14a7bb4f3e",
+    "tests/snow-v62-workloads.js": "63a24bd142f0ca6246f62742af0e490d89d780f3043299fafff514a93bf0af2d",
+    "tests/snow-v62-deployment.js": "2b9ef5e9a9efd966ae258edcf77c94b6fa9dda351c1a5624f08cb0313c38e2d0"
+  },
+  "checks": [
+    "All42 UTF8 artifact files inspected; no private source, reusable credential URL, PEM/private keys, kubeconfig or SQLite/state files.",
+    "Secret/token projection references are declarations only; no Kubernetes Secret objects or credential values. Public Calico manifest parsed.",
+    "Archive SHA matches Actions digest; extracted files match ZIP bytes; all41 ci-result hashes match; reviewed fix hashes match source manifest."
+  ],
+  "scopeLimit": "Actual isolated-cluster fixture only; hardware, production, operator and cold-edge previous-owner recovery remain separate. Software/browser run not yet complete at this review.",
+  "files": [
+    {
+      "path": "acceptance/after-noc.json",
+      "bytes": 34669,
+      "sha256": "c6de86d79b9d4367d1ad7aadc28750767a781b65c09feb8e0f1487ef19d8be6c"
+    },
+    {
+      "path": "acceptance/before-noc.json",
+      "bytes": 34670,
+      "sha256": "56b27aac366582b8008538309eebd7114592a002b4fbdc4c24f6ce9b685ca950"
+    },
+    {
+      "path": "acceptance/check-cluster.sh",
+      "bytes": 8802,
+      "sha256": "6fed34402bc8bfdcfe1a557cd6e6eb9b7c80a9db46740dc88860971b3829dd72"
+    },
+    {
+      "path": "acceptance/check-cluster.sha256",
+      "bytes": 65,
+      "sha256": "99fa83791415acf0e1848e3665181609c10a4c27efa51a3bce4e3f57ac1a6a3b"
+    },
+    {
+      "path": "acceptance/commands.log",
+      "bytes": 7099,
+      "sha256": "0fbec1841d229f2d9b157c1da4e7ba12e5620f05dbfc7329e26c572f1a4ab036"
+    },
+    {
+      "path": "acceptance/cut-xs.json",
+      "bytes": 11145,
+      "sha256": "8c72179c211f8dd0f826c4db89c25404f9fbc7e201220104865c039dbc396c95"
+    },
+    {
+      "path": "acceptance/destination.json",
+      "bytes": 21289,
+      "sha256": "41836838a325247e03f98959792aab443537b8ebd2b91ed14b2ced1f3302159e"
+    },
+    {
+      "path": "acceptance/final-resources.json",
+      "bytes": 78741,
+      "sha256": "644808018a4b34ac803d84e08ef339a898a001040f698271d5f70df9424fc94b"
+    },
+    {
+      "path": "acceptance/final-resources.txt",
+      "bytes": 1872,
+      "sha256": "cc5cca484531b536a70cc6bfa7294f35b079d3f18f1c48042b6a2889431f26af"
+    },
+    {
+      "path": "acceptance/fixture-manifest.json",
+      "bytes": 16595,
+      "sha256": "3a725e095b89cfc211cddd9ecee088d1165bfc273419edb7b77ee3602668cc9a"
+    },
+    {
+      "path": "acceptance/kubectl-client-version.json",
+      "bytes": 339,
+      "sha256": "14d3de1ee64164223c4820c86cf59a6dd1bd1f2d07b124dfdcf935279a505853"
+    },
+    {
+      "path": "acceptance/kubectl-server-version.json",
+      "bytes": 767,
+      "sha256": "20f4ee5f5d43117fd639a6b1708bfbf6d2da84e5d2636826b44a875b0ec384a4"
+    },
+    {
+      "path": "acceptance/local-ash.json",
+      "bytes": 11314,
+      "sha256": "ad13e8b1813344faead719fe2dec503726f55b836a05cc611656cc3de724bba2"
+    },
+    {
+      "path": "acceptance/moved.json",
+      "bytes": 146911,
+      "sha256": "da581a63b6137974ae700b4acfa6c2b367bed525602c59247f525c9a33ee042d"
+    },
+    {
+      "path": "acceptance/new-xs.json",
+      "bytes": 9311,
+      "sha256": "d2d9374c09b1e23bb36c1cfc7c823ad7095e47a681ce94c3b368d43f7c380196"
+    },
+    {
+      "path": "acceptance/noc-runtime-versions.json",
+      "bytes": 495,
+      "sha256": "eb0612894e74de84c98cd2c6eb2ac57b78d5f5056b59ce379fb43d48ce410771"
+    },
+    {
+      "path": "acceptance/noc.json",
+      "bytes": 30678,
+      "sha256": "5519e2aea635f9925647ed6c28c3d434745c7b0dd7c4eeeb6b4bd89382b1eafe"
+    },
+    {
+      "path": "acceptance/old-xs.json",
+      "bytes": 23295,
+      "sha256": "943d17bbbac4aaef694ec6d600d6e0a500595f2654588275168c7b3f432b3af4"
+    },
+    {
+      "path": "acceptance/operator-node-version.txt",
+      "bytes": 9,
+      "sha256": "4409d3bfa08b82f385bd424eeda65fc63b756129f0e89e82df77f1fecafccc14"
+    },
+    {
+      "path": "acceptance/restored-noc.json",
+      "bytes": 56137,
+      "sha256": "b9b53776ba9e0a6bd042772aaf1b5844a77def83ca7784a754ae87a2f372cbf7"
+    },
+    {
+      "path": "acceptance/restored-xs.json",
+      "bytes": 14597,
+      "sha256": "7f4f9a07ee9169a84e059f52bf0566a63de32f22536f29cbe0da18a7438c7504"
+    },
+    {
+      "path": "acceptance/result.json",
+      "bytes": 293,
+      "sha256": "4d4ba2d67d12a54c57433a164d230f54a09588eca901d2ad610b951347923ccd"
+    },
+    {
+      "path": "acceptance/run.log",
+      "bytes": 3693,
+      "sha256": "8803fc56e7932c39d550eb3a56e1896726ad93bb6ddcaffdbb26373197e2d11a"
+    },
+    {
+      "path": "acceptance/second-site.json",
+      "bytes": 114797,
+      "sha256": "15983f7edcbb0557412f59df097aca5e0bd166472317d9bd038b07bc94824175"
+    },
+    {
+      "path": "acceptance/xs.json",
+      "bytes": 11334,
+      "sha256": "8a5c9720a07d77108dd0d0ca776fca69a1671d676ebbe920149c0696513d71f2"
+    },
+    {
+      "path": "base-image.json",
+      "bytes": 2885,
+      "sha256": "1edc3fedee610d3d170af9a816b26c5028c759cc580c7e1ecdd92973fecaf774"
+    },
+    {
+      "path": "calico.yaml",
+      "bytes": 732147,
+      "sha256": "3368e62807b949438842e31f46c9b6df741731b4c755d0a622dd062b2cb20495"
+    },
+    {
+      "path": "ci-result.json",
+      "bytes": 4727,
+      "sha256": "bddd9f41d020504572c3ff8fe1d714d3a7d856bbf7395aba6e280c0f7e872da6"
+    },
+    {
+      "path": "cluster-resources.json",
+      "bytes": 203592,
+      "sha256": "0b37d831a8e255d245adde376862163cba106b011fb87127c86d4b14442be070"
+    },
+    {
+      "path": "cluster-resources.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "downloads.sha256",
+      "bytes": 452,
+      "sha256": "8f08c9574791eb0c6391d1fef525fb8a90a12c91a88a399e7ea0791772202ec8"
+    },
+    {
+      "path": "fixture-diagnostics.json",
+      "bytes": 132072,
+      "sha256": "da7364ad7a75465710f7b3955bb1dd4e9042c5965752f6f04b65cd300f252b28"
+    },
+    {
+      "path": "fixture-diagnostics.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fixture-image.json",
+      "bytes": 3412,
+      "sha256": "10167a4513fea1e2c7f7d1b3b012f2ecf454232accaa9731833232c0772a2ed1"
+    },
+    {
+      "path": "kind-node-image.json",
+      "bytes": 2350,
+      "sha256": "7071441b9af56d4914e8bb15652426fdeb025f2ecde76191d33c23f42530d135"
+    },
+    {
+      "path": "kind.yaml",
+      "bytes": 180,
+      "sha256": "692535fbf60a8dc679ba67b78afba9221ceac1e3ae1ff633a555fe1ba3e62b03"
+    },
+    {
+      "path": "setup-commands.log",
+      "bytes": 3582,
+      "sha256": "e0137b22a03e345af5e742614be78cbd2224c242877de05e068e92e9130bf149"
+    },
+    {
+      "path": "setup.log",
+      "bytes": 12680,
+      "sha256": "dd7d5fd5803d4e92c07dea5a13a309cb93a1be63f767110ad0198cd07cdf0147"
+    },
+    {
+      "path": "snow-v62-noc-0.log",
+      "bytes": 72,
+      "sha256": "a3fab121dd5f3ae6aeea0ca1c749d03efeafb54d7db20d91ae336260fc52931d"
+    },
+    {
+      "path": "snow-v62-p40-0.log",
+      "bytes": 73,
+      "sha256": "a23b57f9ec9df34accad61d006c64740c28640132f2bd8b46047f06e99762075"
+    },
+    {
+      "path": "snow-v62-xs-0.log",
+      "bytes": 73,
+      "sha256": "a23b57f9ec9df34accad61d006c64740c28640132f2bd8b46047f06e99762075"
+    },
+    {
+      "path": "source.json",
+      "bytes": 96918,
+      "sha256": "6afa9dd8e69101bd582a42c29acc9fa9ab93a1d2d084bd4ee9b3f2d0a373f289"
+    }
+  ]
+}

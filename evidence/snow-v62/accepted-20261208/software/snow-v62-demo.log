@@ -1,0 +1,6 @@
+{"command":["/opt/hostedtoolcache/node/24.22.3/x64/bin/node","tests/snow-v62-demo.js"],"cwd":"/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype","startedAt":"2026-12-07T23:19:38.977Z"}
+PASS integrated review demo: one XS + one NOC, then a P40 edge; 79 actual loopback HTTP calls
+PASS T01–T09 executable simulation evidence: signed durable reporting, three protocol qualities, device keys, 42+1 alarms, CPU ownership, power/caps, capture provenance and advisory separation
+PASS source CPU termination precedes accepted stop readback and destination CPU execution; temporary state and runtime keys removed
+PASS fourteen raw sensor tags, priority symbols and alarm transitions, time-weighted PM-01 energy with explicit gaps and unavailable PUE
+STILL OPEN: isolated Kubernetes execution, production transport/IAM, approved device/specification maps and authorized hardware measurements

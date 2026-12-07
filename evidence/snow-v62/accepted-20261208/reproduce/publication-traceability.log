@@ -1,0 +1,3 @@
+$ node tests/snow-v62-traceability.js
+PASS mapping consistency only: 171 rows, 9 Tim checks, 54 additional public items, 43 alarm predicates, 36 preserved V5 rows, 121 manual articles, 10 Harvest articles; no field flags promoted
+exitCode=0

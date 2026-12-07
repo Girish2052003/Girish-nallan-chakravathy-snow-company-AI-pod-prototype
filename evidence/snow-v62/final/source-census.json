@@ -1,0 +1,1872 @@
+{
+  "reviewedAt": "2026-12-07",
+  "manual": {
+    "retrievedAt": "2026-12-07",
+    "source": "https://power.snowpod.eu/",
+    "access": "PUBLIC",
+    "retrieval": "Browser: Manual button; every #wiki-nav .wiki-nav-item; #wiki-content text",
+    "articleCount": 121,
+    "renderedBodyCharacters": 119000,
+    "missingArticleIds": [],
+    "duplicateArticleIds": [],
+    "articles": [
+      {
+        "id": "start-here",
+        "section": "start",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W31"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "start-controls",
+        "section": "start",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W31"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "start-wires",
+        "section": "start",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W31"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "start-console",
+        "section": "start",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W25"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "start-trend",
+        "section": "start",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W25"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "path-01-station",
+        "section": "path",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W29"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "path-02-grid",
+        "section": "path",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W29"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "path-03-kiosk",
+        "section": "path",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W29"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "path-04-cable-earth",
+        "section": "path",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W29"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "path-05-msb",
+        "section": "path",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W29"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "path-06-busways",
+        "section": "path",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W05",
+          "W07"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "path-07-racks",
+        "section": "path",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "SUPPORTING_CONTEXT"
+      },
+      {
+        "id": "path-08-ups",
+        "section": "path",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W09",
+          "W10"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "path-09-air",
+        "section": "path",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W18"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "path-10-bms",
+        "section": "path",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W01",
+          "W06",
+          "W08"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "path-11-fire",
+        "section": "path",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W26"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "path-12-people",
+        "section": "path",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "SUPPORTING_CONTEXT"
+      },
+      {
+        "id": "path-13-other-sources",
+        "section": "path",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W33"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "p40-01-liquid",
+        "section": "pod40",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "SUPPORTING_CONTEXT"
+      },
+      {
+        "id": "p40-02-cdus",
+        "section": "pod40",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W19"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "p40-03-hveragerdi",
+        "section": "pod40",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W20"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "p40-04-glycol",
+        "section": "pod40",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W21",
+          "W22"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "p40-05-air",
+        "section": "pod40",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W14",
+          "W23"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "p40-06-leaks",
+        "section": "pod40",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W15"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "heat-bambahus",
+        "section": "pod40",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W24"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "field-energise",
+        "section": "field",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W30"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "field-alarms",
+        "section": "field",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W13",
+          "W16"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "field-faults",
+        "section": "field",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W30"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "field-earthing",
+        "section": "field",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W28"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "field-epo-test",
+        "section": "field",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W27"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "field-numbers",
+        "section": "field",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W30"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "phys-why-high-voltage",
+        "section": "physics",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W32"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "phys-three-phase",
+        "section": "physics",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W32"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "phys-kw-kva",
+        "section": "physics",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W32"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "phys-volt-drop",
+        "section": "physics",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W32"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "phys-fault-current",
+        "section": "physics",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W32"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "phys-selectivity",
+        "section": "physics",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W32"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "phys-earthing",
+        "section": "physics",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W28"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "phys-rcd",
+        "section": "physics",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W28"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "phys-derating",
+        "section": "physics",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W32"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-plant_geo",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W33"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-plant_hydro",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W33"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-line_hv",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-substation",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-line_mv",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-farm_db",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-gen_dsl",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W33"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-bess",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W33"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-ats",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W33"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-rmu",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-tx",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-lv_fs",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-cable_lv",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-earth",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W28"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-cable_al",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-mccb",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-meter",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W03"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-spd",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-busbar",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-mcb4",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-mcb1",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-met",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W28"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-cable_fdr",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-acb",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-ups",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W09",
+          "W11"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-db_ups",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-db_f",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-cb103",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-htr131",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-tf01",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-epo",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W27"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-bms",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W12"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-facp",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W12",
+          "W26"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-ig55",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W26"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-asd",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W26"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-busway",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-tapoff",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-pdu",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-b200",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-sn5600",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-storage",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-mgmt_sw",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W02"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-router",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W01",
+          "W02"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-r1pdu",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W11"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-fibre",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W02"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-odf",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-htr103",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-md01",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W16",
+          "W17"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-md02",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W17"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-md04",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-fan",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-sensor",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W16",
+          "W18"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-busway8",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-b200l",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W22"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-cdm",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-irc",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-r1pdu3",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W11"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-sse_t8264",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-asg_storage",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-tcs_main",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-cdu_farm",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W19"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-cdu_gly",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W19"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-pcp01",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W04",
+          "W15"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-leak",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W15"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-heatmeter",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W04"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-gly_main",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      },
+      {
+        "id": "part-hm01",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W21"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-dc01",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W21"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-farm_pipe",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W20"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-gh_water",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W20"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-bambahus",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W24"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-batten",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W34"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-emlum",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W34"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-socket",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W34"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-sd",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W34"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-sounder",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W34"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-fbs",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W34"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-door",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W34"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-ids",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W34"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-pir",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [
+          "W34"
+        ],
+        "classification": "MAPPED_REQUIREMENT"
+      },
+      {
+        "id": "part-fault",
+        "section": "parts",
+        "url": "https://power.snowpod.eu/",
+        "retrieval": "LIVE_RENDERED_MANUAL",
+        "read": true,
+        "requirementIds": [],
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+      }
+    ],
+    "restrictedSource": {
+      "url": "https://snowpod.eu/specifications/",
+      "access": "SUPPLIER_SIGN_IN_REQUIRED",
+      "observedPageTitle": "Supplier sign-in · Snow",
+      "required": "Authorized revisioned specs and as-built maps; no login or email access request performed."
+    }
+  },
+  "requirements": [
+    {
+      "id": "W01",
+      "source": "path-10-bms;part-router",
+      "profile": "BOTH",
+      "classification": "ENGINEERING",
+      "requirement": "Reporting selects operator fibre, then 4G. During total WAN loss, local controls remain autonomous and NOC last-known state is visibly stale.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W02",
+      "source": "part-router;part-mgmt_sw;part-fibre",
+      "profile": "BOTH",
+      "classification": "ENGINEERING",
+      "requirement": "Use outbound VPN and separate customer VLAN and out-of-band management. Management carries BMCs, PDUs, tap-offs and BMS; its loss prevents Redfish reachability.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W03",
+      "source": "part-meter",
+      "profile": "BOTH",
+      "classification": "ENGINEERING",
+      "requirement": "PM-01 Modbus readings include power, electrical units, phase and neutral currents and cumulative kWh. Preserve device identity and configuration at capture.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W04",
+      "source": "part-pcp01;part-heatmeter",
+      "profile": "P40",
+      "classification": "ENGINEERING",
+      "requirement": "PCP-01 gateways HM-FARM ultrasonic flow, supply and return temperatures, thermal power and thermal energy. Do not assume HM-FARM on XS.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W05",
+      "source": "path-06-busways",
+      "profile": "XS",
+      "classification": "ENGINEERING",
+      "requirement": "Losing one XS feed caps every server to 11.7 kW within 10 seconds. Both feeds must remain restored for five minutes before the feed cap lifts.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W06",
+      "source": "path-10-bms",
+      "profile": "XS",
+      "classification": "ENGINEERING",
+      "requirement": "Failed XS supply fan caps each server to 12.2 kW. The source does not specify a fan recovery timer.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W07",
+      "source": "path-06-busways",
+      "profile": "XS",
+      "classification": "ENGINEERING",
+      "requirement": "If capping is disabled or unreachable, shed the lowest-priority server on a PDU above 25.6 A, one server every 10 seconds. Actual mapped current is required.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W08",
+      "source": "path-10-bms",
+      "profile": "P40",
+      "classification": "ENGINEERING",
+      "requirement": "The 40 ft profile has no one-feed capping. Preserve this exception.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W09",
+      "source": "path-08-ups;part-ups",
+      "profile": "BOTH",
+      "classification": "ENGINEERING",
+      "requirement": "Compute is not UPS-backed and stops on grid loss. Management UPS is P2 for the first 120 seconds, then P1. Network shutdown occurs at 480 seconds.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W10",
+      "source": "path-08-ups",
+      "profile": "BOTH",
+      "classification": "ENGINEERING",
+      "requirement": "After supply returns, wait 120 stable seconds, then release one server every 30 seconds. A new loss interrupts that stable return.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W11",
+      "source": "part-ups;part-r1pdu;part-r1pdu3",
+      "profile": "PROFILE_SPECIFIC",
+      "classification": "ENGINEERING",
+      "requirement": "XS 6 kVA UPS supports fabric, storage, router and management. P40 10 kVA UPS supports router and management on A1 only. Ten minutes at end-of-battery life is a physical design obligation.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W12",
+      "source": "part-bms;part-facp",
+      "profile": "BOTH",
+      "classification": "PHYSICAL_OBSERVE_ONLY",
+      "requirement": "BMS has a four-hour battery; FACP has an independent battery. Local controls continue during WAN loss; battery health is observed.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W13",
+      "source": "field-alarms",
+      "profile": "PROFILE_SPECIFIC",
+      "classification": "ENGINEERING",
+      "requirement": "Track all 42 alarm table groups and subordinate clauses with source priorities. Missing, stale or invalid evidence never becomes healthy. Exact predicates are in the alarm source catalog.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W14",
+      "source": "p40-05-air",
+      "profile": "P40",
+      "classification": "ENGINEERING",
+      "requirement": "All in-row coolers failed, or none running, is an additional P1. Hold staged restarts until one IRC runs.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W15",
+      "source": "p40-06-leaks;part-pcp01;part-leak",
+      "profile": "P40",
+      "classification": "PHYSICAL_OBSERVE_ONLY",
+      "requirement": "Observe leak detection and NOC reporting. The public source specifies neither leak alarm priority nor remote reset or valve authority.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W16",
+      "source": "field-alarms;part-sensor;part-md01",
+      "profile": "XS",
+      "classification": "ENGINEERING",
+      "requirement": "Ash is a local PM10-based mode with intake closed and recirculation. Entry and clear thresholds, persistence and hysteresis remain unspecified.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W17",
+      "source": "part-md01;part-md02",
+      "profile": "XS",
+      "classification": "PHYSICAL_OBSERVE_ONLY",
+      "requirement": "MD-01 spring-closes within 20 seconds on gas, power loss, ash or blocked intake. MD-02 spring-opens for R1 recirculation on UPS. These are physical controls.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W18",
+      "source": "path-09-air;part-sensor",
+      "profile": "XS",
+      "classification": "ENGINEERING",
+      "requirement": "Observe outside and intake temperatures, humidity, PM10, filter/intake/aisle pressure, rack inlets, exhaust and power room. Retain the 14 sensor tags.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W19",
+      "source": "p40-02-cdus;part-cdu_farm;part-cdu_gly",
+      "profile": "P40",
+      "classification": "PHYSICAL_OBSERVE_ONLY",
+      "requirement": "CDU-01 leads heat delivery to the farm; CDU-02 rejects the remainder. Either pumps all racks, but CDU-02 alone can cool independently of farm demand.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W20",
+      "source": "p40-03-hveragerdi;part-gh_water;part-farm_pipe",
+      "profile": "P40",
+      "classification": "PHYSICAL_OBSERVE_ONLY",
+      "requirement": "The farmer owns the farm-water circulator; the pod never pumps farm water. Backup and supplementary heat remain farm-owned. Heat demand cannot override safe cooling.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W21",
+      "source": "p40-04-glycol;part-hm01;part-dc01",
+      "profile": "P40",
+      "classification": "PHYSICAL_OBSERVE_ONLY",
+      "requirement": "Glycol mixing avoids cooler supply below 20 degrees C. The dry cooler cannot cool below ambient temperature. Ambient capacity limits must be retained.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W22",
+      "source": "p40-04-glycol;part-b200l",
+      "profile": "P40",
+      "classification": "MODEL_ONLY",
+      "requirement": "The public model caps at 9 kW above 50 degrees C TCS and 7 kW above 53. Self-throttling above 55 and shutdown at 60 are OEM/local protections, not Nexus commands.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W23",
+      "source": "p40-05-air",
+      "profile": "P40",
+      "classification": "PHYSICAL_OBSERVE_ONLY",
+      "requirement": "P40 room temperature above 29 degrees C produces P2 and above 32 P1. Self-throttling above 40 and shutdown above 45 are local protections requiring OEM evidence.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W24",
+      "source": "heat-bambahus;part-bambahus",
+      "profile": "XS",
+      "classification": "PHYSICAL_OBSERVE_ONLY",
+      "requirement": "The XS greenhouse has a 900 mm gap, never encloses the pod exhaust and uses independently powered EF-01. No water heat exchanger or thermal store is assumed.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W25",
+      "source": "start-console;start-trend",
+      "profile": "BOTH",
+      "classification": "DISPLAY_ACCOUNTING",
+      "requirement": "Alarm priorities have text and symbols. The header must not look healthy during active P1/P2. Record raised, escalated and cleared events; use time-weighted averages, energy integration and explicit PUE boundaries.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W26",
+      "source": "path-11-fire;part-facp;part-ig55;part-asd",
+      "profile": "BOTH",
+      "classification": "PHYSICAL_OBSERVE_ONLY",
+      "requirement": "FACP owns the two-independent-device sequence: HVAC off at zero seconds, Q0 and UPS off at 25, gas release at 30. HOLD pauses; LOCK-OFF or open door inhibits release. No remote Nexus actuation or reset.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W27",
+      "source": "part-epo;field-epo-test",
+      "profile": "BOTH",
+      "classification": "PHYSICAL_OBSERVE_ONLY",
+      "requirement": "EPO removes designated loads but leaves some upstream equipment live. Qualified staff own lockout, inspection and physical reset. Nexus must not reset it.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W28",
+      "source": "field-earthing;phys-earthing;phys-rcd;part-earth;part-met",
+      "profile": "BOTH",
+      "classification": "PHYSICAL_OBSERVE_ONLY",
+      "requirement": "Protective earth, RCDs, selectivity, touch hazards and earthing verification are physical electrical protections. Nexus only observes approved status interfaces.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W29",
+      "source": "path-01-station;path-02-grid;path-03-kiosk;path-04-cable-earth;path-05-msb",
+      "profile": "BOTH",
+      "classification": "TOPOLOGY",
+      "requirement": "Represent power ancestors, ratings and shared failure domains. Actual as-built ratings and protection settings must be revisioned, not inferred from illustrative circuits.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W30",
+      "source": "field-energise;field-faults;field-numbers",
+      "profile": "BOTH",
+      "classification": "PHYSICAL_OBSERVE_ONLY",
+      "requirement": "Energising, tripping and fault exercises are editor simulations or qualified commissioning procedures. They do not authorize remote execution.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W31",
+      "source": "start-here;start-controls;start-wires",
+      "profile": "BOTH",
+      "classification": "EDITOR_ONLY",
+      "requirement": "Editor palettes, keyboard controls, wire inspection and import/export explain the circuit model. They are not new Nexus actuator requirements.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W32",
+      "source": "phys-why-high-voltage;phys-three-phase;phys-kw-kva;phys-volt-drop;phys-fault-current;phys-selectivity;phys-derating",
+      "profile": "BOTH",
+      "classification": "BACKGROUND",
+      "requirement": "Electrical education establishes units and constraints. It does not provide approved device settings or commissioning measurements.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W33",
+      "source": "part-plant_geo;part-plant_hydro;part-gen_dsl;part-bess;part-ats;path-13-other-sources",
+      "profile": "BOTH",
+      "classification": "BACKGROUND",
+      "requirement": "Alternate generation, battery and transfer-switch components are available editor scenarios. Do not assume they are installed at every pod.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "W34",
+      "source": "part-door;part-ids;part-pir;part-batten;part-emlum;part-socket;part-sd;part-sounder;part-fbs",
+      "profile": "BOTH",
+      "classification": "PHYSICAL_OBSERVE_ONLY",
+      "requirement": "Access, fire, security and lighting fittings remain physical equipment under authorized local control. Retain relevant observed alarms without physical writes.",
+      "remainingGap": "Approved revisioned specification and field evidence remain required."
+    },
+    {
+      "id": "A01",
+      "source": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+      "profile": "PROFILE_SPECIFIC",
+      "classification": "DESIGN_REQUIREMENT",
+      "requirement": "Use separate cooling and rejection limits for each profile; verify safe heat removal when the farm accepts no heat.",
+      "remainingGap": "Actual capacity, forecasts, geography and shared-failure maps; bounded fixture verification only.",
+      "section": "1–2"
+    },
+    {
+      "id": "A02",
+      "source": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+      "profile": "PROFILE_SPECIFIC",
+      "classification": "DESIGN_REQUIREMENT",
+      "requirement": "Shared substation failure can remove multiple pods. Disclose remaining capacity and unmet commitments.",
+      "remainingGap": "Actual capacity, forecasts, geography and shared-failure maps; bounded fixture verification only.",
+      "section": "3"
+    },
+    {
+      "id": "A03",
+      "source": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+      "profile": "PROFILE_SPECIFIC",
+      "classification": "DESIGN_REQUIREMENT",
+      "requirement": "Keep indivisible, tightly coupled work inside approved latency and locality limits. Portable work moves only after prior ownership release.",
+      "remainingGap": "Actual capacity, forecasts, geography and shared-failure maps; bounded fixture verification only.",
+      "section": "4"
+    },
+    {
+      "id": "A04",
+      "source": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+      "profile": "PROFILE_SPECIFIC",
+      "classification": "DESIGN_REQUIREMENT",
+      "requirement": "Admission checks residual capacity at every power ancestor, including existing reservations and non-pod load.",
+      "remainingGap": "Actual capacity, forecasts, geography and shared-failure maps; bounded fixture verification only.",
+      "section": "5"
+    },
+    {
+      "id": "A05",
+      "source": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+      "profile": "PROFILE_SPECIFIC",
+      "classification": "DESIGN_REQUIREMENT",
+      "requirement": "The target is at least two fibre routes on different ground. Shared trenches are common failure domains. Fibre-to-4G pilot behavior does not prove surveyed route diversity.",
+      "remainingGap": "Actual capacity, forecasts, geography and shared-failure maps; bounded fixture verification only.",
+      "section": "6"
+    },
+    {
+      "id": "A06",
+      "source": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+      "profile": "PROFILE_SPECIFIC",
+      "classification": "DESIGN_REQUIREMENT",
+      "requirement": "Independent-load scaling assumptions do not establish resilience to correlated weather, power or network failures.",
+      "remainingGap": "Actual capacity, forecasts, geography and shared-failure maps; bounded fixture verification only.",
+      "section": "7"
+    },
+    {
+      "id": "A07",
+      "source": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+      "profile": "PROFILE_SPECIFIC",
+      "classification": "DESIGN_REQUIREMENT",
+      "requirement": "Placement considers local time, heat demand, temperature, forecasts and deadlines while preserving ownership and locality restrictions.",
+      "remainingGap": "Actual capacity, forecasts, geography and shared-failure maps; bounded fixture verification only.",
+      "section": "8"
+    },
+    {
+      "id": "A08",
+      "source": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+      "profile": "PROFILE_SPECIFIC",
+      "classification": "DESIGN_REQUIREMENT",
+      "requirement": "Model only finite, physically compatible storage and independent backup. The 10 cubic metre, 25 K, approximately 290 kWh water example is not an XS water-storage capability.",
+      "remainingGap": "Actual capacity, forecasts, geography and shared-failure maps; bounded fixture verification only.",
+      "section": "9"
+    },
+    {
+      "id": "A09",
+      "source": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+      "profile": "PROFILE_SPECIFIC",
+      "classification": "DESIGN_REQUIREMENT",
+      "requirement": "Keep road access, utilities and ash exposure separate. Distinguish XS air cooling from P40 liquid cooling; external advisories cannot alter local controls.",
+      "remainingGap": "Actual capacity, forecasts, geography and shared-failure maps; bounded fixture verification only.",
+      "section": "10"
+    },
+    {
+      "id": "A10",
+      "source": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+      "profile": "PROFILE_SPECIFIC",
+      "classification": "DESIGN_REQUIREMENT",
+      "requirement": "Site onboarding records seasonal useful heat, electrical headroom, fibre and backup. A 10,000-pod illustration is not a measured scale result.",
+      "remainingGap": "Actual capacity, forecasts, geography and shared-failure maps; bounded fixture verification only.",
+      "section": "11–12"
+    },
+    {
+      "id": "H000",
+      "source": "https://snowpod.eu/blog/african-solarpunk/",
+      "profile": "SOURCE_SPECIFIC",
+      "classification": "BACKGROUND_OR_WORKLOAD_CONSTRAINT",
+      "requirement": "Community solar, batteries, local inference, farmer data kept local unless shared with consent, and midday heavy jobs are proposed new profiles. Public decisions remain human-accountable; these are not the current XS/P40 supply specifications.",
+      "remainingGap": "Domain validation, customer approval, lawful datasets and delivery evidence; public examples remain illustrative."
+    },
+    {
+      "id": "H001",
+      "source": "https://snowpod.eu/blog/you-are-the-oil/",
+      "profile": "SOURCE_SPECIFIC",
+      "classification": "BACKGROUND_OR_WORKLOAD_CONSTRAINT",
+      "requirement": "Data ownership, permission, license provenance and aggregate transparency are relevant background. AI-economy opinions, prices, model rankings and legal claims do not create Nexus protection thresholds.",
+      "remainingGap": "Domain validation, customer approval, lawful datasets and delivery evidence; public examples remain illustrative."
+    },
+    {
+      "id": "H002",
+      "source": "https://snowpod.eu/blog/agriculture-intelligence/",
+      "profile": "SOURCE_SPECIFIC",
+      "classification": "BACKGROUND_OR_WORKLOAD_CONSTRAINT",
+      "requirement": "The P40 farm-water interface uses roughly 53/28 degrees C, the farmer owns the pump, and independent backup and surplus rejection are required. Preserve electrical versus thermal quantities and design revisions.",
+      "remainingGap": "Domain validation, customer approval, lawful datasets and delivery evidence; public examples remain illustrative."
+    },
+    {
+      "id": "H003",
+      "source": "https://snowpod.eu/blog/agriculture-intelligence-xs/",
+      "profile": "SOURCE_SPECIFIC",
+      "classification": "BACKGROUND_OR_WORKLOAD_CONSTRAINT",
+      "requirement": "XS requires a site, power and fibre survey. Its earlier energy estimate differs from later designs; retain quantity, time basis and revision.",
+      "remainingGap": "Domain validation, customer approval, lawful datasets and delivery evidence; public examples remain illustrative."
+    },
+    {
+      "id": "H004",
+      "source": "https://snowpod.eu/blog/the-bambahus/",
+      "profile": "SOURCE_SPECIFIC",
+      "classification": "BACKGROUND_OR_WORKLOAD_CONSTRAINT",
+      "requirement": "XS air heat crosses a 900 mm gap with partial capture and seasonal demand. Independent fan power and local farmer outage notification are described; no measured delivery SLA is supplied.",
+      "remainingGap": "Domain validation, customer approval, lawful datasets and delivery evidence; public examples remain illustrative."
+    },
+    {
+      "id": "H005",
+      "source": "https://snowpod.eu/blog/icelandic-solarpunk/",
+      "profile": "SOURCE_SPECIFIC",
+      "classification": "BACKGROUND_OR_WORKLOAD_CONSTRAINT",
+      "requirement": "Fisheries examples use weekly vessel/site training and overnight packing deadlines. Cold-store and transport data are explicitly absent future inputs. Scripted success figures are not measured product results.",
+      "remainingGap": "Domain validation, customer approval, lawful datasets and delivery evidence; public examples remain illustrative."
+    },
+    {
+      "id": "H006",
+      "source": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+      "profile": "SOURCE_SPECIFIC",
+      "classification": "BACKGROUND_OR_WORKLOAD_CONSTRAINT",
+      "requirement": "All twelve architecture sections are mapped to A01–A10 and the existing R requirements.",
+      "remainingGap": "Domain validation, customer approval, lawful datasets and delivery evidence; public examples remain illustrative."
+    },
+    {
+      "id": "H007",
+      "source": "https://snowpod.eu/blog/applied-robotics/",
+      "profile": "SOURCE_SPECIFIC",
+      "classification": "BACKGROUND_OR_WORKLOAD_CONSTRAINT",
+      "requirement": "Six care workflows retrain from their own ward data. Patient data stays in Iceland, which is stricter than EEA. Medical-device ambitions do not prove validation or authorize clinical actuation.",
+      "remainingGap": "Domain validation, customer approval, lawful datasets and delivery evidence; public examples remain illustrative."
+    },
+    {
+      "id": "H008",
+      "source": "https://snowpod.eu/blog/applied-ai-to-africas-mines/",
+      "profile": "SOURCE_SPECIFIC",
+      "classification": "BACKGROUND_OR_WORKLOAD_CONSTRAINT",
+      "requirement": "Seventeen mine workflows use mine-owned records and return models before the morning shift. Hot-climate mines use the liquid pod. Spare hours require explicit contract rights. Coal-mine robot certification is expressly absent; hazardous plant controls remain excluded.",
+      "remainingGap": "Domain validation, customer approval, lawful datasets and delivery evidence; public examples remain illustrative."
+    },
+    {
+      "id": "H009",
+      "source": "https://snowpod.eu/blog/applied-ai-in-a-vet-clinic/",
+      "profile": "SOURCE_SPECIFIC",
+      "classification": "BACKGROUND_OR_WORKLOAD_CONSTRAINT",
+      "requirement": "Five local clinic workflows use overnight model delivery and recurrent local training on XS. Other customers may use spare hours only with explicit entitlement. Illustrative performance is not clinical validation.",
+      "remainingGap": "Domain validation, customer approval, lawful datasets and delivery evidence; public examples remain illustrative."
+    }
+  ],
+  "blogCensus": [
+    {
+      "number": "000",
+      "slug": "african-solarpunk",
+      "date": "2026-09-24",
+      "renderedLines": 183,
+      "coverage": "Fullarticle+notes"
+    },
+    {
+      "number": "001",
+      "slug": "you-are-the-oil",
+      "date": "2026-09-26",
+      "renderedLines": 256,
+      "coverage": "Fullarticle+notes"
+    },
+    {
+      "number": "002",
+      "slug": "agriculture-intelligence",
+      "date": "2026-10-05",
+      "renderedLines": 94,
+      "coverage": "Fullarticle+notes"
+    },
+    {
+      "number": "003",
+      "slug": "agriculture-intelligence-xs",
+      "date": "2026-10-05",
+      "renderedLines": 78,
+      "coverage": "Fullarticle+notes"
+    },
+    {
+      "number": "004",
+      "slug": "the-bambahus",
+      "date": "2026-10-15",
+      "renderedLines": 144,
+      "coverage": "Fullarticle+notes"
+    },
+    {
+      "number": "005",
+      "slug": "icelandic-solarpunk",
+      "date": "2026-11-08",
+      "renderedLines": 97,
+      "coverage": "Fullarticle+notes"
+    },
+    {
+      "number": "006",
+      "slug": "lessons-from-life-on-earth",
+      "date": "2026-11-12",
+      "renderedLines": 144,
+      "coverage": "Fullarticle+notes"
+    },
+    {
+      "number": "007",
+      "slug": "applied-robotics",
+      "date": "2026-11-13",
+      "renderedLines": 98,
+      "coverage": "Fullarticle+notes"
+    },
+    {
+      "number": "008",
+      "slug": "applied-ai-to-africas-mines",
+      "date": "2026-11-15",
+      "renderedLines": 275,
+      "coverage": "Fullarticle+64notes"
+    },
+    {
+      "number": "009",
+      "slug": "applied-ai-in-a-vet-clinic",
+      "date": "2026-11-24",
+      "renderedLines": 112,
+      "coverage": "Fullarticle+notes"
+    }
+  ],
+  "companyPages": [
+    {
+      "url": "https://snowpod.eu/",
+      "status": "READ",
+      "class": "Farm intake/site screening"
+    },
+    {
+      "url": "https://snowpod.eu/about/",
+      "status": "READ",
+      "class": "Current eight farms/zero pods/2027 target; organisation/background"
+    },
+    {
+      "url": "https://compute.snowpod.eu/",
+      "status": "READ",
+      "class": "Whole server exclusivity/EEA/colocation/on-demand offers; contracts required"
+    },
+    {
+      "url": "https://snowpod.eu/careers/",
+      "status": "READ",
+      "class": "Organisation/recruiting background"
+    },
+    {
+      "url": "https://snowpod.eu/contact/",
+      "status": "READ",
+      "class": "Public enquiry form; not NOC escalation SLA; no message sent"
+    },
+    {
+      "url": "https://snowpod.eu/team/",
+      "status": "WEB_TOOL_UNAVAILABLE",
+      "class": "About includes team; independent team route not verified"
+    },
+    {
+      "url": "https://snowpod.eu/blog/",
+      "status": "READ",
+      "class": "Ten article census"
+    },
+    {
+      "url": "https://snowpod.eu/harvest/",
+      "status": "BROWSER_PARTIAL",
+      "class": "Static content and seven of eight tours,44steps read; heat tour button no visible effect. Sample amounts explicitly labelled; not monetary or supply-chain measurement."
+    }
+  ],
+  "limits": [
+    "Supplier specifications require sign-in; no authorized private specifications were opened.",
+    "No complete website sitemap was obtained. Scope is discovered English navigation, 121 public manual articles, 10 indexed Harvest articles, company/compute pages and public map content.",
+    "Translations, downloadable assets, hidden map data and every third-party bibliography target were not inspected. Article bibliographies were read; engineering clauses here come from official Snow material.",
+    "The public manual is an educational simulation, not as-built acceptance.",
+    "No production communication, control, real alerts or remote resets were performed."
+  ],
+  "conflicts": [
+    "HTR-103: 3.3 kW versus three 2.3 kW stages across manual sections is unresolved.",
+    "XS: 9,900 kWh/month in an early article versus 89 kW later average and 136 kW manual nominal. Retain revision, quantity and time basis.",
+    "P40: 220 kW in an article versus 257 kW manual profile. Rated boundary needs an approved specification.",
+    "P40 graphic shows seven server tags while declaring 21 physical servers; the graphic is not inventory proof.",
+    "PM-01 trend colors differ across manual articles; this is a display inconsistency."
+  ],
+  "emailReview": {
+    "sourceId": "TIM-2026-12-01",
+    "date": "2026-12-01",
+    "completeThreadsRead": 5,
+    "messagesRead": 25,
+    "accountsSearched": 3,
+    "allSearchMatchesRead": true,
+    "technicalAttachmentsFound": false,
+    "privateBodiesIncluded": false,
+    "scope": "All matches in the explicitly recorded Snow email search; not a claim about every mailbox message or every possible private document."
+  },
+  "repoReview": {
+    "remoteBaseline": "7021425cc08297d6edfc8d6bbfbd1e42615bee49",
+    "recoveredV61": "f42695b05ad6845d91f983a27757e9fd4fd80488",
+    "baselineTrackedFiles": 166,
+    "textRead": 165,
+    "imagesViewed": 1,
+    "historicalEvidenceIsCurrentVerification": false
+  }
+}

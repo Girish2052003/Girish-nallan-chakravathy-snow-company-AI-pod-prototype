@@ -1,0 +1,3 @@
+$ bash -n deploy/snow-v62/check-cluster.sh
+
+exit=0

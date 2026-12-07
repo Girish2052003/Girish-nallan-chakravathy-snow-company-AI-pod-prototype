@@ -1,0 +1,2 @@
+{"command":["/opt/hostedtoolcache/node/24.22.3/x64/bin/node","tests/snow-v6.js"],"cwd":"/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype","startedAt":"2026-12-07T23:02:23.225Z"}
+PASS Snow V6 boundary, identities, alarms, meters, fleet, three protocol fixtures and demo; 32208 bounded plant transitions + 1865 bounded ownership transitions (length <=4, 160 s steps)

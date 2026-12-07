@@ -1,0 +1,369 @@
+$ git diff --cached --check
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:1: trailing whitespace.
++kubectl --context kind-snow-v62-ci get namespace snow-v62-fixture --ignore-not-found -o name 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:3: trailing whitespace.
++kubectl --context kind-snow-v62-ci version --client -o json 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:5: trailing whitespace.
++kubectl --context kind-snow-v62-ci version -o json 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:7: trailing whitespace.
++kubectl --context kind-snow-v62-ci apply -f /home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/deploy/snow-v62/fixture.json 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:9: trailing whitespace.
++kubectl --context kind-snow-v62-ci apply -f /home/runner/work/_temp/snow-v62-cluster-private.lu78Ao/credentials/secrets.json 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:11: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture rollout status statefulset/snow-v62-noc --timeout=150s 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:13: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture rollout status statefulset/snow-v62-xs --timeout=150s 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:15: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node -e console.log\(JSON.stringify\(process.versions\)\) 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:17: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:19: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:21: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:23: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:25: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture label pod snow-v62-xs-0 fixture-wan- 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:27: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:29: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:31: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:33: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js command /state \{\"action\":\"event\"\,\"event\":\{\"kind\":\"ash\"\,\"active\":true\}\} 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:35: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:37: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:39: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:41: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:43: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:45: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture get pod snow-v62-noc-0 -o jsonpath=\{.metadata.uid\} 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:47: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture delete pod snow-v62-noc-0 --wait=true 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:49: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture get pod snow-v62-noc-0 --ignore-not-found -o jsonpath=\{.metadata.uid\} 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:51: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture wait --for=condition=Ready pod/snow-v62-noc-0 --timeout=120s 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:53: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:55: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture label pod snow-v62-xs-0 fixture-wan=enabled 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:57: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:59: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:61: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:63: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:65: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:67: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:69: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture scale statefulset/snow-v62-p40 --replicas=1 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:71: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture rollout status statefulset/snow-v62-p40 --timeout=150s 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:73: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:75: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node runtime/snow-v6/deployment-process.js command /state \{\"action\":\"move\"\,\"job\":\"J-KUBE-MOVE\"\,\"pod\":\"P40-02\"\} 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:77: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-p40-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:79: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-p40-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:81: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-p40-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:83: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:85: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:87: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture get pod snow-v62-xs-0 -o jsonpath=\{.metadata.uid\} 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:89: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture delete pod snow-v62-xs-0 --wait=true 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:91: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture get pod snow-v62-xs-0 --ignore-not-found -o jsonpath=\{.metadata.uid\} 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:93: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture wait --for=condition=Ready pod/snow-v62-xs-0 --timeout=120s 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:95: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:97: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture get statefulsets\,pods\,pvc\,networkpolicy -o wide 
+evidence/snow-v62/accepted-20261208/cluster/acceptance/commands.log:99: trailing whitespace.
++kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture get statefulsets\,pods\,pvc\,networkpolicy -o json 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:1: trailing whitespace.
++curl --fail --location --retry 3 --connect-timeout 10 --max-time 180 https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64 --output /home/runner/work/_temp/snow-v62-cluster-private.lu78Ao/bin/kind 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:3: trailing whitespace.
++curl --fail --location --retry 3 --connect-timeout 10 --max-time 180 https://dl.k8s.io/release/v1.35.8/bin/linux/amd64/kubectl --output /home/runner/work/_temp/snow-v62-cluster-private.lu78Ao/bin/kubectl 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:5: trailing whitespace.
++curl --fail --location --retry 3 --connect-timeout 10 --max-time 180 https://raw.githubusercontent.com/projectcalico/calico/v3.33.1/manifests/calico.yaml --output /home/runner/work/_temp/snow-v62-cluster-evidence/calico.yaml 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:7: trailing whitespace.
++kind version 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:9: trailing whitespace.
++kubectl version --client -o json 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:11: trailing whitespace.
++docker version 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:13: trailing whitespace.
++kind get clusters 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:15: trailing whitespace.
++docker pull node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:17: trailing whitespace.
++docker tag node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 node:24.22.3-bookworm-slim 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:19: trailing whitespace.
++docker image inspect node:24.22.3-bookworm-slim 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:21: trailing whitespace.
++docker build --pull=false --network=none --label org.opencontainers.image.revision=1881911b60a15efc381a5fbc44b9ec186b601cf5 -f deploy/snow-v62/Dockerfile -t snow-v62:local . 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:23: trailing whitespace.
++docker image inspect snow-v62:local 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:25: trailing whitespace.
++kind create cluster --name snow-v62-ci --image kindest/node:v1.35.8@sha256:07b2536e30b803ed61d1677a79df6115f798ce64c80f9e22f6ed45afd09323c0 --config /home/runner/work/_temp/snow-v62-cluster-evidence/kind.yaml --wait 0s --retain 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:27: trailing whitespace.
++docker image inspect kindest/node:v1.35.8@sha256:07b2536e30b803ed61d1677a79df6115f798ce64c80f9e22f6ed45afd09323c0 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:29: trailing whitespace.
++kubectl --context kind-snow-v62-ci apply -f /home/runner/work/_temp/snow-v62-cluster-evidence/calico.yaml 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:31: trailing whitespace.
++kubectl --context kind-snow-v62-ci -n kube-system rollout status daemonset/calico-node --timeout=240s 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:33: trailing whitespace.
++kubectl --context kind-snow-v62-ci -n kube-system rollout status deployment/calico-kube-controllers --timeout=180s 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:35: trailing whitespace.
++kubectl --context kind-snow-v62-ci wait --for=condition=Ready nodes --all --timeout=120s 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:37: trailing whitespace.
++kubectl --context kind-snow-v62-ci -n kube-system rollout status deployment/coredns --timeout=180s 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:39: trailing whitespace.
++kubectl --context kind-snow-v62-ci -n local-path-storage rollout status deployment/local-path-provisioner --timeout=180s 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:41: trailing whitespace.
++kubectl --context kind-snow-v62-ci get storageclass standard -o jsonpath=\{.metadata.annotations.storageclass\\.kubernetes\\.io/is-default-class\} 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:43: trailing whitespace.
++kind load docker-image snow-v62:local --name snow-v62-ci 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:45: trailing whitespace.
++node runtime/snow-v6/deployment-config.js /home/runner/work/_temp/snow-v62-cluster-private.lu78Ao/credentials 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:47: trailing whitespace.
++bash deploy/snow-v62/check-cluster.sh kind-snow-v62-ci /home/runner/work/_temp/snow-v62-cluster-private.lu78Ao/credentials/secrets.json /home/runner/work/_temp/snow-v62-cluster-evidence/acceptance 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:49: trailing whitespace.
++kubectl --context kind-snow-v62-ci --request-timeout=15s get nodes\,pods\,storageclasses -A -o json 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:51: trailing whitespace.
++kubectl --context kind-snow-v62-ci --request-timeout=15s -n snow-v62-fixture get statefulsets\,pods\,pvc\,networkpolicy\,events -o json 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:53: trailing whitespace.
++kubectl --context kind-snow-v62-ci --request-timeout=15s -n snow-v62-fixture logs snow-v62-noc-0 --all-containers=true --tail=200 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:55: trailing whitespace.
++kubectl --context kind-snow-v62-ci --request-timeout=15s -n snow-v62-fixture logs snow-v62-xs-0 --all-containers=true --tail=200 
+evidence/snow-v62/accepted-20261208/cluster/setup-commands.log:57: trailing whitespace.
++kubectl --context kind-snow-v62-ci --request-timeout=15s -n snow-v62-fixture logs snow-v62-p40-0 --all-containers=true --tail=200 
+evidence/snow-v62/accepted-20261208/cluster/setup.log:124: trailing whitespace.
++ ✓ Preparing nodes 📦 
+evidence/snow-v62/accepted-20261208/independent-review/software-147060528541.log:116: trailing whitespace.
++2026-12-07T23:17:24.2610467Z 
+evidence/snow-v62/accepted-20261208/independent-review/software-147060528541.log:120: trailing whitespace.
++2026-12-07T23:17:24.2612060Z 
+evidence/snow-v62/accepted-20261208/independent-review/software-147060528541.log:123: trailing whitespace.
++2026-12-07T23:17:24.2613305Z 
+evidence/snow-v62/accepted-20261208/independent-review/software-147060528541.log:125: trailing whitespace.
++2026-12-07T23:17:24.2613656Z 
+evidence/snow-v62/accepted-20261208/independent-review/software-147060528541.log:127: trailing whitespace.
++2026-12-07T23:17:24.2614043Z 
+evidence/snow-v62/accepted-20261208/independent-review/software-147060528541.log:129: trailing whitespace.
++2026-12-07T23:17:24.2614329Z 
+evidence/snow-v62/accepted-20261208/independent-review/software-147060528541.log:131: trailing whitespace.
++2026-12-07T23:17:24.2614962Z 
+evidence/snow-v62/accepted-20261208/independent-review/software-147060528541.log:227: trailing whitespace.
++2026-12-07T23:17:32.2979998Z 
+evidence/snow-v62/accepted-20261208/independent-review/software-147060528541.log:338: trailing whitespace.
++2026-12-07T23:17:54.9565051Z (Reading database ... 
+evidence/snow-v62/accepted-20261208/independent-review/software-147060528541.log:406: trailing whitespace.
++2026-12-07T23:18:09.4753990Z 
+evidence/snow-v62/accepted-20261208/independent-review/software-147060528541.log:408: trailing whitespace.
++2026-12-07T23:18:09.4755306Z 
+evidence/snow-v62/accepted-20261208/independent-review/software-147060528541.log:410: trailing whitespace.
++2026-12-07T23:18:09.4755731Z 
+evidence/snow-v62/accepted-20261208/independent-review/software-147060528541.log:412: trailing whitespace.
++2026-12-07T23:18:09.4756173Z 
+evidence/snow-v62/accepted-20261208/independent-review/software-147060528541.log:414: trailing whitespace.
++2026-12-07T23:18:09.4756713Z 
+evidence/snow-v62/accepted-20261208/independent-review/software-147060528541.log:620: new blank line at EOF.
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:115: trailing whitespace.
++2026-12-07T23:17:17.5596741Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:119: trailing whitespace.
++2026-12-07T23:17:17.5603490Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:122: trailing whitespace.
++2026-12-07T23:17:17.5607335Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:124: trailing whitespace.
++2026-12-07T23:17:17.5608268Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:126: trailing whitespace.
++2026-12-07T23:17:17.5609526Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:128: trailing whitespace.
++2026-12-07T23:17:17.5610765Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:130: trailing whitespace.
++2026-12-07T23:17:17.5612526Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:186: trailing whitespace.
++2026-12-07T23:17:18.5515246Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:190: trailing whitespace.
++2026-12-07T23:17:18.7984398Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:195: trailing whitespace.
++2026-12-07T23:17:18.8206040Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:201: trailing whitespace.
++2026-12-07T23:17:19.1108807Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:228: trailing whitespace.
++2026-12-07T23:17:19.4427648Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:274: trailing whitespace.
++2026-12-07T23:17:24.1258187Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:278: trailing whitespace.
++2026-12-07T23:17:24.1260317Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:281: trailing whitespace.
++2026-12-07T23:17:24.1261597Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:285: trailing whitespace.
++2026-12-07T23:17:24.1262901Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:289: trailing whitespace.
++2026-12-07T23:17:24.1263857Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:292: trailing whitespace.
++2026-12-07T23:17:24.1264497Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:295: trailing whitespace.
++2026-12-07T23:17:24.1264933Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:298: trailing whitespace.
++2026-12-07T23:17:24.1265554Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:301: trailing whitespace.
++2026-12-07T23:17:24.1266099Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:304: trailing whitespace.
++2026-12-07T23:17:24.2790151Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:315: trailing whitespace.
++2026-12-07T23:17:35.7921909Z  ✓ Preparing nodes 📦 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:324: trailing whitespace.
++2026-12-07T23:17:44.5016139Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:326: trailing whitespace.
++2026-12-07T23:17:44.5016691Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:410: trailing whitespace.
++2026-12-07T23:19:09.6843967Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:415: trailing whitespace.
++2026-12-07T23:19:09.6850170Z 
+evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log:420: trailing whitespace.
++2026-12-07T23:19:09.6857203Z 
+evidence/snow-v62/accepted-20261208/reproduce/combine-actual-47942842366.log:28: new blank line at EOF.
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:111: trailing whitespace.
++Selecting previously unselected package fonts-ipafont-gothic.
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:112: trailing whitespace.
++(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 216822 files and directories currently installed.)
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:113: trailing whitespace.
++Preparing to unpack .../00-fonts-ipafont-gothic_00303-21ubuntu1_all.deb ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:114: trailing whitespace.
++Unpacking fonts-ipafont-gothic (00303-21ubuntu1) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:115: trailing whitespace.
++Selecting previously unselected package fonts-freefont-ttf.
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:116: trailing whitespace.
++Preparing to unpack .../01-fonts-freefont-ttf_20211204+svn4273-2_all.deb ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:117: trailing whitespace.
++Unpacking fonts-freefont-ttf (20211204+svn4273-2) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:118: trailing whitespace.
++Selecting previously unselected package fonts-tlwg-loma-otf.
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:119: trailing whitespace.
++Preparing to unpack .../02-fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:120: trailing whitespace.
++Unpacking fonts-tlwg-loma-otf (1:0.7.3-1) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:121: trailing whitespace.
++Selecting previously unselected package fonts-unifont.
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:122: trailing whitespace.
++Preparing to unpack .../03-fonts-unifont_1%3a15.1.01-1build1_all.deb ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:123: trailing whitespace.
++Unpacking fonts-unifont (1:15.1.01-1build1) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:124: trailing whitespace.
++Selecting previously unselected package fonts-wqy-zenhei.
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:125: trailing whitespace.
++Preparing to unpack .../04-fonts-wqy-zenhei_0.9.45-8_all.deb ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:126: trailing whitespace.
++Unpacking fonts-wqy-zenhei (0.9.45-8) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:127: trailing whitespace.
++Preparing to unpack .../05-libasound2t64_1.2.11-1ubuntu0.6_amd64.deb ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:128: trailing whitespace.
++Unpacking libasound2t64:amd64 (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:129: trailing whitespace.
++Preparing to unpack .../06-libasound2-data_1.2.11-1ubuntu0.6_all.deb ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:130: trailing whitespace.
++Unpacking libasound2-data (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:131: trailing whitespace.
++Selecting previously unselected package xfonts-encodings.
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:132: trailing whitespace.
++Preparing to unpack .../07-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:133: trailing whitespace.
++Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:134: trailing whitespace.
++Selecting previously unselected package xfonts-utils.
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:135: trailing whitespace.
++Preparing to unpack .../08-xfonts-utils_1%3a7.7+6build3_amd64.deb ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:136: trailing whitespace.
++Unpacking xfonts-utils (1:7.7+6build3) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:137: trailing whitespace.
++Selecting previously unselected package xfonts-cyrillic.
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:138: trailing whitespace.
++Preparing to unpack .../09-xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:139: trailing whitespace.
++Unpacking xfonts-cyrillic (1:1.0.5+nmu1) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:140: trailing whitespace.
++Selecting previously unselected package xfonts-scalable.
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:141: trailing whitespace.
++Preparing to unpack .../10-xfonts-scalable_1%3a1.0.3-1.3_all.deb ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:142: trailing whitespace.
++Unpacking xfonts-scalable (1:1.0.3-1.3) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:143: trailing whitespace.
++Setting up fonts-wqy-zenhei (0.9.45-8) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:144: trailing whitespace.
++Setting up fonts-freefont-ttf (20211204+svn4273-2) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:145: trailing whitespace.
++Setting up libasound2-data (1.2.11-1ubuntu0.6) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:146: trailing whitespace.
++Setting up libasound2t64:amd64 (1.2.11-1ubuntu0.6) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:147: trailing whitespace.
++Setting up fonts-tlwg-loma-otf (1:0.7.3-1) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:148: trailing whitespace.
++Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:149: trailing whitespace.
++Setting up fonts-ipafont-gothic (00303-21ubuntu1) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:150: trailing whitespace.
++update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:151: trailing whitespace.
++Setting up fonts-unifont (1:15.1.01-1build1) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:152: trailing whitespace.
++Setting up xfonts-utils (1:7.7+6build3) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:153: trailing whitespace.
++Setting up xfonts-cyrillic (1:1.0.5+nmu1) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:154: trailing whitespace.
++Setting up xfonts-scalable (1:1.0.3-1.3) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:155: trailing whitespace.
++Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:156: trailing whitespace.
++Processing triggers for man-db (2.12.0-4build2) ...
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:157: trailing whitespace.
++Not building database; man-db/auto-update is not 'true'.
+evidence/snow-v62/accepted-20261208/software-environment/browser-install.log:158: trailing whitespace.
++Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+evidence/snow-v62/accepted-20261208/software/source-to-test-matrix.md:2587: new blank line at EOF.
+evidence/snow-v62/accepted-20261208/source-to-test-matrix.md:2596: new blank line at EOF.
+
+exitCode=2
+Disposition: retained raw CI logs and generated matrices contain original whitespace; do not normalize or invalidate their hashes. Authored documentation is checked separately.

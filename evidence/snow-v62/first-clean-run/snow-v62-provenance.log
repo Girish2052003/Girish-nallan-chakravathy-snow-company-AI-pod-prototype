@@ -1,0 +1,12 @@
+{"command":["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","tests/snow-v62-provenance.js"],"cwd":"/workspace/scratch/e846d02d3ab4/snow-v62-clean","startedAt":"2026-12-07T21:06:42.576Z"}
+Error: SNAPSHOT_THERMAL_REFERENCE
+    at Object.snapshot (/workspace/scratch/e846d02d3ab4/snow-v62-clean/runtime/snow-v6/validation.js:58:18)
+    at acceptPage (/workspace/scratch/e846d02d3ab4/snow-v62-clean/runtime/snow-v6/recovery.js:110:18)
+    at mainRecords (/workspace/scratch/e846d02d3ab4/snow-v62-clean/tests/snow-v62-provenance.js:78:21)
+    at main (/workspace/scratch/e846d02d3ab4/snow-v62-clean/tests/snow-v62-provenance.js:112:99)
+    at Object.<anonymous> (/workspace/scratch/e846d02d3ab4/snow-v62-clean/tests/snow-v62-provenance.js:113:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)

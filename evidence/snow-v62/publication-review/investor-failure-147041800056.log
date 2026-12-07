@@ -1,0 +1,814 @@
+﻿2026-12-07T22:45:47.6953353Z Current runner version: '2.338.2'
+2026-12-07T22:45:47.6977333Z ##[group]Runner Image Provisioner
+2026-12-07T22:45:47.6978202Z Hosted Compute Agent
+2026-12-07T22:45:47.6978824Z Version: 20261111.635
+2026-12-07T22:45:47.6979558Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T22:45:47.6980335Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T22:45:47.6981065Z Worker ID: {90b11b2f-13d5-4348-a0eb-361f14556ed5}
+2026-12-07T22:45:47.6982114Z Region: centralus
+2026-12-07T22:45:47.6982683Z Cloud: Azure
+2026-12-07T22:45:47.6983294Z ##[endgroup]
+2026-12-07T22:45:47.6984810Z ##[group]Operating System
+2026-12-07T22:45:47.6985430Z Ubuntu
+2026-12-07T22:45:47.6986060Z 26.04.1
+2026-12-07T22:45:47.6986615Z LTS
+2026-12-07T22:45:47.6987225Z ##[endgroup]
+2026-12-07T22:45:47.6987834Z ##[group]Runner Image
+2026-12-07T22:45:47.6988534Z Image: ubuntu-26.04
+2026-12-07T22:45:47.6989172Z Version: 20261129.15.1
+2026-12-07T22:45:47.6990401Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-07T22:45:47.6992235Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-07T22:45:47.6993211Z ##[endgroup]
+2026-12-07T22:45:47.6994459Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T22:45:47.6996554Z Contents: read
+2026-12-07T22:45:47.6997337Z Metadata: read
+2026-12-07T22:45:47.6997921Z ##[endgroup]
+2026-12-07T22:45:47.7000027Z Secret source: Actions
+2026-12-07T22:45:47.7001039Z Cache mode: write
+2026-12-07T22:45:47.7002465Z Prepare workflow directory
+2026-12-07T22:45:47.7338891Z Prepare all required actions
+2026-12-07T22:45:47.7409375Z Getting action download info
+2026-12-07T22:45:47.9760028Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T22:45:48.0724456Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-07T22:45:48.2462602Z Complete job name: acceptance
+2026-12-07T22:45:48.3390267Z ##[group]Run actions/checkout@v4
+2026-12-07T22:45:48.3391193Z with:
+2026-12-07T22:45:48.3392109Z   repository: Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype
+2026-12-07T22:45:48.3396398Z   token: ***
+2026-12-07T22:45:48.3396841Z   ssh-strict: true
+2026-12-07T22:45:48.3397299Z   ssh-user: git
+2026-12-07T22:45:48.3397762Z   persist-credentials: true
+2026-12-07T22:45:48.3398268Z   clean: true
+2026-12-07T22:45:48.3398741Z   sparse-checkout-cone-mode: true
+2026-12-07T22:45:48.3399280Z   fetch-depth: 1
+2026-12-07T22:45:48.3399738Z   fetch-tags: false
+2026-12-07T22:45:48.3400204Z   show-progress: true
+2026-12-07T22:45:48.3400667Z   lfs: false
+2026-12-07T22:45:48.3401089Z   submodules: false
+2026-12-07T22:45:48.3401682Z   set-safe-directory: true
+2026-12-07T22:45:48.3402210Z   allow-unsafe-pr-checkout: false
+2026-12-07T22:45:48.3402998Z ##[endgroup]
+2026-12-07T22:45:48.6456683Z Syncing repository: Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype
+2026-12-07T22:45:48.6460824Z ##[group]Getting Git version info
+2026-12-07T22:45:48.6464069Z Working directory is '/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype'
+2026-12-07T22:45:48.6467735Z [command]/usr/bin/git version
+2026-12-07T22:45:48.6468989Z git version 2.56.1
+2026-12-07T22:45:48.6490928Z ##[endgroup]
+2026-12-07T22:45:48.6503380Z Temporarily overriding HOME='/home/runner/work/_temp/7dbd4db8-a90c-4f6c-830e-eed4d6bac403' before making global git config changes
+2026-12-07T22:45:48.6506345Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T22:45:48.6512796Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype
+2026-12-07T22:45:48.6586020Z Deleting the contents of '/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype'
+2026-12-07T22:45:48.6590261Z ##[group]Initializing the repository
+2026-12-07T22:45:48.6595787Z [command]/usr/bin/git init /home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype
+2026-12-07T22:45:48.6730115Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T22:45:48.6732566Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T22:45:48.6734303Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T22:45:48.6735511Z hint: call:
+2026-12-07T22:45:48.6736581Z hint:
+2026-12-07T22:45:48.6737699Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T22:45:48.6738909Z hint:
+2026-12-07T22:45:48.6740093Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T22:45:48.6742412Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T22:45:48.6743951Z hint:
+2026-12-07T22:45:48.6744914Z hint: 	git branch -m <name>
+2026-12-07T22:45:48.6745935Z hint:
+2026-12-07T22:45:48.6747225Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T22:45:48.6755714Z Initialized empty Git repository in /home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/.git/
+2026-12-07T22:45:48.6767112Z [command]/usr/bin/git remote add origin https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype
+2026-12-07T22:45:48.6827587Z ##[endgroup]
+2026-12-07T22:45:48.6832734Z ##[group]Disabling automatic garbage collection
+2026-12-07T22:45:48.6833594Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T22:45:48.6879718Z ##[endgroup]
+2026-12-07T22:45:48.6882427Z ##[group]Setting up auth
+2026-12-07T22:45:48.6892719Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T22:45:48.6934707Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T22:45:48.7595283Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T22:45:48.7651139Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T22:45:48.7960762Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T22:45:48.7999034Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T22:45:48.8279948Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T22:45:48.8329132Z ##[endgroup]
+2026-12-07T22:45:48.8330919Z ##[group]Fetching the repository
+2026-12-07T22:45:48.8340548Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +536f0d5619f8fd0b67b827fb247b42000fa4299c:refs/remotes/pull/5/merge
+2026-12-07T22:45:49.4010355Z From https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype
+2026-12-07T22:45:49.4012740Z  * [new ref]         536f0d5619f8fd0b67b827fb247b42000fa4299c -> pull/5/merge
+2026-12-07T22:45:49.4016572Z ##[endgroup]
+2026-12-07T22:45:49.4017904Z ##[group]Determining the checkout info
+2026-12-07T22:45:49.4019390Z ##[endgroup]
+2026-12-07T22:45:49.4025465Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T22:45:49.4087113Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T22:45:49.4117274Z ##[group]Checking out the ref
+2026-12-07T22:45:49.4119460Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/5/merge
+2026-12-07T22:45:49.4490018Z Note: switching to 'refs/remotes/pull/5/merge'.
+2026-12-07T22:45:49.4491798Z 
+2026-12-07T22:45:49.4492550Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T22:45:49.4494325Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T22:45:49.4496055Z state without impacting any branches by switching back to a branch.
+2026-12-07T22:45:49.4497071Z 
+2026-12-07T22:45:49.4497757Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T22:45:49.4499364Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T22:45:49.4500775Z 
+2026-12-07T22:45:49.4501585Z   git switch -c <new-branch-name>
+2026-12-07T22:45:49.4502515Z 
+2026-12-07T22:45:49.4503093Z Or undo this operation with:
+2026-12-07T22:45:49.4503881Z 
+2026-12-07T22:45:49.4504378Z   git switch -
+2026-12-07T22:45:49.4505203Z 
+2026-12-07T22:45:49.4506207Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T22:45:49.4507642Z 
+2026-12-07T22:45:49.4509261Z HEAD is now at 536f0d5 Merge 66ace2355ccba6e77eee98cbb4abebb9b561a574 into 7021425cc08297d6edfc8d6bbfbd1e42615bee49
+2026-12-07T22:45:49.4514570Z ##[endgroup]
+2026-12-07T22:45:49.4549347Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T22:45:49.4573580Z 536f0d5619f8fd0b67b827fb247b42000fa4299c
+2026-12-07T22:45:49.5034109Z ##[group]Run actions/setup-node@v4
+2026-12-07T22:45:49.5035349Z with:
+2026-12-07T22:45:49.5036224Z   node-version: 22
+2026-12-07T22:45:49.5037184Z   always-auth: false
+2026-12-07T22:45:49.5038185Z   check-latest: false
+2026-12-07T22:45:49.5049431Z   token: ***
+2026-12-07T22:45:49.5050354Z ##[endgroup]
+2026-12-07T22:45:49.6571137Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-07T22:45:49.6576213Z (node:2380) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T22:45:49.6581563Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T22:45:49.6585798Z ##[group]Environment details
+2026-12-07T22:45:50.0841859Z node: v22.23.5
+2026-12-07T22:45:50.0843899Z npm: 10.9.9
+2026-12-07T22:45:50.0845593Z yarn: 1.22.22
+2026-12-07T22:45:50.0848416Z ##[endgroup]
+2026-12-07T22:45:50.1050391Z ##[group]Run node tests/all.js
+2026-12-07T22:45:50.1051754Z [36;1mnode tests/all.js[0m
+2026-12-07T22:45:50.1100746Z shell: /usr/bin/bash -e {0}
+2026-12-07T22:45:50.1101982Z ##[endgroup]
+2026-12-07T22:45:50.1441029Z 
+2026-12-07T22:45:50.1447607Z --- run.js ---
+2026-12-07T22:45:50.3192750Z PASS — Normal fleet: power, slot and thermal balances
+2026-12-07T22:45:50.3196028Z PASS — Cold-front placement changes and remains feasible
+2026-12-07T22:45:50.3198830Z PASS — Regional severe event isolates both affected pods
+2026-12-07T22:45:50.3202155Z PASS — Pinned capacity is interrupted, never reassigned
+2026-12-07T22:45:50.3204264Z PASS — Single fibre failure retains reachability
+2026-12-07T22:45:50.3206550Z PASS — Dual fibre failure holds prior portable jobs without duplicate assignment
+2026-12-07T22:45:50.3208802Z PASS — Shared power curtailment never oversubscribes
+2026-12-07T22:45:50.3210774Z PASS — Invalid critical sensor triggers modeled local hold
+2026-12-07T22:45:50.3212956Z PASS — Ash affects XS air path; no remote vent command
+2026-12-07T22:45:50.3214948Z PASS — Stale hazard data blocks new portable work
+2026-12-07T22:45:50.3217182Z PASS — Thermal buffer empties and unavailable backup exposes deficit
+2026-12-07T22:45:50.3219600Z PASS — Restored inputs never automatically clear protective holds
+2026-12-07T22:45:50.3221945Z PASS — Simulated review cannot clear active severe event
+2026-12-07T22:45:50.3224145Z PASS — Explicit simulated review releases cleared modeled hold
+2026-12-07T22:45:50.3226584Z PASS — Central partition holds existing jobs and local failure still trips
+2026-12-07T22:45:50.3228830Z PASS — Combined fault sequence conserves modeled heat and power
+2026-12-07T22:45:50.3230624Z PASS — Reset reproducibility
+2026-12-07T22:45:50.3231519Z 
+2026-12-07T22:45:50.3232418Z 17 / 17 deterministic model checks passed.
+2026-12-07T22:45:50.3235070Z Simulation scope only; not hardware, live API, security or field safety certification.
+2026-12-07T22:45:50.3262726Z 
+2026-12-07T22:45:50.3263452Z --- scheduling.js ---
+2026-12-07T22:45:50.5160785Z PASS — Tenant consent and EEA plus country-specific restrictions
+2026-12-07T22:45:50.5162667Z PASS — Whole server occupies every slot; dedicated and colocated hardware respect owner
+2026-12-07T22:45:50.5164250Z PASS — No split of tightly coupled work; independent units can be separately placed
+2026-12-07T22:45:50.5165715Z PASS — Move requires source release and a ready checkpoint where required
+2026-12-07T22:45:50.5167009Z PASS — Global demand windows, clock boundaries and finish deadline
+2026-12-07T22:45:50.5168460Z PASS — Invalid inventory, conflicting risk domains and invalid request are rejected
+2026-12-07T22:45:50.5170070Z PASS — Four-level capacity accumulates local base loads and withholds upstream reserve
+2026-12-07T22:45:50.5171881Z PASS — Shared-risk curtailment and upstream overload remain local to impacted branches
+2026-12-07T22:45:50.5173193Z PASS — Malformed topology and malformed capacity fail closed
+2026-12-07T22:45:50.5174032Z PASS — Bounded exhaustive capacity transitions agree with a separate arithmetic oracle
+2026-12-07T22:45:50.5174790Z {"configurations":81,"traces":2187,"transitions":6561,"allocationUnitKW":1}
+2026-12-07T22:45:50.5175510Z PASS — Seeded fleet scaling and independent versus correlated load variation
+2026-12-07T22:45:50.5179153Z {"seed":20261129,"trialsPerFleet":256,"syntheticLoad":"±40% of equal nominal demand","rows":[{"pods":1,"independentRmsPct":40,"correlatedRmsPct":40},{"pods":10,"independentRmsPct":11.906,"correlatedRmsPct":40},{"pods":100,"independentRmsPct":4.063,"correlatedRmsPct":40},{"pods":1000,"independentRmsPct":1.18,"correlatedRmsPct":40},{"pods":10000,"independentRmsPct":0.382,"correlatedRmsPct":40}]}
+2026-12-07T22:45:50.5181415Z 11/11 scheduling checks passed
+2026-12-07T22:45:50.5277342Z 
+2026-12-07T22:45:50.5277719Z --- integration-model.js ---
+2026-12-07T22:45:50.8502762Z TAP version 13
+2026-12-07T22:45:50.8523517Z # Subtest: Distributed cold start has zero possible workload or pod electrical reservations
+2026-12-07T22:45:50.8525463Z ok 1 - Distributed cold start has zero possible workload or pod electrical reservations
+2026-12-07T22:45:50.8526762Z   ---
+2026-12-07T22:45:50.8527461Z   duration_ms: 5.676436
+2026-12-07T22:45:50.8528177Z   type: 'test'
+2026-12-07T22:45:50.8528883Z   ...
+2026-12-07T22:45:50.8530199Z # Subtest: Grid and heat meter boundaries reconcile across normal, cold, severe and recovery intervals
+2026-12-07T22:45:50.8532325Z ok 2 - Grid and heat meter boundaries reconcile across normal, cold, severe and recovery intervals
+2026-12-07T22:45:50.8533696Z   ---
+2026-12-07T22:45:50.8534425Z   duration_ms: 30.438931
+2026-12-07T22:45:50.8535184Z   type: 'test'
+2026-12-07T22:45:50.8535911Z   ...
+2026-12-07T22:45:50.8537256Z # Subtest: Paired cold front places equal admitted workload with more direct heat than capacity-only placement
+2026-12-07T22:45:50.8539370Z ok 3 - Paired cold front places equal admitted workload with more direct heat than capacity-only placement
+2026-12-07T22:45:50.8540729Z   ---
+2026-12-07T22:45:50.8541590Z   duration_ms: 8.888899
+2026-12-07T22:45:50.8542366Z   type: 'test'
+2026-12-07T22:45:50.8543061Z   ...
+2026-12-07T22:45:50.8544476Z # Subtest: Notification of gateway health and indoor temperature changes decisions without advancing heat storage
+2026-12-07T22:45:50.8546542Z ok 4 - Notification of gateway health and indoor temperature changes decisions without advancing heat storage
+2026-12-07T22:45:50.8547838Z   ---
+2026-12-07T22:45:50.8548588Z   duration_ms: 14.247187
+2026-12-07T22:45:50.8549315Z   type: 'test'
+2026-12-07T22:45:50.8549962Z   ...
+2026-12-07T22:45:50.8551515Z # Subtest: Disconnected site holds its original server and upstream electrical reservation across curtailment
+2026-12-07T22:45:50.8553519Z ok 5 - Disconnected site holds its original server and upstream electrical reservation across curtailment
+2026-12-07T22:45:50.8554629Z   ---
+2026-12-07T22:45:50.8555580Z   duration_ms: 8.454762
+2026-12-07T22:45:50.8556280Z   type: 'test'
+2026-12-07T22:45:50.8556972Z   ...
+2026-12-07T22:45:50.8558111Z # Subtest: Night demand runs in Iceland and releases resources after two eligible intervals
+2026-12-07T22:45:50.8559687Z ok 6 - Night demand runs in Iceland and releases resources after two eligible intervals
+2026-12-07T22:45:50.8560742Z   ---
+2026-12-07T22:45:50.8561607Z   duration_ms: 12.841784
+2026-12-07T22:45:50.8562311Z   type: 'test'
+2026-12-07T22:45:50.8562670Z   ...
+2026-12-07T22:45:50.8563609Z # Subtest: Daytime arrival waits for overnight window; tight training cannot pool independent servers
+2026-12-07T22:45:50.8565010Z ok 7 - Daytime arrival waits for overnight window; tight training cannot pool independent servers
+2026-12-07T22:45:50.8565796Z   ---
+2026-12-07T22:45:50.8566016Z   duration_ms: 164.713354
+2026-12-07T22:45:50.8566267Z   type: 'test'
+2026-12-07T22:45:50.8566473Z   ...
+2026-12-07T22:45:50.8567229Z # Subtest: Shared bandwidth caps placements and holds prior link commitments on disconnected sites
+2026-12-07T22:45:50.8568673Z ok 8 - Shared bandwidth caps placements and holds prior link commitments on disconnected sites
+2026-12-07T22:45:50.8569456Z   ---
+2026-12-07T22:45:50.8569790Z   duration_ms: 6.033067
+2026-12-07T22:45:50.8570179Z   type: 'test'
+2026-12-07T22:45:50.8570538Z   ...
+2026-12-07T22:45:50.8571406Z # Subtest: Shared trench holds both farms, independent region remains usable
+2026-12-07T22:45:50.8572523Z ok 9 - Shared trench holds both farms, independent region remains usable
+2026-12-07T22:45:50.8573163Z   ---
+2026-12-07T22:45:50.8573491Z   duration_ms: 2.850722
+2026-12-07T22:45:50.8573916Z   type: 'test'
+2026-12-07T22:45:50.8574252Z   ...
+2026-12-07T22:45:50.8575112Z # Subtest: Road access, hazard clearance, local gateway freshness and review are independent
+2026-12-07T22:45:50.8576379Z ok 10 - Road access, hazard clearance, local gateway freshness and review are independent
+2026-12-07T22:45:50.8577107Z   ---
+2026-12-07T22:45:50.8577453Z   duration_ms: 18.552886
+2026-12-07T22:45:50.8577877Z   type: 'test'
+2026-12-07T22:45:50.8578242Z   ...
+2026-12-07T22:45:51.6323840Z # Subtest: CLI gateway temperature reaches the central scheduler through authenticated telemetry
+2026-12-07T22:45:51.6333812Z ok 11 - CLI gateway temperature reaches the central scheduler through authenticated telemetry
+2026-12-07T22:45:51.6334769Z   ---
+2026-12-07T22:45:51.6335161Z   duration_ms: 790.31485
+2026-12-07T22:45:51.6335603Z   type: 'test'
+2026-12-07T22:45:51.6335964Z   ...
+2026-12-07T22:45:51.6336288Z 1..11
+2026-12-07T22:45:51.6336631Z # tests 11
+2026-12-07T22:45:51.6336975Z # suites 0
+2026-12-07T22:45:51.6337339Z # pass 11
+2026-12-07T22:45:51.6337689Z # fail 0
+2026-12-07T22:45:51.6338036Z # cancelled 0
+2026-12-07T22:45:51.6338416Z # skipped 0
+2026-12-07T22:45:51.6338768Z # todo 0
+2026-12-07T22:45:51.6339170Z # duration_ms 1068.69737
+2026-12-07T22:45:51.6431640Z 
+2026-12-07T22:45:51.6431962Z --- network.js ---
+2026-12-07T22:45:51.6845478Z TAP version 13
+2026-12-07T22:45:51.6858774Z # Subtest: a feasibility probe consumes zero capacity; committed shared capacity is exclusive across pods
+2026-12-07T22:45:51.6865910Z ok 1 - a feasibility probe consumes zero capacity; committed shared capacity is exclusive across pods
+2026-12-07T22:45:51.6866756Z   ---
+2026-12-07T22:45:51.6868321Z   duration_ms: 2.193145
+2026-12-07T22:45:51.6868575Z   type: 'test'
+2026-12-07T22:45:51.6868773Z   ...
+2026-12-07T22:45:51.6870133Z # Subtest: prefers an intact alternate corridor before queuing; impact on a shared risk group can isolate both paths
+2026-12-07T22:45:51.6872409Z ok 2 - prefers an intact alternate corridor before queuing; impact on a shared risk group can isolate both paths
+2026-12-07T22:45:51.6872949Z   ---
+2026-12-07T22:45:51.6873192Z   duration_ms: 1.533263
+2026-12-07T22:45:51.6873416Z   type: 'test'
+2026-12-07T22:45:51.6873671Z   ...
+2026-12-07T22:45:51.6882789Z # Subtest: saturated primary chooses a viable whole alternate; two undersized paths cannot be combined
+2026-12-07T22:45:51.6902034Z ok 3 - saturated primary chooses a viable whole alternate; two undersized paths cannot be combined
+2026-12-07T22:45:51.6921982Z   ---
+2026-12-07T22:45:51.6922354Z   duration_ms: 0.367531
+2026-12-07T22:45:51.6922740Z   type: 'test'
+2026-12-07T22:45:51.6923068Z   ...
+2026-12-07T22:45:51.6924023Z # Subtest: checkpoint feasibility includes MiB to Mbit conversion, deadline, live traffic and both access legs
+2026-12-07T22:45:51.6925498Z ok 4 - checkpoint feasibility includes MiB to Mbit conversion, deadline, live traffic and both access legs
+2026-12-07T22:45:51.6926318Z   ---
+2026-12-07T22:45:51.6926638Z   duration_ms: 0.501183
+2026-12-07T22:45:51.6927004Z   type: 'test'
+2026-12-07T22:45:51.6927321Z   ...
+2026-12-07T22:45:51.6928054Z # Subtest: partition retains original path through physical capacity loss and reduced aggregate quota
+2026-12-07T22:45:51.6928858Z ok 5 - partition retains original path through physical capacity loss and reduced aggregate quota
+2026-12-07T22:45:51.6929338Z   ---
+2026-12-07T22:45:51.6929529Z   duration_ms: 0.506843
+2026-12-07T22:45:51.6929788Z   type: 'test'
+2026-12-07T22:45:51.6929981Z   ...
+2026-12-07T22:45:51.6930471Z # Subtest: validates route topology and denies invalid demand, endpoints and infeasible transfers
+2026-12-07T22:45:51.6931188Z ok 6 - validates route topology and denies invalid demand, endpoints and infeasible transfers
+2026-12-07T22:45:51.6931909Z   ---
+2026-12-07T22:45:51.6932103Z   duration_ms: 0.567037
+2026-12-07T22:45:51.6932320Z   type: 'test'
+2026-12-07T22:45:51.6932502Z   ...
+2026-12-07T22:45:51.6932670Z 1..6
+2026-12-07T22:45:51.6932840Z # tests 6
+2026-12-07T22:45:51.6933023Z # suites 0
+2026-12-07T22:45:51.6933203Z # pass 6
+2026-12-07T22:45:51.6933375Z # fail 0
+2026-12-07T22:45:51.6933550Z # cancelled 0
+2026-12-07T22:45:51.6933740Z # skipped 0
+2026-12-07T22:45:51.6933924Z # todo 0
+2026-12-07T22:45:51.6934123Z # duration_ms 17.462624
+2026-12-07T22:45:51.6973133Z 
+2026-12-07T22:45:51.6973330Z --- exposure.js ---
+2026-12-07T22:45:51.7385206Z TAP version 13
+2026-12-07T22:45:51.7398452Z # Subtest: points on an edge or vertex count; a collinear point outside the edge does not
+2026-12-07T22:45:51.7403616Z ok 1 - points on an edge or vertex count; a collinear point outside the edge does not
+2026-12-07T22:45:51.7404370Z   ---
+2026-12-07T22:45:51.7404721Z   duration_ms: 1.610068
+2026-12-07T22:45:51.7405086Z   type: 'test'
+2026-12-07T22:45:51.7405321Z   ...
+2026-12-07T22:45:51.7407515Z # Subtest: route crossing with both ends outside, tangency, boundary overlap and a disconnected route
+2026-12-07T22:45:51.7409297Z ok 2 - route crossing with both ends outside, tangency, boundary overlap and a disconnected route
+2026-12-07T22:45:51.7410129Z   ---
+2026-12-07T22:45:51.7410468Z   duration_ms: 1.063911
+2026-12-07T22:45:51.7410806Z   type: 'test'
+2026-12-07T22:45:51.7411033Z   ...
+2026-12-07T22:45:51.7412083Z # Subtest: concave footprints preserve indentations and invalid geometries reject evaluation
+2026-12-07T22:45:51.7414348Z ok 3 - concave footprints preserve indentations and invalid geometries reject evaluation
+2026-12-07T22:45:51.7415573Z   ---
+2026-12-07T22:45:51.7415904Z   duration_ms: 0.668076
+2026-12-07T22:45:51.7416279Z   type: 'test'
+2026-12-07T22:45:51.7416589Z   ...
+2026-12-07T22:45:51.7425127Z # Subtest: volcanic fixture distinguishes one direct site, shared feeder, one of two fibre paths and a road
+2026-12-07T22:45:51.7426535Z ok 4 - volcanic fixture distinguishes one direct site, shared feeder, one of two fibre paths and a road
+2026-12-07T22:45:51.7427335Z   ---
+2026-12-07T22:45:51.7427608Z   duration_ms: 1.016392
+2026-12-07T22:45:51.7427828Z   type: 'test'
+2026-12-07T22:45:51.7428010Z   ...
+2026-12-07T22:45:51.7429080Z # Subtest: road-only fixture restricts technician access while power, compute and fibre remain available
+2026-12-07T22:45:51.7430491Z ok 5 - road-only fixture restricts technician access while power, compute and fibre remain available
+2026-12-07T22:45:51.7431439Z   ---
+2026-12-07T22:45:51.7431801Z   duration_ms: 0.371559
+2026-12-07T22:45:51.7432460Z   type: 'test'
+2026-12-07T22:45:51.7432811Z   ...
+2026-12-07T22:45:51.7433798Z # Subtest: live source outage leaves the independent labelled exercise preview unchanged and live notices unknown
+2026-12-07T22:45:51.7435015Z ok 6 - live source outage leaves the independent labelled exercise preview unchanged and live notices unknown
+2026-12-07T22:45:51.7435510Z   ---
+2026-12-07T22:45:51.7435694Z   duration_ms: 1.857113
+2026-12-07T22:45:51.7435917Z   type: 'test'
+2026-12-07T22:45:51.7436105Z   ...
+2026-12-07T22:45:51.7440956Z 1..6
+2026-12-07T22:45:51.7441610Z # tests 6
+2026-12-07T22:45:51.7442160Z # suites 0
+2026-12-07T22:45:51.7442684Z # pass 6
+2026-12-07T22:45:51.7443193Z # fail 0
+2026-12-07T22:45:51.7443727Z # cancelled 0
+2026-12-07T22:45:51.7444222Z # skipped 0
+2026-12-07T22:45:51.7444708Z # todo 0
+2026-12-07T22:45:51.7445263Z # duration_ms 17.25819
+2026-12-07T22:45:51.7488541Z 
+2026-12-07T22:45:51.7488843Z --- hazards.test.js ---
+2026-12-07T22:45:51.8419197Z TAP version 13
+2026-12-07T22:45:51.8452099Z # Subtest: default deterministic replay performs no requests and its state is isolated
+2026-12-07T22:45:51.8462621Z ok 1 - default deterministic replay performs no requests and its state is isolated
+2026-12-07T22:45:51.8463335Z   ---
+2026-12-07T22:45:51.8463643Z   duration_ms: 4.40733
+2026-12-07T22:45:51.8464009Z   type: 'test'
+2026-12-07T22:45:51.8464320Z   ...
+2026-12-07T22:45:51.8465314Z # Subtest: live starts unknown; fixed versioned GETs normalize the most recently issued notices per channel and system
+2026-12-07T22:45:51.8466734Z ok 2 - live starts unknown; fixed versioned GETs normalize the most recently issued notices per channel and system
+2026-12-07T22:45:51.8467590Z   ---
+2026-12-07T22:45:51.8467845Z   duration_ms: 31.198801
+2026-12-07T22:45:51.8468071Z   type: 'test'
+2026-12-07T22:45:51.8468251Z   ...
+2026-12-07T22:45:51.8468891Z # Subtest: failed, empty, malformed or conflicting refresh retains last evidence and marks affected streams
+2026-12-07T22:45:51.8470400Z ok 3 - failed, empty, malformed or conflicting refresh retains last evidence and marks affected streams
+2026-12-07T22:45:51.8471204Z   ---
+2026-12-07T22:45:51.8472003Z   duration_ms: 6.744136
+2026-12-07T22:45:51.8472283Z   type: 'test'
+2026-12-07T22:45:51.8472475Z   ...
+2026-12-07T22:45:51.8473012Z # Subtest: cache freshness is measured from successful retrieval; time passage or clock reversal marks stale
+2026-12-07T22:45:51.8473808Z ok 4 - cache freshness is measured from successful retrieval; time passage or clock reversal marks stale
+2026-12-07T22:45:51.8474274Z   ---
+2026-12-07T22:45:51.8474460Z   duration_ms: 1.141757
+2026-12-07T22:45:51.8474678Z   type: 'test'
+2026-12-07T22:45:51.8474862Z   ...
+2026-12-07T22:45:51.8475287Z # Subtest: initial errors and oversized replies are unknown with no synthetic fallback
+2026-12-07T22:45:51.8475913Z ok 5 - initial errors and oversized replies are unknown with no synthetic fallback
+2026-12-07T22:45:51.8476309Z   ---
+2026-12-07T22:45:51.8476495Z   duration_ms: 13.28642
+2026-12-07T22:45:51.8476714Z   type: 'test'
+2026-12-07T22:45:51.8477076Z   ...
+2026-12-07T22:45:51.8477977Z # Subtest: simultaneous calls share a single request per product and manual refresh honors cooldown
+2026-12-07T22:45:51.8479312Z ok 6 - simultaneous calls share a single request per product and manual refresh honors cooldown
+2026-12-07T22:45:51.8480095Z   ---
+2026-12-07T22:45:51.8480407Z   duration_ms: 1.427655
+2026-12-07T22:45:51.8480768Z   type: 'test'
+2026-12-07T22:45:51.8481085Z   ...
+2026-12-07T22:45:51.8499103Z 1..6
+2026-12-07T22:45:51.8499592Z # tests 6
+2026-12-07T22:45:51.8499943Z # suites 0
+2026-12-07T22:45:51.8500484Z # pass 6
+2026-12-07T22:45:51.8500978Z # fail 0
+2026-12-07T22:45:51.8501662Z # cancelled 0
+2026-12-07T22:45:51.8502313Z # skipped 0
+2026-12-07T22:45:51.8502879Z # todo 0
+2026-12-07T22:45:51.8503594Z # duration_ms 71.250415
+2026-12-07T22:45:51.8583197Z 
+2026-12-07T22:45:51.8583396Z --- warnings.test.js ---
+2026-12-07T22:45:51.9039616Z (node:2519) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-07T22:45:51.9040977Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-07T22:45:51.9093808Z TAP version 13
+2026-12-07T22:45:52.2198365Z # Subtest: autonomous monitoring records source changes once, deduplicates notices and preserves acknowledgement on restart
+2026-12-07T22:45:52.2244680Z ok 1 - autonomous monitoring records source changes once, deduplicates notices and preserves acknowledgement on restart
+2026-12-07T22:45:52.2291934Z   ---
+2026-12-07T22:45:52.2311728Z   duration_ms: 285.789902
+2026-12-07T22:45:52.2361736Z   type: 'test'
+2026-12-07T22:45:52.2371773Z   ...
+2026-12-07T22:45:52.4569812Z Gateway L-03 started; telemetry acknowledged.
+2026-12-07T22:45:52.5141479Z Gateway XS-01 started; telemetry acknowledged.
+2026-12-07T22:45:52.5580742Z Gateway XS-04 started; telemetry acknowledged.
+2026-12-07T22:45:52.5857791Z Gateway L-02 started; telemetry acknowledged.
+2026-12-07T22:45:52.5942147Z Gateway L-05 started; telemetry acknowledged.
+2026-12-07T22:45:53.1079629Z # Subtest: exercise notices survive disconnect, reach only affected cabinets, and never clear a hold on acknowledgement
+2026-12-07T22:45:53.1081062Z ok 2 - exercise notices survive disconnect, reach only affected cabinets, and never clear a hold on acknowledgement
+2026-12-07T22:45:53.1083039Z   ---
+2026-12-07T22:45:53.1083377Z   duration_ms: 914.056646
+2026-12-07T22:45:53.1083764Z   type: 'test'
+2026-12-07T22:45:53.1084092Z   ...
+2026-12-07T22:45:53.1343698Z # Subtest: cabinet receipts can only confirm messages from the matching pod mailbox
+2026-12-07T22:45:53.1345552Z ok 3 - cabinet receipts can only confirm messages from the matching pod mailbox
+2026-12-07T22:45:53.1346323Z   ---
+2026-12-07T22:45:53.1346690Z   duration_ms: 22.494269
+2026-12-07T22:45:53.1347119Z   type: 'test'
+2026-12-07T22:45:53.1347479Z   ...
+2026-12-07T22:45:53.1348619Z # Subtest: initial neutral notices are grouped per product; elevated notices and later returns to background are individual
+2026-12-07T22:45:53.1350727Z ok 4 - initial neutral notices are grouped per product; elevated notices and later returns to background are individual
+2026-12-07T22:45:53.1352002Z   ---
+2026-12-07T22:45:53.1352384Z   duration_ms: 4.208926
+2026-12-07T22:45:53.1352814Z   type: 'test'
+2026-12-07T22:45:53.1353182Z   ...
+2026-12-07T22:45:53.1355155Z 1..4
+2026-12-07T22:45:53.1355830Z # tests 4
+2026-12-07T22:45:53.1356176Z # suites 0
+2026-12-07T22:45:53.1356690Z # pass 4
+2026-12-07T22:45:53.1357146Z # fail 0
+2026-12-07T22:45:53.1357708Z # cancelled 0
+2026-12-07T22:45:53.1358220Z # skipped 0
+2026-12-07T22:45:53.1358694Z # todo 0
+2026-12-07T22:45:53.1359311Z # duration_ms 1232.342259
+2026-12-07T22:45:53.1459761Z 
+2026-12-07T22:45:53.1460019Z --- points.test.js ---
+2026-12-07T22:45:53.1952367Z TAP version 13
+2026-12-07T22:45:53.1966168Z # Subtest: each registered point is documented exactly once in its source profile, with matching units, owner and connector
+2026-12-07T22:45:53.1972211Z ok 1 - each registered point is documented exactly once in its source profile, with matching units, owner and connector
+2026-12-07T22:45:53.1982160Z   ---
+2026-12-07T22:45:53.2002178Z   duration_ms: 2.74884
+2026-12-07T22:45:53.2002600Z   type: 'test'
+2026-12-07T22:45:53.2002947Z   ...
+2026-12-07T22:45:53.2014536Z # Subtest: connector evidence matches the normal distributed read path and its declared maturity
+2026-12-07T22:45:53.2016349Z ok 2 - connector evidence matches the normal distributed read path and its declared maturity
+2026-12-07T22:45:53.2017857Z   ---
+2026-12-07T22:45:53.2018232Z   duration_ms: 17.190664
+2026-12-07T22:45:53.2018803Z   type: 'test'
+2026-12-07T22:45:53.2019222Z   ...
+2026-12-07T22:45:53.2021677Z # Subtest: uncommissioned families identify a field owner, required input and a reproducible acceptance exercise
+2026-12-07T22:45:53.2023875Z ok 3 - uncommissioned families identify a field owner, required input and a reproducible acceptance exercise
+2026-12-07T22:45:53.2024956Z   ---
+2026-12-07T22:45:53.2025328Z   duration_ms: 0.322907
+2026-12-07T22:45:53.2026221Z   type: 'test'
+2026-12-07T22:45:53.2048295Z   ...
+2026-12-07T22:45:53.2061969Z 1..3
+2026-12-07T22:45:53.2062343Z # tests 3
+2026-12-07T22:45:53.2062728Z # suites 0
+2026-12-07T22:45:53.2062963Z # pass 3
+2026-12-07T22:45:53.2063153Z # fail 0
+2026-12-07T22:45:53.2063375Z # cancelled 0
+2026-12-07T22:45:53.2063586Z # skipped 0
+2026-12-07T22:45:53.2063777Z # todo 0
+2026-12-07T22:45:53.2063986Z # duration_ms 25.784657
+2026-12-07T22:45:53.2085706Z 
+2026-12-07T22:45:53.2085936Z --- modbus.js ---
+2026-12-07T22:45:53.3305270Z PASS Modbus/TCP frequency bench: byte-exact read, units, parallel reads, fragmented reply, invalid frames, exception, disconnect, deadline and closure.
+2026-12-07T22:45:53.3336957Z 
+2026-12-07T22:45:53.3337159Z --- dispatch.js ---
+2026-12-07T22:45:53.3653376Z (node:2589) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-07T22:45:53.3654656Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-07T22:45:53.4032885Z TAP version 13
+2026-12-07T22:45:53.4041093Z # Subtest: Lost delivery, missing receipt and central module restart preserve exclusive reservation
+2026-12-07T22:45:53.4046637Z ok 1 - Lost delivery, missing receipt and central module restart preserve exclusive reservation
+2026-12-07T22:45:53.4047403Z   ---
+2026-12-07T22:45:53.4047748Z   duration_ms: 3.712472
+2026-12-07T22:45:53.4048125Z   type: 'test'
+2026-12-07T22:45:53.4048442Z   ...
+2026-12-07T22:45:53.4050189Z # Subtest: Readback mismatch, local protective stop and loss of authority
+2026-12-07T22:45:53.4052194Z ok 2 - Readback mismatch, local protective stop and loss of authority
+2026-12-07T22:45:53.4052702Z   ---
+2026-12-07T22:45:53.4052907Z   duration_ms: 0.866449
+2026-12-07T22:45:53.4053238Z   type: 'test'
+2026-12-07T22:45:53.4053625Z   ...
+2026-12-07T22:45:53.4284413Z # Subtest: Interleaved local trip wins before an async grant is applied
+2026-12-07T22:45:53.4286109Z ok 3 - Interleaved local trip wins before an async grant is applied
+2026-12-07T22:45:53.4286780Z   ---
+2026-12-07T22:45:53.4287216Z   duration_ms: 51.69964
+2026-12-07T22:45:53.4287675Z   type: 'test'
+2026-12-07T22:45:53.4288662Z   ...
+2026-12-07T22:45:53.4289509Z # Subtest: An unsafe offer superseded before readback retains its reservation until release
+2026-12-07T22:45:53.4292121Z ok 4 - An unsafe offer superseded before readback retains its reservation until release
+2026-12-07T22:45:53.4292888Z   ---
+2026-12-07T22:45:53.4312168Z   duration_ms: 0.995281
+2026-12-07T22:45:53.4312806Z   type: 'test'
+2026-12-07T22:45:53.4313427Z   ...
+2026-12-07T22:45:53.4314614Z # Subtest: Offline worker locally expires its grant while central retains ownership until a release receipt
+2026-12-07T22:45:53.4316272Z ok 5 - Offline worker locally expires its grant while central retains ownership until a release receipt
+2026-12-07T22:45:53.4317243Z   ---
+2026-12-07T22:45:53.4317733Z   duration_ms: 1.045426
+2026-12-07T22:45:53.4318257Z   type: 'test'
+2026-12-07T22:45:53.4318799Z   ...
+2026-12-07T22:45:53.4319326Z 1..5
+2026-12-07T22:45:53.4319811Z # tests 5
+2026-12-07T22:45:53.4320314Z # suites 0
+2026-12-07T22:45:53.4320796Z # pass 5
+2026-12-07T22:45:53.4321412Z # fail 0
+2026-12-07T22:45:53.4321891Z # cancelled 0
+2026-12-07T22:45:53.4322372Z # skipped 0
+2026-12-07T22:45:53.4322864Z # todo 0
+2026-12-07T22:45:53.4323449Z # duration_ms 66.191888
+2026-12-07T22:45:53.4404172Z 
+2026-12-07T22:45:53.4404691Z --- edge.test.js ---
+2026-12-07T22:45:53.5528325Z TAP version 13
+2026-12-07T22:45:53.5541203Z # Subtest: gateway discovery and typed read fixtures conform on every profile
+2026-12-07T22:45:53.5546770Z ok 1 - gateway discovery and typed read fixtures conform on every profile
+2026-12-07T22:45:53.5548315Z   ---
+2026-12-07T22:45:53.5548713Z   duration_ms: 10.871117
+2026-12-07T22:45:53.5549153Z   type: 'test'
+2026-12-07T22:45:53.5549513Z   ...
+2026-12-07T22:45:53.5551036Z # Subtest: local cabinet, independent thermostat, observed feedback and protected recovery
+2026-12-07T22:45:53.5553557Z ok 2 - local cabinet, independent thermostat, observed feedback and protected recovery
+2026-12-07T22:45:53.5554744Z   ---
+2026-12-07T22:45:53.5555124Z   duration_ms: 7.573776
+2026-12-07T22:45:53.5555542Z   type: 'test'
+2026-12-07T22:45:53.5555887Z   ...
+2026-12-07T22:45:53.5556983Z # Subtest: bounded outbox preserves first frame, gap counter, recent state and durable retry
+2026-12-07T22:45:53.5559365Z ok 3 - bounded outbox preserves first frame, gap counter, recent state and durable retry
+2026-12-07T22:45:53.5560553Z   ---
+2026-12-07T22:45:53.5560933Z   duration_ms: 30.360163
+2026-12-07T22:45:53.5561581Z   type: 'test'
+2026-12-07T22:45:53.5561945Z   ...
+2026-12-07T22:45:53.5563258Z # Subtest: gateway restricts destination, confirms exact receipt and isolates noncritical fault
+2026-12-07T22:45:53.5564703Z ok 4 - gateway restricts destination, confirms exact receipt and isolates noncritical fault
+2026-12-07T22:45:53.5565695Z   ---
+2026-12-07T22:45:53.5566209Z   duration_ms: 1.120558
+2026-12-07T22:45:53.5566753Z   type: 'test'
+2026-12-07T22:45:53.5567250Z   ...
+2026-12-07T22:45:53.5567960Z # Subtest: gateway never sends a frame twice concurrently
+2026-12-07T22:45:53.5568926Z ok 5 - gateway never sends a frame twice concurrently
+2026-12-07T22:45:53.5569618Z   ---
+2026-12-07T22:45:53.5570089Z   duration_ms: 1.67501
+2026-12-07T22:45:53.5570653Z   type: 'test'
+2026-12-07T22:45:53.5571130Z   ...
+2026-12-07T22:45:53.5572199Z # Subtest: quality-valid adverse discrete readings trip locally offline and prevent review
+2026-12-07T22:45:53.5573510Z ok 6 - quality-valid adverse discrete readings trip locally offline and prevent review
+2026-12-07T22:45:53.5574315Z   ---
+2026-12-07T22:45:53.5574676Z   duration_ms: 6.903164
+2026-12-07T22:45:53.5575081Z   type: 'test'
+2026-12-07T22:45:53.5575437Z   ...
+2026-12-07T22:45:53.5576397Z # Subtest: dry-cooler loss and nonpositive pod flow/fan measurements locally latch during a partition
+2026-12-07T22:45:53.5577874Z ok 7 - dry-cooler loss and nonpositive pod flow/fan measurements locally latch during a partition
+2026-12-07T22:45:53.5578875Z   ---
+2026-12-07T22:45:53.5579204Z   duration_ms: 6.57123
+2026-12-07T22:45:53.5579578Z   type: 'test'
+2026-12-07T22:45:53.5580163Z   ...
+2026-12-07T22:45:53.5588183Z 1..7
+2026-12-07T22:45:53.5588547Z # tests 7
+2026-12-07T22:45:53.5589128Z # suites 0
+2026-12-07T22:45:53.5589791Z # pass 7
+2026-12-07T22:45:53.5590290Z # fail 0
+2026-12-07T22:45:53.5590878Z # cancelled 0
+2026-12-07T22:45:53.5591526Z # skipped 0
+2026-12-07T22:45:53.5592226Z # todo 0
+2026-12-07T22:45:53.5592718Z # duration_ms 76.621725
+2026-12-07T22:45:53.5647306Z 
+2026-12-07T22:45:53.5647557Z --- service.test.js ---
+2026-12-07T22:45:53.6067374Z (node:2604) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-07T22:45:53.6068085Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-07T22:45:53.6122585Z TAP version 13
+2026-12-07T22:45:53.7073403Z # Subtest: unknown startup, authenticated profile frames and distinct observed/received timestamps
+2026-12-07T22:45:53.7080057Z ok 1 - unknown startup, authenticated profile frames and distinct observed/received timestamps
+2026-12-07T22:45:53.7081616Z   ---
+2026-12-07T22:45:53.7082127Z   duration_ms: 95.588672
+2026-12-07T22:45:53.7083746Z   type: 'test'
+2026-12-07T22:45:53.7084252Z   ...
+2026-12-07T22:45:53.7687306Z # Subtest: identity, cross-site, version, shape, unit, finite/type, quality and skew rejection have no side effects
+2026-12-07T22:45:53.7689021Z ok 2 - identity, cross-site, version, shape, unit, finite/type, quality and skew rejection have no side effects
+2026-12-07T22:45:53.7689932Z   ---
+2026-12-07T22:45:53.7690285Z   duration_ms: 62.222773
+2026-12-07T22:45:53.7690681Z   type: 'test'
+2026-12-07T22:45:53.7690890Z   ...
+2026-12-07T22:45:53.8199234Z # Subtest: retry convergence, concurrent duplicates, gap reporting, boot fencing and readback scope
+2026-12-07T22:45:53.8200833Z ok 3 - retry convergence, concurrent duplicates, gap reporting, boot fencing and readback scope
+2026-12-07T22:45:53.8201910Z   ---
+2026-12-07T22:45:53.8202868Z   duration_ms: 51.40163
+2026-12-07T22:45:53.8203201Z   type: 'test'
+2026-12-07T22:45:53.8203416Z   ...
+2026-12-07T22:45:53.8616037Z # Subtest: critical point failure, repair, reset and simulated review enforce independent holds
+2026-12-07T22:45:53.8617464Z ok 4 - critical point failure, repair, reset and simulated review enforce independent holds
+2026-12-07T22:45:53.8618304Z   ---
+2026-12-07T22:45:53.8618670Z   duration_ms: 41.570729
+2026-12-07T22:45:53.8618922Z   type: 'test'
+2026-12-07T22:45:53.8619126Z   ...
+2026-12-07T22:45:53.8925574Z # Subtest: age is tied to observation; a replayed or old delayed packet cannot restore work
+2026-12-07T22:45:53.8926912Z ok 5 - age is tied to observation; a replayed or old delayed packet cannot restore work
+2026-12-07T22:45:53.8932244Z   ---
+2026-12-07T22:45:53.8932719Z   duration_ms: 30.913474
+2026-12-07T22:45:53.8933224Z   type: 'test'
+2026-12-07T22:45:53.8933573Z   ...
+2026-12-07T22:45:53.9426217Z # Subtest: restart replays journal, keeps audit, rotates secrets and requires current session evidence
+2026-12-07T22:45:53.9427707Z ok 6 - restart replays journal, keeps audit, rotates secrets and requires current session evidence
+2026-12-07T22:45:53.9428508Z   ---
+2026-12-07T22:45:53.9428848Z   duration_ms: 49.929811
+2026-12-07T22:45:53.9429236Z   type: 'test'
+2026-12-07T22:45:53.9429553Z   ...
+2026-12-07T22:45:53.9698613Z # Subtest: loopback operator boundary, command allowlist and exclusive central storage
+2026-12-07T22:45:53.9699672Z ok 7 - loopback operator boundary, command allowlist and exclusive central storage
+2026-12-07T22:45:53.9700185Z   ---
+2026-12-07T22:45:53.9700423Z   duration_ms: 27.250404
+2026-12-07T22:45:53.9700692Z   type: 'test'
+2026-12-07T22:45:53.9700916Z   ...
+2026-12-07T22:45:54.0494115Z # Subtest: authenticated adverse values and greenhouse observations influence scheduling without advancing time
+2026-12-07T22:45:54.0495811Z ok 8 - authenticated adverse values and greenhouse observations influence scheduling without advancing time
+2026-12-07T22:45:54.0496444Z   ---
+2026-12-07T22:45:54.0496655Z   duration_ms: 79.300734
+2026-12-07T22:45:54.0496902Z   type: 'test'
+2026-12-07T22:45:54.0497426Z   ...
+2026-12-07T22:45:54.1205201Z # Subtest: replacement boot cannot inherit possible outstanding work from earlier process
+2026-12-07T22:45:54.1206385Z ok 9 - replacement boot cannot inherit possible outstanding work from earlier process
+2026-12-07T22:45:54.1206956Z   ---
+2026-12-07T22:45:54.1207211Z   duration_ms: 70.926011
+2026-12-07T22:45:54.1207508Z   type: 'test'
+2026-12-07T22:45:54.1207760Z   ...
+2026-12-07T22:45:54.1746987Z # Subtest: reported sink, backup and regulator states gate heat credit independently of pod protection
+2026-12-07T22:45:54.1748793Z ok 10 - reported sink, backup and regulator states gate heat credit independently of pod protection
+2026-12-07T22:45:54.1749782Z   ---
+2026-12-07T22:45:54.1750144Z   duration_ms: 54.140677
+2026-12-07T22:45:54.1750504Z   type: 'test'
+2026-12-07T22:45:54.1750733Z   ...
+2026-12-07T22:45:54.2351039Z # Subtest: fresh zero and negative required coolant-flow and fan-speed readings trigger a protective hold
+2026-12-07T22:45:54.2352323Z ok 11 - fresh zero and negative required coolant-flow and fan-speed readings trigger a protective hold
+2026-12-07T22:45:54.2352813Z   ---
+2026-12-07T22:45:54.2353015Z   duration_ms: 60.526161
+2026-12-07T22:45:54.2353246Z   type: 'test'
+2026-12-07T22:45:54.2353440Z   ...
+2026-12-07T22:45:54.2757264Z 1..11
+2026-12-07T22:45:54.2757704Z # tests 11
+2026-12-07T22:45:54.2758103Z # suites 0
+2026-12-07T22:45:54.2764043Z # pass 11
+2026-12-07T22:45:54.2764385Z # fail 0
+2026-12-07T22:45:54.2764592Z # cancelled 0
+2026-12-07T22:45:54.2764803Z # skipped 0
+2026-12-07T22:45:54.2764994Z # todo 0
+2026-12-07T22:45:54.2765210Z # duration_ms 670.192968
+2026-12-07T22:45:54.2870483Z 
+2026-12-07T22:45:54.2870738Z --- mtls.js ---
+2026-12-07T22:45:54.3302612Z (node:2616) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-07T22:45:54.3303457Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-07T22:45:54.4826805Z TAP version 13
+2026-12-07T22:45:54.8901882Z # Subtest: Mutual TLS binds one issued certificate and bearer to one gateway; the central boot fence remains active
+2026-12-07T22:45:54.9063395Z ok 1 - Mutual TLS binds one issued certificate and bearer to one gateway; the central boot fence remains active
+2026-12-07T22:45:54.9088375Z   ---
+2026-12-07T22:45:54.9111880Z   duration_ms: 419.57259
+2026-12-07T22:45:54.9127168Z   type: 'test'
+2026-12-07T22:45:54.9141817Z   ...
+2026-12-07T22:45:55.2384545Z Gateway L-03 started; telemetry acknowledged.
+2026-12-07T22:45:55.2604014Z Gateway L-02 started; telemetry acknowledged.
+2026-12-07T22:45:55.2634534Z Gateway L-05 started; telemetry acknowledged.
+2026-12-07T22:45:55.2702555Z Gateway XS-04 started; telemetry acknowledged.
+2026-12-07T22:45:55.2719756Z Gateway XS-01 started; telemetry acknowledged.
+2026-12-07T22:45:55.7657430Z # Subtest: The --mtls demo carries five real gateway processes through telemetry, dispatch and readback
+2026-12-07T22:45:55.7663523Z ok 2 - The --mtls demo carries five real gateway processes through telemetry, dispatch and readback
+2026-12-07T22:45:55.7664761Z   ---
+2026-12-07T22:45:55.7665316Z   duration_ms: 1011.49576
+2026-12-07T22:45:55.7665919Z   type: 'test'
+2026-12-07T22:45:55.7666467Z   ...
+2026-12-07T22:45:55.7687245Z 1..2
+2026-12-07T22:45:55.7687966Z # tests 2
+2026-12-07T22:45:55.7689435Z # suites 0
+2026-12-07T22:45:55.7690057Z # pass 2
+2026-12-07T22:45:55.7690567Z # fail 0
+2026-12-07T22:45:55.7691050Z # cancelled 0
+2026-12-07T22:45:55.7691704Z # skipped 0
+2026-12-07T22:45:55.7692162Z # todo 0
+2026-12-07T22:45:55.7692705Z # duration_ms 1439.633179
+2026-12-07T22:45:55.7786540Z 
+2026-12-07T22:45:55.7786744Z --- edge-process.test.js ---
+2026-12-07T22:45:55.8432792Z (node:2703) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-07T22:45:55.8434058Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-07T22:45:55.9546680Z TAP version 13
+2026-12-07T22:45:56.1472513Z Gateway L-03 started; telemetry acknowledged.
+2026-12-07T22:45:56.1833679Z Gateway L-02 started; telemetry acknowledged.
+2026-12-07T22:45:56.2383356Z Gateway XS-01 started; telemetry acknowledged.
+2026-12-07T22:45:56.2442371Z Gateway XS-04 started; telemetry acknowledged.
+2026-12-07T22:45:56.2612400Z Gateway L-05 started; telemetry acknowledged.
+2026-12-07T22:45:56.5524983Z # Subtest: five child gateways deliver measured bench data, keep local authority offline and reconcile
+2026-12-07T22:45:56.5688026Z not ok 1 - five child gateways deliver measured bench data, keep local authority offline and reconcile
+2026-12-07T22:45:56.5742346Z   ---
+2026-12-07T22:45:56.5801908Z   duration_ms: 596.204864
+2026-12-07T22:45:56.5831866Z   type: 'test'
+2026-12-07T22:45:56.5854127Z   location: '/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/tests/edge-process.test.js:86:1'
+2026-12-07T22:45:56.5881978Z   failureType: 'testCodeFailure'
+2026-12-07T22:45:56.5911957Z   error: |-
+2026-12-07T22:45:56.5942015Z     Expected values to be strictly equal:
+2026-12-07T22:45:56.5942825Z     + actual - expected
+2026-12-07T22:45:56.6001776Z     
+2026-12-07T22:45:56.6002136Z     + 122.39999999999999
+2026-12-07T22:45:56.6002545Z     - 0
+2026-12-07T22:45:56.6002836Z     
+2026-12-07T22:45:56.6003145Z   code: 'ERR_ASSERTION'
+2026-12-07T22:45:56.6003538Z   name: 'AssertionError'
+2026-12-07T22:45:56.6003921Z   expected: 0
+2026-12-07T22:45:56.6004276Z   actual: 122.39999999999999
+2026-12-07T22:45:56.6004699Z   operator: 'strictEqual'
+2026-12-07T22:45:56.6005086Z   stack: |-
+2026-12-07T22:45:56.6006693Z     exerciseFleet (/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/tests/edge-process.test.js:61:10)
+2026-12-07T22:45:56.6008680Z     process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-12-07T22:45:56.6010140Z     async Test.run (node:internal/test_runner/test:1054:7)
+2026-12-07T22:45:56.6011091Z     async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+2026-12-07T22:45:56.6012041Z   ...
+2026-12-07T22:45:56.9103981Z Gateway XS-04 started; telemetry acknowledged.
+2026-12-07T22:45:56.9188578Z Gateway L-02 started; telemetry acknowledged.
+2026-12-07T22:45:56.9356668Z Gateway L-05 started; telemetry acknowledged.
+2026-12-07T22:45:56.9372184Z Gateway XS-01 started; telemetry acknowledged.
+2026-12-07T22:45:56.9452061Z Gateway L-03 started; telemetry acknowledged.
+2026-12-07T22:45:57.6752133Z # Subtest: five gateways reconcile through mutual TLS
+2026-12-07T22:45:57.6752919Z ok 2 - five gateways reconcile through mutual TLS
+2026-12-07T22:45:57.6753416Z   ---
+2026-12-07T22:45:57.6753737Z   duration_ms: 1262.524342
+2026-12-07T22:45:57.6753977Z   type: 'test'
+2026-12-07T22:45:57.6754188Z   ...
+2026-12-07T22:45:57.6758708Z 1..2
+2026-12-07T22:45:57.6759090Z # tests 2
+2026-12-07T22:45:57.6760409Z # suites 0
+2026-12-07T22:45:57.6760838Z # pass 1
+2026-12-07T22:45:57.6761143Z # fail 1
+2026-12-07T22:45:57.6763373Z # cancelled 0
+2026-12-07T22:45:57.6763822Z # skipped 0
+2026-12-07T22:45:57.6764374Z # todo 0
+2026-12-07T22:45:57.6764812Z # duration_ms 1864.075812
+2026-12-07T22:45:57.6866625Z edge-process.test.js: exit 1
+2026-12-07T22:45:57.6866951Z 
+2026-12-07T22:45:57.6867211Z --- ../verification/ownership.js ---
+2026-12-07T22:45:57.7213313Z PASS exclusive applied job and local trip dominance across 56 reachable states and 536 transitions
+2026-12-07T22:45:57.7215994Z PASS early-release mutation exposes duplicate execution: offer 0 -> move desired job -> apply latest offer 0 -> offer 0 -> offer 1 -> apply latest offer 1
+2026-12-07T22:45:57.7243578Z 
+2026-12-07T22:45:57.7243835Z --- traceability.js ---
+2026-12-07T22:45:57.7574054Z PASS All 12 original request clauses resolve to the 20 requirements. Each requirement names owners, evidence scopes, files and open field obligations; links and 134 profile bindings verified.
+2026-12-07T22:45:57.7606047Z 
+2026-12-07T22:45:57.7606294Z --- company.js ---
+2026-12-07T22:45:57.7922001Z PASS Catalog includes 39 article-derived use cases
+2026-12-07T22:45:57.7924298Z PASS EEA compute stays in EEA
+2026-12-07T22:45:57.7924948Z PASS Care is Iceland-only, not merely EEA
+2026-12-07T22:45:57.7925835Z PASS Mine and clinic are on-site; global federation does not export data
+2026-12-07T22:45:57.7926742Z PASS Community locality remains independent of EEA
+2026-12-07T22:45:57.7927478Z PASS Artifact location independently checked
+2026-12-07T22:45:57.7928164Z PASS Invalid consent/dataset ownership rejected
+2026-12-07T22:45:57.7929030Z PASS Future data-dependent fish stage and blasting control excluded
+2026-12-07T22:45:57.7929888Z PASS Admission rejects impossible deadline
+2026-12-07T22:45:57.7930739Z PASS Training admission rechecks capacity, not just queued proposal
+2026-12-07T22:45:57.7931952Z PASS Offer loss holds active training and rejects new placement
+2026-12-07T22:45:57.7932889Z PASS Independent review and approval before synthetic release
+2026-12-07T22:45:57.7933740Z PASS Candidate cannot deploy before validation
+2026-12-07T22:45:57.7934570Z PASS Author cannot self-review; incorrect evidence rejected
+2026-12-07T22:45:57.7935304Z PASS Reviewer cannot also approve
+2026-12-07T22:45:57.7935953Z PASS Failed candidate preserves last known good
+2026-12-07T22:45:57.7936696Z PASS Approved rollback restores previous approved artifact
+2026-12-07T22:45:57.7942466Z PASS Missed delivery window expires instead of releasing
+2026-12-07T22:45:57.7943296Z PASS Cross-tenant model access fails
+2026-12-07T22:45:57.7944182Z PASS Non-binding reservation cannot consume capacity or meter usage
+2026-12-07T22:45:57.7945212Z PASS Contract review requires explicit capacity and inventory
+2026-12-07T22:45:57.7946163Z PASS Reserved whole-server inventory cannot double book
+2026-12-07T22:45:57.7946804Z PASS Partner route requires explicit partner identifier
+2026-12-07T22:45:57.7947394Z PASS Per-second synthetic metering deduplicates and enforces budget
+2026-12-07T22:45:57.7948439Z PASS Farm intake never commissions a site
+2026-12-07T22:45:57.7949402Z PASS Neutral electrical import is advisory and rejects malformed graph
+2026-12-07T22:45:57.7950476Z PASS Unknown native circuit format is not silently accepted
+2026-12-07T22:45:57.7951099Z PASS Metadata view excludes dataset, artifact and reviewer details
+2026-12-07T22:45:57.7952243Z PASS Separate copper and coal sites cannot borrow another mine’s data placement
+2026-12-07T22:45:57.7952967Z PASS Consent withdrawal holds candidate and blocks release even after regrant
+2026-12-07T22:45:57.7953608Z PASS Two candidates from the same prior version cannot both deploy
+2026-12-07T22:45:57.7954044Z 31/31 company checks passed
+2026-12-07T22:45:57.7967694Z 
+2026-12-07T22:45:57.7967895Z --- company-ui.js ---
+2026-12-07T22:45:57.8385588Z PASS Catalog and empty model table mount
+2026-12-07T22:45:57.8388238Z PASS Portfolio actions produce seven reviewed deliveries
+2026-12-07T22:45:57.8389118Z PASS Retraining and rollback restore previous version
+2026-12-07T22:45:57.8390015Z PASS Request, approval, usage and budget rejection display
+2026-12-07T22:45:57.8390880Z PASS Host and electrical reviews remain non-operational
+2026-12-07T22:45:57.8391966Z PASS Fleet read uses GET only and clears unavailable snapshot
+2026-12-07T22:45:57.8392768Z PASS Model check button renders 31 passing checks
+2026-12-07T22:45:57.8393628Z PASS Reset clears company fixtures without another fleet request
+2026-12-07T22:45:57.8394405Z 8/8 company mock-DOM checks passed
+2026-12-07T22:45:57.8426290Z 
+2026-12-07T22:45:57.8426925Z 17 / 18 offline verification suites passed. Browser acceptance is a separate run.
+2026-12-07T22:45:57.8483536Z ##[error]Process completed with exit code 1.
+2026-12-07T22:45:57.8700523Z Post job cleanup.
+2026-12-07T22:45:57.9560020Z [command]/usr/bin/git version
+2026-12-07T22:45:57.9603137Z git version 2.56.1
+2026-12-07T22:45:57.9643150Z Temporarily overriding HOME='/home/runner/work/_temp/d2088565-00f7-491c-87d5-e525251310ec' before making global git config changes
+2026-12-07T22:45:57.9645088Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T22:45:57.9648368Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype
+2026-12-07T22:45:57.9688125Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T22:45:57.9725336Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T22:45:58.0045039Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T22:45:58.0072449Z http.https://github.com/.extraheader
+2026-12-07T22:45:58.0089672Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T22:45:58.0140691Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T22:45:58.0454871Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T22:45:58.0510074Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T22:45:58.1003808Z Cleaning up orphan processes
+2026-12-07T22:45:58.1512774Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+

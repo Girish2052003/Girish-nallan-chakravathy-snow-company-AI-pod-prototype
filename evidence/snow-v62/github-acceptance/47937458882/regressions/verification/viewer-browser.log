@@ -1,0 +1,10 @@
+{"command":["/opt/hostedtoolcache/node/24.22.3/x64/bin/node","tests/snow-v62-viewer-browser.js"],"cwd":"/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype","startedAt":"2026-12-07T22:54:23.519Z"}
+AssertionError [ERR_ASSERTION]: document overflows at 390px: {"viewport":390,"documentWidth":622,"bodyWidth":622,"internallyScrollingTables":3}
+    at main (/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/tests/snow-v62-viewer-browser.js:109:7) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

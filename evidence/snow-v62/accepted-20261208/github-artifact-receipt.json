@@ -1,0 +1,47 @@
+{
+  "sourceCandidate": "2e3c2a85bfe2a2a521144cd13eb7e2af717cfd3a",
+  "testedCommit": "1881911b60a15efc381a5fbc44b9ec186b601cf5",
+  "testedTree": "f40ebfc23ffb17b81347b8a266f8a2f5351fd379",
+  "runId": 47942842366,
+  "runUrl": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/47942842366",
+  "artifacts": {
+    "cluster": {
+      "id": 16114777549,
+      "jobId": 147060528066,
+      "sha256": "09ba8c45f8179047c7987114e4c3b33b5c4152145c1b2f66d84d875fc1cc3901"
+    },
+    "regressions": {
+      "id": 16116265278,
+      "jobId": 147060528541,
+      "sha256": "79142951d9ee5e1d1ade1c8c46eb8478b051aaba5ab9c1372687759b72275a92"
+    }
+  },
+  "otherWorkflows": [
+    {
+      "name": "Investor acceptance",
+      "runId": 47942842553,
+      "conclusion": "success"
+    },
+    {
+      "name": "Snow Nexus specialist verification",
+      "runId": 47942842386,
+      "conclusion": "success"
+    }
+  ],
+  "verification": {
+    "software": {
+      "PASSED": 43,
+      "FAILED": 0,
+      "BLOCKED": 0
+    },
+    "cluster": "PASSED_ONE_NODE_FIXTURE",
+    "browserViewports": [
+      1440,
+      390
+    ],
+    "hardware": "NOT_ATTEMPTED",
+    "production": "NOT_AUTHORIZED",
+    "fieldAccepted": false
+  },
+  "sourceNote": "Publishing these records changes documentation/evidence only; the executable source is checked against the accepted manifest before merge."
+}

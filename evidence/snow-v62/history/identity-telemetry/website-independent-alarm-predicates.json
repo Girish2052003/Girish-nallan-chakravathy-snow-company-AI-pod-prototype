@@ -1,0 +1,46 @@
+[
+  {
+    "profile": "XS",
+    "level": "FIRE1",
+    "priority": 1,
+    "basis": "OBSERVATION_DERIVED",
+    "confirmed": false,
+    "gasReleased": false
+  },
+  {
+    "profile": "XS",
+    "level": "FIRE2",
+    "priority": 1,
+    "basis": "OBSERVATION_DERIVED",
+    "confirmed": false,
+    "gasReleased": false
+  },
+  {
+    "profile": "P40",
+    "level": "FIRE1",
+    "priority": 1,
+    "basis": "OBSERVATION_DERIVED",
+    "confirmed": false,
+    "gasReleased": false
+  },
+  {
+    "profile": "P40",
+    "level": "FIRE2",
+    "priority": 1,
+    "basis": "OBSERVATION_DERIVED",
+    "confirmed": false,
+    "gasReleased": false
+  },
+  {
+    "ircs_failed": 3,
+    "ircs_running": 1,
+    "id": "irc-unavailable",
+    "priority": 1
+  },
+  {
+    "ircs_failed": 0,
+    "ircs_running": 0,
+    "id": "irc-unavailable",
+    "priority": 1
+  }
+]

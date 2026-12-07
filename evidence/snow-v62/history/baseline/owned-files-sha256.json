@@ -1,0 +1,35 @@
+{
+  "scope": "Frozen subagent-owned files after parent review; not a whole-release manifest",
+  "files": {
+    "runtime/snow-v6/workload-bridge.js": {
+      "sha256": "0217364256d3807aadc435dc0e87d29eb8b31d999f78161953ffa29220b58e08",
+      "bytes": 19509,
+      "lines": 338
+    },
+    "tests/snow-v62-workloads.js": {
+      "sha256": "cd736c978bbc5d6f76584f2e985abb7f7a3e050da2c44d04b0491d578f24288f",
+      "bytes": 10822,
+      "lines": 164
+    },
+    "runtime/snow-v6/manual-sensors.js": {
+      "sha256": "a730d5ee94e38817fb2f333a8c47245036e9663066af4936c48ba1498bf58ad5",
+      "bytes": 9411,
+      "lines": 155
+    },
+    "tests/snow-v62-sensors.js": {
+      "sha256": "b7c743fc49db039f2ab47fadf0f08c4ca34b5c89fe1798ba3a9fec23e8cc9e91",
+      "bytes": 10641,
+      "lines": 144
+    },
+    "runtime/snow-v6/thermal-reference.js": {
+      "sha256": "837f3c4509e2ea61c491488acec843e857dbd6ed01967907ec93bf57e84c5465",
+      "bytes": 4945,
+      "lines": 74
+    },
+    "tests/snow-v62-thermal.js": {
+      "sha256": "59a7a54d911de396d3d389599af4b01ab85d3b45ca19a3ccb808dbd5a08bede0",
+      "bytes": 11295,
+      "lines": 155
+    }
+  }
+}

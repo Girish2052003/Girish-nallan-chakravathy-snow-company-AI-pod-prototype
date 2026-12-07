@@ -1,0 +1,4 @@
+$ node tests/device-bench-v5.js
+PASS actual read-only TCP Modbus and HTTP Redfish fixture transport for 35 registered pod-point bindings; signed scaling, quality, invalid frames and write denial
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.217

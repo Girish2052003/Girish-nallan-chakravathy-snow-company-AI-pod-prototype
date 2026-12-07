@@ -1,0 +1,4 @@
+$ node tests/snow-v61-meters.js
+PASS Modbus loopback capture + heat fixture: configuration provenance after WAN loss and restart, replay de-duplication, conflicting sample rejection
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.114

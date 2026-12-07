@@ -1,0 +1,21 @@
+{"command":["/opt/hostedtoolcache/node/24.22.3/x64/bin/node","tests/investor-fleet.js"],"cwd":"/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype","startedAt":"2026-12-07T23:18:57.444Z"}
+Gateway L-02 started; telemetry acknowledged.
+Gateway XS-04 started; telemetry acknowledged.
+Gateway L-03 started; telemetry acknowledged.
+Gateway XS-01 started; telemetry acknowledged.
+Gateway L-05 started; telemetry acknowledged.
+PASS existing five gateway processes and seven new regional CPU workers visible together
+PASS actual acknowledged workset CPU batches visible through gateway process IPC
+SHOWCASE {"tenant":"fish-co","profile":"fish-sort","site":"IS-FLEET","state":"DEPLOYED","accuracy":0.9895833333333334,"trainingMs":10.747465,"digest":"6cf8276b6a75fdd359987165eddd4590626a8b3dc9e7b96f341813a5f7847f3b","probability":0.9892895629531832,"manifestHash":"3b31d060155cffd5d4bcc54dee213eb3091e63e6588b968a0db6c175b724f5c2","adapter":"synthetic-domain-numeric-v1:fish-sort"}
+SHOWCASE {"tenant":"care-is","profile":"care-note","site":"IS-FLEET","state":"DEPLOYED","accuracy":0.9947916666666666,"trainingMs":9.912804,"digest":"5d2e7dbb1ef2d3a6fe08bd836a0e023944b63faa430f633f110bb8f6653b5d69","probability":0.9901364299379333,"manifestHash":"3c4674b12f894701d1d3bc08098eda86cfb9c4de06989e6f7d92e553b2377f88","adapter":"synthetic-domain-numeric-v1:care-note"}
+SHOWCASE {"tenant":"mine-za","profile":"mine-core","site":"ZA-MINE","state":"DEPLOYED","accuracy":1,"trainingMs":13.440216,"digest":"ea0bd53a9836518ff0bc422d4d6970350ba79a11f9764c167448b495790151f0","probability":0.987347592552739,"manifestHash":"1d83fe10c19103bc2ea8de94485db57967b1eef3717528b39c026672c143466c","adapter":"synthetic-domain-numeric-v1:mine-core"}
+SHOWCASE {"tenant":"mine-zm","profile":"mine-froth","site":"ZM-MINE","state":"DEPLOYED","accuracy":0.9947916666666666,"trainingMs":14.659906,"digest":"65af822102f81fc96dc71c68055957f3bb5805d62513b5ec9ce61a924bb61099","probability":0.9884559520941342,"manifestHash":"57f13bdb3ea42419f19b3422224770fc9cbe2c175467a446c212083aa7a47f67","adapter":"synthetic-domain-numeric-v1:mine-froth"}
+SHOWCASE {"tenant":"mine-coal","profile":"mine-belt","site":"ZA-COAL","state":"DEPLOYED","accuracy":0.9791666666666666,"trainingMs":13.496743,"digest":"fa8b22d51f6fd2750582ecd3466cc5a5e4aeba5f93a6303d969c14682bf90ff7","probability":0.9868034991340622,"manifestHash":"c48b63edd4d99bea769a1bf82a873ca70fb22b8645f13c568cf223fbccf7c3fe","adapter":"synthetic-domain-numeric-v1:mine-belt"}
+SHOWCASE {"tenant":"vet-fr","profile":"vet-pack","site":"FR-CLINIC","state":"DEPLOYED","accuracy":0.984375,"trainingMs":16.969005,"digest":"ce78e5cc453334ac0f9d9093274cd1c8caccf817a3db0881629f62b0d7c74555","probability":0.9858780416408638,"manifestHash":"a9dd235afcc90f58fe25d41b2a45d6d423c55ce8b029de2d5cf6ceae66f24fe0","adapter":"synthetic-domain-numeric-v1:vet-pack"}
+SHOWCASE {"tenant":"community-ke","profile":"community-voice","site":"KE-COMMUNITY","state":"DEPLOYED","accuracy":0.9739583333333334,"trainingMs":13.309015,"digest":"02309a53c2567cc2c4177e972111c0d20db3eaa9837f44fb4c11ce4b53b0f287","probability":0.9906258563700423,"manifestHash":"abea150ae77945ecf8ece13b68c1a3b73355ab6e66642b6fc8ef1c46c894c1a8","adapter":"synthetic-domain-numeric-v1:community-voice"}
+SHOWCASE {"tenant":"compute-eea","profile":"compute-benchmark","site":"FI-FIXTURE","state":"DEPLOYED","accuracy":0.9739583333333334,"trainingMs":13.529351,"digest":"f25eeb71b44190485e95b84c117fe07fd1df0864fb0b16991de8e34307d3af54","probability":0.9882303868075406,"manifestHash":"38eed38b0ed3b12dbaeb3d777ac6e5e2faf927edf4f93d6a8b7c463f21a89727","adapter":"synthetic-domain-numeric-v1:compute-benchmark"}
+SHOWCASE Showcase finished: 8 actual generated-data CPU models delivered. Scripted fixture approvals are not independent human approval or domain validation. Sign in using the viewer token in the private access file.
+PASS eight authenticated training/validation/delivery/inference workflows with actual existing fleet context
+PASS fleet central outage prevents Iceland-site inference; original independent gateways remain available for status
+PASS all five gateway CPU leases and worker threads stop after central outage
+PASS original fleet restoration restores permitted CPU inference

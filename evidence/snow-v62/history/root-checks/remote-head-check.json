@@ -1,0 +1,13 @@
+{
+  "recordedAt": "2026-12-07T20:54:50.107533+00:00",
+  "cwd": "/workspace/scratch/e846d02d3ab4/snow-nexus",
+  "command": [
+    "git",
+    "ls-remote",
+    "origin",
+    "refs/heads/main"
+  ],
+  "exitCode": 0,
+  "stdout": "7021425cc08297d6edfc8d6bbfbd1e42615bee49\trefs/heads/main\n",
+  "scope": "Read-only remote check. No remote write."
+}

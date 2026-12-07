@@ -1,0 +1,3 @@
+{"command":["/opt/hostedtoolcache/node/24.22.3/x64/bin/node","tests/snow-v61-recovery.js"],"cwd":"/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype","startedAt":"2026-12-07T22:53:20.292Z"}
+PASS independent edge/NOC processes: fibre, 4G, WAN down, SIGKILL of both processes, retained ash history, reconnect and exactly-once receipt ingestion
+PASS explicit retained-history gap, replacement/rollback detection, checkpoint corruption and competing writer fencing

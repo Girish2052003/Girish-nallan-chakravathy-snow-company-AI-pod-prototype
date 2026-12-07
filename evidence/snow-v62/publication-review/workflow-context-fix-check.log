@@ -1,0 +1,4 @@
+PASS no runner context in job env; all embedded Bash syntax passes
+PASS prepare step writes the actual runner temp browser path to GITHUB_ENV
+workflow SHA256 03785fe9374a687bed4f2b318451442434c7104e05b843df0997546da48976e6
+Scope: local workflow structure and preparation only; GitHub workflow execution remains pending

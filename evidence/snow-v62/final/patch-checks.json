@@ -1,0 +1,121 @@
+{
+  "recordedAt": "2026-12-07T21:08:46.076675+00:00",
+  "commit": "6b52a50057a09a58eb863e0ec64f23b5e1520450",
+  "commands": [
+    {
+      "command": [
+        "git",
+        "diff",
+        "--binary",
+        "7021425cc08297d6edfc8d6bbfbd1e42615bee49",
+        "6b52a50057a09a58eb863e0ec64f23b5e1520450"
+      ],
+      "cwd": "/workspace/scratch/e846d02d3ab4/snow-v62-clean-final",
+      "exitCode": 0,
+      "stdoutFile": "/workspace/scratch/e846d02d3ab4/research/patch-checks-final/combined-from-v5.patch",
+      "sha256": "8798d1036c0ceb32eb4055337511927f6c23e3811754b395d95a251d1cc0c8e8"
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/workspace/scratch/e846d02d3ab4/snow-v5-patch-check",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "/workspace/scratch/e846d02d3ab4/research/patch-checks-final/combined-from-v5.patch"
+      ],
+      "cwd": "/workspace/scratch/e846d02d3ab4/snow-v5-patch-check",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/workspace/scratch/e846d02d3ab4/snow-v5-patch-check",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--binary",
+        "f42695b05ad6845d91f983a27757e9fd4fd80488",
+        "6b52a50057a09a58eb863e0ec64f23b5e1520450"
+      ],
+      "cwd": "/workspace/scratch/e846d02d3ab4/snow-v62-clean-final",
+      "exitCode": 0,
+      "stdoutFile": "/workspace/scratch/e846d02d3ab4/research/patch-checks-final/incremental-from-v61.patch",
+      "sha256": "97a859cd5c6eeb8a1112cde0971928568548997ad58a096fb283d91c8233c650"
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/workspace/scratch/e846d02d3ab4/snow-baseline",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "apply",
+        "--check",
+        "/workspace/scratch/e846d02d3ab4/research/patch-checks-final/incremental-from-v61.patch"
+      ],
+      "cwd": "/workspace/scratch/e846d02d3ab4/snow-baseline",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/workspace/scratch/e846d02d3ab4/snow-baseline",
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "ls-tree",
+        "-r",
+        "--name-only",
+        "7021425cc08297d6edfc8d6bbfbd1e42615bee49"
+      ],
+      "cwd": "/workspace/scratch/e846d02d3ab4/snow-v62-clean-final",
+      "exitCode": 0,
+      "stdout": ".codex/agents/snow_fleet.toml\n.codex/agents/snow_hazard.toml\n.codex/agents/snow_lease.toml\n.codex/agents/snow_mlops.toml\n.codex/agents/snow_qa.toml\n.codex/agents/snow_security.toml\n.codex/agents/snow_thermal.toml\n.codex/agents/snow_ui.toml\n.codex/config.toml\n.github/workflows/delete-integrated-branches.yml\n.github/workflows/investor-acceptance.yml\n.github/workflows/specialist-checks.yml\n.gitignore\nAGENTS.md\nPLAN.md\nREADME.md\nagents/launch.js\nagents/run-checks.js\nagents/team.json\ncompany-ui.js\ncompany.html\ndashboard.css\ndashboard.js\ndocs/agent-team.md\ndocs/architecture-status-v4.json\ndocs/architecture-status-v5.json\ndocs/architecture-v4.md\ndocs/architecture-v5.md\ndocs/assurance.md\ndocs/company-coverage.md\ndocs/company-platform.md\ndocs/connector-bench.md\ndocs/coverage.json\ndocs/decisions.md\ndocs/devices.md\ndocs/hazards.md\ndocs/investor-release.md\ndocs/network.md\ndocs/points.json\ndocs/progress.md\ndocs/source-register.md\ndocs/transport.md\ndocs/wire.md\nengine.js\nevidence/architecture-v4-ci.txt\nevidence/architecture-v5-ci.txt\nevidence/browser-run.txt\nevidence/company-extension.md\nevidence/control-room.jpg\nevidence/imo-retrieval.json\nevidence/investor-browser-local.txt\nevidence/investor-ci-v3.2.txt\nevidence/investor-http-local.txt\nevidence/investor-http-v3.1-local.txt\nevidence/investor-http-v3.2-local.txt\nevidence/investor-showcase-local.txt\nevidence/investor-v3.md\nevidence/offline-run.txt\nevidence/verification.md\nevidence/workset-compute-local.txt\nindex.html\ninvestor-ui.js\ninvestor.css\ninvestor.html\nmodel/company.js\nmodel/exposure.js\nmodel/network.js\nmodel/scheduling.js\nruntime/backup.js\nruntime/calendar.js\nruntime/commissioning.js\nruntime/compute-provider.js\nruntime/connectors.js\nruntime/cuda-train.py\nruntime/demo.js\nruntime/device-bench.js\nruntime/devices.js\nruntime/dispatch.js\nruntime/domain-data.js\nruntime/edge.js\nruntime/energy-ledger.js\nruntime/evidence-signing.js\nruntime/fleet-backup.js\nruntime/fleet-ha.js\nruntime/fleet-history.js\nruntime/hazards.js\nruntime/investor-showcase.js\nruntime/investor-worker.js\nruntime/investor.js\nruntime/local-access.js\nruntime/modbus.js\nruntime/mtls.js\nruntime/protocol.js\nruntime/regional-protocol.js\nruntime/regional-tls.js\nruntime/server.js\nruntime/site-data.js\nruntime/state-lock.js\nruntime/store.js\nruntime/warnings.js\nruntime/worker.js\nruntime/workset-compute.js\nschemas/telemetry-1.0.json\nschemas/workset-1.0.json\ntests/all.js\ntests/architecture-coverage-v4.js\ntests/architecture-coverage-v5.js\ntests/architecture-v4.js\ntests/browser.js\ntests/catalog-v5.js\ntests/commissioning-v5.js\ntests/company-ui.js\ntests/company.js\ntests/compute-provider-v5.js\ntests/device-bench-v5.js\ntests/dispatch.js\ntests/edge-process.test.js\ntests/edge.test.js\ntests/energy-fleet-backup-v5.js\ntests/exposure.js\ntests/fleet-ha-v5.js\ntests/fleet-load-v5.js\ntests/governance-v5.js\ntests/hazards.test.js\ntests/integration-model.js\ntests/investor-browser.py\ntests/investor-fixture.js\ntests/investor-fleet.js\ntests/investor-launcher.js\ntests/investor.js\ntests/modbus.js\ntests/mtls.js\ntests/network.js\ntests/points.test.js\ntests/regional-tls-v5.js\ntests/run.js\ntests/scheduling.js\ntests/service.test.js\ntests/traceability.js\ntests/warnings.test.js\ntests/workset-compute.js\nverification/ownership.js\n",
+      "stderr": ""
+    }
+  ],
+  "changedOriginalV5Paths": [
+    "PLAN.md",
+    "README.md",
+    "docs/progress.md"
+  ],
+  "originalV5RuntimeUnchanged": true,
+  "patchesApplyToNamedBases": true,
+  "noPatchApplied": true
+}

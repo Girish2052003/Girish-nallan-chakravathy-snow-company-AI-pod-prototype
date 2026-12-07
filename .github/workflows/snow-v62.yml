@@ -1,0 +1,115 @@
+name: Snow Nexus V6.2 complete acceptance
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# These jobs use generated fixtures on disposable GitHub-hosted runners only.
+# No repository/cloud/production credentials, publishing or physical writes.
+permissions:
+  contents: read
+concurrency:
+  group: snow-v62-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  regressions:
+    name: Preserved regressions, V6.2 and all browser suites
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CI: 'true'
+    steps:
+      - name: Check out the exact candidate
+        id: checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Node used by the local acceptance and fixture image
+        id: node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Python for the preserved investor browser suite
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Prepare evidence outside the checkout
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/snow-v62-regression"
+          echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/snow-v62-browsers" >> "$GITHUB_ENV"
+      - name: Install pinned browser prerequisites outside the checkout
+        # A dependency failure must still reach the verifier, which records an
+        # actual BLOCKED/FAILED browser result and returns a nonzero exit code.
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          exec > >(tee "$RUNNER_TEMP/snow-v62-regression/browser-install.log") 2>&1
+          npm install --prefix "$RUNNER_TEMP/snow-v62-js" --ignore-scripts --no-audit --no-fund --save-exact playwright@1.58.0
+          echo "NODE_PATH=$RUNNER_TEMP/snow-v62-js/node_modules" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/snow-v62-js/node_modules/.bin/playwright" install --with-deps chromium
+          python3 -m venv "$RUNNER_TEMP/snow-v62-python"
+          "$RUNNER_TEMP/snow-v62-python/bin/python" -m pip install --disable-pip-version-check playwright==1.58.0
+          "$RUNNER_TEMP/snow-v62-python/bin/python" -m playwright install chromium
+          echo "$RUNNER_TEMP/snow-v62-python/bin" >> "$GITHUB_PATH"
+      - name: Record browser dependency versions
+        if: always() && steps.node.outcome == 'success'
+        run: |
+          set -euo pipefail
+          node --version > "$RUNNER_TEMP/snow-v62-regression/node-version.txt"
+          python3 --version > "$RUNNER_TEMP/snow-v62-regression/python-version.txt"
+          npm list --prefix "$RUNNER_TEMP/snow-v62-js" --all --json > "$RUNNER_TEMP/snow-v62-regression/npm-dependencies.json" || true
+          python3 -m pip freeze > "$RUNNER_TEMP/snow-v62-regression/python-dependencies.txt" || true
+      - name: Execute every preserved and V6.2 acceptance entrypoint
+        if: always() && steps.checkout.outcome == 'success' && steps.node.outcome == 'success'
+        run: |
+          set -euo pipefail
+          checkout_status="$(git status --porcelain)"
+          test -z "$checkout_status"
+          node scripts/verify-snow-v62.js "$RUNNER_TEMP/snow-v62-regression/verification" 2>&1 | tee "$RUNNER_TEMP/snow-v62-regression/driver.log"
+      - name: Render results without promoting browser, cluster or field claims
+        if: always() && steps.node.outcome == 'success'
+        run: |
+          set -euo pipefail
+          manifest="$RUNNER_TEMP/snow-v62-regression/verification/manifest.json"
+          if [[ -f "$manifest" ]]; then
+            node scripts/render-snow-v62-evidence.js "$manifest" "$RUNNER_TEMP/snow-v62-regression/verification"
+          fi
+      - name: Retain raw verification results, including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: snow-v62-regressions-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/snow-v62-regression/
+          if-no-files-found: error
+          retention-days: 30
+
+  isolated-cluster:
+    name: Disposable kind, enforced NetworkPolicy and durable CPU ownership
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CI: 'true'
+    steps:
+      - name: Check out the exact candidate
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Build and exercise the isolated fixture on an enforcing CNI
+        run: bash scripts/snow-v62-ci-cluster.sh "$RUNNER_TEMP/snow-v62-cluster-evidence"
+      - name: Retain setup, image, cluster and failure evidence without credentials
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: snow-v62-cluster-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/snow-v62-cluster-evidence/
+          if-no-files-found: error
+          retention-days: 30

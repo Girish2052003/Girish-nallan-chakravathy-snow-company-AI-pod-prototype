@@ -1,0 +1,34 @@
+[
+  {
+    "probe": "durable_unsigned_override",
+    "durable": true,
+    "unsignedEnrollmentRejected": true
+  },
+  {
+    "probe": "old_good_after_new_missing",
+    "protocol": "modbus",
+    "initial": "SIMULATED",
+    "missing": "UNAVAILABLE",
+    "lateGood": "INVALID",
+    "usable": false,
+    "reason": "OUT_OF_ORDER"
+  },
+  {
+    "probe": "old_good_after_new_missing",
+    "protocol": "snmp",
+    "initial": "SIMULATED",
+    "missing": "UNAVAILABLE",
+    "lateGood": "INVALID",
+    "usable": false,
+    "reason": "OUT_OF_ORDER"
+  },
+  {
+    "probe": "old_good_after_new_missing",
+    "protocol": "redfish",
+    "initial": "SIMULATED",
+    "missing": "UNAVAILABLE",
+    "lateGood": "INVALID",
+    "usable": false,
+    "reason": "OUT_OF_ORDER"
+  }
+]

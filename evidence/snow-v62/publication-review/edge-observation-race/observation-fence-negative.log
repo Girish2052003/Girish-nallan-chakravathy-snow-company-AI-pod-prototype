@@ -1,0 +1,13 @@
+{
+  "scope": "TEST_HELPER_FIXTURE_OBSERVATIONS_ONLY",
+  "rejectedBeforeValid": [
+    "older sequence",
+    "stale quality",
+    "different boot",
+    "wrong boolean"
+  ],
+  "derivedHeatNotUsedAsWaitPredicate": true,
+  "negativeCalls": 119,
+  "elapsedMs": 3002.6497170000002,
+  "result": "PASS_EXPECTED_SOURCE_EVIDENCE_OR_BOUNDED_FAILURE"
+}

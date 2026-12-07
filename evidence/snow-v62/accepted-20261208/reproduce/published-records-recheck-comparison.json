@@ -1,0 +1,14 @@
+{
+  "result": "PASSED_RETAINED_RECORD_RECHECK",
+  "applicationTestsRerun": false,
+  "originalFirstByteComparison": "AssertionError: source-to-test-matrix.json",
+  "explanation": "The helper records a fresh verification.combinedAt timestamp. CSV/Markdown reproduce byte-for-byte; JSON content excluding this one timestamp reproduces exactly. Combination digest is verified against its corresponding JSON. No raw evidence or archived matrix was changed.",
+  "onlyMatrixDifference": {
+    "path": "verification.combinedAt",
+    "original": "2026-12-07T23:23:21.776Z",
+    "rechecked": "2026-12-07T23:30:03.879Z"
+  },
+  "requirementRows": 171,
+  "fieldAcceptedFlags": 0,
+  "rawInputChecks": "helper succeeded with43PASSED/0FAILED/0BLOCKED and matching clean same-tree cluster"
+}

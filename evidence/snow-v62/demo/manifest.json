@@ -1,0 +1,40 @@
+{
+  "sourceCommit": "6b52a50057a09a58eb863e0ec64f23b5e1520450",
+  "sourceClean": true,
+  "commands": [
+    {
+      "command": [
+        "node",
+        "runtime/snow-v6/review-demo.js"
+      ],
+      "cwd": "/workspace/scratch/e846d02d3ab4/snow-v62-clean-final",
+      "exitCode": 0,
+      "elapsedSeconds": 3.6019363403320312,
+      "stdout": "demo.json",
+      "stderr": "demo.log"
+    },
+    {
+      "command": [
+        "node",
+        "runtime/snow-v6/report-viewer.js",
+        "/workspace/scratch/e846d02d3ab4/research/final-demo/demo.json",
+        "/workspace/scratch/e846d02d3ab4/research/final-demo/demo.html"
+      ],
+      "cwd": "/workspace/scratch/e846d02d3ab4/snow-v62-clean-final",
+      "exitCode": 0,
+      "elapsedSeconds": 0.07488250732421875,
+      "stdout": "viewer.log",
+      "stderr": "viewer.stderr.log"
+    }
+  ],
+  "files": {
+    "viewer.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "demo.json": "09bd00a645b9b7c5dc20d5c2d67875f3207f713a58e03f907ec80cf79a509831",
+    "demo.log": "36dfdb922b6e68154336bb405eb7cbdf7a678c61974730e10ffd579f25631f2b",
+    "viewer.log": "5298a4f32d6f39c82f39da40e6ca1afb3f82c8cd7d07233ef39f2806598704c9",
+    "demo.html": "fc487929a7ec841222688a99fff84631208e6aa267695a7e0b640a94699d828a"
+  },
+  "browserExecuted": false,
+  "clusterExecuted": false,
+  "hardwareExecuted": false
+}

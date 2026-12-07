@@ -1,0 +1,4 @@
+$ node tests/architecture-coverage-v4.js
+PASS V4 audit resolves all 36 established R/C requirements, implementation and check paths, scope, residual obligation and owner; no field acceptance claimed.
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.064

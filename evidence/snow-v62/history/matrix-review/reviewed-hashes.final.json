@@ -1,0 +1,47 @@
+{
+  "reviewer": "/root/email_sources",
+  "reviewDate": "2026-12-07",
+  "scope": "Read-only final source/matrix/runbook scope review; no new tests or physical/cluster acceptance. Actual-result resolution awaits clean-run manifest.",
+  "files": [
+    {
+      "path": "docs/snow-v62-requirements.json",
+      "bytes": 267711,
+      "sha256": "80a1ea9addd8b96c9f91b24dbf2aef65b92419ed8417270dba1635c8c38f3934"
+    },
+    {
+      "path": "docs/snow-v62-source-register.json",
+      "bytes": 64888,
+      "sha256": "9a7419cb7962e465d6d64463ca5bedf82c2d3fb1dbad5b65dd79888b55f4b935"
+    },
+    {
+      "path": "docs/snow-v62.md",
+      "bytes": 17614,
+      "sha256": "d3f0181278bf79840cf70440a8cd626abc9cb761d47a75ceb242653b6a084fa8"
+    },
+    {
+      "path": "docs/snow-v62-field-gates.md",
+      "bytes": 6679,
+      "sha256": "64552e88fd1daf4e60e63d2f4feb5667090944b6239d6a584e490477c4739cbb"
+    },
+    {
+      "path": "tests/snow-v62-power.js",
+      "bytes": 5446,
+      "sha256": "1ee11f49077c06022f8571b15604df41f6f89613a933f710e4d1c459bd4e391c"
+    },
+    {
+      "path": "runtime/snow-v6/review-demo.js",
+      "bytes": 37813,
+      "sha256": "32dd80210627e15c2fda9aa2217aba7b07087558b8dbf2ed12eae60e60019bd5"
+    },
+    {
+      "path": "runtime/snow-v6/review-demo-fixtures.js",
+      "bytes": 3863,
+      "sha256": "ad651b7075dbeebbb33ab5de2549d8ccb18e8ddaf07b774a4d950c029e617361"
+    },
+    {
+      "path": "tests/snow-v62-demo.js",
+      "bytes": 6539,
+      "sha256": "0f7e78ba550ac6f12702b50816ca41c18412daad9f3d5de4d6b457168767244b"
+    }
+  ]
+}

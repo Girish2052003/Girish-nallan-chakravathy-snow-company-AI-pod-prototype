@@ -1,0 +1,42 @@
+[
+  {
+    "command": [
+      "node",
+      "--no-warnings",
+      "tests/snow-v62-power.js"
+    ],
+    "exit": 0,
+    "seconds": 0.617,
+    "log": "/workspace/scratch/e846d02d3ab4/research/baseline/independent-final-snow-v62-power.log"
+  },
+  {
+    "command": [
+      "node",
+      "--no-warnings",
+      "tests/snow-v62-provenance.js"
+    ],
+    "exit": 0,
+    "seconds": 0.223,
+    "log": "/workspace/scratch/e846d02d3ab4/research/baseline/independent-final-snow-v62-provenance.log"
+  },
+  {
+    "command": [
+      "node",
+      "--no-warnings",
+      "tests/snow-v62-alarm-integration.js"
+    ],
+    "exit": 0,
+    "seconds": 10.887,
+    "log": "/workspace/scratch/e846d02d3ab4/research/baseline/independent-final-snow-v62-alarm-integration.log"
+  },
+  {
+    "command": [
+      "node",
+      "--no-warnings",
+      "tests/snow-v62-workloads.js"
+    ],
+    "exit": 0,
+    "seconds": 0.289,
+    "log": "/workspace/scratch/e846d02d3ab4/research/baseline/independent-final-snow-v62-workloads.log"
+  }
+]

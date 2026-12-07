@@ -1,0 +1,10 @@
+{
+  "command": [
+    "node",
+    "tests/snow-v62-viewer.js"
+  ],
+  "exitCode": 0,
+  "seconds": 4.788,
+  "log": "independent-viewer-suite.log",
+  "scope": "STATIC_RENDERER_SOFTWARE_ONLY"
+}

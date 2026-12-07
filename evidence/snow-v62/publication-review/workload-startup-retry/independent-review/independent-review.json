@@ -1,0 +1,83 @@
+{
+  "scope": "Independent safety/security review of pending signed workload-observation retry fix, local loopback fixtures only",
+  "reviewResult": "NO_MATERIAL_FINDING_IN_BOUNDED_REVIEW",
+  "baseLocalCommit": "c517e77379ed839cb1ede76084c2d589411e6e4e",
+  "sourceHashes": {
+    "runtime/snow-v6/workload-bridge.js": "06b02d686c3a16a578d684cdb320a12636ff0e1129165ea785e4b69f0c156f1c",
+    "tests/snow-v62-workloads.js": "63a24bd142f0ca6246f62742af0e490d89d780f3043299fafff514a93bf0af2d",
+    "tests/snow-v62-deployment.js": "2b9ef5e9a9efd966ae258edcf77c94b6fa9dda351c1a5624f08cb0313c38e2d0",
+    "runtime/worker.js": "48cf1ec6274ee03a39b7022316f70127f8fd5e8fe842d60faf3b23cea0be2e73",
+    "runtime/dispatch.js": "e3b52ebf37593637f2b1f3bf9ee9ce691516cb8204e5867b8403747eac0c8bfe"
+  },
+  "coordinatorReceiverByteUnchanged": true,
+  "findings": [],
+  "criticalChecks": [
+    "Immutable pending observation bytes survive failure before delivery and after coordinator commit; sequence advances only after parsed accepted:true plus boolean duplicate receipt.",
+    "Retry publishes a new current local snapshot before dispatch; at most two publication attempts per sync.",
+    "Exact replay does not refresh coordinator age or connected set and does not change retained owner reservations; changed-payload replay remains409.",
+    "Actual coordinator SQLite close/reopen preserves reservations, rejects new-boot owner replacement and does not let duplicate reconnect stale authority.",
+    "Current grid-loss observation precedes empty workset/real stopped-worker acknowledgment; existing destination and pinned/tenant/region fences pass.",
+    "Independent race witness changes local protection after second observation commits but before its ACK returns: LOCAL_OBSERVATION_CHANGED, no dispatch, no CPU work; next cycle publishes held state before empty offer.",
+    "Independent malformed-ACK witness retains identical bytes/sequence until a proper receipt; observed publication sequence1,1,2,3,4,4,5 with duplicate hashes matching.",
+    "Existing worker dynamic localHold/faultEpoch checks remain unchanged around dispatch and CPU start."
+  ],
+  "commands": [
+    {
+      "command": [
+        "node",
+        "--no-warnings",
+        "tests/snow-v62-workloads.js"
+      ],
+      "exitCode": 0,
+      "log": "workloads.log"
+    },
+    {
+      "command": [
+        "node",
+        "--no-warnings",
+        "tests/snow-v62-deployment.js"
+      ],
+      "exitCode": 0,
+      "log": "deployment.log"
+    },
+    {
+      "command": [
+        "node",
+        "--no-warnings",
+        "/workspace/scratch/e846d02d3ab4/research/ci-independent/workload-retry-review/independent-publish-race.js",
+        "/workspace/scratch/e846d02d3ab4/snow-nexus"
+      ],
+      "exitCode": 0,
+      "log": "independent-publish-race.log"
+    }
+  ],
+  "limitations": [
+    "This is verified local simulation using actual loopback HTTP, SQLite, OS processes and bounded synthetic CPU workers, not an actual cluster rerun or hardware acceptance.",
+    "Pending bytes persist within the live edge process. Cold edge restart still creates a new boot and cannot inherit/release an old owner; authorized old-owner/fencing recovery remains open.",
+    "Trusted provisioned fixture identities/responses and honest local model/worker are assumptions; this is not attestation, production PKI or exactly-once proof for arbitrary hardware.",
+    "The new browser rendering defect is a separate open CI gate; prior failed CI runs remain retained."
+  ],
+  "privacy": "Only generated fixture hashes/commands/results and source code of a review witness are retained; all generated keys/DBs were temporary and removed.",
+  "evidenceFiles": [
+    {
+      "path": "deployment.log",
+      "bytes": 1513,
+      "sha256": "9c09bf73865699ee2e28247eeb185bc16fc159a140bcc4ed245718280a1b0f41"
+    },
+    {
+      "path": "independent-publish-race.js",
+      "bytes": 5347,
+      "sha256": "3a94cddbb70d39f46bb032a985e149f1977e9bbc17b0edbf0e3649add8eccd74"
+    },
+    {
+      "path": "independent-publish-race.log",
+      "bytes": 1293,
+      "sha256": "a4a58b5facfe07e5c4e936afb667133e826f637c94d9d89e9f3ef5cea7a99652"
+    },
+    {
+      "path": "workloads.log",
+      "bytes": 1159,
+      "sha256": "a26446741a712879e5f57e199345247381a6ddafe106a16c23b69e8002fe08d7"
+    }
+  ]
+}

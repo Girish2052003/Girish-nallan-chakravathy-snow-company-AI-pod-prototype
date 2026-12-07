@@ -1,0 +1,14 @@
+browserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     npx playwright install                                 ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝
+    at run (/workspace/scratch/e846d02d3ab4/snow-nexus/tests/browser.js:13:34)
+    at Object.<anonymous> (/workspace/scratch/e846d02d3ab4/snow-nexus/tests/browser.js:175:1) {
+  log: [],
+  name: 'Error'
+}

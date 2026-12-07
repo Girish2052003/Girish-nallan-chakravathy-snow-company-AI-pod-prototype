@@ -1,0 +1,4218 @@
+{
+  "version": "6.2",
+  "mode": "SIMULATION_ONLY",
+  "result": "VERIFIED_IN_SIMULATION",
+  "physicalWrites": 0,
+  "externalAlerts": 0,
+  "productionConnections": 0,
+  "clusterExecuted": false,
+  "topology": {
+    "initial": {
+      "pods": [
+        "XS-01"
+      ],
+      "nocCount": 1
+    },
+    "expanded": {
+      "pods": [
+        "XS-01",
+        "L-02"
+      ],
+      "nocCount": 1
+    },
+    "logicalNocServices": [
+      "signed outbound telemetry receiver",
+      "signed workset coordinator"
+    ],
+    "preauthorizedFutureSite": "L-02 is an immutable allowlist entry; its edge starts only in phase 2"
+  },
+  "phases": [
+    {
+      "id": 1,
+      "title": "Start one XS pod and one logical NOC",
+      "activePods": [
+        "XS-01"
+      ],
+      "nocCount": 1
+    },
+    {
+      "id": 2,
+      "title": "Add the second site with the 40 ft profile",
+      "activePods": [
+        "XS-01",
+        "L-02"
+      ],
+      "nocCount": 1
+    }
+  ],
+  "checks": [
+    {
+      "id": "initial",
+      "title": "One active XS and one NOC; bounded CPU jobs actually execute",
+      "status": "VERIFIED_IN_SIMULATION",
+      "evidence": {
+        "activePods": [
+          "XS-01"
+        ],
+        "cpuJobs": 3,
+        "multiplyAccumulates": 98304,
+        "digest": "293807ff7fc0d61279e6886e1f468957c57b7444316e2aafd377f86b8274fe9a"
+      }
+    },
+    {
+      "id": "wan",
+      "title": "Fibre to 4G to total loss to fibre; offline state and signed restart replay",
+      "status": "VERIFIED_IN_SIMULATION",
+      "evidence": {
+        "cellular": {
+          "sent": true,
+          "acknowledged": true,
+          "cursor": 5,
+          "remaining": 0,
+          "path": "4G",
+          "trafficClass": "STATUS_ALARM_METER_TELEMETRY"
+        },
+        "offline": {
+          "nocAt": 1,
+          "nocAsh": false,
+          "localAt": 3,
+          "localAsh": true,
+          "quality": "STALE_OBSERVATION",
+          "queued": 2
+        },
+        "restart": "COMPONENT_REOPEN_SAME_SQLITE",
+        "sameOriginAfterRestart": true,
+        "replayDidNotDuplicate": true,
+        "finalCursor": 8,
+        "finalHead": 8,
+        "edgeHasListener": false,
+        "fieldVpnVerified": false
+      }
+    },
+    {
+      "id": "telemetry",
+      "title": "All three actual loopback protocol reads have usable and unusable results",
+      "status": "VERIFIED_IN_SIMULATION",
+      "evidence": {
+        "modes": {
+          "ok": {
+            "pm01Power": {
+              "quantity": "pm01Power",
+              "unit": "kW",
+              "protocol": "modbus",
+              "podId": null,
+              "deviceId": null,
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true,
+              "observedAtMs": 3030001,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "COLLECTOR_RECEIPT",
+              "value": 126,
+              "quality": "SIMULATED",
+              "freshness": "FRESH",
+              "usable": true,
+              "reason": null,
+              "ageMs": 0,
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "MODBUS_TCP_LOOPBACK_FIXTURE"
+            },
+            "bmcHealth": {
+              "quantity": "bmcHealth",
+              "unit": "bool",
+              "protocol": "redfish",
+              "podId": null,
+              "deviceId": null,
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true,
+              "observedAtMs": 3030001,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "COLLECTOR_RECEIPT",
+              "value": true,
+              "quality": "SIMULATED",
+              "freshness": "FRESH",
+              "usable": true,
+              "reason": null,
+              "ageMs": 0,
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "HTTP_LOOPBACK_FIXTURE_NOT_FIELD_TLS"
+            },
+            "pduPhaseA": {
+              "quantity": "pduPhaseA",
+              "unit": "A",
+              "protocol": "snmp",
+              "podId": null,
+              "deviceId": null,
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true,
+              "observedAtMs": 3030001,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "COLLECTOR_RECEIPT",
+              "value": 25,
+              "quality": "SIMULATED",
+              "freshness": "FRESH",
+              "usable": true,
+              "reason": null,
+              "ageMs": 0,
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "SNMPv2c_FIXTURE_NOT_SECURE_FIELD_TRANSPORT"
+            }
+          },
+          "stale": {
+            "pm01Power": {
+              "quantity": "pm01Power",
+              "unit": "kW",
+              "protocol": "modbus",
+              "podId": null,
+              "deviceId": null,
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true,
+              "observedAtMs": 3000000,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "SIMULATED_CAPTURE_TIMESTAMP",
+              "value": null,
+              "quality": "STALE",
+              "freshness": "STALE",
+              "usable": false,
+              "reason": "OBSERVATION_EXPIRED",
+              "ageMs": 30001,
+              "lastObservedValue": 126,
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "MODBUS_TCP_LOOPBACK_FIXTURE"
+            },
+            "bmcHealth": {
+              "quantity": "bmcHealth",
+              "unit": "bool",
+              "protocol": "redfish",
+              "podId": null,
+              "deviceId": null,
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true,
+              "observedAtMs": 3000000,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "SIMULATED_CAPTURE_TIMESTAMP",
+              "value": null,
+              "quality": "STALE",
+              "freshness": "STALE",
+              "usable": false,
+              "reason": "OBSERVATION_EXPIRED",
+              "ageMs": 30001,
+              "lastObservedValue": true,
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "HTTP_LOOPBACK_FIXTURE_NOT_FIELD_TLS"
+            },
+            "pduPhaseA": {
+              "quantity": "pduPhaseA",
+              "unit": "A",
+              "protocol": "snmp",
+              "podId": null,
+              "deviceId": null,
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true,
+              "observedAtMs": 3000000,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "SIMULATED_CAPTURE_TIMESTAMP",
+              "value": null,
+              "quality": "STALE",
+              "freshness": "STALE",
+              "usable": false,
+              "reason": "OBSERVATION_EXPIRED",
+              "ageMs": 30001,
+              "lastObservedValue": 25,
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "SNMPv2c_FIXTURE_NOT_SECURE_FIELD_TRANSPORT"
+            }
+          },
+          "missing": {
+            "pm01Power": {
+              "quantity": "pm01Power",
+              "unit": "kW",
+              "protocol": "modbus",
+              "podId": null,
+              "deviceId": null,
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true,
+              "observedAtMs": 3030001,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "COLLECTOR_RECEIPT",
+              "value": null,
+              "quality": "UNAVAILABLE",
+              "freshness": "MISSING",
+              "usable": false,
+              "reason": "MISSING_OR_TIMEOUT",
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "MODBUS_TCP_LOOPBACK_FIXTURE"
+            },
+            "bmcHealth": {
+              "quantity": "bmcHealth",
+              "unit": "bool",
+              "protocol": "redfish",
+              "podId": null,
+              "deviceId": null,
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true,
+              "observedAtMs": 3030001,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "COLLECTOR_RECEIPT",
+              "value": null,
+              "quality": "UNAVAILABLE",
+              "freshness": "MISSING",
+              "usable": false,
+              "reason": "MISSING_OR_TIMEOUT",
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "HTTP_LOOPBACK_FIXTURE_NOT_FIELD_TLS"
+            },
+            "pduPhaseA": {
+              "quantity": "pduPhaseA",
+              "unit": "A",
+              "protocol": "snmp",
+              "podId": null,
+              "deviceId": null,
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true,
+              "observedAtMs": 3030001,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "COLLECTOR_RECEIPT",
+              "value": null,
+              "quality": "UNAVAILABLE",
+              "freshness": "MISSING",
+              "usable": false,
+              "reason": "MISSING_OR_TIMEOUT",
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "SNMPv2c_FIXTURE_NOT_SECURE_FIELD_TRANSPORT"
+            }
+          },
+          "invalid": {
+            "pm01Power": {
+              "quantity": "pm01Power",
+              "unit": "kW",
+              "protocol": "modbus",
+              "podId": null,
+              "deviceId": null,
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true,
+              "observedAtMs": 3030001,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "COLLECTOR_RECEIPT",
+              "value": null,
+              "quality": "INVALID",
+              "freshness": "INVALID",
+              "usable": false,
+              "reason": "MODBUS_CORRELATION_OR_SHAPE",
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "MODBUS_TCP_LOOPBACK_FIXTURE"
+            },
+            "bmcHealth": {
+              "quantity": "bmcHealth",
+              "unit": "bool",
+              "protocol": "redfish",
+              "podId": null,
+              "deviceId": null,
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true,
+              "observedAtMs": 3030001,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "COLLECTOR_RECEIPT",
+              "value": null,
+              "quality": "INVALID",
+              "freshness": "INVALID",
+              "usable": false,
+              "reason": "REDFISH_JSON",
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "HTTP_LOOPBACK_FIXTURE_NOT_FIELD_TLS"
+            },
+            "pduPhaseA": {
+              "quantity": "pduPhaseA",
+              "unit": "A",
+              "protocol": "snmp",
+              "podId": null,
+              "deviceId": null,
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true,
+              "observedAtMs": 3030001,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "COLLECTOR_RECEIPT",
+              "value": null,
+              "quality": "INVALID",
+              "freshness": "INVALID",
+              "usable": false,
+              "reason": "SNMP_CORRELATION_OR_SHAPE",
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "SNMPv2c_FIXTURE_NOT_SECURE_FIELD_TRANSPORT"
+            }
+          }
+        },
+        "integratedInto": "PM-01 reading reaches the signed NOC journal; SNMP current enters the XS PDU fixture",
+        "limits": "Fictional register/OID/Redfish mappings; no vendor mapping, field transport or physical sensor credit"
+      }
+    },
+    {
+      "id": "identity",
+      "title": "Separate router, switch and nine BMC keys enroll, rotate and revoke durably",
+      "status": "VERIFIED_IN_SIMULATION",
+      "evidence": {
+        "devices": [
+          {
+            "id": "router-1",
+            "role": "router",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "switch-1",
+            "role": "switch",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-1",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-2",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-3",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-4",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-5",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-6",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-7",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-8",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-9",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          }
+        ],
+        "revokedAfterRestart": 11,
+        "boundary": "Device identities are a local authority exercise. The separate pod-reporting keys and workset credentials remain runtime fixtures, not a field PKI deployment."
+      }
+    },
+    {
+      "id": "cap",
+      "title": "XS cap, failed reachability, current-driven priority shedding and recovery",
+      "status": "VERIFIED_IN_SIMULATION",
+      "evidence": {
+        "perServerCapEvidence": [
+          {
+            "server": 1,
+            "requestedW": 11700,
+            "requestedAt": 6,
+            "appliedW": 11700,
+            "readbackAt": 6,
+            "elapsedSimSeconds": 0,
+            "measuredHardwareMilliseconds": null,
+            "basis": "SIMULATED_READBACK",
+            "status": "APPLIED_SIMULATED"
+          },
+          {
+            "server": 2,
+            "requestedW": 11700,
+            "requestedAt": 6,
+            "appliedW": 11700,
+            "readbackAt": 6,
+            "elapsedSimSeconds": 0,
+            "measuredHardwareMilliseconds": null,
+            "basis": "SIMULATED_READBACK",
+            "status": "APPLIED_SIMULATED"
+          },
+          {
+            "server": 3,
+            "requestedW": 11700,
+            "requestedAt": 6,
+            "appliedW": 11700,
+            "readbackAt": 6,
+            "elapsedSimSeconds": 0,
+            "measuredHardwareMilliseconds": null,
+            "basis": "SIMULATED_READBACK",
+            "status": "APPLIED_SIMULATED"
+          },
+          {
+            "server": 4,
+            "requestedW": 11700,
+            "requestedAt": 6,
+            "appliedW": 11700,
+            "readbackAt": 6,
+            "elapsedSimSeconds": 0,
+            "measuredHardwareMilliseconds": null,
+            "basis": "SIMULATED_READBACK",
+            "status": "APPLIED_SIMULATED"
+          },
+          {
+            "server": 5,
+            "requestedW": 11700,
+            "requestedAt": 6,
+            "appliedW": 11700,
+            "readbackAt": 6,
+            "elapsedSimSeconds": 0,
+            "measuredHardwareMilliseconds": null,
+            "basis": "SIMULATED_READBACK",
+            "status": "APPLIED_SIMULATED"
+          },
+          {
+            "server": 6,
+            "requestedW": 11700,
+            "requestedAt": 6,
+            "appliedW": 11700,
+            "readbackAt": 6,
+            "elapsedSimSeconds": 0,
+            "measuredHardwareMilliseconds": null,
+            "basis": "SIMULATED_READBACK",
+            "status": "APPLIED_SIMULATED"
+          },
+          {
+            "server": 7,
+            "requestedW": 11700,
+            "requestedAt": 6,
+            "appliedW": 11700,
+            "readbackAt": 6,
+            "elapsedSimSeconds": 0,
+            "measuredHardwareMilliseconds": null,
+            "basis": "SIMULATED_READBACK",
+            "status": "APPLIED_SIMULATED"
+          },
+          {
+            "server": 8,
+            "requestedW": 11700,
+            "requestedAt": 6,
+            "appliedW": 11700,
+            "readbackAt": 6,
+            "elapsedSimSeconds": 0,
+            "measuredHardwareMilliseconds": null,
+            "basis": "SIMULATED_READBACK",
+            "status": "APPLIED_SIMULATED"
+          },
+          {
+            "server": 9,
+            "requestedW": 11700,
+            "requestedAt": 6,
+            "appliedW": 11700,
+            "readbackAt": 6,
+            "elapsedSimSeconds": 0,
+            "measuredHardwareMilliseconds": null,
+            "basis": "SIMULATED_READBACK",
+            "status": "APPLIED_SIMULATED"
+          }
+        ],
+        "shed": [
+          {
+            "at": 17,
+            "kind": "SHED_SIMULATED",
+            "server": 1,
+            "pdu": "OVERLOAD-FIXTURE",
+            "currentA": 25.61,
+            "observedAt": 7,
+            "basis": "PUBLIC_MANUAL_MODEL"
+          },
+          {
+            "at": 27,
+            "kind": "SHED_SIMULATED",
+            "server": 2,
+            "pdu": "OVERLOAD-FIXTURE",
+            "currentA": 25.61,
+            "observedAt": 7,
+            "basis": "PUBLIC_MANUAL_MODEL"
+          }
+        ],
+        "fanCapW": 12200,
+        "feedRestoreAt": 39,
+        "capLiftAt": 339,
+        "hardwareReadbackMeasured": false,
+        "cpuJobsAfterRecovery": [
+          "J-CAP",
+          "J-PINNED",
+          "J-PORTABLE"
+        ]
+      }
+    },
+    {
+      "id": "p40",
+      "title": "Second edge has 21 servers, 21 independent BMC keys and no single-feed cap",
+      "status": "VERIFIED_IN_SIMULATION",
+      "evidence": {
+        "activePods": [
+          "XS-01",
+          "L-02"
+        ],
+        "servers": 21,
+        "deviceKeys": 23,
+        "oneFeedCaps": 0
+      }
+    },
+    {
+      "id": "ownership",
+      "title": "A disconnected source cannot lose ownership; only accepted stop readback enables destination",
+      "status": "VERIFIED_IN_SIMULATION",
+      "evidence": {
+        "reservedBeforeAcknowledgment": [
+          {
+            "pod": "L-02",
+            "jobs": []
+          },
+          {
+            "pod": "XS-01",
+            "jobs": [
+              "J-CAP",
+              "J-PINNED",
+              "J-PORTABLE"
+            ]
+          }
+        ],
+        "sourceStopReadback": {
+          "version": 1,
+          "pod_id": "XS-01",
+          "generation": "1f233af0-a73b-4267-b763-f3ded1ce1ec0",
+          "revision": 5,
+          "outcome": "APPLIED",
+          "applied": []
+        },
+        "stoppedBeforeReadback": true,
+        "destinationCpu": {
+          "jobs": 1,
+          "multiplyAccumulates": 32768,
+          "digest": "c96152a946b20723adc9ce3141e51f6bcb3268e81a12550e572e62548cd1f04b"
+        },
+        "finalReservations": [
+          {
+            "pod": "L-02",
+            "jobs": [
+              "J-PORTABLE"
+            ]
+          },
+          {
+            "pod": "XS-01",
+            "jobs": [
+              "J-CAP",
+              "J-PINNED"
+            ]
+          }
+        ],
+        "pinnedMoveRejected": true,
+        "coordinatorRestartPreservedOwnership": true
+      }
+    },
+    {
+      "id": "power",
+      "title": "Grid, UPS alarm boundaries, profile-specific fabric and staggered restart execute",
+      "status": "VERIFIED_IN_SIMULATION",
+      "evidence": {
+        "xs": {
+          "lossAt": 342,
+          "p2UntilExclusive": 462,
+          "p1At": 462,
+          "networkOffAt": 822,
+          "returnAt": 850,
+          "firstServerAt": 970,
+          "secondServerAt": 1000,
+          "allServersAt": 1210
+        },
+        "p40": {
+          "lossAt": 1220,
+          "upsManagement": true,
+          "fabricOnUps": false,
+          "returnAt": 1230,
+          "firstServerAt": 1350,
+          "allServersAt": 1950
+        },
+        "timingBasis": "SIMULATED_SECONDS",
+        "physicalUpsAutonomyMeasured": false
+      }
+    },
+    {
+      "id": "meters",
+      "title": "PM-01 and HM-FARM energy retain capture configuration through late, duplicate and restart paths",
+      "status": "VERIFIED_IN_SIMULATION",
+      "evidence": {
+        "rows": [
+          {
+            "id": "PM-01",
+            "profile": "P40",
+            "quantity": "energy",
+            "source": "MODBUS_FIXTURE",
+            "unit": "kWh",
+            "value": 110,
+            "observedAt": 1999,
+            "quality": "SIMULATED",
+            "configVersion": 1,
+            "configHash": "6208b509a5a56820351d96ccbe0f57085792cd2488a566b0bb972e9d64c084bb",
+            "configuration": {
+              "profile": "P40",
+              "revision": "P-001 Rev B",
+              "version": 1,
+              "settings": {
+                "samplePeriodS": 5
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-001 Rev B",
+                  "servers": 21,
+                  "nominalW": 257000,
+                  "heat": "liquid",
+                  "upsFabric": false,
+                  "fixtureMaxJobW": 11000
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "6208b509a5a56820351d96ccbe0f57085792cd2488a566b0bb972e9d64c084bb"
+            },
+            "configurationActiveAt": 0,
+            "configurationSupersededAt": 2000,
+            "counterEpoch": "fixture-meter-1",
+            "sampleId": "pm-e2"
+          },
+          {
+            "id": "PM-01",
+            "profile": "P40",
+            "quantity": "energy",
+            "source": "MODBUS_FIXTURE",
+            "unit": "kWh",
+            "value": 100,
+            "observedAt": 1990,
+            "quality": "SIMULATED",
+            "configVersion": 1,
+            "configHash": "6208b509a5a56820351d96ccbe0f57085792cd2488a566b0bb972e9d64c084bb",
+            "configuration": {
+              "profile": "P40",
+              "revision": "P-001 Rev B",
+              "version": 1,
+              "settings": {
+                "samplePeriodS": 5
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-001 Rev B",
+                  "servers": 21,
+                  "nominalW": 257000,
+                  "heat": "liquid",
+                  "upsFabric": false,
+                  "fixtureMaxJobW": 11000
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "6208b509a5a56820351d96ccbe0f57085792cd2488a566b0bb972e9d64c084bb"
+            },
+            "configurationActiveAt": 0,
+            "configurationSupersededAt": 2000,
+            "counterEpoch": "fixture-meter-1",
+            "sampleId": "pm-e1"
+          },
+          {
+            "id": "PM-01",
+            "profile": "P40",
+            "quantity": "energy",
+            "source": "MODBUS_FIXTURE",
+            "unit": "kWh",
+            "value": 120,
+            "observedAt": 2000,
+            "quality": "SIMULATED",
+            "configVersion": 2,
+            "configHash": "cb97052b8648c387db9b8b7dc77e708afa4882b07472a360062ddd71f5d71eb5",
+            "configuration": {
+              "profile": "P40",
+              "revision": "P-001 Rev B",
+              "version": 2,
+              "settings": {
+                "samplePeriodS": 10
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-001 Rev B",
+                  "servers": 21,
+                  "nominalW": 257000,
+                  "heat": "liquid",
+                  "upsFabric": false,
+                  "fixtureMaxJobW": 11000
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "cb97052b8648c387db9b8b7dc77e708afa4882b07472a360062ddd71f5d71eb5"
+            },
+            "configurationActiveAt": 2000,
+            "configurationSupersededAt": null,
+            "counterEpoch": "fixture-meter-1",
+            "sampleId": "pm-e3"
+          },
+          {
+            "id": "HM-FARM",
+            "profile": "P40",
+            "quantity": "energy",
+            "source": "PCP-01_FIXTURE",
+            "unit": "kWhth",
+            "value": 500,
+            "observedAt": 1990,
+            "quality": "SIMULATED",
+            "configVersion": 1,
+            "configHash": "6208b509a5a56820351d96ccbe0f57085792cd2488a566b0bb972e9d64c084bb",
+            "configuration": {
+              "profile": "P40",
+              "revision": "P-001 Rev B",
+              "version": 1,
+              "settings": {
+                "samplePeriodS": 5
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-001 Rev B",
+                  "servers": 21,
+                  "nominalW": 257000,
+                  "heat": "liquid",
+                  "upsFabric": false,
+                  "fixtureMaxJobW": 11000
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "6208b509a5a56820351d96ccbe0f57085792cd2488a566b0bb972e9d64c084bb"
+            },
+            "configurationActiveAt": 0,
+            "configurationSupersededAt": 2000,
+            "counterEpoch": "fixture-meter-1",
+            "sampleId": "hm-e1"
+          },
+          {
+            "id": "HM-FARM",
+            "profile": "P40",
+            "quantity": "energy",
+            "source": "PCP-01_FIXTURE",
+            "unit": "kWhth",
+            "value": 520,
+            "observedAt": 2000,
+            "quality": "SIMULATED",
+            "configVersion": 2,
+            "configHash": "cb97052b8648c387db9b8b7dc77e708afa4882b07472a360062ddd71f5d71eb5",
+            "configuration": {
+              "profile": "P40",
+              "revision": "P-001 Rev B",
+              "version": 2,
+              "settings": {
+                "samplePeriodS": 10
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-001 Rev B",
+                  "servers": 21,
+                  "nominalW": 257000,
+                  "heat": "liquid",
+                  "upsFabric": false,
+                  "fixtureMaxJobW": 11000
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "cb97052b8648c387db9b8b7dc77e708afa4882b07472a360062ddd71f5d71eb5"
+            },
+            "configurationActiveAt": 2000,
+            "configurationSupersededAt": null,
+            "counterEpoch": "fixture-meter-1",
+            "sampleId": "hm-e2"
+          }
+        ],
+        "intervals": [
+          {
+            "pod": "L-02",
+            "id": "PM-01",
+            "unit": "kWh",
+            "from": 1990,
+            "to": 1999,
+            "delta": 10,
+            "counterEpoch": "fixture-meter-1",
+            "fromConfig": "6208b509a5a56820351d96ccbe0f57085792cd2488a566b0bb972e9d64c084bb",
+            "toConfig": "6208b509a5a56820351d96ccbe0f57085792cd2488a566b0bb972e9d64c084bb",
+            "allocation": "SINGLE_CONFIGURATION",
+            "quality": "SIMULATED"
+          },
+          {
+            "pod": "L-02",
+            "id": "PM-01",
+            "unit": "kWh",
+            "from": 1999,
+            "to": 2000,
+            "delta": 10,
+            "counterEpoch": "fixture-meter-1",
+            "fromConfig": "6208b509a5a56820351d96ccbe0f57085792cd2488a566b0bb972e9d64c084bb",
+            "toConfig": "cb97052b8648c387db9b8b7dc77e708afa4882b07472a360062ddd71f5d71eb5",
+            "allocation": "CROSSES_CONFIGURATION_NO_SPLIT_ESTIMATED",
+            "quality": "SIMULATED"
+          },
+          {
+            "pod": "L-02",
+            "id": "HM-FARM",
+            "unit": "kWhth",
+            "from": 1990,
+            "to": 2000,
+            "delta": 20,
+            "counterEpoch": "fixture-meter-1",
+            "fromConfig": "6208b509a5a56820351d96ccbe0f57085792cd2488a566b0bb972e9d64c084bb",
+            "toConfig": "cb97052b8648c387db9b8b7dc77e708afa4882b07472a360062ddd71f5d71eb5",
+            "allocation": "CROSSES_CONFIGURATION_NO_SPLIT_ESTIMATED",
+            "quality": "SIMULATED"
+          }
+        ],
+        "duplicateAcceptedOnce": true,
+        "conflictingDuplicateRejected": true,
+        "wrongConfigurationRejected": true,
+        "thermalGateway": "PCP-01_FIXTURE",
+        "hardwareMetersMeasured": false
+      }
+    },
+    {
+      "id": "alarms",
+      "title": "Every source table row executes plus numeric timing, injected labels and unknown safety hold",
+      "status": "VERIFIED_IN_SIMULATION",
+      "evidence": {
+        "sourceRows": 42,
+        "supplementalRows": 1,
+        "rows": [
+          {
+            "id": "grid-lost",
+            "profile": "XS",
+            "priority": 1,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "incomer-trip",
+            "profile": "XS",
+            "priority": 1,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "inlet-hot",
+            "profile": "XS",
+            "priority": 1,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "RAW_NUMERIC_PREDICATE",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "inlet-cold",
+            "profile": "XS",
+            "priority": 1,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "RAW_NUMERIC_PREDICATE",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "sustained-low-air",
+            "profile": "XS",
+            "priority": 1,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "RAW_NUMERIC_PREDICATE",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "supply-fan-failed",
+            "profile": "XS",
+            "priority": 1,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "feed-lost",
+            "profile": "XS",
+            "priority": 1,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "ups-prolonged",
+            "profile": "XS",
+            "priority": 1,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "ups-output-off",
+            "profile": "XS",
+            "priority": 1,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "server-trip",
+            "profile": "XS",
+            "priority": 1,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "room-hot",
+            "profile": "P40",
+            "priority": 1,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "RAW_NUMERIC_PREDICATE",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "coolant-hot",
+            "profile": "P40",
+            "priority": 1,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "RAW_NUMERIC_PREDICATE",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "coolant-flow-or-level",
+            "profile": "P40",
+            "priority": 1,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "COMPOSITE",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "glycol-flow",
+            "profile": "P40",
+            "priority": 1,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "RAW_NUMERIC_PREDICATE",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "bms-unavailable",
+            "profile": "XS",
+            "priority": 1,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "transformer-overload",
+            "profile": "XS",
+            "priority": 1,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "RAW_NUMERIC_PREDICATE",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "no-protective-earth",
+            "profile": "XS",
+            "priority": 1,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "touch-hazard",
+            "profile": "XS",
+            "priority": 1,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "intrusion",
+            "profile": "XS",
+            "priority": 1,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "fire-escalation",
+            "profile": "XS",
+            "priority": 1,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "suppression-depleted",
+            "profile": "XS",
+            "priority": 1,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "branch-trip",
+            "profile": "XS",
+            "priority": 2,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "inlet-warning",
+            "profile": "XS",
+            "priority": 2,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "RAW_NUMERIC_PREDICATE",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "fan-signal",
+            "profile": "XS",
+            "priority": 2,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "ups-initial",
+            "profile": "XS",
+            "priority": 2,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "ups-bypass",
+            "profile": "XS",
+            "priority": 2,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "server-capped",
+            "profile": "XS",
+            "priority": 2,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "RAW_NUMERIC_PREDICATE",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "thermal-warning",
+            "profile": "P40",
+            "priority": 2,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "RAW_NUMERIC_PREDICATE",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "liquid-redundancy",
+            "profile": "P40",
+            "priority": 2,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "COMPOSITE",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "dry-cooler-fault",
+            "profile": "P40",
+            "priority": 2,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "pcp-unavailable",
+            "profile": "P40",
+            "priority": 2,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "server-single-feed",
+            "profile": "XS",
+            "priority": 2,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "pdu-current",
+            "profile": "XS",
+            "priority": 2,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "RAW_NUMERIC_PREDICATE",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "blocked-intake",
+            "profile": "XS",
+            "priority": 2,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "RAW_NUMERIC_PREDICATE",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "ash-mode",
+            "profile": "XS",
+            "priority": 2,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "controller-battery",
+            "profile": "XS",
+            "priority": 2,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "transformer-warning",
+            "profile": "XS",
+            "priority": 2,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "RAW_NUMERIC_PREDICATE",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "fire-panel-absent",
+            "profile": "XS",
+            "priority": 2,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "smoke-prealarm",
+            "profile": "XS",
+            "priority": 2,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "storm",
+            "profile": "XS",
+            "priority": 3,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "cellular",
+            "profile": "XS",
+            "priority": 3,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "REPORTED_LOCAL_STATUS",
+            "evidenceScope": "SIMULATION_ONLY"
+          },
+          {
+            "id": "source-offline",
+            "profile": "XS",
+            "priority": 3,
+            "positive": true,
+            "negative": true,
+            "recovery": true,
+            "staleUnknown": true,
+            "basis": "OBSERVATION_DERIVED",
+            "observationKind": "RAW_NUMERIC_PREDICATE",
+            "evidenceScope": "SIMULATION_ONLY"
+          }
+        ],
+        "supplemental": [
+          {
+            "id": "irc-unavailable",
+            "priority": 1,
+            "result": "VERIFIED_IN_SIMULATION",
+            "source": {
+              "url": "https://power.snowpod.eu/",
+              "manualArticle": "p40-05-air"
+            }
+          }
+        ],
+        "openObligations": [
+          "All device mappings, state polarities, calibration, per-device membership and freshness limits require approved as-built evidence.",
+          "A reported local boolean or aggregate count is consumed as a status; it is not proof of physical detection or independent device verification.",
+          "Ash/storm numeric entry and clear predicates, hysteresis, latching and recovery authority are not supplied by the public manual.",
+          "General alarm clear timers and latches are unspecified. This evaluator reports current observation state and cannot reset protective controls.",
+          "No numeric touch-hazard threshold or certified electrical/fire detection algorithm is supplied; only explicit local status is accepted.",
+          "PCP-01 leak indication is supported separately, but its priority is not stated in the public 42-row alarm list.",
+          "Sustained-state timers use piecewise-constant fresh samples under the declared fixture maximum-age policy; real sampling/timing must be commissioned."
+        ],
+        "integratedHotAlarm": {
+          "id": "inlet-hot",
+          "priority": 1,
+          "profile": "XS",
+          "status": "ACTIVE",
+          "source": {
+            "url": "https://power.snowpod.eu/",
+            "article": "field-alarms",
+            "reviewedAt": "2026-12-07",
+            "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+          },
+          "supplemental": false,
+          "clauses": [
+            {
+              "id": "above-32",
+              "status": "ACTIVE",
+              "missing": [],
+              "observationKind": "RAW_NUMERIC_PREDICATE"
+            }
+          ],
+          "missing": [],
+          "basis": "OBSERVATION_DERIVED",
+          "observationKind": "RAW_NUMERIC_PREDICATE",
+          "evidenceScope": "SIMULATION_ONLY"
+        },
+        "injectedAlarm": {
+          "id": "branch-trip",
+          "priority": 2,
+          "profile": "both",
+          "basis": "INJECTED_ALARM",
+          "evidenceScope": "SIMULATION_ONLY"
+        },
+        "unknownExample": [
+          {
+            "id": "inlet-hot",
+            "priority": 1,
+            "status": "UNKNOWN",
+            "partial": false,
+            "missing": [
+              "rack_inlet_c"
+            ],
+            "source": {
+              "url": "https://power.snowpod.eu/",
+              "article": "field-alarms",
+              "reviewedAt": "2026-12-07",
+              "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+            }
+          },
+          {
+            "id": "inlet-cold",
+            "priority": 1,
+            "status": "UNKNOWN",
+            "partial": false,
+            "missing": [
+              "rack_inlet_c"
+            ],
+            "source": {
+              "url": "https://power.snowpod.eu/",
+              "article": "field-alarms",
+              "reviewedAt": "2026-12-07",
+              "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+            }
+          },
+          {
+            "id": "inlet-warning",
+            "priority": 2,
+            "status": "UNKNOWN",
+            "partial": false,
+            "missing": [
+              "rack_inlet_c"
+            ],
+            "source": {
+              "url": "https://power.snowpod.eu/",
+              "article": "field-alarms",
+              "reviewedAt": "2026-12-07",
+              "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+            }
+          },
+          {
+            "id": "thermal-warning",
+            "priority": 2,
+            "status": "UNKNOWN",
+            "partial": false,
+            "missing": [
+              "rack_inlet_c"
+            ],
+            "source": {
+              "url": "https://power.snowpod.eu/",
+              "article": "field-alarms",
+              "reviewedAt": "2026-12-07",
+              "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+            }
+          }
+        ],
+        "lowAirBoundary": {
+          "at15Seconds": "NOT_ACTIVE",
+          "at16Seconds": "ACTIVE"
+        },
+        "physicalDetectionVerified": false
+      }
+    },
+    {
+      "id": "advisory",
+      "title": "Local ash, shared dependencies and unavailable external streams remain distinct",
+      "status": "VERIFIED_IN_SIMULATION",
+      "evidence": {
+        "shared": [
+          {
+            "site": "XS-01",
+            "local": {
+              "state": "OBSERVED",
+              "ash": true,
+              "observedAt": 2050
+            },
+            "warnings": [
+              {
+                "notice": "DEMO-SHARED-DEPENDENCY",
+                "source": "EXERCISE",
+                "direct": true,
+                "shared": [
+                  "DEMO-FIBRE-ROUTE"
+                ],
+                "state": "ACTIVE"
+              }
+            ]
+          },
+          {
+            "site": "L-02",
+            "local": {
+              "state": "OBSERVED",
+              "ash": false,
+              "observedAt": 2050
+            },
+            "warnings": [
+              {
+                "notice": "DEMO-SHARED-DEPENDENCY",
+                "source": "EXERCISE",
+                "direct": false,
+                "shared": [
+                  "DEMO-FIBRE-ROUTE"
+                ],
+                "state": "ACTIVE"
+              }
+            ]
+          }
+        ],
+        "expired": [
+          {
+            "site": "XS-01",
+            "local": {
+              "state": "OBSERVED",
+              "ash": true,
+              "observedAt": 2050
+            },
+            "warnings": [
+              {
+                "notice": "DEMO-SHARED-DEPENDENCY",
+                "source": "EXERCISE",
+                "direct": true,
+                "shared": [
+                  "DEMO-FIBRE-ROUTE"
+                ],
+                "state": "EXPIRED"
+              }
+            ]
+          },
+          {
+            "site": "L-02",
+            "local": {
+              "state": "OBSERVED",
+              "ash": false,
+              "observedAt": 2050
+            },
+            "warnings": [
+              {
+                "notice": "DEMO-SHARED-DEPENDENCY",
+                "source": "EXERCISE",
+                "direct": false,
+                "shared": [
+                  "DEMO-FIBRE-ROUTE"
+                ],
+                "state": "EXPIRED"
+              }
+            ]
+          }
+        ],
+        "advisory": {
+          "sourceMode": "fixture",
+          "sourceStatus": "unavailable",
+          "streams": {
+            "vals": {
+              "state": "unavailable",
+              "lastSuccessAt": null
+            },
+            "vona": {
+              "state": "unavailable",
+              "lastSuccessAt": null
+            }
+          },
+          "notices": [],
+          "local": {
+            "state": "LAST_KNOWN_SIMULATED",
+            "ashMode": true,
+            "observedSimSecond": 2050
+          },
+          "basis": "ADVISORY_ONLY_NO_SITE_GEOMETRY_OR_CONTROL"
+        },
+        "localControlUnchanged": true,
+        "geometryVerified": false,
+        "pm10EntryThreshold": "OPEN_PRIVATE_SPECIFICATION_REQUIRED"
+      }
+    },
+    {
+      "id": "manual-sensors",
+      "title": "All fourteen source tags retain capture configuration and independent rack extremes",
+      "status": "VERIFIED_IN_SIMULATION",
+      "evidence": {
+        "readings": [
+          {
+            "tag": "TT-101",
+            "unit": "Cel",
+            "reportedUnit": "Cel",
+            "value": 5,
+            "quality": "SIMULATED",
+            "observedAt": 2051,
+            "receivedAt": 2053,
+            "reason": null,
+            "configuration": {
+              "version": 1,
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "label": "Outside temperature",
+            "captureQuality": "SIMULATED",
+            "known": true,
+            "ageS": 2,
+            "captureConfiguration": {
+              "profile": "XS",
+              "revision": "P-002 Rev D",
+              "version": 1,
+              "settings": {
+                "samplePeriodS": 5
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-002 Rev D",
+                  "servers": 9,
+                  "nominalW": 136000,
+                  "heat": "air",
+                  "upsFabric": true,
+                  "fixtureMaxJobW": 14500
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "configurationActiveAt": 0,
+            "configurationSupersededAt": 2052
+          },
+          {
+            "tag": "MT-101",
+            "unit": "%",
+            "reportedUnit": "%",
+            "value": 50,
+            "quality": "SIMULATED",
+            "observedAt": 2051,
+            "receivedAt": 2053,
+            "reason": null,
+            "configuration": {
+              "version": 1,
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "label": "Outside humidity",
+            "captureQuality": "SIMULATED",
+            "known": true,
+            "ageS": 2,
+            "captureConfiguration": {
+              "profile": "XS",
+              "revision": "P-002 Rev D",
+              "version": 1,
+              "settings": {
+                "samplePeriodS": 5
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-002 Rev D",
+                  "servers": 9,
+                  "nominalW": 136000,
+                  "heat": "air",
+                  "upsFabric": true,
+                  "fixtureMaxJobW": 14500
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "configurationActiveAt": 0,
+            "configurationSupersededAt": 2052
+          },
+          {
+            "tag": "AT-101",
+            "unit": "ug/m3",
+            "reportedUnit": "ug/m3",
+            "value": 8,
+            "quality": "SIMULATED",
+            "observedAt": 2051,
+            "receivedAt": 2053,
+            "reason": null,
+            "configuration": {
+              "version": 1,
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "label": "Outside dust PM10",
+            "captureQuality": "SIMULATED",
+            "known": true,
+            "ageS": 2,
+            "captureConfiguration": {
+              "profile": "XS",
+              "revision": "P-002 Rev D",
+              "version": 1,
+              "settings": {
+                "samplePeriodS": 5
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-002 Rev D",
+                  "servers": 9,
+                  "nominalW": 136000,
+                  "heat": "air",
+                  "upsFabric": true,
+                  "fixtureMaxJobW": 14500
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "configurationActiveAt": 0,
+            "configurationSupersededAt": 2052
+          },
+          {
+            "tag": "PDT-102",
+            "unit": "Pa",
+            "reportedUnit": "Pa",
+            "value": 100,
+            "quality": "SIMULATED",
+            "observedAt": 2051,
+            "receivedAt": 2053,
+            "reason": null,
+            "configuration": {
+              "version": 1,
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "label": "Intake pressure drop",
+            "captureQuality": "SIMULATED",
+            "known": true,
+            "ageS": 2,
+            "captureConfiguration": {
+              "profile": "XS",
+              "revision": "P-002 Rev D",
+              "version": 1,
+              "settings": {
+                "samplePeriodS": 5
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-002 Rev D",
+                  "servers": 9,
+                  "nominalW": 136000,
+                  "heat": "air",
+                  "upsFabric": true,
+                  "fixtureMaxJobW": 14500
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "configurationActiveAt": 0,
+            "configurationSupersededAt": 2052
+          },
+          {
+            "tag": "PDT-101",
+            "unit": "Pa",
+            "reportedUnit": "Pa",
+            "value": 50,
+            "quality": "SIMULATED",
+            "observedAt": 2051,
+            "receivedAt": 2053,
+            "reason": null,
+            "configuration": {
+              "version": 1,
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "label": "Filter pressure drop",
+            "captureQuality": "SIMULATED",
+            "known": true,
+            "ageS": 2,
+            "captureConfiguration": {
+              "profile": "XS",
+              "revision": "P-002 Rev D",
+              "version": 1,
+              "settings": {
+                "samplePeriodS": 5
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-002 Rev D",
+                  "servers": 9,
+                  "nominalW": 136000,
+                  "heat": "air",
+                  "upsFabric": true,
+                  "fixtureMaxJobW": 14500
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "configurationActiveAt": 0,
+            "configurationSupersededAt": 2052
+          },
+          {
+            "tag": "TT-102",
+            "unit": "Cel",
+            "reportedUnit": "Cel",
+            "value": 24,
+            "quality": "SIMULATED",
+            "observedAt": 2051,
+            "receivedAt": 2053,
+            "reason": null,
+            "configuration": {
+              "version": 1,
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "label": "Mixed air at fans",
+            "captureQuality": "SIMULATED",
+            "known": true,
+            "ageS": 2,
+            "captureConfiguration": {
+              "profile": "XS",
+              "revision": "P-002 Rev D",
+              "version": 1,
+              "settings": {
+                "samplePeriodS": 5
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-002 Rev D",
+                  "servers": 9,
+                  "nominalW": 136000,
+                  "heat": "air",
+                  "upsFabric": true,
+                  "fixtureMaxJobW": 14500
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "configurationActiveAt": 0,
+            "configurationSupersededAt": 2052
+          },
+          {
+            "tag": "TT-111",
+            "unit": "Cel",
+            "reportedUnit": "Cel",
+            "value": 24,
+            "quality": "SIMULATED",
+            "observedAt": 2051,
+            "receivedAt": 2053,
+            "reason": null,
+            "configuration": {
+              "version": 1,
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "label": "Rack R1 inlet",
+            "captureQuality": "SIMULATED",
+            "known": true,
+            "ageS": 2,
+            "captureConfiguration": {
+              "profile": "XS",
+              "revision": "P-002 Rev D",
+              "version": 1,
+              "settings": {
+                "samplePeriodS": 5
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-002 Rev D",
+                  "servers": 9,
+                  "nominalW": 136000,
+                  "heat": "air",
+                  "upsFabric": true,
+                  "fixtureMaxJobW": 14500
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "configurationActiveAt": 0,
+            "configurationSupersededAt": 2052
+          },
+          {
+            "tag": "TT-112",
+            "unit": "Cel",
+            "reportedUnit": "Cel",
+            "value": 25,
+            "quality": "SIMULATED",
+            "observedAt": 2051,
+            "receivedAt": 2053,
+            "reason": null,
+            "configuration": {
+              "version": 1,
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "label": "Rack R2 inlet",
+            "captureQuality": "SIMULATED",
+            "known": true,
+            "ageS": 2,
+            "captureConfiguration": {
+              "profile": "XS",
+              "revision": "P-002 Rev D",
+              "version": 1,
+              "settings": {
+                "samplePeriodS": 5
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-002 Rev D",
+                  "servers": 9,
+                  "nominalW": 136000,
+                  "heat": "air",
+                  "upsFabric": true,
+                  "fixtureMaxJobW": 14500
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "configurationActiveAt": 0,
+            "configurationSupersededAt": 2052
+          },
+          {
+            "tag": "TT-113",
+            "unit": "Cel",
+            "reportedUnit": "Cel",
+            "value": 26,
+            "quality": "SIMULATED",
+            "observedAt": 2051,
+            "receivedAt": 2053,
+            "reason": null,
+            "configuration": {
+              "version": 1,
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "label": "Rack R3 inlet",
+            "captureQuality": "SIMULATED",
+            "known": true,
+            "ageS": 2,
+            "captureConfiguration": {
+              "profile": "XS",
+              "revision": "P-002 Rev D",
+              "version": 1,
+              "settings": {
+                "samplePeriodS": 5
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-002 Rev D",
+                  "servers": 9,
+                  "nominalW": 136000,
+                  "heat": "air",
+                  "upsFabric": true,
+                  "fixtureMaxJobW": 14500
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "configurationActiveAt": 0,
+            "configurationSupersededAt": 2052
+          },
+          {
+            "tag": "MT-111",
+            "unit": "%",
+            "reportedUnit": "%",
+            "value": 45,
+            "quality": "SIMULATED",
+            "observedAt": 2051,
+            "receivedAt": 2053,
+            "reason": null,
+            "configuration": {
+              "version": 1,
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "label": "Aisle humidity",
+            "captureQuality": "SIMULATED",
+            "known": true,
+            "ageS": 2,
+            "captureConfiguration": {
+              "profile": "XS",
+              "revision": "P-002 Rev D",
+              "version": 1,
+              "settings": {
+                "samplePeriodS": 5
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-002 Rev D",
+                  "servers": 9,
+                  "nominalW": 136000,
+                  "heat": "air",
+                  "upsFabric": true,
+                  "fixtureMaxJobW": 14500
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "configurationActiveAt": 0,
+            "configurationSupersededAt": 2052
+          },
+          {
+            "tag": "PDT-111",
+            "unit": "Pa",
+            "reportedUnit": "Pa",
+            "value": 20,
+            "quality": "SIMULATED",
+            "observedAt": 2051,
+            "receivedAt": 2053,
+            "reason": null,
+            "configuration": {
+              "version": 1,
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "label": "Aisle pressure over hot zone",
+            "captureQuality": "SIMULATED",
+            "known": true,
+            "ageS": 2,
+            "captureConfiguration": {
+              "profile": "XS",
+              "revision": "P-002 Rev D",
+              "version": 1,
+              "settings": {
+                "samplePeriodS": 5
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-002 Rev D",
+                  "servers": 9,
+                  "nominalW": 136000,
+                  "heat": "air",
+                  "upsFabric": true,
+                  "fixtureMaxJobW": 14500
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "configurationActiveAt": 0,
+            "configurationSupersededAt": 2052
+          },
+          {
+            "tag": "TT-121",
+            "unit": "Cel",
+            "reportedUnit": "Cel",
+            "value": 40,
+            "quality": "SIMULATED",
+            "observedAt": 2051,
+            "receivedAt": 2053,
+            "reason": null,
+            "configuration": {
+              "version": 1,
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "label": "Hot zone temperature",
+            "captureQuality": "SIMULATED",
+            "known": true,
+            "ageS": 2,
+            "captureConfiguration": {
+              "profile": "XS",
+              "revision": "P-002 Rev D",
+              "version": 1,
+              "settings": {
+                "samplePeriodS": 5
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-002 Rev D",
+                  "servers": 9,
+                  "nominalW": 136000,
+                  "heat": "air",
+                  "upsFabric": true,
+                  "fixtureMaxJobW": 14500
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "configurationActiveAt": 0,
+            "configurationSupersededAt": 2052
+          },
+          {
+            "tag": "TT-122",
+            "unit": "Cel",
+            "reportedUnit": "Cel",
+            "value": 39,
+            "quality": "SIMULATED",
+            "observedAt": 2051,
+            "receivedAt": 2053,
+            "reason": null,
+            "configuration": {
+              "version": 1,
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "label": "Exhaust temperature",
+            "captureQuality": "SIMULATED",
+            "known": true,
+            "ageS": 2,
+            "captureConfiguration": {
+              "profile": "XS",
+              "revision": "P-002 Rev D",
+              "version": 1,
+              "settings": {
+                "samplePeriodS": 5
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-002 Rev D",
+                  "servers": 9,
+                  "nominalW": 136000,
+                  "heat": "air",
+                  "upsFabric": true,
+                  "fixtureMaxJobW": 14500
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "configurationActiveAt": 0,
+            "configurationSupersededAt": 2052
+          },
+          {
+            "tag": "TT-131",
+            "unit": "Cel",
+            "reportedUnit": "Cel",
+            "value": 15,
+            "quality": "SIMULATED",
+            "observedAt": 2051,
+            "receivedAt": 2053,
+            "reason": null,
+            "configuration": {
+              "version": 1,
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "label": "Power room temperature",
+            "captureQuality": "SIMULATED",
+            "known": true,
+            "ageS": 2,
+            "captureConfiguration": {
+              "profile": "XS",
+              "revision": "P-002 Rev D",
+              "version": 1,
+              "settings": {
+                "samplePeriodS": 5
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-002 Rev D",
+                  "servers": 9,
+                  "nominalW": 136000,
+                  "heat": "air",
+                  "upsFabric": true,
+                  "fixtureMaxJobW": 14500
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            "configurationActiveAt": 0,
+            "configurationSupersededAt": 2052
+          }
+        ],
+        "simultaneousP1": [
+          "inlet-hot",
+          "inlet-cold"
+        ],
+        "staleUnknownTags": [
+          "TT-101",
+          "MT-101",
+          "AT-101",
+          "PDT-102",
+          "PDT-101",
+          "TT-102",
+          "TT-111",
+          "TT-112",
+          "TT-113",
+          "MT-111",
+          "PDT-111",
+          "TT-121",
+          "TT-122",
+          "TT-131"
+        ],
+        "latchSurvivesFreshNominalFrame": true,
+        "policy": {
+          "id": "ALL_14_XS_TAGS_REQUIRED_FOR_WORK_FIXTURE_POLICY",
+          "provenance": "CONSERVATIVE_FIXTURE_POLICY_NOT_SNOW_CRITICALITY_OR_COMMISSIONING",
+          "units": "NORMALIZED_FIXTURE_CONVENTIONS_NOT_VENDOR_WIRE_UNITS",
+          "fullFrame": true,
+          "localControls": "READ_ONLY_NO_ACTUATION_OR_RESET",
+          "maxAgeS": 60,
+          "freshnessProvenance": "FIXTURE_AGE_LIMIT_NOT_SNOW_REQUIREMENT"
+        },
+        "fieldSensorMappingsVerified": false
+      }
+    },
+    {
+      "id": "reporting",
+      "title": "Priority shapes, real alarm transitions and power integration preserve missing evidence",
+      "status": "VERIFIED_IN_SIMULATION",
+      "evidence": {
+        "raised": {
+          "header": {
+            "pod": "XS-01",
+            "profile": "XS",
+            "at": 2001,
+            "status": "Fault",
+            "counts": {
+              "P1": 1,
+              "P2": 3,
+              "P3": 0
+            },
+            "uncertain": false,
+            "observationQuality": "FRESH",
+            "protectiveHold": true,
+            "unknown": [],
+            "unclassified": null,
+            "alarms": [
+              {
+                "id": "inlet-hot",
+                "priority": 1,
+                "profile": "XS",
+                "status": "ACTIVE",
+                "source": {
+                  "url": "https://power.snowpod.eu/",
+                  "article": "field-alarms",
+                  "reviewedAt": "2026-12-07",
+                  "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+                },
+                "supplemental": false,
+                "clauses": [
+                  {
+                    "id": "above-32",
+                    "status": "ACTIVE",
+                    "missing": [],
+                    "observationKind": "RAW_NUMERIC_PREDICATE"
+                  }
+                ],
+                "missing": [],
+                "basis": "OBSERVATION_DERIVED",
+                "observationKind": "RAW_NUMERIC_PREDICATE",
+                "evidenceScope": "SIMULATION_ONLY",
+                "symbol": {
+                  "number": 1,
+                  "shape": "square",
+                  "glyph": "■",
+                  "colour": "red",
+                  "text": "P1 — act now"
+                },
+                "priorityText": "P1 — act now"
+              },
+              {
+                "id": "branch-trip",
+                "priority": 2,
+                "profile": "both",
+                "basis": "INJECTED_ALARM",
+                "evidenceScope": "SIMULATION_ONLY",
+                "symbol": {
+                  "number": 2,
+                  "shape": "triangle",
+                  "glyph": "▲",
+                  "colour": "amber",
+                  "text": "P2 — act today"
+                },
+                "priorityText": "P2 — act today"
+              },
+              {
+                "id": "inlet-warning",
+                "priority": 2,
+                "profile": "XS",
+                "status": "ACTIVE",
+                "source": {
+                  "url": "https://power.snowpod.eu/",
+                  "article": "field-alarms",
+                  "reviewedAt": "2026-12-07",
+                  "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+                },
+                "supplemental": false,
+                "clauses": [
+                  {
+                    "id": "above-30",
+                    "status": "ACTIVE",
+                    "missing": [],
+                    "observationKind": "RAW_NUMERIC_PREDICATE"
+                  }
+                ],
+                "missing": [],
+                "basis": "OBSERVATION_DERIVED",
+                "observationKind": "RAW_NUMERIC_PREDICATE",
+                "evidenceScope": "SIMULATION_ONLY",
+                "symbol": {
+                  "number": 2,
+                  "shape": "triangle",
+                  "glyph": "▲",
+                  "colour": "amber",
+                  "text": "P2 — act today"
+                },
+                "priorityText": "P2 — act today"
+              },
+              {
+                "id": "thermal-warning",
+                "priority": 2,
+                "profile": "both",
+                "status": "ACTIVE",
+                "source": {
+                  "url": "https://power.snowpod.eu/",
+                  "article": "field-alarms",
+                  "reviewedAt": "2026-12-07",
+                  "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+                },
+                "supplemental": false,
+                "clauses": [
+                  {
+                    "id": "inlet-above-30",
+                    "status": "ACTIVE",
+                    "missing": [],
+                    "observationKind": "RAW_NUMERIC_PREDICATE"
+                  }
+                ],
+                "missing": [],
+                "basis": "OBSERVATION_DERIVED",
+                "observationKind": "RAW_NUMERIC_PREDICATE",
+                "evidenceScope": "SIMULATION_ONLY",
+                "symbol": {
+                  "number": 2,
+                  "shape": "triangle",
+                  "glyph": "▲",
+                  "colour": "amber",
+                  "text": "P2 — act today"
+                },
+                "priorityText": "P2 — act today"
+              }
+            ],
+            "mode": "SIMULATION_ONLY",
+            "source": {
+              "url": "https://power.snowpod.eu/",
+              "articles": [
+                "start-console",
+                "start-trend"
+              ]
+            }
+          },
+          "events": [
+            {
+              "at": 2001,
+              "pod": "XS-01",
+              "kind": "RAISED",
+              "id": "inlet-hot",
+              "alarmIds": [
+                "inlet-hot"
+              ],
+              "priorityBefore": null,
+              "priorityAfter": 1,
+              "stageBefore": null,
+              "stageAfter": 0,
+              "basis": "OBSERVATION_DERIVED",
+              "symbol": {
+                "number": 1,
+                "shape": "square",
+                "glyph": "■",
+                "colour": "red",
+                "text": "P1 — act now"
+              },
+              "mode": "SIMULATION_ONLY"
+            },
+            {
+              "at": 2001,
+              "pod": "XS-01",
+              "kind": "RAISED",
+              "id": "branch-trip",
+              "alarmIds": [
+                "branch-trip"
+              ],
+              "priorityBefore": null,
+              "priorityAfter": 2,
+              "stageBefore": null,
+              "stageAfter": 0,
+              "basis": "INJECTED_ALARM",
+              "symbol": {
+                "number": 2,
+                "shape": "triangle",
+                "glyph": "▲",
+                "colour": "amber",
+                "text": "P2 — act today"
+              },
+              "mode": "SIMULATION_ONLY"
+            },
+            {
+              "at": 2001,
+              "pod": "XS-01",
+              "kind": "RAISED",
+              "id": "inlet-warning",
+              "alarmIds": [
+                "inlet-warning"
+              ],
+              "priorityBefore": null,
+              "priorityAfter": 2,
+              "stageBefore": null,
+              "stageAfter": 0,
+              "basis": "OBSERVATION_DERIVED",
+              "symbol": {
+                "number": 2,
+                "shape": "triangle",
+                "glyph": "▲",
+                "colour": "amber",
+                "text": "P2 — act today"
+              },
+              "mode": "SIMULATION_ONLY"
+            },
+            {
+              "at": 2001,
+              "pod": "XS-01",
+              "kind": "RAISED",
+              "id": "thermal-warning",
+              "alarmIds": [
+                "thermal-warning"
+              ],
+              "priorityBefore": null,
+              "priorityAfter": 2,
+              "stageBefore": null,
+              "stageAfter": 0,
+              "basis": "OBSERVATION_DERIVED",
+              "symbol": {
+                "number": 2,
+                "shape": "triangle",
+                "glyph": "▲",
+                "colour": "amber",
+                "text": "P2 — act today"
+              },
+              "mode": "SIMULATION_ONLY"
+            }
+          ],
+          "duplicate": false
+        },
+        "cleared": {
+          "header": {
+            "pod": "XS-01",
+            "profile": "XS",
+            "at": 2002,
+            "status": "Degraded",
+            "counts": {
+              "P1": 0,
+              "P2": 0,
+              "P3": 0
+            },
+            "uncertain": false,
+            "observationQuality": "FRESH",
+            "protectiveHold": true,
+            "unknown": [],
+            "unclassified": null,
+            "alarms": [],
+            "mode": "SIMULATION_ONLY",
+            "source": {
+              "url": "https://power.snowpod.eu/",
+              "articles": [
+                "start-console",
+                "start-trend"
+              ]
+            }
+          },
+          "events": [
+            {
+              "at": 2002,
+              "pod": "XS-01",
+              "kind": "CLEARED",
+              "id": "inlet-hot",
+              "alarmIds": [
+                "inlet-hot"
+              ],
+              "priorityBefore": 1,
+              "priorityAfter": null,
+              "stageBefore": 0,
+              "stageAfter": null,
+              "basis": "OBSERVATION_DERIVED",
+              "symbol": {
+                "number": null,
+                "shape": "circle",
+                "glyph": "●",
+                "colour": "grey",
+                "text": "Cleared"
+              },
+              "mode": "SIMULATION_ONLY"
+            },
+            {
+              "at": 2002,
+              "pod": "XS-01",
+              "kind": "CLEARED",
+              "id": "branch-trip",
+              "alarmIds": [
+                "branch-trip"
+              ],
+              "priorityBefore": 2,
+              "priorityAfter": null,
+              "stageBefore": 0,
+              "stageAfter": null,
+              "basis": "INJECTED_ALARM",
+              "symbol": {
+                "number": null,
+                "shape": "circle",
+                "glyph": "●",
+                "colour": "grey",
+                "text": "Cleared"
+              },
+              "mode": "SIMULATION_ONLY"
+            },
+            {
+              "at": 2002,
+              "pod": "XS-01",
+              "kind": "CLEARED",
+              "id": "inlet-warning",
+              "alarmIds": [
+                "inlet-warning"
+              ],
+              "priorityBefore": 2,
+              "priorityAfter": null,
+              "stageBefore": 0,
+              "stageAfter": null,
+              "basis": "OBSERVATION_DERIVED",
+              "symbol": {
+                "number": null,
+                "shape": "circle",
+                "glyph": "●",
+                "colour": "grey",
+                "text": "Cleared"
+              },
+              "mode": "SIMULATION_ONLY"
+            },
+            {
+              "at": 2002,
+              "pod": "XS-01",
+              "kind": "CLEARED",
+              "id": "thermal-warning",
+              "alarmIds": [
+                "thermal-warning"
+              ],
+              "priorityBefore": 2,
+              "priorityAfter": null,
+              "stageBefore": 0,
+              "stageAfter": null,
+              "basis": "OBSERVATION_DERIVED",
+              "symbol": {
+                "number": null,
+                "shape": "circle",
+                "glyph": "●",
+                "colour": "grey",
+                "text": "Cleared"
+              },
+              "mode": "SIMULATION_ONLY"
+            }
+          ],
+          "duplicate": false
+        },
+        "information": {
+          "header": {
+            "pod": "XS-01",
+            "profile": "XS",
+            "at": 2003,
+            "status": "Degraded",
+            "counts": {
+              "P1": 0,
+              "P2": 0,
+              "P3": 1
+            },
+            "uncertain": false,
+            "observationQuality": "FRESH",
+            "protectiveHold": true,
+            "unknown": [],
+            "unclassified": null,
+            "alarms": [
+              {
+                "id": "storm",
+                "priority": 3,
+                "profile": "XS",
+                "status": "ACTIVE",
+                "source": {
+                  "url": "https://power.snowpod.eu/",
+                  "article": "field-alarms",
+                  "reviewedAt": "2026-12-07",
+                  "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+                },
+                "supplemental": false,
+                "clauses": [
+                  {
+                    "id": "local-storm-mode",
+                    "status": "ACTIVE",
+                    "missing": [],
+                    "observationKind": "REPORTED_LOCAL_STATUS"
+                  }
+                ],
+                "missing": [],
+                "basis": "OBSERVATION_DERIVED",
+                "observationKind": "REPORTED_LOCAL_STATUS",
+                "evidenceScope": "SIMULATION_ONLY",
+                "symbol": {
+                  "number": 3,
+                  "shape": "circle",
+                  "glyph": "●",
+                  "colour": "grey",
+                  "text": "P3 — information"
+                },
+                "priorityText": "P3 — information"
+              }
+            ],
+            "mode": "SIMULATION_ONLY",
+            "source": {
+              "url": "https://power.snowpod.eu/",
+              "articles": [
+                "start-console",
+                "start-trend"
+              ]
+            }
+          },
+          "events": [
+            {
+              "at": 2003,
+              "pod": "XS-01",
+              "kind": "RAISED",
+              "id": "storm",
+              "alarmIds": [
+                "storm"
+              ],
+              "priorityBefore": null,
+              "priorityAfter": 3,
+              "stageBefore": null,
+              "stageAfter": 0,
+              "basis": "OBSERVATION_DERIVED",
+              "symbol": {
+                "number": 3,
+                "shape": "circle",
+                "glyph": "●",
+                "colour": "grey",
+                "text": "P3 — information"
+              },
+              "mode": "SIMULATION_ONLY"
+            }
+          ],
+          "duplicate": false
+        },
+        "unknownHeader": {
+          "pod": "XS-01",
+          "profile": "XS",
+          "at": 2116,
+          "status": "Degraded",
+          "counts": {
+            "P1": 0,
+            "P2": 1,
+            "P3": 0
+          },
+          "uncertain": true,
+          "observationQuality": "FRESH",
+          "protectiveHold": true,
+          "unknown": [
+            {
+              "id": "ash-mode",
+              "priority": 2,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "ash_mode"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "blocked-intake",
+              "priority": 2,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "intake_dp_pa"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "bms-unavailable",
+              "priority": 1,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "bms_available"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "branch-trip",
+              "priority": 2,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "branch_trip"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "cellular",
+              "priority": 3,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "wan_fibre_available",
+                "noc_reporting_transport"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "controller-battery",
+              "priority": 2,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "bms_on_battery",
+                "fire_panel_on_battery"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "fan-signal",
+              "priority": 2,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "fan_powered",
+                "fan_speed_signal_present"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "feed-lost",
+              "priority": 1,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "pm01_supply_live",
+                "busway_a_live",
+                "busway_b_live"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "fire-escalation",
+              "priority": 1,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "fire_alarm",
+                "fire_confirmed",
+                "gas_released",
+                "asd_level"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "fire-panel-absent",
+              "priority": 2,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "fire_panel_present"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "grid-lost",
+              "priority": 1,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "pm01_supply_live"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "incomer-trip",
+              "priority": 1,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "incomer_trip"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "inlet-cold",
+              "priority": 1,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "rack_inlet_c"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "inlet-hot",
+              "priority": 1,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "rack_inlet_c"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "inlet-warning",
+              "priority": 2,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "rack_inlet_c"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "intrusion",
+              "priority": 1,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "intrusion_armed",
+                "intrusion_triggered"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "no-protective-earth",
+              "priority": 1,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "protective_earth_present"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "pdu-current",
+              "priority": 2,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "pdu_phase_max_a"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "server-capped",
+              "priority": 2,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "servers_capped_count"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "server-single-feed",
+              "priority": 2,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "server_single_feed"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "server-trip",
+              "priority": 1,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "server_trip"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "smoke-prealarm",
+              "priority": 2,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "asd_level"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "source-offline",
+              "priority": 3,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "source_offline_count"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "storm",
+              "priority": 3,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "storm_mode"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "supply-fan-failed",
+              "priority": 1,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "supply_fan_failed"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "suppression-depleted",
+              "priority": 1,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "suppression_cylinder_discharged"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "sustained-low-air",
+              "priority": 1,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "supply_air_m3h",
+                "server_air_need_m3h"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "thermal-warning",
+              "priority": 2,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "rack_inlet_c"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "touch-hazard",
+              "priority": 1,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "touch_hazard"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "transformer-overload",
+              "priority": 1,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "transformer_load_pct"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "transformer-warning",
+              "priority": 2,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "transformer_load_pct"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "ups-bypass",
+              "priority": 2,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "ups_bypass"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "ups-initial",
+              "priority": 2,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "ups_on_battery"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "ups-output-off",
+              "priority": 1,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "ups_output_live"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            },
+            {
+              "id": "ups-prolonged",
+              "priority": 1,
+              "status": "UNKNOWN",
+              "partial": false,
+              "missing": [
+                "ups_on_battery"
+              ],
+              "source": {
+                "url": "https://power.snowpod.eu/",
+                "article": "field-alarms",
+                "reviewedAt": "2026-12-07",
+                "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+              }
+            }
+          ],
+          "unclassified": null,
+          "alarms": [
+            {
+              "id": "ash-mode",
+              "priority": 2,
+              "profile": "XS",
+              "basis": "SCENARIO_DERIVED",
+              "evidenceScope": "SIMULATION_ONLY",
+              "symbol": {
+                "number": 2,
+                "shape": "triangle",
+                "glyph": "▲",
+                "colour": "amber",
+                "text": "P2 — act today"
+              },
+              "priorityText": "P2 — act today"
+            }
+          ],
+          "mode": "SIMULATION_ONLY",
+          "source": {
+            "url": "https://power.snowpod.eu/",
+            "articles": [
+              "start-console",
+              "start-trend"
+            ]
+          }
+        },
+        "facility": {
+          "schema": "snow.power-window/1",
+          "mode": "SIMULATION_ONLY",
+          "boundary": {
+            "pod": "XS-01",
+            "device": "PM-01",
+            "kind": "FACILITY_TOTAL",
+            "unit": "kW"
+          },
+          "from": 5,
+          "to": 15,
+          "asOf": 2116,
+          "spanSeconds": 10,
+          "coveredSeconds": 10,
+          "complete": true,
+          "windowEndKW": 126,
+          "windowEndQuality": "SIMULATED",
+          "evaluatedAt": 15,
+          "minimumKW": 126,
+          "maximumKW": 126,
+          "meanKW": 126,
+          "meanCoveredKW": 126,
+          "energyKWh": 0.35,
+          "partialEnergyKWh": 0.35,
+          "energyUnit": "kWh",
+          "duplicates": 0,
+          "segments": [
+            {
+              "from": 5,
+              "to": 15,
+              "seconds": 10,
+              "powerKW": 126,
+              "quality": "SIMULATED",
+              "sampleId": "pm-power-from-modbus",
+              "observedAt": 5,
+              "configVersion": 1,
+              "configHash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            }
+          ],
+          "gaps": [],
+          "configurationWindows": [
+            {
+              "version": 1,
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091",
+              "activeAt": 0,
+              "from": 5,
+              "to": 15
+            }
+          ],
+          "policy": {
+            "interpolation": "LEFT_HOLD_UNTIL_NEXT_CAPTURE_OR_EXPIRY",
+            "maxHoldS": 60,
+            "basis": "FIXTURE_POLICY_NOT_SNOW_REQUIREMENT",
+            "window": "[from,to)",
+            "minimumMaximum": "COVERED_INTERVALS_ONLY",
+            "configurationHistory": "CALLER_SUPPLIED_COMPLETE_HISTORY_THROUGH_ASOF",
+            "incompleteWindow": "NO_FULL_WINDOW_MEAN_OR_ENERGY",
+            "fieldSamplingAndCalibration": "NOT_VERIFIED"
+          }
+        },
+        "incomplete": {
+          "schema": "snow.power-window/1",
+          "mode": "SIMULATION_ONLY",
+          "boundary": {
+            "pod": "XS-01",
+            "device": "PM-01",
+            "kind": "FACILITY_TOTAL",
+            "unit": "kW"
+          },
+          "from": 5,
+          "to": 2116,
+          "asOf": 2116,
+          "spanSeconds": 2111,
+          "coveredSeconds": 60,
+          "complete": false,
+          "windowEndKW": null,
+          "windowEndQuality": "MISSING_READING_FOR_CONFIGURATION",
+          "evaluatedAt": 2116,
+          "minimumKW": 126,
+          "maximumKW": 126,
+          "meanKW": null,
+          "meanCoveredKW": 126,
+          "energyKWh": null,
+          "partialEnergyKWh": 2.1,
+          "energyUnit": "kWh",
+          "duplicates": 0,
+          "segments": [
+            {
+              "from": 5,
+              "to": 65,
+              "seconds": 60,
+              "powerKW": 126,
+              "quality": "SIMULATED",
+              "sampleId": "pm-power-from-modbus",
+              "observedAt": 5,
+              "configVersion": 1,
+              "configHash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            }
+          ],
+          "gaps": [
+            {
+              "from": 65,
+              "to": 2052,
+              "reason": "STALE",
+              "configVersion": 1,
+              "configHash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
+            },
+            {
+              "from": 2052,
+              "to": 2116,
+              "reason": "MISSING_READING_FOR_CONFIGURATION",
+              "configVersion": 2,
+              "configHash": "b09b02b8ebbf48bcffadf344826df1ce55bb3f62982cdd2d97c4b8c19b119f54"
+            }
+          ],
+          "configurationWindows": [
+            {
+              "version": 1,
+              "hash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091",
+              "activeAt": 0,
+              "from": 5,
+              "to": 2052
+            },
+            {
+              "version": 2,
+              "hash": "b09b02b8ebbf48bcffadf344826df1ce55bb3f62982cdd2d97c4b8c19b119f54",
+              "activeAt": 2052,
+              "from": 2052,
+              "to": 2116
+            }
+          ],
+          "policy": {
+            "interpolation": "LEFT_HOLD_UNTIL_NEXT_CAPTURE_OR_EXPIRY",
+            "maxHoldS": 60,
+            "basis": "FIXTURE_POLICY_NOT_SNOW_REQUIREMENT",
+            "window": "[from,to)",
+            "minimumMaximum": "COVERED_INTERVALS_ONLY",
+            "configurationHistory": "CALLER_SUPPLIED_COMPLETE_HISTORY_THROUGH_ASOF",
+            "incompleteWindow": "NO_FULL_WINDOW_MEAN_OR_ENERGY",
+            "fieldSamplingAndCalibration": "NOT_VERIFIED"
+          }
+        },
+        "pue": {
+          "value": null,
+          "minimumItKW": 1,
+          "mode": "SIMULATION_ONLY",
+          "policy": "FIXTURE_POLICY_NOT_SNOW_REQUIREMENT",
+          "boundary": "PM-01 FACILITY_TOTAL / independently supplied IT_NETWORK",
+          "reason": "MISSING_IT_NETWORK_BOUNDARY"
+        },
+        "reporterRestoreDeduplicated": true,
+        "inputReceipt": {
+          "pod": "XS-01",
+          "seq": 9,
+          "sampleId": "pm-power-from-modbus"
+        },
+        "operatorUiAndFieldSamplingVerified": false
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "label": "one XS running before a second edge exists",
+      "pod": "XS-01",
+      "at": 0,
+      "path": "FIBRE",
+      "grid": true,
+      "management": true,
+      "fabric": true,
+      "running": 9,
+      "ash": false,
+      "powerHold": false,
+      "observationHold": false,
+      "capW": null,
+      "alarms": [],
+      "jobs": [
+        {
+          "id": "J-CAP",
+          "owner": "LOCAL",
+          "server": 1
+        },
+        {
+          "id": "J-PORTABLE",
+          "owner": "LOCAL",
+          "server": 2
+        },
+        {
+          "id": "J-PINNED",
+          "owner": "LOCAL",
+          "server": 3
+        }
+      ]
+    },
+    {
+      "label": "fibre cut; telemetry over simulated 4G",
+      "pod": "XS-01",
+      "at": 1,
+      "path": "4G",
+      "grid": true,
+      "management": true,
+      "fabric": true,
+      "running": 9,
+      "ash": false,
+      "powerHold": false,
+      "observationHold": false,
+      "capW": null,
+      "alarms": [
+        {
+          "id": "cellular",
+          "priority": 3,
+          "basis": "SCENARIO_DERIVED"
+        }
+      ],
+      "jobs": [
+        {
+          "id": "J-CAP",
+          "owner": "LOCAL",
+          "server": 1
+        },
+        {
+          "id": "J-PORTABLE",
+          "owner": "LOCAL",
+          "server": 2
+        },
+        {
+          "id": "J-PINNED",
+          "owner": "LOCAL",
+          "server": 3
+        }
+      ]
+    },
+    {
+      "label": "P40 added; single-feed exception",
+      "pod": "L-02",
+      "at": 341,
+      "path": "FIBRE",
+      "grid": true,
+      "management": true,
+      "fabric": true,
+      "running": 21,
+      "ash": false,
+      "powerHold": false,
+      "observationHold": false,
+      "capW": null,
+      "alarms": [
+        {
+          "id": "feed-lost",
+          "priority": 1,
+          "basis": "SCENARIO_DERIVED"
+        }
+      ],
+      "jobs": [
+        {
+          "id": "J-PORTABLE",
+          "owner": "LOCAL",
+          "server": 1
+        }
+      ]
+    },
+    {
+      "label": "XS first 119 seconds on UPS",
+      "pod": "XS-01",
+      "at": 461,
+      "path": "DOWN",
+      "grid": false,
+      "management": true,
+      "fabric": true,
+      "running": 0,
+      "ash": true,
+      "powerHold": false,
+      "observationHold": false,
+      "capW": null,
+      "alarms": [
+        {
+          "id": "grid-lost",
+          "priority": 1,
+          "basis": "SCENARIO_DERIVED"
+        },
+        {
+          "id": "ash-mode",
+          "priority": 2,
+          "basis": "SCENARIO_DERIVED"
+        },
+        {
+          "id": "controller-battery",
+          "priority": 2,
+          "basis": "SCENARIO_DERIVED"
+        },
+        {
+          "id": "ups-initial",
+          "priority": 2,
+          "basis": "SCENARIO_DERIVED"
+        }
+      ],
+      "jobs": [
+        {
+          "id": "J-CAP",
+          "owner": "UNCERTAIN",
+          "server": null
+        },
+        {
+          "id": "J-PORTABLE",
+          "owner": "UNCERTAIN",
+          "server": null
+        },
+        {
+          "id": "J-PINNED",
+          "owner": "UNCERTAIN",
+          "server": null
+        }
+      ]
+    },
+    {
+      "label": "XS 120 seconds on UPS",
+      "pod": "XS-01",
+      "at": 462,
+      "path": "DOWN",
+      "grid": false,
+      "management": true,
+      "fabric": true,
+      "running": 0,
+      "ash": true,
+      "powerHold": false,
+      "observationHold": false,
+      "capW": null,
+      "alarms": [
+        {
+          "id": "grid-lost",
+          "priority": 1,
+          "basis": "SCENARIO_DERIVED"
+        },
+        {
+          "id": "ups-prolonged",
+          "priority": 1,
+          "basis": "SCENARIO_DERIVED"
+        },
+        {
+          "id": "ash-mode",
+          "priority": 2,
+          "basis": "SCENARIO_DERIVED"
+        },
+        {
+          "id": "controller-battery",
+          "priority": 2,
+          "basis": "SCENARIO_DERIVED"
+        }
+      ],
+      "jobs": [
+        {
+          "id": "J-CAP",
+          "owner": "UNCERTAIN",
+          "server": null
+        },
+        {
+          "id": "J-PORTABLE",
+          "owner": "UNCERTAIN",
+          "server": null
+        },
+        {
+          "id": "J-PINNED",
+          "owner": "UNCERTAIN",
+          "server": null
+        }
+      ]
+    },
+    {
+      "label": "XS 480 seconds; network shuts down",
+      "pod": "XS-01",
+      "at": 822,
+      "path": "DOWN",
+      "grid": false,
+      "management": false,
+      "fabric": false,
+      "running": 0,
+      "ash": true,
+      "powerHold": false,
+      "observationHold": false,
+      "capW": null,
+      "alarms": [
+        {
+          "id": "grid-lost",
+          "priority": 1,
+          "basis": "SCENARIO_DERIVED"
+        },
+        {
+          "id": "ups-output-off",
+          "priority": 1,
+          "basis": "SCENARIO_DERIVED"
+        },
+        {
+          "id": "ups-prolonged",
+          "priority": 1,
+          "basis": "SCENARIO_DERIVED"
+        },
+        {
+          "id": "ash-mode",
+          "priority": 2,
+          "basis": "SCENARIO_DERIVED"
+        },
+        {
+          "id": "controller-battery",
+          "priority": 2,
+          "basis": "SCENARIO_DERIVED"
+        }
+      ],
+      "jobs": [
+        {
+          "id": "J-CAP",
+          "owner": "UNCERTAIN",
+          "server": null
+        },
+        {
+          "id": "J-PORTABLE",
+          "owner": "UNCERTAIN",
+          "server": null
+        },
+        {
+          "id": "J-PINNED",
+          "owner": "UNCERTAIN",
+          "server": null
+        }
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "id": "T01",
+      "title": "WAN failover and NOC visibility",
+      "status": "VERIFIED_IN_SIMULATION",
+      "checks": [
+        "wan"
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "manualArticle": "path-10-bms"
+      },
+      "hardware": "STILL_OPEN",
+      "cluster": "NOT_CLAIMED",
+      "remaining": [
+        "Authorized fibre/4G router, VPN policy, bandwidth and surveyed routes; physical disconnect/reconnect acceptance."
+      ]
+    },
+    {
+      "id": "T02",
+      "title": "Modbus, SNMP and Redfish quality",
+      "status": "VERIFIED_IN_SIMULATION",
+      "checks": [
+        "telemetry"
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "manualArticle": "part-meter"
+      },
+      "hardware": "STILL_OPEN",
+      "cluster": "NOT_CLAIMED",
+      "remaining": [
+        "Approved device register/OID/Redfish maps, units and secure field transports; authorized device reads."
+      ]
+    },
+    {
+      "id": "T03",
+      "title": "Pod enrollment and separate device keys",
+      "status": "VERIFIED_IN_SIMULATION",
+      "checks": [
+        "identity",
+        "p40"
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "manualArticle": "part-router"
+      },
+      "hardware": "STILL_OPEN",
+      "cluster": "NOT_CLAIMED",
+      "remaining": [
+        "Production IAM, PKI/keystore and rotation/revocation through actual router, switch and every BMC."
+      ]
+    },
+    {
+      "id": "T04",
+      "title": "CTL-601 priorities, timing and recovery",
+      "status": "VERIFIED_IN_SIMULATION",
+      "checks": [
+        "alarms",
+        "reporting"
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "manualArticle": "field-alarms"
+      },
+      "hardware": "STILL_OPEN",
+      "cluster": "NOT_CLAIMED",
+      "remaining": [
+        "Approved CTL-601, exact status maps, unspecified hysteresis/recovery, ash and storm thresholds; physical fault detection."
+      ]
+    },
+    {
+      "id": "T05",
+      "title": "Grid, UPS, restart and workload ownership",
+      "status": "VERIFIED_IN_SIMULATION",
+      "checks": [
+        "power",
+        "ownership"
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "manualArticle": "path-08-ups"
+      },
+      "hardware": "STILL_OPEN",
+      "cluster": "NOT_CLAIMED",
+      "remaining": [
+        "UPS autonomy and physical staged restart measurements; real GPU checkpoint/release with authorized field hardware."
+      ]
+    },
+    {
+      "id": "T06",
+      "title": "XS capping, fallback and 40 ft exception",
+      "status": "VERIFIED_IN_SIMULATION",
+      "checks": [
+        "cap",
+        "p40"
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "manualArticle": "path-06-busways"
+      },
+      "hardware": "STILL_OPEN",
+      "cluster": "NOT_CLAIMED",
+      "remaining": [
+        "Measured Redfish application/readback within 10 seconds, actual PDU map/current and approved shedding priorities."
+      ]
+    },
+    {
+      "id": "T07",
+      "title": "Electrical and heat data configuration provenance",
+      "status": "VERIFIED_IN_SIMULATION",
+      "checks": [
+        "meters",
+        "reporting"
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "manualArticle": "part-heatmeter"
+      },
+      "hardware": "STILL_OPEN",
+      "cluster": "NOT_CLAIMED",
+      "remaining": [
+        "Calibrated PM-01 and HM-FARM/PCP-01 capture, meter counter/reset policy and accepted profile revisions."
+      ]
+    },
+    {
+      "id": "T08",
+      "title": "Local ash versus fleet advisory",
+      "status": "VERIFIED_IN_SIMULATION",
+      "checks": [
+        "advisory",
+        "wan"
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "manualArticle": "part-sensor"
+      },
+      "hardware": "STILL_OPEN",
+      "cluster": "NOT_CLAIMED",
+      "remaining": [
+        "Local PM10 thresholds and controls, surveyed hazard geometry/shared routes, authorized local recovery and notification receipts."
+      ]
+    },
+    {
+      "id": "T09",
+      "title": "Pod/NOC placement, offline operation and durable reconnect",
+      "status": "VERIFIED_IN_SIMULATION",
+      "checks": [
+        "wan",
+        "ownership"
+      ],
+      "source": {
+        "repository": "deploy/snow-v61/fixture.yaml"
+      },
+      "hardware": "STILL_OPEN",
+      "cluster": "STILL_OPEN",
+      "remaining": [
+        "Authorized disposable Kubernetes cluster and real namespace-isolated execution, restart, policy and persistence evidence."
+      ]
+    }
+  ],
+  "scope": {
+    "real": [
+      "loopback TCP/UDP/HTTP reads",
+      "Ed25519 signatures",
+      "SQLite persistence",
+      "local CPU thread termination and results"
+    ],
+    "simulated": [
+      "electrical and cooling state",
+      "protocol values",
+      "fibre/4G selection",
+      "device inventory",
+      "seconds on plant timeline"
+    ],
+    "assumptions": [
+      "One trusted local operator, one SQLite writer and honest fixture workers.",
+      "An authentic key does not attest physical truth. No production VPN or field TLS is exercised.",
+      "Observation freshness is a 60-second fixture policy; the signed NOC projection uses a 30-second fixture policy.",
+      "The workset coordinator uses 5-second host-time leases and fresh signed observations."
+    ]
+  },
+  "final": {
+    "activePods": [
+      "XS-01",
+      "L-02"
+    ],
+    "sourceLocalAsh": true,
+    "sourceNocQuality": "FIXTURE",
+    "meterRows": 5,
+    "alarmRows": 42,
+    "supplementalAlarms": 1,
+    "ownershipReservations": [
+      {
+        "pod": "L-02",
+        "jobs": []
+      },
+      {
+        "pod": "XS-01",
+        "jobs": []
+      }
+    ]
+  },
+  "sourceGaps": [
+    "Supplier specifications require authorized access.",
+    "Public model values are not field protection settings; contradictory heater/power ratings remain unresolved.",
+    "Published website examples and workload performance are proposals or scripted demonstrations.",
+    "No Kubernetes, physical device, real alert or safety-reset result is claimed."
+  ],
+  "cleanup": {
+    "temporaryStateRemoved": true,
+    "privateKeysExported": false
+  }
+}

@@ -1,0 +1,34 @@
+$ node /workspace/scratch/e846d02d3ab4/snow-nexus/evidence/snow-v62/accepted-20261208/reproduce/combine-acceptance.js /workspace/scratch/e846d02d3ab4/research/publication/snow-v62-archived-records-feryimdt/input.json
+{
+  "schema": "snow-v62-combined-acceptance-1",
+  "rows": 171,
+  "counts": {
+    "PASSED": 43,
+    "FAILED": 0,
+    "BLOCKED": 0
+  },
+  "commit": "1881911b60a15efc381a5fbc44b9ec186b601cf5",
+  "tree": "f40ebfc23ffb17b81347b8a266f8a2f5351fd379",
+  "clusterStatus": "PASSED",
+  "fieldAccepted": false,
+  "links": {
+    "run": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/47942842366/attempts/1",
+    "softwareJob": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/47942842366/job/147060528541",
+    "clusterJob": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/47942842366/job/147060528066",
+    "softwareArtifact": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/47942842366/artifacts/16116265278",
+    "clusterArtifact": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/47942842366/artifacts/16114777549",
+    "testedCommit": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/commit/1881911b60a15efc381a5fbc44b9ec186b601cf5",
+    "testedTree": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/tree/1881911b60a15efc381a5fbc44b9ec186b601cf5"
+  },
+  "files": {
+    "source-to-test-matrix.json": "6b7aa8d98fb1030eb25d3522fee02dd7b6b300022546ba9e5e2b31265a8e7562",
+    "source-to-test-matrix.csv": "8996a3cc24d243d94a23d96e774c84500939da591ca115909c846a4303717d69",
+    "source-to-test-matrix.md": "89307aa482c0279b99e00b28bbe8352309529ad8962e41b03c5e823d5260d390"
+  }
+}
+
+
+exitCode=0
+
+Initial byte-identity assertion: AssertionError: source-to-test-matrix.json
+The sole matrix change is the newly generated combinedAt timestamp; structured comparison, CSV/Markdown bytes and per-output JSON digests all pass. See published-records-recheck-comparison.json.

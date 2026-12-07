@@ -1,0 +1,17 @@
+Command: node tests/snow-v62-traceability.js
+Working directory: /workspace/scratch/e846d02d3ab4/snow-nexus
+Exit code: 1
+Context: mapping check executed while deployment README was still being authored; no runtime behavior test in this entrypoint.
+
+node:fs:1794
+  const stats = binding.stat(
+                        ^
+
+Error: ENOENT: no such file or directory, stat '/workspace/scratch/e846d02d3ab4/snow-nexus/deploy/snow-v62/README.md'
+    at Object.statSync (node:fs:1794:25)
+    at Object.<anonymous> (/workspace/scratch/e846d02d3ab4/snow-nexus/tests/snow-v62-traceability.js:29:61)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+
+This retained error excerpt records the missing-file failure; final raw verifier output will establish the final mapping result.

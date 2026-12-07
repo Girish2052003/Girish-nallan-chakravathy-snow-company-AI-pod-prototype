@@ -1,0 +1,8 @@
+PASS T01/T09 first site: one XS and one NOC, actual outbound signed fibre/4G telemetry with status/alarm traffic labels
+PASS T01/T09 total WAN loss keeps local ash control, NOC last-known state; both restarts preserve origin/outbox; lost ACK retry cannot duplicate or refresh history
+PASS T01/T09 tamper, wrong key/pod/origin, replay cursor, source rollback, malformed snapshot/schema, oversized input and non-loopback target rejection preserve NOC state
+PASS T01/T09 add second P40 site after XS: independently signed identities/streams/cursors and 21-server profile; replacement source denied
+PASS T01/T09 signed but untrusted NOC receipt cannot advance edge cursor or remove buffered telemetry
+PASS T01/T09 bounded durable outbox keeps local model advancing; 6 evictions are exposed as authenticated sequence gaps after reconnect
+PASS T01/T09 independent OS processes: outbound edge POST, SIGKILL of both, stable source/new boot, local ash retained, restart and durable lost-ACK deduplication
+VERIFIED IN SIMULATION: actual signed loopback HTTP and process/storage recovery. No field VPN/TLS/privacy, real fibre/4G hardware, real workload or Kubernetes claim.

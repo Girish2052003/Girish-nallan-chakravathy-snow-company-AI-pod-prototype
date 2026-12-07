@@ -1,0 +1,3 @@
+{"command":["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","tests/compute-provider-v5.js"],"cwd":"/workspace/scratch/e846d02d3ab4/snow-v62-clean","startedAt":"2026-12-07T21:05:50.343Z"}
+PASS actual host inventory and shared CPU concurrency/idle dedicated capacity rules; strict GPU inventory parsing and no implicit GPU claim
+PASS CUDA provider Python syntax check; CUDA training requires approved physical GPU and is not executed in CI

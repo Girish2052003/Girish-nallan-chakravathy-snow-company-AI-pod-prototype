@@ -1,0 +1,5 @@
+{"command":["/opt/hostedtoolcache/node/24.22.3/x64/bin/node","tests/investor-launcher.js"],"cwd":"/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype","startedAt":"2026-12-07T23:02:21.495Z"}
+PASS documented one-command launcher provides actual authenticated company endpoint
+PASS investor launcher retains local fault, repair and separate review console
+PASS investor launcher exposes central stop/start without losing local console
+PASS documented quit shuts down both services

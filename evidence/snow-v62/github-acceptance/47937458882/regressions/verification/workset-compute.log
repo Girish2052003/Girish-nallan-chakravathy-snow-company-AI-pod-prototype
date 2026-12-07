@@ -1,0 +1,6 @@
+{"command":["/opt/hostedtoolcache/node/24.22.3/x64/bin/node","tests/workset-compute.js"],"cwd":"/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype","startedAt":"2026-12-07T22:52:52.545Z"}
+PASS real CPU results occur only after accepted workset readback; deterministic matrix digests
+PASS protective stop terminates optional CPU execution and clears lease
+PASS rejected and expired offers cannot execute
+PASS fault during readback prevents execution
+PASS replacement workset executes deterministic results; lease expires and stops

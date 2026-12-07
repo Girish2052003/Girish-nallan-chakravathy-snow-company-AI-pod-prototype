@@ -1,0 +1,70 @@
+{
+  "scope": "CONTROLLED_WORKER_SYNC_SCHEDULE_WITH_REAL_GATEWAY_HTTP_SQLITE",
+  "reply": {
+    "sequence": 3,
+    "lastReceipt": {
+      "status": "ACCEPTED",
+      "sequence": 2,
+      "received_at_utc": "2026-12-07T22:48:48.816Z"
+    },
+    "pending": 1
+  },
+  "before": {
+    "sequence": 2,
+    "pump": {
+      "pod_id": "L-03",
+      "site_id": "EAST",
+      "quantity": "farm_pump_running",
+      "unit": "1",
+      "critical": false,
+      "owner": "farm",
+      "source": "digital-twin",
+      "value": true,
+      "registered_quality": "SIMULATED",
+      "quality": "SIMULATED",
+      "observed_at_utc": "2026-12-07T22:48:48.782Z",
+      "received_at_utc": "2026-12-07T22:48:48.816Z"
+    },
+    "trip": false,
+    "heat": 158
+  },
+  "immediate": {
+    "sequence": 2,
+    "pump": {
+      "pod_id": "L-03",
+      "site_id": "EAST",
+      "quantity": "farm_pump_running",
+      "unit": "1",
+      "critical": false,
+      "owner": "farm",
+      "source": "digital-twin",
+      "value": true,
+      "registered_quality": "SIMULATED",
+      "quality": "SIMULATED",
+      "observed_at_utc": "2026-12-07T22:48:48.782Z",
+      "received_at_utc": "2026-12-07T22:48:48.816Z"
+    },
+    "trip": false,
+    "heat": 158
+  },
+  "delivered": {
+    "sequence": 3,
+    "pump": {
+      "pod_id": "L-03",
+      "site_id": "EAST",
+      "quantity": "farm_pump_running",
+      "unit": "1",
+      "critical": false,
+      "owner": "farm",
+      "source": "digital-twin",
+      "value": false,
+      "registered_quality": "SIMULATED",
+      "quality": "SIMULATED",
+      "observed_at_utc": "2026-12-07T22:48:48.824Z",
+      "received_at_utc": "2026-12-07T22:48:48.830Z"
+    },
+    "trip": false,
+    "heat": 0
+  },
+  "result": "REPRODUCED_COMMAND_REPLY_BEFORE_CENTRAL_OBSERVATION"
+}

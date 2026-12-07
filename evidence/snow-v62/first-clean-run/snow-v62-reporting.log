@@ -1,0 +1,30 @@
+{"command":["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","tests/snow-v62-reporting.js"],"cwd":"/workspace/scratch/e846d02d3ab4/snow-v62-clean","startedAt":"2026-12-07T21:07:00.213Z"}
+✔ W25 header and every priority carry the manual text and shape from the same alarm list (3.107577ms)
+✔ unknown or unclassified evidence and retained local holds cannot display Normal (0.59596ms)
+✔ observed model timeline records UPS raised, 120-second escalation and recovery without double counting (14.346878ms)
+✔ same-priority fire stage escalation is visible and does not synthesize detector states (0.679693ms)
+✔ missing evidence never clears an alarm and JSON restart retains the unresolved condition (0.808463ms)
+✔ stale snapshots cannot lower saved alarm severity; restored fresh evidence remains explicit (0.356857ms)
+✔ same snapshot retry is idempotent and clock, identity, sequence and same-time conflicts reject atomically (1.10427ms)
+✔ invalid priority, duplicate IDs and malformed snapshot metadata never render a normal header (1.371966ms)
+✔ window means are time weighted: irregular samples yield 19 kW, not the 55 kW sample average (1.328351ms)
+✔ constant power integrates to energy in hours, and a measured zero is complete usable data (0.536572ms)
+✔ late arrivals and exact retries preserve capture time and cannot extend validity (0.376636ms)
+✔ stale intervals are explicit gaps, with partial energy separate from a complete-window statistic (0.274234ms)
+✔ missing, invalid, suspect, NaN and infinite power break coverage instead of becoming zero or bridging a gap (0.546737ms)
+✔ configuration transitions terminate the old hold and need a new-version capture (0.579416ms)
+✔ unknown configuration time, conflicting sample IDs and conflicting same-capture values stay unresolved (0.320143ms)
+✔ power reports reject cross-device, cross-pod, wrong-unit, future, unbounded and nonfinite arithmetic inputs (0.545926ms)
+✔ actual model meter receipts feed reporting with their exact capture configuration (3.01412ms)
+✔ thermal power retains thermal energy units and cannot become the electrical PUE denominator (0.422303ms)
+✔ PUE uses separate matching facility and IT+network energy windows, and missing denominator stays unavailable (0.456243ms)
+✔ PUE rejects overlap, mismatched time/configuration, gaps and inconsistent electrical boundaries (0.46721ms)
+✔ bounded independent one-second oracle checks 81 power/quality sequences across a configuration transition (3.191451ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 44.192636

@@ -1,0 +1,98 @@
+kubectl --context kind-snow-v62-ci get namespace snow-v62-fixture --ignore-not-found -o name 
+exit=0
+kubectl --context kind-snow-v62-ci version --client -o json 
+exit=0
+kubectl --context kind-snow-v62-ci version -o json 
+exit=0
+kubectl --context kind-snow-v62-ci apply -f /home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/deploy/snow-v62/fixture.json 
+exit=0
+kubectl --context kind-snow-v62-ci apply -f /home/runner/work/_temp/snow-v62-cluster-private.tYClMo/credentials/secrets.json 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture rollout status statefulset/snow-v62-noc --timeout=150s 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture rollout status statefulset/snow-v62-xs --timeout=150s 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node -e console.log\(JSON.stringify\(process.versions\)\) 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture label pod snow-v62-xs-0 fixture-wan- 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js command /state \{\"action\":\"event\"\,\"event\":\{\"kind\":\"ash\"\,\"active\":true\}\} 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture get pod snow-v62-noc-0 -o jsonpath=\{.metadata.uid\} 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture delete pod snow-v62-noc-0 --wait=true 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture get pod snow-v62-noc-0 --ignore-not-found -o jsonpath=\{.metadata.uid\} 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture wait --for=condition=Ready pod/snow-v62-noc-0 --timeout=120s 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture label pod snow-v62-xs-0 fixture-wan=enabled 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture scale statefulset/snow-v62-p40 --replicas=1 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture rollout status statefulset/snow-v62-p40 --timeout=150s 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node runtime/snow-v6/deployment-process.js command /state \{\"action\":\"move\"\,\"job\":\"J-KUBE-MOVE\"\,\"pod\":\"P40-02\"\} 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-p40-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-p40-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-p40-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-p40-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture get pod snow-v62-xs-0 -o jsonpath=\{.metadata.uid\} 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture delete pod snow-v62-xs-0 --wait=true 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture get pod snow-v62-xs-0 --ignore-not-found -o jsonpath=\{.metadata.uid\} 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture wait --for=condition=Ready pod/snow-v62-xs-0 --timeout=120s 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture get statefulsets\,pods\,pvc\,networkpolicy -o wide 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture get statefulsets\,pods\,pvc\,networkpolicy -o json 
+exit=0

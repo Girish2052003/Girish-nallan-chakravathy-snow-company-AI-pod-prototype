@@ -1,0 +1,2 @@
+PASS T06 XS caps, interrupted-feed recovery, fan cap, simulated readback labels, exact PDU threshold, priority shedding every 10s, stale/invalid hold and 40ft exception
+PASS 2800 bounded power-policy transitions (7 actions, depth 4, 10s steps, one job, one synthetic PDU); no hardware timing claim

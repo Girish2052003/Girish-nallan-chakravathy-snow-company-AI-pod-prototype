@@ -1,0 +1,53 @@
+{
+  "scope": "SIMULATION_ONLY",
+  "files": [
+    {
+      "path": "runtime/snow-v6/identity.js",
+      "bytes": 12272,
+      "sha256": "46fdbb322cd67071316d73113c812c9f76db7e61b2ecfceb7099f3cbe72c3358"
+    },
+    {
+      "path": "runtime/snow-v6/bench.js",
+      "bytes": 11638,
+      "sha256": "2c94388586857778f688c607ee4cfb1fde5a1706bc3ee6159144ef62b69b8c95"
+    },
+    {
+      "path": "runtime/snow-v6/telemetry.js",
+      "bytes": 4084,
+      "sha256": "3a7825c8aefe19cb322cc78fa3bdeb213f7d6c79be49f133551f397987e7b5e7"
+    },
+    {
+      "path": "tests/snow-v62-identity.js",
+      "bytes": 11803,
+      "sha256": "a857aefba17409ecafef9a3155158a6c73b79cbce547d1b8a62687acee358e6b"
+    },
+    {
+      "path": "tests/snow-v62-telemetry.js",
+      "bytes": 10074,
+      "sha256": "afce2ba9ddb22eb8369a3c87fa23c2eb489f157dd02c17e2d053622eb15d4f60"
+    }
+  ],
+  "commands": [
+    {
+      "command": "node tests/snow-v62-identity.js",
+      "exitCode": 0,
+      "log": "identity-independent-review-fixed.log"
+    },
+    {
+      "command": "node tests/snow-v62-telemetry.js",
+      "exitCode": 0,
+      "log": "telemetry-independent-review-fixed.log"
+    },
+    {
+      "command": "node tests/snow-v6.js",
+      "exitCode": 0,
+      "log": "regression-snow-v6-independent-review.log"
+    }
+  ],
+  "retainedFailures": [
+    "identity-independent-review-failure.log",
+    "identity-capacity-review-failure.log",
+    "telemetry-independent-review-failure.log",
+    "alarm-fire-review-failure.log"
+  ]
+}

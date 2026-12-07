@@ -1,0 +1,6 @@
+$ node --no-warnings tests/snow-v62-provenance.js
+PASS T07 electrical/thermal cumulative energy; exact full configuration; late order, duplicate/conflict, restart, reset epochs and no guessed cross-version energy split
+PASS T01/T07/T08 impossible snapshot and meter rejection; NOC durable de-duplication; catchup/gap/age/clock uncertainty never presents fresh local ash
+PASS reachable loopback edge with no new observation ages stale; successful HTTP polling does not refresh plant observation
+
+exit=0

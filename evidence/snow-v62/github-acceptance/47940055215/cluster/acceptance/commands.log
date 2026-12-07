@@ -1,0 +1,136 @@
+kubectl --context kind-snow-v62-ci get namespace snow-v62-fixture --ignore-not-found -o name 
+exit=0
+kubectl --context kind-snow-v62-ci version --client -o json 
+exit=0
+kubectl --context kind-snow-v62-ci version -o json 
+exit=0
+kubectl --context kind-snow-v62-ci apply -f /home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/deploy/snow-v62/fixture.json 
+exit=0
+kubectl --context kind-snow-v62-ci apply -f /home/runner/work/_temp/snow-v62-cluster-private.Ivi9Cm/credentials/secrets.json 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture rollout status statefulset/snow-v62-noc --timeout=150s 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture rollout status statefulset/snow-v62-xs --timeout=150s 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-noc-0 -- node -e console.log\(JSON.stringify\(process.versions\)\) 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0
+kubectl --context kind-snow-v62-ci --namespace snow-v62-fixture exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js status /state 
+exit=0

@@ -1,0 +1,1851 @@
+{
+  "schema": "snow.alarm-source-catalog.v1",
+  "source": "https://power.snowpod.eu/",
+  "reviewedAt": "2026-12-07",
+  "profiles": {
+    "XS": "P-002 Rev D",
+    "P40": "P-001 Rev B"
+  },
+  "evidenceScope": "SIMULATION_ONLY",
+  "tableRows": 42,
+  "supplementalRows": 1,
+  "fixtureFreshnessDefaultS": 60,
+  "points": {
+    "pm01_supply_live": {
+      "type": "boolean",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "incomer_trip": {
+      "type": "boolean",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "busway_a_live": {
+      "type": "boolean",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "busway_b_live": {
+      "type": "boolean",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "ups_on_battery": {
+      "type": "boolean",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "ups_output_live": {
+      "type": "boolean",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "server_trip": {
+      "type": "boolean",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "bms_available": {
+      "type": "boolean",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "protective_earth_present": {
+      "type": "boolean",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "touch_hazard": {
+      "type": "boolean",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "intrusion_armed": {
+      "type": "boolean",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "intrusion_triggered": {
+      "type": "boolean",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "fire_alarm": {
+      "type": "boolean",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "fire_confirmed": {
+      "type": "boolean",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "gas_released": {
+      "type": "boolean",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "suppression_cylinder_discharged": {
+      "type": "boolean",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "branch_trip": {
+      "type": "boolean",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "ups_bypass": {
+      "type": "boolean",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "server_single_feed": {
+      "type": "boolean",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "bms_on_battery": {
+      "type": "boolean",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "fire_panel_on_battery": {
+      "type": "boolean",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "fire_panel_present": {
+      "type": "boolean",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "wan_fibre_available": {
+      "type": "boolean",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "supply_fan_failed": {
+      "type": "boolean",
+      "profiles": [
+        "XS"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "fan_powered": {
+      "type": "boolean",
+      "profiles": [
+        "XS"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "fan_speed_signal_present": {
+      "type": "boolean",
+      "profiles": [
+        "XS"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "ash_mode": {
+      "type": "boolean",
+      "profiles": [
+        "XS"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "storm_mode": {
+      "type": "boolean",
+      "profiles": [
+        "XS"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "coolant_low": {
+      "type": "boolean",
+      "profiles": [
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "cdu_pump_fault": {
+      "type": "boolean",
+      "profiles": [
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "dry_cooler_fans_failed": {
+      "type": "boolean",
+      "profiles": [
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "dry_cooler_powered": {
+      "type": "boolean",
+      "profiles": [
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "pcp_available": {
+      "type": "boolean",
+      "profiles": [
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "leak_detected": {
+      "type": "boolean",
+      "profiles": [
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": null
+    },
+    "rack_inlet_c": {
+      "type": "number",
+      "profiles": [
+        "XS"
+      ],
+      "unit": "Cel",
+      "min": -100,
+      "max": 200,
+      "values": null
+    },
+    "server_room_c": {
+      "type": "number",
+      "profiles": [
+        "P40"
+      ],
+      "unit": "Cel",
+      "min": -100,
+      "max": 200,
+      "values": null
+    },
+    "tcs_supply_c": {
+      "type": "number",
+      "profiles": [
+        "P40"
+      ],
+      "unit": "Cel",
+      "min": -100,
+      "max": 200,
+      "values": null
+    },
+    "glycol_supply_c": {
+      "type": "number",
+      "profiles": [
+        "P40"
+      ],
+      "unit": "Cel",
+      "min": -100,
+      "max": 200,
+      "values": null
+    },
+    "supply_air_m3h": {
+      "type": "number",
+      "profiles": [
+        "XS"
+      ],
+      "unit": "m3/h",
+      "min": 0,
+      "max": 10000000,
+      "values": null
+    },
+    "server_air_need_m3h": {
+      "type": "number",
+      "profiles": [
+        "XS"
+      ],
+      "unit": "m3/h",
+      "min": 0,
+      "max": 10000000,
+      "values": null
+    },
+    "coolant_flow_l_min": {
+      "type": "number",
+      "profiles": [
+        "P40"
+      ],
+      "unit": "L/min",
+      "min": 0,
+      "max": 10000000,
+      "values": null
+    },
+    "glycol_flow_l_min": {
+      "type": "number",
+      "profiles": [
+        "P40"
+      ],
+      "unit": "L/min",
+      "min": 0,
+      "max": 10000000,
+      "values": null
+    },
+    "transformer_load_pct": {
+      "type": "number",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": "%",
+      "min": 0,
+      "max": 1000,
+      "values": null
+    },
+    "pdu_phase_max_a": {
+      "type": "number",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": "A",
+      "min": 0,
+      "max": 100000,
+      "values": null
+    },
+    "intake_dp_pa": {
+      "type": "number",
+      "profiles": [
+        "XS"
+      ],
+      "unit": "Pa",
+      "min": 0,
+      "max": 100000,
+      "values": null
+    },
+    "servers_capped_count": {
+      "type": "integer",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": "count",
+      "min": 0,
+      "max": 21,
+      "values": null
+    },
+    "cdus_running": {
+      "type": "integer",
+      "profiles": [
+        "P40"
+      ],
+      "unit": "count",
+      "min": 0,
+      "max": 2,
+      "values": null
+    },
+    "ircs_failed": {
+      "type": "integer",
+      "profiles": [
+        "P40"
+      ],
+      "unit": "count",
+      "min": 0,
+      "max": 3,
+      "values": null
+    },
+    "ircs_running": {
+      "type": "integer",
+      "profiles": [
+        "P40"
+      ],
+      "unit": "count",
+      "min": 0,
+      "max": 3,
+      "values": null
+    },
+    "glycol_pumps_running": {
+      "type": "integer",
+      "profiles": [
+        "P40"
+      ],
+      "unit": "count",
+      "min": 0,
+      "max": 2,
+      "values": null
+    },
+    "source_offline_count": {
+      "type": "integer",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": "count",
+      "min": 0,
+      "max": 10000,
+      "values": null
+    },
+    "asd_level": {
+      "type": "enum",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": [
+        "CLEAR",
+        "ALERT",
+        "ACTION",
+        "FIRE1",
+        "FIRE2"
+      ]
+    },
+    "noc_reporting_transport": {
+      "type": "enum",
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "unit": null,
+      "min": null,
+      "max": null,
+      "values": [
+        "FIBRE",
+        "4G",
+        "DOWN"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "id": "grid-lost",
+      "priority": 1,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "supply-absent",
+          "predicate": {
+            "point": "pm01_supply_live",
+            "op": "eq",
+            "value": false
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "incomer-trip",
+      "priority": 1,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "incomer-status",
+          "predicate": {
+            "point": "incomer_trip",
+            "op": "eq",
+            "value": true
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "inlet-hot",
+      "priority": 1,
+      "profiles": [
+        "XS"
+      ],
+      "clauses": [
+        {
+          "id": "above-32",
+          "predicate": {
+            "point": "rack_inlet_c",
+            "op": "gt",
+            "value": 32
+          },
+          "observationKind": "RAW_NUMERIC_PREDICATE"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "inlet-cold",
+      "priority": 1,
+      "profiles": [
+        "XS"
+      ],
+      "clauses": [
+        {
+          "id": "below-10",
+          "predicate": {
+            "point": "rack_inlet_c",
+            "op": "lt",
+            "value": 10
+          },
+          "observationKind": "RAW_NUMERIC_PREDICATE"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "sustained-low-air",
+      "priority": 1,
+      "profiles": [
+        "XS"
+      ],
+      "clauses": [
+        {
+          "id": "below-demand-over-15s",
+          "predicate": {
+            "timer": "lowAir",
+            "op": "gt",
+            "seconds": 15
+          },
+          "observationKind": "RAW_NUMERIC_PREDICATE"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "supply-fan-failed",
+      "priority": 1,
+      "profiles": [
+        "XS"
+      ],
+      "clauses": [
+        {
+          "id": "failed-status",
+          "predicate": {
+            "point": "supply_fan_failed",
+            "op": "eq",
+            "value": true
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "feed-lost",
+      "priority": 1,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "feed-down-with-meter-live",
+          "predicate": {
+            "all": [
+              {
+                "point": "pm01_supply_live",
+                "op": "eq",
+                "value": true
+              },
+              {
+                "any": [
+                  {
+                    "point": "busway_a_live",
+                    "op": "eq",
+                    "value": false
+                  },
+                  {
+                    "point": "busway_b_live",
+                    "op": "eq",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "ups-prolonged",
+      "priority": 1,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "battery-at-least-120s",
+          "predicate": {
+            "timer": "upsBattery",
+            "op": "gte",
+            "seconds": 120
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "ups-output-off",
+      "priority": 1,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "output-off",
+          "predicate": {
+            "point": "ups_output_live",
+            "op": "eq",
+            "value": false
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "server-trip",
+      "priority": 1,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "trip-reported",
+          "predicate": {
+            "point": "server_trip",
+            "op": "eq",
+            "value": true
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "room-hot",
+      "priority": 1,
+      "profiles": [
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "above-32",
+          "predicate": {
+            "point": "server_room_c",
+            "op": "gt",
+            "value": 32
+          },
+          "observationKind": "RAW_NUMERIC_PREDICATE"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "coolant-hot",
+      "priority": 1,
+      "profiles": [
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "above-55",
+          "predicate": {
+            "point": "tcs_supply_c",
+            "op": "gt",
+            "value": 55
+          },
+          "observationKind": "RAW_NUMERIC_PREDICATE"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "coolant-flow-or-level",
+      "priority": 1,
+      "profiles": [
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "flow-zero",
+          "predicate": {
+            "point": "coolant_flow_l_min",
+            "op": "eq",
+            "value": 0
+          },
+          "observationKind": "RAW_NUMERIC_PREDICATE"
+        },
+        {
+          "id": "low-level",
+          "predicate": {
+            "point": "coolant_low",
+            "op": "eq",
+            "value": true
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "glycol-flow",
+      "priority": 1,
+      "profiles": [
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "flow-zero",
+          "predicate": {
+            "point": "glycol_flow_l_min",
+            "op": "eq",
+            "value": 0
+          },
+          "observationKind": "RAW_NUMERIC_PREDICATE"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "bms-unavailable",
+      "priority": 1,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "bms-unavailable",
+          "predicate": {
+            "point": "bms_available",
+            "op": "eq",
+            "value": false
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "transformer-overload",
+      "priority": 1,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "above-100",
+          "predicate": {
+            "point": "transformer_load_pct",
+            "op": "gt",
+            "value": 100
+          },
+          "observationKind": "RAW_NUMERIC_PREDICATE"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "no-protective-earth",
+      "priority": 1,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "earth-status",
+          "predicate": {
+            "point": "protective_earth_present",
+            "op": "eq",
+            "value": false
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "touch-hazard",
+      "priority": 1,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "local-hazard-status",
+          "predicate": {
+            "point": "touch_hazard",
+            "op": "eq",
+            "value": true
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "intrusion",
+      "priority": 1,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "armed-and-triggered",
+          "predicate": {
+            "all": [
+              {
+                "point": "intrusion_armed",
+                "op": "eq",
+                "value": true
+              },
+              {
+                "point": "intrusion_triggered",
+                "op": "eq",
+                "value": true
+              }
+            ]
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "fire-escalation",
+      "priority": 1,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "alarm",
+          "predicate": {
+            "point": "fire_alarm",
+            "op": "eq",
+            "value": true
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        },
+        {
+          "id": "confirmed",
+          "predicate": {
+            "point": "fire_confirmed",
+            "op": "eq",
+            "value": true
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        },
+        {
+          "id": "released",
+          "predicate": {
+            "point": "gas_released",
+            "op": "eq",
+            "value": true
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        },
+        {
+          "id": "asd-fire1",
+          "predicate": {
+            "point": "asd_level",
+            "op": "eq",
+            "value": "FIRE1"
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        },
+        {
+          "id": "asd-fire2",
+          "predicate": {
+            "point": "asd_level",
+            "op": "eq",
+            "value": "FIRE2"
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      },
+      "supportingArticles": [
+        "path-11-fire"
+      ]
+    },
+    {
+      "id": "suppression-depleted",
+      "priority": 1,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "cylinder-discharged",
+          "predicate": {
+            "point": "suppression_cylinder_discharged",
+            "op": "eq",
+            "value": true
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "branch-trip",
+      "priority": 2,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "branch-status",
+          "predicate": {
+            "point": "branch_trip",
+            "op": "eq",
+            "value": true
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "inlet-warning",
+      "priority": 2,
+      "profiles": [
+        "XS"
+      ],
+      "clauses": [
+        {
+          "id": "above-30",
+          "predicate": {
+            "point": "rack_inlet_c",
+            "op": "gt",
+            "value": 30
+          },
+          "observationKind": "RAW_NUMERIC_PREDICATE"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "fan-signal",
+      "priority": 2,
+      "profiles": [
+        "XS"
+      ],
+      "clauses": [
+        {
+          "id": "power-without-signal",
+          "predicate": {
+            "all": [
+              {
+                "point": "fan_powered",
+                "op": "eq",
+                "value": true
+              },
+              {
+                "point": "fan_speed_signal_present",
+                "op": "eq",
+                "value": false
+              }
+            ]
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "ups-initial",
+      "priority": 2,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "battery-before-120s",
+          "predicate": {
+            "timer": "upsBattery",
+            "op": "lt",
+            "seconds": 120
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "ups-bypass",
+      "priority": 2,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "bypass-status",
+          "predicate": {
+            "point": "ups_bypass",
+            "op": "eq",
+            "value": true
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "server-capped",
+      "priority": 2,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "nonzero-cap-count",
+          "predicate": {
+            "point": "servers_capped_count",
+            "op": "gt",
+            "value": 0
+          },
+          "observationKind": "RAW_NUMERIC_PREDICATE"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "thermal-warning",
+      "priority": 2,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "inlet-above-30",
+          "predicate": {
+            "point": "rack_inlet_c",
+            "op": "gt",
+            "value": 30
+          },
+          "observationKind": "RAW_NUMERIC_PREDICATE",
+          "profiles": [
+            "XS"
+          ]
+        },
+        {
+          "id": "room-above-29",
+          "predicate": {
+            "point": "server_room_c",
+            "op": "gt",
+            "value": 29
+          },
+          "observationKind": "RAW_NUMERIC_PREDICATE",
+          "profiles": [
+            "P40"
+          ]
+        },
+        {
+          "id": "tcs-above-50",
+          "predicate": {
+            "point": "tcs_supply_c",
+            "op": "gt",
+            "value": 50
+          },
+          "observationKind": "RAW_NUMERIC_PREDICATE",
+          "profiles": [
+            "P40"
+          ]
+        },
+        {
+          "id": "glycol-above-27",
+          "predicate": {
+            "point": "glycol_supply_c",
+            "op": "gt",
+            "value": 27
+          },
+          "observationKind": "RAW_NUMERIC_PREDICATE",
+          "profiles": [
+            "P40"
+          ]
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "liquid-redundancy",
+      "priority": 2,
+      "profiles": [
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "one-cdu",
+          "predicate": {
+            "point": "cdus_running",
+            "op": "eq",
+            "value": 1
+          },
+          "observationKind": "RAW_NUMERIC_PREDICATE"
+        },
+        {
+          "id": "cdu-pump-fault",
+          "predicate": {
+            "point": "cdu_pump_fault",
+            "op": "eq",
+            "value": true
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        },
+        {
+          "id": "irc-failed",
+          "predicate": {
+            "point": "ircs_failed",
+            "op": "gt",
+            "value": 0
+          },
+          "observationKind": "RAW_NUMERIC_PREDICATE"
+        },
+        {
+          "id": "one-glycol-pump",
+          "predicate": {
+            "point": "glycol_pumps_running",
+            "op": "eq",
+            "value": 1
+          },
+          "observationKind": "RAW_NUMERIC_PREDICATE"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "dry-cooler-fault",
+      "priority": 2,
+      "profiles": [
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "fans-failed",
+          "predicate": {
+            "point": "dry_cooler_fans_failed",
+            "op": "eq",
+            "value": true
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        },
+        {
+          "id": "no-power",
+          "predicate": {
+            "point": "dry_cooler_powered",
+            "op": "eq",
+            "value": false
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "pcp-unavailable",
+      "priority": 2,
+      "profiles": [
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "pcp-dead",
+          "predicate": {
+            "point": "pcp_available",
+            "op": "eq",
+            "value": false
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "server-single-feed",
+      "priority": 2,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "server-feed-status",
+          "predicate": {
+            "point": "server_single_feed",
+            "op": "eq",
+            "value": true
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "pdu-current",
+      "priority": 2,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "above-25-6",
+          "predicate": {
+            "point": "pdu_phase_max_a",
+            "op": "gt",
+            "value": 25.6
+          },
+          "observationKind": "RAW_NUMERIC_PREDICATE"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "blocked-intake",
+      "priority": 2,
+      "profiles": [
+        "XS"
+      ],
+      "clauses": [
+        {
+          "id": "at-least-150",
+          "predicate": {
+            "point": "intake_dp_pa",
+            "op": "gte",
+            "value": 150
+          },
+          "observationKind": "RAW_NUMERIC_PREDICATE"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "ash-mode",
+      "priority": 2,
+      "profiles": [
+        "XS"
+      ],
+      "clauses": [
+        {
+          "id": "local-ash-mode",
+          "predicate": {
+            "point": "ash_mode",
+            "op": "eq",
+            "value": true
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "controller-battery",
+      "priority": 2,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "bms-battery",
+          "predicate": {
+            "point": "bms_on_battery",
+            "op": "eq",
+            "value": true
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        },
+        {
+          "id": "facp-battery",
+          "predicate": {
+            "point": "fire_panel_on_battery",
+            "op": "eq",
+            "value": true
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "transformer-warning",
+      "priority": 2,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "above-80",
+          "predicate": {
+            "point": "transformer_load_pct",
+            "op": "gt",
+            "value": 80
+          },
+          "observationKind": "RAW_NUMERIC_PREDICATE"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "fire-panel-absent",
+      "priority": 2,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "panel-absent",
+          "predicate": {
+            "point": "fire_panel_present",
+            "op": "eq",
+            "value": false
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "smoke-prealarm",
+      "priority": 2,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "asd-alert",
+          "predicate": {
+            "point": "asd_level",
+            "op": "eq",
+            "value": "ALERT"
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        },
+        {
+          "id": "asd-action",
+          "predicate": {
+            "point": "asd_level",
+            "op": "eq",
+            "value": "ACTION"
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "storm",
+      "priority": 3,
+      "profiles": [
+        "XS"
+      ],
+      "clauses": [
+        {
+          "id": "local-storm-mode",
+          "predicate": {
+            "point": "storm_mode",
+            "op": "eq",
+            "value": true
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "cellular",
+      "priority": 3,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "4g-reporting",
+          "predicate": {
+            "all": [
+              {
+                "point": "wan_fibre_available",
+                "op": "eq",
+                "value": false
+              },
+              {
+                "point": "noc_reporting_transport",
+                "op": "eq",
+                "value": "4G"
+              }
+            ]
+          },
+          "observationKind": "REPORTED_LOCAL_STATUS"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    },
+    {
+      "id": "source-offline",
+      "priority": 3,
+      "profiles": [
+        "XS",
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "source-down",
+          "predicate": {
+            "point": "source_offline_count",
+            "op": "gt",
+            "value": 0
+          },
+          "observationKind": "RAW_NUMERIC_PREDICATE"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      }
+    }
+  ],
+  "supplemental": [
+    {
+      "id": "irc-unavailable",
+      "priority": 1,
+      "profiles": [
+        "P40"
+      ],
+      "clauses": [
+        {
+          "id": "all-ircs-failed",
+          "predicate": {
+            "point": "ircs_failed",
+            "op": "eq",
+            "value": 3
+          },
+          "observationKind": "RAW_NUMERIC_PREDICATE"
+        },
+        {
+          "id": "no-irc-running",
+          "predicate": {
+            "point": "ircs_running",
+            "op": "eq",
+            "value": 0
+          },
+          "observationKind": "RAW_NUMERIC_PREDICATE"
+        }
+      ],
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "p40-05-air",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      },
+      "supplemental": true
+    }
+  ],
+  "openObligations": [
+    "All device mappings, state polarities, calibration, per-device membership and freshness limits require approved as-built evidence.",
+    "A reported local boolean or aggregate count is consumed as a status; it is not proof of physical detection or independent device verification.",
+    "Ash/storm numeric entry and clear predicates, hysteresis, latching and recovery authority are not supplied by the public manual.",
+    "General alarm clear timers and latches are unspecified. This evaluator reports current observation state and cannot reset protective controls.",
+    "No numeric touch-hazard threshold or certified electrical/fire detection algorithm is supplied; only explicit local status is accepted.",
+    "PCP-01 leak indication is supported separately, but its priority is not stated in the public 42-row alarm list.",
+    "Sustained-state timers use piecewise-constant fresh samples under the declared fixture maximum-age policy; real sampling/timing must be commissioned."
+  ]
+}

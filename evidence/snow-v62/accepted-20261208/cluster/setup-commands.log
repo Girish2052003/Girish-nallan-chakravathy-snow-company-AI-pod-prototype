@@ -1,0 +1,58 @@
+curl --fail --location --retry 3 --connect-timeout 10 --max-time 180 https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64 --output /home/runner/work/_temp/snow-v62-cluster-private.lu78Ao/bin/kind 
+exit=0
+curl --fail --location --retry 3 --connect-timeout 10 --max-time 180 https://dl.k8s.io/release/v1.35.8/bin/linux/amd64/kubectl --output /home/runner/work/_temp/snow-v62-cluster-private.lu78Ao/bin/kubectl 
+exit=0
+curl --fail --location --retry 3 --connect-timeout 10 --max-time 180 https://raw.githubusercontent.com/projectcalico/calico/v3.33.1/manifests/calico.yaml --output /home/runner/work/_temp/snow-v62-cluster-evidence/calico.yaml 
+exit=0
+kind version 
+exit=0
+kubectl version --client -o json 
+exit=0
+docker version 
+exit=0
+kind get clusters 
+exit=0
+docker pull node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 
+exit=0
+docker tag node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 node:24.22.3-bookworm-slim 
+exit=0
+docker image inspect node:24.22.3-bookworm-slim 
+exit=0
+docker build --pull=false --network=none --label org.opencontainers.image.revision=1881911b60a15efc381a5fbc44b9ec186b601cf5 -f deploy/snow-v62/Dockerfile -t snow-v62:local . 
+exit=0
+docker image inspect snow-v62:local 
+exit=0
+kind create cluster --name snow-v62-ci --image kindest/node:v1.35.8@sha256:07b2536e30b803ed61d1677a79df6115f798ce64c80f9e22f6ed45afd09323c0 --config /home/runner/work/_temp/snow-v62-cluster-evidence/kind.yaml --wait 0s --retain 
+exit=0
+docker image inspect kindest/node:v1.35.8@sha256:07b2536e30b803ed61d1677a79df6115f798ce64c80f9e22f6ed45afd09323c0 
+exit=0
+kubectl --context kind-snow-v62-ci apply -f /home/runner/work/_temp/snow-v62-cluster-evidence/calico.yaml 
+exit=0
+kubectl --context kind-snow-v62-ci -n kube-system rollout status daemonset/calico-node --timeout=240s 
+exit=0
+kubectl --context kind-snow-v62-ci -n kube-system rollout status deployment/calico-kube-controllers --timeout=180s 
+exit=0
+kubectl --context kind-snow-v62-ci wait --for=condition=Ready nodes --all --timeout=120s 
+exit=0
+kubectl --context kind-snow-v62-ci -n kube-system rollout status deployment/coredns --timeout=180s 
+exit=0
+kubectl --context kind-snow-v62-ci -n local-path-storage rollout status deployment/local-path-provisioner --timeout=180s 
+exit=0
+kubectl --context kind-snow-v62-ci get storageclass standard -o jsonpath=\{.metadata.annotations.storageclass\\.kubernetes\\.io/is-default-class\} 
+exit=0
+kind load docker-image snow-v62:local --name snow-v62-ci 
+exit=0
+node runtime/snow-v6/deployment-config.js /home/runner/work/_temp/snow-v62-cluster-private.lu78Ao/credentials 
+exit=0
+bash deploy/snow-v62/check-cluster.sh kind-snow-v62-ci /home/runner/work/_temp/snow-v62-cluster-private.lu78Ao/credentials/secrets.json /home/runner/work/_temp/snow-v62-cluster-evidence/acceptance 
+exit=0
+kubectl --context kind-snow-v62-ci --request-timeout=15s get nodes\,pods\,storageclasses -A -o json 
+exit=0
+kubectl --context kind-snow-v62-ci --request-timeout=15s -n snow-v62-fixture get statefulsets\,pods\,pvc\,networkpolicy\,events -o json 
+exit=0
+kubectl --context kind-snow-v62-ci --request-timeout=15s -n snow-v62-fixture logs snow-v62-noc-0 --all-containers=true --tail=200 
+exit=0
+kubectl --context kind-snow-v62-ci --request-timeout=15s -n snow-v62-fixture logs snow-v62-xs-0 --all-containers=true --tail=200 
+exit=0
+kubectl --context kind-snow-v62-ci --request-timeout=15s -n snow-v62-fixture logs snow-v62-p40-0 --all-containers=true --tail=200 
+exit=0

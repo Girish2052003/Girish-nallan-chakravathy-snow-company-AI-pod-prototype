@@ -1,0 +1,2 @@
+{"command":["/opt/hostedtoolcache/node/24.22.3/x64/bin/node","tests/device-bench-v5.js"],"cwd":"/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype","startedAt":"2026-12-07T23:01:45.464Z"}
+PASS actual read-only TCP Modbus and HTTP Redfish fixture transport for 35 registered pod-point bindings; signed scaling, quality, invalid frames and write denial

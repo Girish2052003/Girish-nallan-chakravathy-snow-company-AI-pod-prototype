@@ -1,0 +1,12 @@
+Review observations recorded before parent fixes, 2026-12-07.
+Commands were local `node -` heredocs from /workspace/scratch/e846d02d3ab4/snow-nexus importing model.js and recovery.js. The snippets and expected histories are described in ../baseline-review.md. These are counterexample observations, not a passing field test.
+
+Fan-only fallback/recovery command stdout:
+{"case":"fan-only fallback","at":10,"shed":[1],"bothAt":null,"running":8,"powerHold":true}
+{"case":"fan-only recovered","at":400,"shed":[1],"bothAt":null,"running":8,"powerHold":false,"cap":null}
+
+NOC configuration history command stdout:
+{"case":"same version fork","accepted":true,"version":1,"newHash":"c1b69dea026d5202d44e3c7b1c3e37d5b5c86ac355fa784d13ce6955eff6650a","previousHash":"ea90c68932482013cd6e0bd3b5b8ee91c0c80b207e377810a81c0a8cc5652831"}
+{"case":"old config after known replacement","accepted":true,"capture":15,"knownReplacement":10}
+
+Exit status for each command was 0 because the witness prints acceptance; acceptance itself is the undesired outcome for the two configuration histories. Parent explicitly chose conservative retained fan shedding with visible recovery-policy gap, not invented automatic restart.

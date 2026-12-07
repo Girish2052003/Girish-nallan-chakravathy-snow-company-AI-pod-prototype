@@ -1,0 +1,249 @@
+# Dedicated disposable exercise cluster only. No live assets or credentials.
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: snow-v61-fixture
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: snow-v61-edge
+  namespace: snow-v61-fixture
+spec:
+  selector:
+    app: snow-v61-edge
+  ports:
+  - port: 8080
+    targetPort: 8080
+  clusterIP: None
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: snow-v61-noc
+  namespace: snow-v61-fixture
+spec:
+  clusterIP: None
+  selector:
+    app: snow-v61-noc
+  ports:
+  - port: 8080
+    targetPort: 8080
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: snow-v61-edge
+  namespace: snow-v61-fixture
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: snow-v61-edge
+  template:
+    metadata:
+      labels:
+        app: snow-v61-edge
+        fixture-wan: enabled
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+        fsGroup: 1000
+      containers:
+      - name: edge
+        image: snow-v61:local
+        imagePullPolicy: Never
+        args:
+        - edge
+        env:
+        - name: SNOW_FIXTURE_CONTAINER
+          value: 'yes'
+        - name: SNOW_FIXTURE_DB
+          value: /state/edge.sqlite
+        - name: SNOW_FIXTURE_INTERVAL
+          value: '500'
+        ports:
+        - containerPort: 8080
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 500m
+            memory: 128Mi
+        volumeMounts:
+        - name: state
+          mountPath: /state
+      terminationGracePeriodSeconds: 5
+      enableServiceLinks: false
+  serviceName: snow-v61-edge
+  volumeClaimTemplates:
+  - metadata:
+      name: state
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 1Gi
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: snow-v61-noc
+  namespace: snow-v61-fixture
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: snow-v61-noc
+  template:
+    metadata:
+      labels:
+        app: snow-v61-noc
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+        fsGroup: 1000
+      containers:
+      - name: noc
+        image: snow-v61:local
+        imagePullPolicy: Never
+        args:
+        - noc
+        env:
+        - name: SNOW_FIXTURE_CONTAINER
+          value: 'yes'
+        - name: SNOW_EDGE_URL
+          value: http://snow-v61-edge:8080/sync
+        - name: SNOW_FIXTURE_DB
+          value: /state/noc.sqlite
+        - name: SNOW_FIXTURE_INTERVAL
+          value: '500'
+        ports:
+        - containerPort: 8080
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 500m
+            memory: 128Mi
+        volumeMounts:
+        - name: state
+          mountPath: /state
+      terminationGracePeriodSeconds: 5
+      enableServiceLinks: false
+  serviceName: snow-v61-noc
+  volumeClaimTemplates:
+  - metadata:
+      name: state
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 1Gi
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: fixture-default-deny
+  namespace: snow-v61-fixture
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
+  - Egress
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: fixture-noc-to-edge
+  namespace: snow-v61-fixture
+spec:
+  podSelector:
+    matchLabels:
+      app: snow-v61-edge
+      fixture-wan: enabled
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: snow-v61-noc
+    ports:
+    - protocol: TCP
+      port: 8080
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: fixture-noc-egress
+  namespace: snow-v61-fixture
+spec:
+  podSelector:
+    matchLabels:
+      app: snow-v61-noc
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app: snow-v61-edge
+    ports:
+    - protocol: TCP
+      port: 8080
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      podSelector:
+        matchLabels:
+          k8s-app: kube-dns
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53

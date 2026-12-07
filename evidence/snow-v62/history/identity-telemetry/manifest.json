@@ -1,0 +1,33 @@
+{
+  "base": "f42695b05ad6845d91f983a27757e9fd4fd80488",
+  "node": "v24.22.3",
+  "source_files": {
+    "runtime/snow-v6/identity.js": "cc6434f1ff78a416adb6cfe6677119473568e11df1a5df618e189219d670be34",
+    "runtime/snow-v6/bench.js": "2c94388586857778f688c607ee4cfb1fde5a1706bc3ee6159144ef62b69b8c95",
+    "runtime/snow-v6/telemetry.js": "a8ab9f2d43da7c72ff002a3377f5df4a1bb99115b3cc32bce8daa5793aa449be",
+    "tests/snow-v62-identity.js": "ba1e5859d32780be16090adac578aea89e65fb46162ce861404637a1ecc0c44b",
+    "tests/snow-v62-telemetry.js": "f6a702eb8d649e041d9b6df0245decf27512de66c834280251bbb486a56153d6"
+  },
+  "raw_logs": {
+    "regression-v61-meters-final.log": "c08cc66b1e29fde54b0b8805d7745d42a8017c7440ad728228ce84e3c50476cd",
+    "identity-final.log": "24878c0c41f6ef3fdad7350b1c3f16eba340f72eaedd3318432353ea8d2eba45",
+    "regression-v61-meters.log": "c08cc66b1e29fde54b0b8805d7745d42a8017c7440ad728228ce84e3c50476cd",
+    "telemetry-first.log": "fe6bc06b9ef6d7da55542cb0a92934db7f45292348f6f7750e2cbc6c233c98f2",
+    "telemetry-final.log": "2abff2aad8f894967f0a51a879bcffe425983e0b699909294cdb2c7845b0aafd",
+    "baseline-snow-v6.log": "f83303d96ad4ff1d844f6b53eb5b504d320dbc557ab94e7d327516e9eb674ef6",
+    "regression-snow-v6.log": "ec98b0775e26b75b0640803f51a968842b723c45a7ef9e2a1b7c4201f61a0679",
+    "regression-snow-v6-final.log": "f83303d96ad4ff1d844f6b53eb5b504d320dbc557ab94e7d327516e9eb674ef6",
+    "identity-first.log": "cc385e743c4c828b3fa40964525c809e9025a683f100ae9b7717041179049634"
+  },
+  "final_commands": {
+    "node tests/snow-v62-identity.js": 0,
+    "node tests/snow-v62-telemetry.js": 0,
+    "node tests/snow-v6.js": 0,
+    "node tests/snow-v61-meters.js": 0
+  },
+  "initial_failure": {
+    "node tests/snow-v6.js": 1,
+    "log": "regression-snow-v6.log",
+    "reason": "Legacy corrupt mode statuses/result insertion order preserved by subsequent compatibility fix."
+  }
+}

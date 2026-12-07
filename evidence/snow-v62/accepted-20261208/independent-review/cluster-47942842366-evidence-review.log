@@ -1,0 +1,4 @@
+PASS independent ZIP, 41 artifact hashes, 730 source hashes, image/configuration, actual startup retry, CNI traffic cut, PVC/replacement, durable projection and actual CPU ownership evidence
+PASS source release audit sequence 50 precedes destination offer 52
+Retained warning count: 1; final fixture pods are Running/Ready.
+Review: /workspace/scratch/e846d02d3ab4/research/ci-independent/cluster-47942842366-evidence-review.json

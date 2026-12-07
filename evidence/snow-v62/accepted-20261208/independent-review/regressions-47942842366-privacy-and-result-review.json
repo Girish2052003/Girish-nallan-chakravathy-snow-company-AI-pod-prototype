@@ -1,0 +1,377 @@
+{
+  "scope": "Independent exact-artifact privacy/integrity and actual software/browser result review",
+  "runId": 47942842366,
+  "artifactId": 16116265278,
+  "zipSha256": "79142951d9ee5e1d1ade1c8c46eb8478b051aaba5ab9c1372687759b72275a92",
+  "reviewResult": "SAFE_FOR_PUBLIC_SCOPED_PASS_EVIDENCE_INCLUSION",
+  "fileCount": 56,
+  "totalBytes": 1394071,
+  "unsafeFiles": [],
+  "privacyPatternHits": [],
+  "SecretObjects": [],
+  "unsafeZipEntries": [],
+  "archiveByteMismatches": [],
+  "rawLogHashMismatches": [],
+  "rawLogHashesVerified": 43,
+  "commit": "1881911b60a15efc381a5fbc44b9ec186b601cf5",
+  "tree": "f40ebfc23ffb17b81347b8a266f8a2f5351fd379",
+  "sourceUnchanged": true,
+  "cleanCheckout": true,
+  "counts": {
+    "PASSED": 43,
+    "FAILED": 0,
+    "BLOCKED": 0
+  },
+  "reviewedFixHashes": {
+    "runtime/snow-v6/report-viewer.js": "3505f6d98dd110c62fe52ff316c138395ffd2be0de8477ada4489dbbe4864c3d",
+    "runtime/snow-v6/workload-bridge.js": "06b02d686c3a16a578d684cdb320a12636ff0e1129165ea785e4b69f0c156f1c",
+    "tests/snow-v62-viewer-browser.js": "9043f5287de5e7a0e7f6d532146c4502b711b8db82c596f21bcf2f14a7bb4f3e",
+    "tests/snow-v62-workloads.js": "63a24bd142f0ca6246f62742af0e490d89d780f3043299fafff514a93bf0af2d",
+    "tests/snow-v62-deployment.js": "2b9ef5e9a9efd966ae258edcf77c94b6fa9dda351c1a5624f08cb0313c38e2d0"
+  },
+  "viewer": {
+    "scope": "CHROMIUM_RENDERING_SMOKE_ONLY",
+    "browserVersion": "145.0.7632.6",
+    "layouts": [
+      {
+        "viewport": 1440,
+        "documentWidth": 1440,
+        "bodyWidth": 1440,
+        "internallyScrollingTables": 0,
+        "height": 1000,
+        "sensorRows": 14,
+        "requirementRows": 9
+      },
+      {
+        "viewport": 390,
+        "documentWidth": 390,
+        "bodyWidth": 390,
+        "internallyScrollingTables": 3,
+        "height": 844,
+        "sensorRows": 14,
+        "requirementRows": 9
+      }
+    ],
+    "externalRequests": 0,
+    "browserErrors": 0,
+    "accessibilityCertification": false,
+    "operatorAcceptance": false,
+    "hardwareExecuted": false
+  },
+  "requirements": {
+    "rows": 171,
+    "allFieldAcceptedFalse": true
+  },
+  "cluster": "Separate same-commit/tree cluster artifact passed and privacy-reviewed in cluster-47942842366-privacy-review.json",
+  "checks": [
+    "All56 UTF8 artifact files inspected; no private source, reusable credential URL, PEM/private keys, kubeconfig or SQLite/state files.",
+    "Archive SHA matches Actions digest; extracted files match ZIP bytes; all43 raw log hashes match; reviewed fix hashes match exact source manifest.",
+    "Actual Chromium145.0.7632.6 rendered desktop1440 andmobile390 without body overflow;14sensorrows/9requirementrows each;zeroexternalrequests/errors;internalmobiletable scrolling allowed.",
+    "All4 retained decoded public job logs checked; only masked auth placeholders/credential file paths, no credential values."
+  ],
+  "scopeLimit": "Chromium rendering smoke and isolated-cluster fixture acceptance only. Accessibility certification, operator usability/field acceptance, hardware/production and cold-edge previous-owner recovery are not implied. Earlier failed runs remain retained.",
+  "files": [
+    {
+      "path": "browser-install.log",
+      "bytes": 19102,
+      "sha256": "117dc619425669937c92403782ced187b0189c99cf73449704c98e32ae6f5ea6"
+    },
+    {
+      "path": "driver.log",
+      "bytes": 1476,
+      "sha256": "7b64673c4e9f1933efb9f012dd767a7e901dbb7161a50fa4c031a5e971a2804a"
+    },
+    {
+      "path": "node-version.txt",
+      "bytes": 9,
+      "sha256": "4409d3bfa08b82f385bd424eeda65fc63b756129f0e89e82df77f1fecafccc14"
+    },
+    {
+      "path": "npm-dependencies.json",
+      "bytes": 469,
+      "sha256": "4c48e4eed528874622c279f857de3a765ed604fff82dada7327816e4a879149f"
+    },
+    {
+      "path": "python-dependencies.txt",
+      "bytes": 74,
+      "sha256": "9f5f9758585d8fb2b9abb454becebd63a4b2519d4911287d1fc4d02e31a90bad"
+    },
+    {
+      "path": "python-version.txt",
+      "bytes": 15,
+      "sha256": "9d0ae83e540febd225949f3df4aba97c7a9f79fcf745d6c835780f52a57b50cf"
+    },
+    {
+      "path": "verification/all.log",
+      "bytes": 15043,
+      "sha256": "4346958a8cce4d28e0c8a84f2c7b3903bd26329b781db6dff4ff2231599d831c"
+    },
+    {
+      "path": "verification/architecture-coverage-v4.log",
+      "bytes": 435,
+      "sha256": "1ba1f0ee5a1d2ef7e9e8ae708c351d5d89cbb2e017bb5e8767047dfe4b42907f"
+    },
+    {
+      "path": "verification/architecture-coverage-v5.log",
+      "bytes": 440,
+      "sha256": "123050a1b769e6d2f310d9172cff7fdba4fe17a86f19492bbcd5fe09444837bd"
+    },
+    {
+      "path": "verification/architecture-v4.log",
+      "bytes": 1665,
+      "sha256": "94096950c61f8c3652a4266d7df525022faa0b256caf64ea9b7a42b52ab67f46"
+    },
+    {
+      "path": "verification/browser.log",
+      "bytes": 996,
+      "sha256": "b4c3601133e0ae88f0f46300f9d955f80b118b59f1f4ba3038ef1c5b83c691e3"
+    },
+    {
+      "path": "verification/catalog-v5.log",
+      "bytes": 14419,
+      "sha256": "34cf64caa8b17712504c3259496a629b373c2383f9728578412d7b3f2161131d"
+    },
+    {
+      "path": "verification/cluster-script-syntax.log",
+      "bytes": 238,
+      "sha256": "ec6af309ef408fd884a842ff3362172d49f84466eaeeb65f9ddcd017e910eb6c"
+    },
+    {
+      "path": "verification/commissioning-v5.log",
+      "bytes": 643,
+      "sha256": "6bdf24fc53b553af327d3eb1a2eeb26fa57a594c63b25f470ecabdcccd2143ba"
+    },
+    {
+      "path": "verification/compute-provider-v5.log",
+      "bytes": 522,
+      "sha256": "8f3f78d1fd6a64940358dd374b604d1c8a81b11b903a9dfdda1d94f6a02ee23a"
+    },
+    {
+      "path": "verification/device-bench-v5.log",
+      "bytes": 430,
+      "sha256": "fe79db1d3208adedc06032840ca72eee6ca9541cd5eb7e48e1069a20d4776680"
+    },
+    {
+      "path": "verification/energy-fleet-backup-v5.log",
+      "bytes": 775,
+      "sha256": "8c1219bc1dc3e7506fe523ca8937ce3faf57678f542401ea84280caae1829e5c"
+    },
+    {
+      "path": "verification/fleet-ha-v5.log",
+      "bytes": 835,
+      "sha256": "e789ad693c41149cb90c66280d908a0adb0726a58384ebe10aed7dddc5640ff8"
+    },
+    {
+      "path": "verification/fleet-load-v5.log",
+      "bytes": 504,
+      "sha256": "c611499042e3f9401bfda3af6213c01b9976ddca7a84e50bbce5a4f147079764"
+    },
+    {
+      "path": "verification/governance-v5.log",
+      "bytes": 600,
+      "sha256": "acb5a771950766b5009d281d450c3e6153e0a05c06399d093e3bf9ce63b0ea54"
+    },
+    {
+      "path": "verification/investor-browser.log",
+      "bytes": 614,
+      "sha256": "b8b92af03698a539c3fd2a609e7889dab8998b8024265f3389a6eb2922dbebde"
+    },
+    {
+      "path": "verification/investor-fleet.log",
+      "bytes": 4331,
+      "sha256": "7cd6d0afeb75a304202c2f2a5c76626f621a5db513f7cf99d3ec084a95ef7b6b"
+    },
+    {
+      "path": "verification/investor-launcher.log",
+      "bytes": 557,
+      "sha256": "435af726af05159dcede683a8fe038832c794ad69483a6939d1e60bf1e7bba46"
+    },
+    {
+      "path": "verification/investor.log",
+      "bytes": 1186,
+      "sha256": "e48bd734c3345ab6c82a624e4bf4488a37613f112fd2b477c565a76f10240f37"
+    },
+    {
+      "path": "verification/manifest.json",
+      "bytes": 117277,
+      "sha256": "6c4a80b33469b868124f978100bb578204d11e055b7769d4c159ac6ee8d0d3e8"
+    },
+    {
+      "path": "verification/manual-article-census.csv",
+      "bytes": 14037,
+      "sha256": "4c5c838391f28d21f4b461430ae5cc8b39741a89f3d757c9a2853f4d4343d0df"
+    },
+    {
+      "path": "verification/regional-tls-v5.log",
+      "bytes": 496,
+      "sha256": "786ed88508cacaf7621dcb6efaf592861ab082ad622866bbeb8262fad689906c"
+    },
+    {
+      "path": "verification/snow-v6-placement.log",
+      "bytes": 363,
+      "sha256": "3437654586a315129cd8dc9de1fc03bcfe55fa3f1710901253c9aea487383677"
+    },
+    {
+      "path": "verification/snow-v6.log",
+      "bytes": 446,
+      "sha256": "27710c1b627d35092401aba1668e7f18b7eedb446e1ce1793ae9ea6c9ccd7032"
+    },
+    {
+      "path": "verification/snow-v61-advisories.log",
+      "bytes": 416,
+      "sha256": "e8f00a23817d284dcb23e67ff5673292422e4539cb5f0b0c220c2f1267bccb3e"
+    },
+    {
+      "path": "verification/snow-v61-meters.log",
+      "bytes": 417,
+      "sha256": "47f0e3ddd9136d394de59124244e59394064aee5ed66b870a37b977de2a440a7"
+    },
+    {
+      "path": "verification/snow-v61-recovery.log",
+      "bytes": 540,
+      "sha256": "698053e4e58da6186f716f5f7fa2b669142d4d956571f47b208e59446ca09a85"
+    },
+    {
+      "path": "verification/snow-v62-alarm-integration.log",
+      "bytes": 749,
+      "sha256": "371155e2cf596af348814afa26cf508e821f448c85aada679e27ec32354788f9"
+    },
+    {
+      "path": "verification/snow-v62-alarms.log",
+      "bytes": 5456,
+      "sha256": "36aaf52de20967827f933780f95f9f846baa5cd52670019fa2898b1be6ef7e55"
+    },
+    {
+      "path": "verification/snow-v62-demo.log",
+      "bytes": 964,
+      "sha256": "e37393242bb8dacb34aa716b61af7402822b4a21e2568ea95ca5731d091a6ad5"
+    },
+    {
+      "path": "verification/snow-v62-deployment.log",
+      "bytes": 1726,
+      "sha256": "687171b08a493a5d0477ae6cb097f5f40158e60c9ea3ced560e1dacaf20d5798"
+    },
+    {
+      "path": "verification/snow-v62-identity.log",
+      "bytes": 1634,
+      "sha256": "cf8bb45993e3a142e325e960b2f91957e3db038ff331801e6362aa3f80d522cf"
+    },
+    {
+      "path": "verification/snow-v62-meter-quantities.log",
+      "bytes": 576,
+      "sha256": "0b29605268517bc02eaebd8daf9a67a2a6dcf954f14cda0ed963f404fff92eb9"
+    },
+    {
+      "path": "verification/snow-v62-power.log",
+      "bytes": 690,
+      "sha256": "aa8fca1b17171951459ad3ebb89280bba2fbec36444c512e48e904f5419a7f4e"
+    },
+    {
+      "path": "verification/snow-v62-provenance.log",
+      "bytes": 715,
+      "sha256": "8aa34295bd2001038eedb3dd9bb78d4afa12974ce28c166d17add1fbf5fbaaa8"
+    },
+    {
+      "path": "verification/snow-v62-reporting.log",
+      "bytes": 2723,
+      "sha256": "d466feb24def38e6afdc06cdd35cc81ee2581ab77a43bc45a6b4153144f43ca2"
+    },
+    {
+      "path": "verification/snow-v62-sensors.log",
+      "bytes": 1270,
+      "sha256": "921410fbff05626d530615279cde2bbdbc2d4b82c1e59d57f989796265b75b62"
+    },
+    {
+      "path": "verification/snow-v62-sync.log",
+      "bytes": 1428,
+      "sha256": "096296a4ff4ea76a915c503bc5081312832d065524749d0a6540c07cc41c97f5"
+    },
+    {
+      "path": "verification/snow-v62-telemetry.log",
+      "bytes": 1985,
+      "sha256": "d64e62617194d9905bada352db5c41ba8c1e0ee75f0e578eac6d5c39215b3906"
+    },
+    {
+      "path": "verification/snow-v62-thermal.log",
+      "bytes": 1275,
+      "sha256": "b385dda998aa12cadbd85cad0b5e4d4ef355a2942bbf3732b97ca0a34ffa67e8"
+    },
+    {
+      "path": "verification/snow-v62-traceability.log",
+      "bytes": 465,
+      "sha256": "ec3e53ea804040638079d8dcb90c44bdf11d0d39b736e6a85260cf3952d55720"
+    },
+    {
+      "path": "verification/snow-v62-viewer.log",
+      "bytes": 648,
+      "sha256": "6b09f4e00c653aa150b785b9032d7617471669c198a5a542df9c88cc816eb6dc"
+    },
+    {
+      "path": "verification/snow-v62-workloads.log",
+      "bytes": 1372,
+      "sha256": "29554733fc8f7db81ae8080c7d7d1adee496d9b40100efc4a895c099296b8e86"
+    },
+    {
+      "path": "verification/source-census.json",
+      "bytes": 64888,
+      "sha256": "9a7419cb7962e465d6d64463ca5bedf82c2d3fb1dbad5b65dd79888b55f4b935"
+    },
+    {
+      "path": "verification/source-to-test-matrix.csv",
+      "bytes": 372596,
+      "sha256": "24bfacbaab66de648d1d30b3d239b6e83a1c4ef2222ce8bb2ae8c60210fdb159"
+    },
+    {
+      "path": "verification/source-to-test-matrix.json",
+      "bytes": 509515,
+      "sha256": "e95863c94f939ba19376ff63d24626e2a5bd1078a7cfcaffe8d04fe4737b108b"
+    },
+    {
+      "path": "verification/source-to-test-matrix.md",
+      "bytes": 212033,
+      "sha256": "4ac3c16bc00622196a7a702b0e7b815eeced0262c50037a89e16085ff5ceefb2"
+    },
+    {
+      "path": "verification/v62-cluster-script-syntax.log",
+      "bytes": 238,
+      "sha256": "71ba80a7ca62269c462d771470bcea56b8c90d140e420a2499a825537ea296c1"
+    },
+    {
+      "path": "verification/verification-summary.md",
+      "bytes": 10055,
+      "sha256": "8ade2950b7977e8d06c77b6d34bcbfae5237dd44202af85496ae73b806002e7d"
+    },
+    {
+      "path": "verification/viewer-browser.log",
+      "bytes": 1091,
+      "sha256": "86990c85272ab7660231ba5f49745044bfa0a94706c3a936a2190830b14bd2b9"
+    },
+    {
+      "path": "verification/workset-compute.log",
+      "bytes": 609,
+      "sha256": "f8e64695feb80e8586c1cba7b1152167ea81c1f1191fc0f9e6f11a2659bddfed"
+    }
+  ],
+  "jobLogs": [
+    {
+      "path": "software-147060528541.log",
+      "bytes": 58026,
+      "sha256": "b04e82fc15070cdac7ae23bfea6cd836e72fe2c75e4c1ba2b4649ccafef1cc28"
+    },
+    {
+      "path": "cluster-147060528066.log",
+      "bytes": 40490,
+      "sha256": "a638ed4ea48e984153af49b24a2891537e0fd396608288f236262acadd00cbfd"
+    },
+    {
+      "path": "investor-147060527427.log",
+      "bytes": 122570,
+      "sha256": "2cc5559b55225b724226fbd4ae49b9ff78841b51d6ba9c2a84a55c16aa9430fa"
+    },
+    {
+      "path": "specialist-ui-147060529518.log",
+      "bytes": 47860,
+      "sha256": "04a66ce3f84a7cf849a2c43686a8083719faa636cdd8353506f777d6468c9cc6"
+    }
+  ]
+}

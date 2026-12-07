@@ -1,0 +1,27 @@
+{
+  "schema": "snow-v62-combined-acceptance-1",
+  "rows": 171,
+  "counts": {
+    "PASSED": 43,
+    "FAILED": 0,
+    "BLOCKED": 0
+  },
+  "commit": "1881911b60a15efc381a5fbc44b9ec186b601cf5",
+  "tree": "f40ebfc23ffb17b81347b8a266f8a2f5351fd379",
+  "clusterStatus": "PASSED",
+  "fieldAccepted": false,
+  "links": {
+    "run": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/47942842366/attempts/1",
+    "softwareJob": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/47942842366/job/147060528541",
+    "clusterJob": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/47942842366/job/147060528066",
+    "softwareArtifact": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/47942842366/artifacts/16116265278",
+    "clusterArtifact": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/47942842366/artifacts/16114777549",
+    "testedCommit": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/commit/1881911b60a15efc381a5fbc44b9ec186b601cf5",
+    "testedTree": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/tree/1881911b60a15efc381a5fbc44b9ec186b601cf5"
+  },
+  "files": {
+    "source-to-test-matrix.json": "6503aa8bbc104b34880548566635c9f90e6327c27310da5ebed8fb5b6747a8df",
+    "source-to-test-matrix.csv": "8996a3cc24d243d94a23d96e774c84500939da591ca115909c846a4303717d69",
+    "source-to-test-matrix.md": "89307aa482c0279b99e00b28bbe8352309529ad8962e41b03c5e823d5260d390"
+  }
+}

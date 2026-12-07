@@ -1,0 +1,59 @@
+{
+  "scope": "Frozen deployment packaging sources; actual cluster/image execution not performed",
+  "files": [
+    {
+      "path": "runtime/snow-v6/deployment-config.js",
+      "sha256": "b18cf6ff45cae6e690b68d1461675c964023a1e997506d13537f97a9bc09bc50",
+      "bytes": 4980,
+      "lines": 65
+    },
+    {
+      "path": "runtime/snow-v6/fixture-network.js",
+      "sha256": "dca4d2b75c7ac41b610e6767d4f2ef617c5ba21cc6b0a11b5916c28cb0dc78bd",
+      "bytes": 6212,
+      "lines": 80
+    },
+    {
+      "path": "runtime/snow-v6/deployment-process.js",
+      "sha256": "4f6fddd1005689d2609ff54d61ee26ade605dffacc6ffdf80b98cd8e8b4667a1",
+      "bytes": 9370,
+      "lines": 146
+    },
+    {
+      "path": "runtime/snow-v6/push-sync.js",
+      "sha256": "737d30df8107c82f0e5c67dd094f74ea6db3b10988d3826d03185b2b4b01429b",
+      "bytes": 14727,
+      "lines": 204
+    },
+    {
+      "path": "tests/snow-v62-deployment.js",
+      "sha256": "b303219c97e7203eb52757d96fe7093e0ff9f2d6b1ad8daa67eaf2ddc6359f60",
+      "bytes": 12733,
+      "lines": 149
+    },
+    {
+      "path": "deploy/snow-v62/Dockerfile",
+      "sha256": "8f0a69046abd9b9863a64dd6d62f372c605b5b5bd403277e68028ef5bcacc97a",
+      "bytes": 243,
+      "lines": 7
+    },
+    {
+      "path": "deploy/snow-v62/fixture.json",
+      "sha256": "3a725e095b89cfc211cddd9ecee088d1165bfc273419edb7b77ee3602668cc9a",
+      "bytes": 16595,
+      "lines": 635
+    },
+    {
+      "path": "deploy/snow-v62/check-cluster.sh",
+      "sha256": "6fed34402bc8bfdcfe1a557cd6e6eb9b7c80a9db46740dc88860971b3829dd72",
+      "bytes": 8802,
+      "lines": 139
+    },
+    {
+      "path": "deploy/snow-v62/README.md",
+      "sha256": "c281c1f4bfb9f4c4f732898a2eea498273e31e22723815808cd2d7c897e0c1cd",
+      "bytes": 10023,
+      "lines": 183
+    }
+  ]
+}

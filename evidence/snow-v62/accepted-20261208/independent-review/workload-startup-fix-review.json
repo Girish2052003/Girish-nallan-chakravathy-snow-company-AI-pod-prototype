@@ -1,0 +1,49 @@
+{
+  "scope": "Isolated fixture startup diagnosis and focused local correction; no new cluster acceptance claimed",
+  "failedRun": "47940055215",
+  "failedJob": "147050902174",
+  "testedCommit": "818cecaa46895af949f808b33e198446cb35a949",
+  "testedTree": "62d76183feb865b2409a1807ce567fda69fa4f59",
+  "failedBridgeSha256": "0217364256d3807aadc435dc0e87d29eb8b31d999f78161953ffa29220b58e08",
+  "observed": [
+    "XS and NOC container restartCount=0; both started2026-12-07T23:02:20Z",
+    "No warning pod events in retained diagnostics",
+    "Final XS status has queued0/cursor69, healthytrue, adapter.failed2, no ACK history, no worker generation, zero completed CPU batches/jobs and OBSERVATION_REJECTED_409",
+    "The first acceptance predicate for XS completedJobs>=2 timed out; no later acceptance phases executed"
+  ],
+  "diagnosis": "The client advanced its observation sequence before delivery. If observation1 never reached a newly starting coordinator, subsequent observations began at2 while an uninitialized session required1. A local closed-port-to-live-coordinator witness reproduces permanent409 with no reservation or restart. This explains the retained cluster symptoms; the failed artifact did not retain the initial coordinator status or specific409 body, so the exact first network failure is inferred rather than directly recorded.",
+  "fix": [
+    "Preserve exact pending observation bytes and sequence until a strict accepted ACK",
+    "After replay/retry publish a new current local snapshot before dispatch",
+    "At most two publishes per sync; further concurrent state change stops work and requires a later cycle",
+    "Coordinator duplicate freshness/connected/session/owner checks unchanged; no sequence reset or database clearing"
+  ],
+  "tests": [
+    {
+      "command": "node --no-warnings tests/snow-v62-workloads.js",
+      "result": "PASSED",
+      "log": "workload-startup-fix-second.log"
+    },
+    {
+      "command": "node --no-warnings tests/snow-v62-deployment.js",
+      "result": "PASSED",
+      "log": "deployment-startup-fix-first.log"
+    }
+  ],
+  "earlierTestFailure": {
+    "log": "workload-startup-fix-first.log",
+    "reason": "The new test proxy reused an upstream connection across an intentional coordinator close/reopen; test-only HTTP connections now close per request. Runtime pending-observation assertions unchanged."
+  },
+  "review": "Independent email-source agent ran both suites and extra live-loopback malformed-ACK/second-publish protection-race probes; review evidence in workload-retry-review/",
+  "fieldAccepted": false,
+  "limitations": [
+    "New image/cluster run still required on the corrected source tree",
+    "Actual CPU is synthetic; no GPU or physical control verification",
+    "Cold restarted edge remains fenced until previous-owner recovery is provided; telemetry reconnect is independent"
+  ],
+  "correctedFiles": {
+    "runtime/snow-v6/workload-bridge.js": "06b02d686c3a16a578d684cdb320a12636ff0e1129165ea785e4b69f0c156f1c",
+    "tests/snow-v62-workloads.js": "63a24bd142f0ca6246f62742af0e490d89d780f3043299fafff514a93bf0af2d",
+    "tests/snow-v62-deployment.js": "2b9ef5e9a9efd966ae258edcf77c94b6fa9dda351c1a5624f08cb0313c38e2d0"
+  }
+}
