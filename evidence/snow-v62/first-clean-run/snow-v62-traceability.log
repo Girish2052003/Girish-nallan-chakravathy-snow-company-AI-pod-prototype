@@ -1,0 +1,2 @@
+{"command":["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","tests/snow-v62-traceability.js"],"cwd":"/workspace/scratch/e846d02d3ab4/snow-v62-clean","startedAt":"2026-12-07T21:07:13.303Z"}
+PASS mapping consistency only: 171 rows, 9 Tim checks, 54 additional public items, 43 alarm predicates, 36 preserved V5 rows, 121 manual articles, 10 Harvest articles; no field flags promoted

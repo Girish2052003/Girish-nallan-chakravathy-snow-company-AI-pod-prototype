@@ -1,0 +1,4 @@
+$ node tests/snow-v6.js
+PASS Snow V6 boundary, identities, alarms, meters, fleet, three protocol fixtures and demo; 32208 bounded plant transitions + 1865 bounded ownership transitions (length <=4, 160 s steps)
+
+EXIT_CODE=0 ELAPSED_SECONDS=3.897

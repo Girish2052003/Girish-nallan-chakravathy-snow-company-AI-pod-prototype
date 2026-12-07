@@ -1,0 +1,25 @@
+{
+  "scope": "Static HTML/schema/escaping and actual imported local-demo evidence; no browser/layout, cluster or hardware acceptance.",
+  "files": {
+    "snow-nexus/runtime/snow-v6/report-viewer.js": {
+      "sha256": "ea4d28618fbdef9e915b7a7d630d54de86e2f6cdfc4f1e1a0fc0e0589a5a74b5",
+      "bytes": 27488
+    },
+    "snow-nexus/tests/snow-v62-viewer.js": {
+      "sha256": "88ab58a12dca18a7ddc95cc70900b4fdb9937a0238f8ca8ebee6d89556cd82df",
+      "bytes": 7981
+    },
+    "research/viewer/snow-nexus-v62-report-final.html": {
+      "sha256": "fb8061afc520a5aba8c9651c0686304c30ded3d0b6e643bd99449e665a584884",
+      "bytes": 36603
+    },
+    "research/viewer/viewer-test-final.log": {
+      "sha256": "b6a09902cca618410db71076a056791e41ec4e9672ad382c27125ae8e23eb09b",
+      "bytes": 381
+    },
+    "research/viewer/viewer-render-final.log": {
+      "sha256": "53182bd6be0d41e79c31c51c62775d93552bedc045064e1315ea9a2f6ce4c69a",
+      "bytes": 116
+    }
+  }
+}

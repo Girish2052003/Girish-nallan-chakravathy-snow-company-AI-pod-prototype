@@ -1,0 +1,10 @@
+{
+  "command": [
+    "node",
+    "/workspace/scratch/e846d02d3ab4/research/viewer/independent-sensor-probes.js"
+  ],
+  "exitCode": 0,
+  "seconds": 0.081,
+  "log": "independent-sensor-after.log",
+  "scope": "STATIC_RENDERER_SOFTWARE_ONLY"
+}

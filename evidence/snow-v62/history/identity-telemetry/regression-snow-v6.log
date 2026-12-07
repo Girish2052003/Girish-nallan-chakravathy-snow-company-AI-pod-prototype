@@ -1,0 +1,20 @@
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+-   'UNAVAILABLE',
+-   'UNAVAILABLE',
+    'INVALID',
++   'INVALID',
++   'INVALID'
+  ]
+
+    at main (/workspace/scratch/e846d02d3ab4/snow-nexus/tests/snow-v6.js:209:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [Array],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

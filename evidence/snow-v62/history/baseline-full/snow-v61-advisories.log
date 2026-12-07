@@ -1,0 +1,4 @@
+$ node tests/snow-v61-advisories.js
+PASS V5 advisory decoder through V6 NOC projection: separate VALS/VONA, stale source retention, no local mode changes, no inferred site coverage
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.114

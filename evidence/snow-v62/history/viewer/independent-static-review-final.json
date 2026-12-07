@@ -1,0 +1,32 @@
+{
+  "command": [
+    "python3",
+    "/workspace/scratch/e846d02d3ab4/research/viewer/independent-static-review.py",
+    "/workspace/scratch/e846d02d3ab4/snow-nexus",
+    "/workspace/scratch/e846d02d3ab4/research/demo/review-demo.json"
+  ],
+  "exitCode": 0,
+  "scope": "STATIC_PARSE_AND_ESCAPING_ONLY",
+  "actualBrowserExecuted": false,
+  "attackFields": 8,
+  "results": [
+    {
+      "case": "normal",
+      "htmlBytes": 36603,
+      "parsedElements": 868,
+      "tables": 16,
+      "svgElements": 17,
+      "scriptsFormsNetworkAssets": 0,
+      "explicitNoBrowserAcceptance": true
+    },
+    {
+      "case": "hostile",
+      "htmlBytes": 37630,
+      "parsedElements": 868,
+      "tables": 16,
+      "svgElements": 17,
+      "scriptsFormsNetworkAssets": 0,
+      "explicitNoBrowserAcceptance": true
+    }
+  ]
+}

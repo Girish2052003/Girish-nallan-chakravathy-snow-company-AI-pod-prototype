@@ -1,0 +1,5 @@
+{"name":"known-after-max-age","expectedAccepted":false,"accepted":false,"reason":"VIEWER_SENSOR_QUALITY"}
+{"name":"invalid-capture-with-usable-effective-quality","expectedAccepted":false,"accepted":false,"reason":"VIEWER_SENSOR_QUALITY"}
+{"name":"known-at-inclusive-age-boundary","expectedAccepted":true,"accepted":true,"reason":null}
+{"name":"historical-value-with-correct-stale-view","expectedAccepted":true,"accepted":true,"reason":null}
+{"cases":4,"mismatches":0,"scope":"STATIC_RENDERER_SOFTWARE_ONLY"}

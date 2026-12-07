@@ -1,0 +1,13 @@
+PASS T02 newer missing, invalid and malformed-value observations fence old good readings for all three protocols; only a newer valid observation recovers
+PASS T02 actual Modbus TCP/SNMP UDP/Redfish HTTP loopback reads: ok -> SIMULATED / FRESH
+PASS T02 actual Modbus TCP/SNMP UDP/Redfish HTTP loopback reads: stale -> STALE / STALE
+PASS T02 actual Modbus TCP/SNMP UDP/Redfish HTTP loopback reads: missing -> UNAVAILABLE / MISSING
+PASS T02 actual Modbus TCP/SNMP UDP/Redfish HTTP loopback reads: corrupt -> INVALID / INVALID
+PASS T02 actual Modbus TCP/SNMP UDP/Redfish HTTP loopback reads: invalid -> INVALID / INVALID
+PASS T02 actual Modbus TCP/SNMP UDP/Redfish HTTP loopback reads: nan -> INVALID / INVALID
+PASS T02 modbus normalization: replay, observation/receipt ordering, NaN/infinity, unit/device/correlation, future time, stale late arrival, missing and valid zero
+PASS T02 snmp normalization: replay, observation/receipt ordering, NaN/infinity, unit/device/correlation, future time, stale late arrival, missing and valid zero
+PASS T02 redfish normalization: replay, observation/receipt ordering, NaN/infinity, unit/device/correlation, future time, stale late arrival, missing and valid zero
+PASS T02 fleet history is scoped per pod/device/protocol/quantity; same-sequence independent devices accepted, identity substitution denied; synthetic numeric ranges enforced
+PASS T02 real-socket negative operations: Modbus write/address denial, SNMP SET ignored, Redfish PATCH/reset denied; reads unchanged; external targets rejected
+VERIFIED IN SIMULATION: real loopback protocol I/O and negative quality behavior. Actual Snow device maps, calibration, SNMPv3, Redfish TLS/auth and authorized hardware remain open.

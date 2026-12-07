@@ -1,0 +1,19 @@
+{
+  "previousCommit": "71d3ae7597003dbbd48f8f0567977d3949f76c74",
+  "previousCleanRun": {
+    "PASSED": 39,
+    "FAILED": 1,
+    "BLOCKED": 2
+  },
+  "failure": "SNAPSHOT_THERMAL_REFERENCE in the provenance test's manually time-edited valid fixture",
+  "change": "Generate the baseline snapshot by advancing create(P40,L1) through the clock event at15; leave validation and retrospective METER_CONFIGURATION_HISTORY assertion unchanged",
+  "command": [
+    "node",
+    "--no-warnings",
+    "tests/snow-v62-provenance.js"
+  ],
+  "cwd": "/workspace/scratch/e846d02d3ab4/snow-nexus",
+  "exitCode": 0,
+  "rawLog": "provenance-fixture-corrected.log",
+  "sha256": "6372a706f32fcc979fcef3e2ac7465a9124174d218b8932a6f34234e06837fd5"
+}

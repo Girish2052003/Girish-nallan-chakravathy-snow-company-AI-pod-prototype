@@ -1,0 +1,9 @@
+{"command":["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","tests/fleet-ha-v5.js"],"cwd":"/workspace/scratch/e846d02d3ab4/snow-v62-clean-final","startedAt":"2026-12-07T21:08:46.773Z"}
+Gateway L-02 started; telemetry acknowledged.
+Gateway L-03 started; telemetry acknowledged.
+Gateway XS-01 started; telemetry acknowledged.
+Gateway L-05 started; telemetry acknowledged.
+Gateway XS-04 started; telemetry acknowledged.
+Supervised central process restored; gateway protective states remain authoritative.
+PASS forced SIGKILL of actual central child, exact owner-fenced local restart on same port, five mTLS gateways reconnect, prior protective hold and energy history preserved
+PASS intentional central stop is not auto-restarted; explicit restart still works

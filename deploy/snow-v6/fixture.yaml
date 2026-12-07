@@ -1,0 +1,145 @@
+# Dedicated isolated test namespace only; no production traffic or live endpoints.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: snow-v6-fixture
+  labels:
+    pod-security.kubernetes.io/enforce: restricted
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: snow-v6-edge
+  namespace: snow-v6-fixture
+spec:
+  selector: {app: snow-v6-edge}
+  ports:
+    - {port: 8080, targetPort: 8080}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: snow-v6-edge
+  namespace: snow-v6-fixture
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: snow-v6-edge}
+  template:
+    metadata:
+      labels: {app: snow-v6-edge}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: edge
+          image: snow-v6:local
+          imagePullPolicy: Never
+          args: [ "edge" ]
+          env:
+            - {name: SNOW_FIXTURE_CONTAINER, value: "yes"}
+          ports:
+            - {containerPort: 8080}
+          livenessProbe:
+            httpGet: {path: /health, port: 8080}
+          readinessProbe:
+            httpGet: {path: /health, port: 8080}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          resources:
+            requests: {cpu: "50m", memory: "64Mi"}
+            limits: {cpu: "500m", memory: "128Mi"}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: snow-v6-noc
+  namespace: snow-v6-fixture
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: snow-v6-noc}
+  template:
+    metadata:
+      labels: {app: snow-v6-noc}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: noc
+          image: snow-v6:local
+          imagePullPolicy: Never
+          args: [ "noc" ]
+          env:
+            - {name: SNOW_FIXTURE_CONTAINER, value: "yes"}
+            - {name: SNOW_EDGE_URL, value: "http://snow-v6-edge:8080/state"}
+          ports:
+            - {containerPort: 8080}
+          livenessProbe:
+            httpGet: {path: /health, port: 8080}
+          readinessProbe:
+            httpGet: {path: /health, port: 8080}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          resources:
+            requests: {cpu: "50m", memory: "64Mi"}
+            limits: {cpu: "500m", memory: "128Mi"}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: fixture-default-deny
+  namespace: snow-v6-fixture
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: fixture-noc-to-edge
+  namespace: snow-v6-fixture
+spec:
+  podSelector:
+    matchLabels: {app: snow-v6-edge}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {app: snow-v6-noc}
+      ports:
+        - {protocol: TCP, port: 8080}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: fixture-noc-egress
+  namespace: snow-v6-fixture
+spec:
+  podSelector:
+    matchLabels: {app: snow-v6-noc}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector:
+            matchLabels: {app: snow-v6-edge}
+      ports:
+        - {protocol: TCP, port: 8080}
+    - to:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: kube-system}
+          podSelector:
+            matchLabels: {k8s-app: kube-dns}
+      ports:
+        - {protocol: UDP, port: 53}
+        - {protocol: TCP, port: 53}

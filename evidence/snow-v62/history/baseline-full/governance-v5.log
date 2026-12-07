@@ -1,0 +1,6 @@
+$ node tests/governance-v5.js
+PASS scoped partner approval, viewer denial, revocation blocks new reservations and active entitlement
+PASS actual metered signed tenant statement, cross-scope isolation, tamper rejection and signed local audit checkpoint
+PASS offline token rotation and revocation survive restart; old credentials denied and signing identity retained
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.766

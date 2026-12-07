@@ -1,0 +1,93 @@
+{
+  "scope": "Static syntax/configuration and non-CI negative guard; no Docker, image or cluster execution",
+  "checks": [
+    {
+      "command": [
+        "bash",
+        "-n",
+        "scripts/snow-v62-ci-cluster.sh"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "bash",
+        "-n",
+        "deploy/snow-v62/check-cluster.sh"
+      ],
+      "exitCode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "check": "workflow_structure",
+      "result": "PASS",
+      "scope": "Static YAML and pinned-action structure only"
+    },
+    {
+      "command": [
+        "bash",
+        "scripts/snow-v62-ci-cluster.sh",
+        "<new-path>"
+      ],
+      "environment": "GITHUB_ACTIONS and RUNNER_ENVIRONMENT absent",
+      "exitCode": 2,
+      "stdout": "",
+      "stderr": "This setup is restricted to a disposable GitHub-hosted CI runner.\n",
+      "createdEvidence": false,
+      "scope": "Local non-CI rejection only; no tool downloads or cluster calls"
+    }
+  ],
+  "files": {
+    ".github/workflows/snow-v62.yml": "d7f03e5526eb370916ca0f42c578d09a475be41a21d5a26b1353459450310001",
+    "scripts/snow-v62-ci-cluster.sh": "1bc5934e5d48ee81033a77c0210c3d1e8a4e1938e894805da61357bcb98a8923",
+    "deploy/snow-v62/check-cluster.sh": "6fed34402bc8bfdcfe1a557cd6e6eb9b7c80a9db46740dc88860971b3829dd72"
+  },
+  "officialActionPinChecks": [
+    {
+      "action": "actions/checkout",
+      "tag": "v6",
+      "sha": "d23441a48e516b6c34aea4fa41551a30e30af803",
+      "source": "https://api.github.com/repos/actions/checkout/git/ref/tags/v6",
+      "matches": true
+    },
+    {
+      "action": "actions/setup-node",
+      "tag": "v6",
+      "sha": "249970729cb0ef3589644e2896645e5dc5ba9c38",
+      "source": "https://api.github.com/repos/actions/setup-node/git/ref/tags/v6",
+      "matches": true
+    },
+    {
+      "action": "actions/setup-python",
+      "tag": "v6",
+      "sha": "ece7cb06caefa5fff74198d8649806c4678c61a1",
+      "source": "https://api.github.com/repos/actions/setup-python/git/ref/tags/v6",
+      "matches": true
+    },
+    {
+      "action": "actions/upload-artifact",
+      "tag": "v7",
+      "sha": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "source": "https://api.github.com/repos/actions/upload-artifact/git/ref/tags/v7",
+      "matches": true
+    }
+  ],
+  "reviewFindings": [
+    {
+      "id": "CI-REVIEW-01",
+      "finding": "Live setup.log was hashed before the final echo and before tee EOF; its manifest hash could be stale.",
+      "resolution": "Fixed: restore saved output descriptors, wait for setup tee EOF, then hash sealed evidence.",
+      "status": "RESOLVED_BY_CODE_REVIEW"
+    },
+    {
+      "id": "CI-REVIEW-02",
+      "finding": "Evidence failure after nominal shell success produced status FAILED but recorded exitCode0.",
+      "resolution": "Fixed: commandExitCode and final exitCode are separate; rejected evidence forces nonzero final code.",
+      "status": "RESOLVED_BY_CODE_REVIEW"
+    }
+  ],
+  "conclusion": "No remaining material static blocker in reviewed setup/workflow. This is not cluster execution or browser acceptance."
+}

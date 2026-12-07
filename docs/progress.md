@@ -1,3 +1,13 @@
+# V6.2 publication continuation — 8 December 2026
+
+User authorization now includes publishing and merging the completed changes into GitHub `main`. Root owns integration, public evidence and merge verification; the independent baseline reviewer owns `.github/workflows/snow-v62.yml` and the isolated CI wrapper (T09/FG13 plus preserved regression/browser gates). Both tasks build on locally tested commit `6b52a5`. No production or physical operation, real alert, remote safety reset or contact with Tim is authorized.
+
+The immutable [local evidence](../evidence/snow-v62/README.md) records 40 passed commands, zero failed and two Chromium-blocked browser commands. [The detailed report](snow-v62-verification-report.md) and source matrix retain the original run's scope. New GitHub checks must supply actual results before browser/image/isolated-cluster gates can be closed.
+
+# V6.2 continuation note — 7 December 2026
+
+The existing V5 main baseline and recovered V6/V6.1 handoff were preserved on a local review branch. Current work, source inventory, independent review, reproducible demo and remaining gates are in [V6.2 runbook](snow-v62.md), [work log](snow-v62-work-log.md), [171-row mapping](snow-v62-requirements.json) and [source census](snow-v62-source-register.json). Use the current clean-run manifest for verification; the entries below retain their historical dates and claims. No production/hardware/cluster acceptance, external publication or physical operation is implied.
+
 # Agent handoff
 
 The original browser-only revision is `8c87c80`. For the current branch, use [the master plan](../PLAN.md), [requirement ledger](coverage.json) and [reproducible evidence](../evidence/verification.md). “Implemented” refers to the environment named in each ledger entry.
@@ -56,3 +66,10 @@ The [investor runbook](investor-release.md) and [V3 evidence](../evidence/invest
 ## V5 integration increment
 
 [Architecture audit](architecture-v5.md) and [36-requirement ledger](architecture-status-v5.json) preserve all remaining obligations. The clean-checkout [runtime acceptance](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/46212865590) and [specialist verification](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/46212865595) passed. A0/A10 maintain evidence; A2/A5/A7 own regional transport and capacity/provider work; A3/A4 own read-only connector and modeled energy/restore tests; A6/A1 own authorized hazard and design dossier input; A9 owns independent review, access/partner and privacy gates; A8/A11 own UI and demonstration. Real field/production validation requires the documented external inputs and responsible owners.
+
+## Snow Power V6 simulator addendum
+
+Owner: integration author. Branch snow-v6-verification, parent 7021425. Scope: public manual source disposition and Tim’s T01–T09 as additive software fixtures; no field endpoints or change to V5 contracts. The [V6 runbook](snow-v6.md) maps each requirement to evidence and remaining obligations; the [source ledger](snow-v6-source-ledger.md) lists all 121 public manual article IDs. Do not mark accepted until independent safety/security review, a cluster run where required, and appropriate hardware sign-off.
+
+## Snow Power V6.1 recovery
+The additive recovery follow-up uses separate edge/NOC processes and SQLite checkpoints; see [proof, scope and commands](snow-v61.md) and [external acceptance gates](snow-v61-field-gates.md). A locally tested fixture is not production acceptance.

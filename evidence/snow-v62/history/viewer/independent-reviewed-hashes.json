@@ -1,0 +1,17 @@
+{
+  "reviewer": "/root/email_sources",
+  "reviewedAt": "2026-12-07",
+  "scope": "Independent static source/HTML-parse/escaping review; no browser, cluster or hardware executed",
+  "files": [
+    {
+      "path": "runtime/snow-v6/report-viewer.js",
+      "bytes": 27488,
+      "sha256": "ea4d28618fbdef9e915b7a7d630d54de86e2f6cdfc4f1e1a0fc0e0589a5a74b5"
+    },
+    {
+      "path": "tests/snow-v62-viewer.js",
+      "bytes": 7981,
+      "sha256": "88ab58a12dca18a7ddc95cc70900b4fdb9937a0238f8ca8ebee6d89556cd82df"
+    }
+  ]
+}

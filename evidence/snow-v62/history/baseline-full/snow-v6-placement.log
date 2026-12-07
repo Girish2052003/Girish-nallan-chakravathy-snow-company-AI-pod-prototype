@@ -1,0 +1,4 @@
+$ node tests/snow-v6-placement.js
+PASS isolated loopback edge/NOC HTTP, write rejection, stale view, reconnect (not Kubernetes)
+
+EXIT_CODE=0 ELAPSED_SECONDS=0.215

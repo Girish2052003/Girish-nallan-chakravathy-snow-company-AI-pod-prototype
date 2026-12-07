@@ -1,0 +1,2 @@
+{"command":["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","tests/snow-v61-meters.js"],"cwd":"/workspace/scratch/e846d02d3ab4/snow-v62-clean-final","startedAt":"2026-12-07T21:09:17.227Z"}
+PASS Modbus loopback capture + heat fixture: configuration provenance after WAN loss and restart, replay de-duplication, conflicting sample rejection

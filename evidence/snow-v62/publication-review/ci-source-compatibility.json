@@ -1,0 +1,87 @@
+{
+  "schema": "snow-v62-ci-source-compatibility-1",
+  "reviewDate": "2026-12-07",
+  "scope": "READ_ONLY_SOURCE_AND_PACKAGE_REVIEW; not a cluster execution result",
+  "kind": {
+    "version": "v0.33.0",
+    "source": "https://github.com/kubernetes-sigs/kind/releases/tag/v0.33.0",
+    "binary": "https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64",
+    "checksumSource": "https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64.sha256sum",
+    "sha256": "aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d",
+    "nodeImage": "kindest/node:v1.35.8@sha256:07b2536e30b803ed61d1677a79df6115f798ce64c80f9e22f6ed45afd09323c0"
+  },
+  "kubectl": {
+    "version": "v1.35.8",
+    "checksumSource": "https://dl.k8s.io/release/v1.35.8/bin/linux/amd64/kubectl.sha256",
+    "sha256": "874d5e72dbb819f43cff16bcd1e4f8bac5b7f2361fe1e55049b0a6c676fb0cbf"
+  },
+  "calico": {
+    "version": "v3.33.1",
+    "guide": "https://docs.tigera.io/calico/3.33/getting-started/kubernetes/kind",
+    "requirements": "https://docs.tigera.io/calico/3.33/getting-started/kubernetes/requirements",
+    "testedKubernetes": [
+      "1.35",
+      "1.36",
+      "1.37"
+    ],
+    "manifest": "https://raw.githubusercontent.com/projectcalico/calico/v3.33.1/manifests/calico.yaml",
+    "bytes": 732147,
+    "sha256": "3368e62807b949438842e31f46c9b6df741731b4c755d0a622dd062b2cb20495",
+    "objects": 38,
+    "largestCompactJsonObject": {
+      "name": "felixconfigurations.crd.projectcalico.org",
+      "bytes": 70197
+    },
+    "daemonSet": "kube-system/calico-node",
+    "deployment": "kube-system/calico-kube-controllers",
+    "backend": "bird",
+    "ipip": "Always",
+    "defaultPool": "192.168.0.0/16"
+  },
+  "nodeBase": {
+    "tag": "node:24.22.3-bookworm-slim",
+    "source": "https://registry-1.docker.io/v2/library/node/manifests/24.22.3-bookworm-slim",
+    "status": 200,
+    "mediaType": "application/vnd.oci.image.index.v1+json",
+    "indexDigest": "sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530",
+    "linuxAMD64Present": true,
+    "release": "https://nodejs.org/en/blog/release/v24.22.3"
+  },
+  "config": {
+    "name": "snow-v62-ci",
+    "context": "kind-snow-v62-ci",
+    "nodes": 1,
+    "disableDefaultCNI": true,
+    "podSubnet": "192.168.0.0/16",
+    "kubeProxyMode": "iptables"
+  },
+  "findings": [
+    {
+      "id": "CI-SOURCE-01",
+      "type": "ORDERING",
+      "finding": "kind create --wait must remain 0/default before Calico installation. Its wait action uses control-plane NodeReady, unavailable without CNI; timeout warns but returns nil. Require explicit node/CNI/DNS/storage readiness after installation.",
+      "source": "https://raw.githubusercontent.com/kubernetes-sigs/kind/v0.33.0/pkg/cluster/internal/create/actions/waitforready/waitforready.go"
+    },
+    {
+      "id": "CI-SOURCE-02",
+      "type": "EVIDENCE_BOUNDARY",
+      "finding": "Source compatibility and downloaded checksums do not prove image build, NetworkPolicy enforcement, PVC persistence or cluster restart behavior. Only successful check-cluster.sh execution with raw outputs can establish isolated-cluster evidence."
+    },
+    {
+      "id": "CI-SOURCE-03",
+      "type": "BOUNDED_HISTORY",
+      "finding": "The existing source outbox is bounded to128 rows. A prolonged partition/restart can honestly produce a history gap and fail the script. Preserve that failure rather than suppressing it."
+    },
+    {
+      "id": "CI-SOURCE-04",
+      "type": "PRIVACY",
+      "finding": "Keep generated credential configs, Kubernetes Secret objects, private keys, SQLite files and kubeconfig outside uploaded artifact roots. Do not query/export Secrets or environment."
+    },
+    {
+      "id": "CI-SOURCE-05",
+      "type": "PLACEMENT",
+      "finding": "One kind control-plane node executes real Kubernetes pod/NetworkPolicy/PVC tests but does not prove multi-host/high-availability deployment. Existing fixture creates distinct NOC/edge StatefulSets and PVCs."
+    }
+  ],
+  "executionStatus": "NOT_EXECUTED_IN_THIS_REVIEW"
+}

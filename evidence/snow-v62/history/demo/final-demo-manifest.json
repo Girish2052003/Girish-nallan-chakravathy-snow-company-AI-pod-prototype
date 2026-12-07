@@ -1,0 +1,47 @@
+{
+  "files": {
+    "runtime/snow-v6/review-demo.js": {
+      "sha256": "32dd80210627e15c2fda9aa2217aba7b07087558b8dbf2ed12eae60e60019bd5",
+      "bytes": 37813
+    },
+    "runtime/snow-v6/review-demo-fixtures.js": {
+      "sha256": "ad651b7075dbeebbb33ab5de2549d8ccb18e8ddaf07b774a4d950c029e617361",
+      "bytes": 3863
+    },
+    "tests/snow-v62-demo.js": {
+      "sha256": "0f7e78ba550ac6f12702b50816ca41c18412daad9f3d5de4d6b457168767244b",
+      "bytes": 6539
+    },
+    "runtime/snow-v6/alarm-observations.js": {
+      "sha256": "4570bf09f2660279aeec343410c1a28ca9a9ea3fa491daf295fa0e7a327894aa",
+      "bytes": 17117
+    },
+    "runtime/snow-v6/alarm-source-catalog.json": {
+      "sha256": "631c4c5d170aca1888804580bb6b324392c965ad1e410b32b2ce85dfd41a46e0",
+      "bytes": 40445
+    },
+    "tests/snow-v62-alarms.js": {
+      "sha256": "d64cc65ffb5b4f317826f6ad95f2965f8ead01a339b28aeac35a0c1bde5146aa",
+      "bytes": 17228
+    },
+    "/workspace/scratch/e846d02d3ab4/research/demo/review-demo.json": {
+      "sha256": "97f4b0a2f9378e57da365a86e5d70b24053b4e3e6be0cac55e93303b1d45b44a",
+      "bytes": 134945
+    },
+    "/workspace/scratch/e846d02d3ab4/research/demo/review-demo.stderr.log": {
+      "sha256": "36dfdb922b6e68154336bb405eb7cbdf7a678c61974730e10ffd579f25631f2b",
+      "bytes": 644
+    },
+    "/workspace/scratch/e846d02d3ab4/research/demo/review-demo-reporting-test.log": {
+      "sha256": "9790fd4013b308c6c1e989c0643770ca5ff84aaf32516f2af40b92afa5f057e4",
+      "bytes": 699
+    }
+  },
+  "result": "VERIFIED_IN_SIMULATION",
+  "checks": 13,
+  "requirements": 9,
+  "cleanup": {
+    "temporaryStateRemoved": true,
+    "privateKeysExported": false
+  }
+}

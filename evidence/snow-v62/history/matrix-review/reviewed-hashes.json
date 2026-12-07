@@ -1,0 +1,37 @@
+{
+  "reviewer": "email_sources",
+  "reviewedAt": "2026-12-07",
+  "files": [
+    {
+      "path": "docs/snow-v62-requirements.json",
+      "bytes": 267711,
+      "sha256": "80a1ea9addd8b96c9f91b24dbf2aef65b92419ed8417270dba1635c8c38f3934"
+    },
+    {
+      "path": "docs/snow-v62-source-register.json",
+      "bytes": 64888,
+      "sha256": "9a7419cb7962e465d6d64463ca5bedf82c2d3fb1dbad5b65dd79888b55f4b935"
+    },
+    {
+      "path": "runtime/snow-v6/alarm-observations.js",
+      "bytes": 17117,
+      "sha256": "4570bf09f2660279aeec343410c1a28ca9a9ea3fa491daf295fa0e7a327894aa"
+    },
+    {
+      "path": "runtime/snow-v6/alarm-source-catalog.json",
+      "bytes": 40445,
+      "sha256": "631c4c5d170aca1888804580bb6b324392c965ad1e410b32b2ce85dfd41a46e0"
+    },
+    {
+      "path": "runtime/snow-v6/alarms.js",
+      "bytes": 2610,
+      "sha256": "b5bba78481f31bba7d0875418c5f8ea469e7dd61ad3b6416f2de25a8a12b686e"
+    },
+    {
+      "path": "runtime/snow-v6/model.js",
+      "bytes": 18945,
+      "sha256": "d89e9171cebc1e4c25bca23f5a150cc4c64a74e27750cf19f92cf8c3af4d6a3f"
+    }
+  ],
+  "scope": "Read-only source/test/matrix review. Own authored identity, telemetry, push sync, reporting and two alarm predicate fixes require independent review; this report does not self-approve them."
+}

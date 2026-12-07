@@ -1,0 +1,11 @@
+$ node --no-warnings /workspace/scratch/e846d02d3ab4/research/baseline/tagged-sensor-review-probes.js /workspace/scratch/e846d02d3ab4/snow-nexus
+{"case":"missing tag","rejected":true}
+{"case":"duplicate tag","rejected":true}
+{"case":"wrong unit","rejected":true}
+{"case":"wrong capture hash","rejected":true}
+{"case":"hidden hot rack","rejected":true}
+{"case":"fake fresh capture","rejected":true}
+{"case":"future capture","rejected":true}
+{"case":"newly learned transition invalidates earlier tagged capture","priorCaptureAt":15,"priorVersion":1,"laterVersion":2,"laterActiveAt":10,"accepted":true,"reason":null}
+
+exit=0

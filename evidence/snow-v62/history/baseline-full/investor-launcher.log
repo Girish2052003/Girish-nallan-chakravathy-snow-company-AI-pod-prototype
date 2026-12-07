@@ -1,0 +1,7 @@
+$ node tests/investor-launcher.js
+PASS documented one-command launcher provides actual authenticated company endpoint
+PASS investor launcher retains local fault, repair and separate review console
+PASS investor launcher exposes central stop/start without losing local console
+PASS documented quit shuts down both services
+
+EXIT_CODE=0 ELAPSED_SECONDS=1.222

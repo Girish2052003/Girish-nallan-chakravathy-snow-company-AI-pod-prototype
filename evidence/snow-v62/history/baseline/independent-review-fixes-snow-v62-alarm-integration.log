@@ -1,0 +1,5 @@
+$ node --no-warnings tests/snow-v62-alarm-integration.js
+PASS T04 alarm observations -> local hold -> queued priority-ordered NOC receipts; clearing an alarm never clears a severe latch; missing inputs hold work
+PASS T05 P40 all-IRC loss pauses staged restart; no accumulated mass restart; explicit leak/trip holds preserve V5 protection without inventing CTL priority
+
+exit=0

@@ -1,0 +1,7 @@
+$ node --no-warnings tests/snow-v62-workloads.js
+PASS V6 XS cap, simulated cap failure and recovery gate actual V5 CPU worksets; actual thread termination precedes accepted readback
+PASS disconnected source, forged signature/token, wrong-site receipt, new-boot replacement and stop-receipt flag cannot release portable work; pinned, cross-tenant and US/EEA-policy moves denied
+PASS actual coordinator restart preserves ownership; destination runs only after authenticated current-revision stop acknowledgment; replayed old revision denied
+PASS actual destination CPU receipt: one synthetic matrix job, 32768 multiply-accumulates, digest checked; physical GPU, thermal and Redfish timing remain outside this test
+
+EXIT 0

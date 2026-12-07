@@ -1,0 +1,5 @@
+{"name":"invalid-covered-power-quality","expected":"REJECT_CONTRADICTORY_QUALITY","rejected":false,"reason":null}
+{"name":"covered-power-beyond-declared-hold","expected":"REJECT_CONTRADICTORY_QUALITY","rejected":false,"reason":null}
+{"name":"unknown-groups-with-known-header-flag","expected":"REJECT_CONTRADICTORY_QUALITY","rejected":false,"reason":null}
+{"name":"stale-header-with-known-flag","expected":"REJECT_CONTRADICTORY_QUALITY","rejected":false,"reason":null}
+{"negativeCases":4,"incorrectlyAccepted":4,"scope":"STATIC_RENDERER_SOFTWARE_ONLY"}

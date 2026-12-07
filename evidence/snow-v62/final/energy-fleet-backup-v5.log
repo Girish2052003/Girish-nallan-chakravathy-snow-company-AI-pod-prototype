@@ -1,0 +1,8 @@
+{"command":["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","tests/energy-fleet-backup-v5.js"],"cwd":"/workspace/scratch/e846d02d3ab4/snow-v62-clean-final","startedAt":"2026-12-07T21:08:42.082Z"}
+Gateway XS-04 started; telemetry acknowledged.
+Gateway L-03 started; telemetry acknowledged.
+Gateway L-02 started; telemetry acknowledged.
+Gateway XS-01 started; telemetry acknowledged.
+Gateway L-05 started; telemetry acknowledged.
+PASS transactional per-tick modeled energy, 13 committed ticks, conservation, no poll double count and reset retains history
+PASS offline complete fleet DB + five gateway backup, fresh restore with protective latch and energy history retained, tampered backup rejected

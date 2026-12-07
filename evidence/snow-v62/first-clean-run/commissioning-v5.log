@@ -1,0 +1,4 @@
+{"command":["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","tests/commissioning-v5.js"],"cwd":"/workspace/scratch/e846d02d3ab4/snow-v62-clean","startedAt":"2026-12-07T21:06:02.550Z"}
+PASS signed private evidence dossier, role-pinned trust, all 19 document categories, signed geometry intersection and expiry; no field enablement
+PASS missing, modified, expired and wrong-role documents and incompatible trust are rejected
+PASS typed neutral electrical graph, reserve accounting and source mapping validation; native format and write authority never invented

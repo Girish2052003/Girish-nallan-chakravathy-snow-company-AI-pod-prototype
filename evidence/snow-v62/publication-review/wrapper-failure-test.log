@@ -1,0 +1,7 @@
+PASS non-GitHub execution refused before creating evidence or downloading anything
+INJECTED download failure; no dependency or cluster executed
+Cluster command sequence exited 23; sealing the complete setup log.
+Disposable CI evidence retained at /tmp/snow-ci-wrapper-JHiRJ9/evidence; exit 23. The runner owns this temporary cluster.
+PASS injected first-download failure preserves exit23 and NOT_EXECUTED cluster status
+PASS every retained file hash, including the closed complete setup log, matches after the wrapper exits
+Scope: shell guard/failure-evidence test only; no Docker, image, Kubernetes or CNI was executed.

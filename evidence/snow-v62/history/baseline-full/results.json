@@ -1,0 +1,218 @@
+{
+  "started_at": "2026-12-07T19:51:05.207305+00:00",
+  "cwd": "/workspace/scratch/e846d02d3ab4/snow-baseline",
+  "commit": "f42695b05ad6845d91f983a27757e9fd4fd80488",
+  "clean_status": "",
+  "node": "v24.22.3",
+  "openssl": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "tools": {
+    "kubectl": null,
+    "docker": null,
+    "podman": null,
+    "kind": null,
+    "k3d": null,
+    "k3s": null
+  },
+  "results": [
+    {
+      "command": [
+        "node",
+        "tests/all.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 6.515,
+      "log": "all.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/investor.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.077,
+      "log": "investor.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/architecture-v4.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.967,
+      "log": "architecture-v4.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/architecture-coverage-v4.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.064,
+      "log": "architecture-coverage-v4.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/device-bench-v5.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.217,
+      "log": "device-bench-v5.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/regional-tls-v5.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.718,
+      "log": "regional-tls-v5.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/compute-provider-v5.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.117,
+      "log": "compute-provider-v5.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/catalog-v5.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 11.183,
+      "log": "catalog-v5.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/energy-fleet-backup-v5.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.518,
+      "log": "energy-fleet-backup-v5.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/commissioning-v5.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.166,
+      "log": "commissioning-v5.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/governance-v5.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.766,
+      "log": "governance-v5.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/fleet-load-v5.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.223,
+      "log": "fleet-load-v5.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/architecture-coverage-v5.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.064,
+      "log": "architecture-coverage-v5.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/fleet-ha-v5.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.68,
+      "log": "fleet-ha-v5.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/workset-compute.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.226,
+      "log": "workset-compute.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/investor-fleet.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 9.301,
+      "log": "investor-fleet.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/investor-launcher.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.222,
+      "log": "investor-launcher.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/snow-v6.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.897,
+      "log": "snow-v6.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/snow-v6-placement.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.215,
+      "log": "snow-v6-placement.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/snow-v61-recovery.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.983,
+      "log": "snow-v61-recovery.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/snow-v61-meters.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.114,
+      "log": "snow-v61-meters.log"
+    },
+    {
+      "command": [
+        "node",
+        "tests/snow-v61-advisories.js"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.114,
+      "log": "snow-v61-advisories.log"
+    }
+  ],
+  "completed_at": "2026-12-07T19:51:54.593055+00:00"
+}

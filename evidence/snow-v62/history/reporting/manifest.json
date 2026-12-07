@@ -1,0 +1,24 @@
+{
+  "scope": "SIMULATION_ONLY",
+  "files": [
+    {
+      "path": "runtime/snow-v6/reporting.js",
+      "bytes": 17463,
+      "sha256": "928d46ca94ca0c55387a857df3585d732f851b0a1ab7fb247e1d1a29dc1ecc03"
+    },
+    {
+      "path": "tests/snow-v62-reporting.js",
+      "bytes": 18088,
+      "sha256": "505c0f1b0b69abfbc1365645fb7994350fa8ab09f9fbe572fd01b9cab554e447"
+    }
+  ],
+  "verification": [
+    {
+      "command": "node tests/snow-v62-reporting.js",
+      "exitCode": 0,
+      "tests": 21,
+      "boundedOracleCases": 81,
+      "log": "research/reporting/final-run.log"
+    }
+  ]
+}

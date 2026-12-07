@@ -1,0 +1,54 @@
+[
+  {
+    "file": "runtime/snow-v6/identity.js",
+    "sha256": "46fdbb322cd67071316d73113c812c9f76db7e61b2ecfceb7099f3cbe72c3358"
+  },
+  {
+    "file": "runtime/snow-v6/telemetry.js",
+    "sha256": "3a7825c8aefe19cb322cc78fa3bdeb213f7d6c79be49f133551f397987e7b5e7"
+  },
+  {
+    "file": "runtime/snow-v6/bench.js",
+    "sha256": "2c94388586857778f688c607ee4cfb1fde5a1706bc3ee6159144ef62b69b8c95"
+  },
+  {
+    "file": "runtime/snow-v6/meter-schema.js",
+    "sha256": "68936a8f96bb6d06e702b72e79e6ed8c411911cb0c10380e9b7ac141b94c4210"
+  },
+  {
+    "file": "runtime/snow-v6/model.js",
+    "sha256": "943dd064e8ea7d1a7f2d882a23a2a61d42af25c4f86f9add9298c0fda4ca41a1"
+  },
+  {
+    "file": "runtime/snow-v6/recovery.js",
+    "sha256": "a95b41de780da52d69421f0b0ff9dd286f39220382132c39bd5ee1711cd4f4eb"
+  },
+  {
+    "file": "runtime/snow-v6/validation.js",
+    "sha256": "40cdbf648db7b4eed688b754eb3c98af614f6a3146fc0fb2777ca4c9504e4046"
+  },
+  {
+    "file": "runtime/snow-v6/alarm-observations.js",
+    "sha256": "4570bf09f2660279aeec343410c1a28ca9a9ea3fa491daf295fa0e7a327894aa"
+  },
+  {
+    "file": "runtime/snow-v6/alarm-source-catalog.json",
+    "sha256": "631c4c5d170aca1888804580bb6b324392c965ad1e410b32b2ce85dfd41a46e0"
+  },
+  {
+    "file": "tests/snow-v62-identity.js",
+    "sha256": "a857aefba17409ecafef9a3155158a6c73b79cbce547d1b8a62687acee358e6b"
+  },
+  {
+    "file": "tests/snow-v62-telemetry.js",
+    "sha256": "afce2ba9ddb22eb8369a3c87fa23c2eb489f157dd02c17e2d053622eb15d4f60"
+  },
+  {
+    "file": "tests/snow-v62-meter-quantities.js",
+    "sha256": "36bbd2c85ece99fabab03aea893d7c8e5696c2d621ee2517302049f6782211f5"
+  },
+  {
+    "file": "tests/snow-v62-alarms.js",
+    "sha256": "d64cc65ffb5b4f317826f6ad95f2965f8ead01a339b28aeac35a0c1bde5146aa"
+  }
+]

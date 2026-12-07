@@ -1,0 +1,12 @@
+{"command":["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","tests/snow-v62-identity.js"],"cwd":"/workspace/scratch/e846d02d3ab4/snow-v62-clean-final","startedAt":"2026-12-07T21:09:17.418Z"}
+PASS T03 approved pod/profile; distinct router/switch/BMC keys; signed single-use enrollment; cross-pod, cross-role, bad-proof and reuse denied
+PASS T03 challenge scope and identity bound; pending challenge survives restart, consumed challenge cannot replay after restart
+PASS T03 all three device roles rotate with old/new key proof; version fencing and retired-key denial persist across restart
+PASS T03 signed self-revocation and local administrator revocation persist; revoked challenges and historical key reuse denied
+PASS T03 permit/challenge/key expiry exact boundaries; backwards clock denied within process and after restart
+PASS T03 both profile inventories: 9 XS and 21 P40 BMCs plus separate routers/switches; every key proves possession, BMC impersonation denied
+PASS actual fresh process loads revoked router/switch/BMC state
+PASS T03 SQLite stores public keys/token digests only; concurrent authority denied; no private key or runtime state retained in repository
+PASS T03 durable authority cannot opt out of signed enrollment or rotation, including an explicit false compatibility flag
+PASS T03 commit rechecks the 1024-device bound after concurrently prepared enrollment challenges
+VERIFIED IN SIMULATION: durable local authority and actual Ed25519 signatures. Field keystores, PKI/transport, hardware attestation and operational IAM remain open.

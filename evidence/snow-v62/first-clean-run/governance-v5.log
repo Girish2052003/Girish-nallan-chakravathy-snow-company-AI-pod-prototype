@@ -1,0 +1,4 @@
+{"command":["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","tests/governance-v5.js"],"cwd":"/workspace/scratch/e846d02d3ab4/snow-v62-clean","startedAt":"2026-12-07T21:06:02.797Z"}
+PASS scoped partner approval, viewer denial, revocation blocks new reservations and active entitlement
+PASS actual metered signed tenant statement, cross-scope isolation, tamper rejection and signed local audit checkpoint
+PASS offline token rotation and revocation survive restart; old credentials denied and signing identity retained

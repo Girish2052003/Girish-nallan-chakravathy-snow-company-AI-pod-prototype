@@ -1,0 +1,3 @@
+{"command":["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","tests/snow-v61-recovery.js"],"cwd":"/workspace/scratch/e846d02d3ab4/snow-v62-clean","startedAt":"2026-12-07T21:06:32.534Z"}
+PASS independent edge/NOC processes: fibre, 4G, WAN down, SIGKILL of both processes, retained ash history, reconnect and exactly-once receipt ingestion
+PASS explicit retained-history gap, replacement/rollback detection, checkpoint corruption and competing writer fencing

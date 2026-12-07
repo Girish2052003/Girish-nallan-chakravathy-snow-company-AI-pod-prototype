@@ -1,0 +1,442 @@
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Values have same structure but are not reference-equal:
+
+... Skipped lines
+{
+  alarmMonitoring: 'OBSERVATION_MONITORED',
+  alarmUnknown: [],
+  alarms: [],
+  at: 0,
+  bmsPower: 'MAINS',
+  buffered: 0,
+  capEvidence: [
+    {
+      appliedW: null,
+      basis: 'SIMULATED_READBACK',
+      elapsedSimSeconds: 0,
+      measuredHardwareMilliseconds: null,
+      readbackAt: 0,
+      requestedAt: 0,
+      requestedW: null,
+      server: 1,
+      status: 'NO_CAP_REQUESTED'
+    },
+    {
+      appliedW: null,
+      basis: 'SIMULATED_READBACK',
+      elapsedSimSeconds: 0,
+      measuredHardwareMilliseconds: null,
+      readbackAt: 0,
+      requestedAt: 0,
+      requestedW: null,
+      server: 2,
+      status: 'NO_CAP_REQUESTED'
+    },
+    {
+      appliedW: null,
+      basis: 'SIMULATED_READBACK',
+      elapsedSimSeconds: 0,
+      measuredHardwareMilliseconds: null,
+      readbackAt: 0,
+      requestedAt: 0,
+      requestedW: null,
+      server: 3,
+      status: 'NO_CAP_REQUESTED'
+    },
+    {
+      appliedW: null,
+      basis: 'SIMULATED_READBACK',
+      elapsedSimSeconds: 0,
+      measuredHardwareMilliseconds: null,
+      readbackAt: 0,
+      requestedAt: 0,
+      requestedW: null,
+      server: 4,
+...}
+
+    at Object.<anonymous> (/workspace/scratch/e846d02d3ab4/snow-nexus/tests/snow-v62-alarm-integration.js:23:8)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    profile: 'XS',
+    revision: 'P-002 Rev D',
+    at: 0,
+    pod: 'XS-01',
+    transport: 'FIBRE',
+    management: true,
+    bmsPower: 'MAINS',
+    fabric: true,
+    intactFeeds: 2,
+    running: 9,
+    servers: [
+      { id: 1, on: true, capW: null, capFault: false, priority: 1 },
+      { id: 2, on: true, capW: null, capFault: false, priority: 2 },
+      { id: 3, on: true, capW: null, capFault: false, priority: 3 },
+      { id: 4, on: true, capW: null, capFault: false, priority: 4 },
+      { id: 5, on: true, capW: null, capFault: false, priority: 5 },
+      { id: 6, on: true, capW: null, capFault: false, priority: 6 },
+      { id: 7, on: true, capW: null, capFault: false, priority: 7 },
+      { id: 8, on: true, capW: null, capFault: false, priority: 8 },
+      { id: 9, on: true, capW: null, capFault: false, priority: 9 }
+    ],
+    localAsh: false,
+    intake: 'NORMAL_SIMULATED',
+    trip: false,
+    gridAvailable: true,
+    alarms: [],
+    configHash: 'ea90c68932482013cd6e0bd3b5b8ee91c0c80b207e377810a81c0a8cc5652831',
+    configuration: {
+      profile: 'XS',
+      revision: 'P-002 Rev D',
+      version: 1,
+      settings: { samplePeriodS: 5 },
+      reference: {
+        mode: 'PUBLIC_MANUAL_SIMULATION',
+        modelVersion: '6.2',
+        profile: {
+          revision: 'P-002 Rev D',
+          servers: 9,
+          nominalW: 136000,
+          heat: 'air',
+          upsFabric: true,
+          fixtureMaxJobW: 14500
+        },
+        limits: {
+          upsEscalationS: 120,
+          networkCutS: 480,
+          restartDelayS: 120,
+          restartSpacingS: 30,
+          capDeadlineS: 10,
+          capLiftS: 300,
+          feedCapW: 11700,
+          fanCapW: 12200,
+          pduLimitA: 25.6,
+          shedSpacingS: 10
+        }
+      },
+      hash: 'ea90c68932482013cd6e0bd3b5b8ee91c0c80b207e377810a81c0a8cc5652831'
+    },
+    configurationActiveAt: 0,
+    powerHold: false,
+    capEvidence: [
+      {
+        server: 1,
+        requestedW: null,
+        requestedAt: 0,
+        appliedW: null,
+        readbackAt: 0,
+        elapsedSimSeconds: 0,
+        measuredHardwareMilliseconds: null,
+        basis: 'SIMULATED_READBACK',
+        status: 'NO_CAP_REQUESTED'
+      },
+      {
+        server: 2,
+        requestedW: null,
+        requestedAt: 0,
+        appliedW: null,
+        readbackAt: 0,
+        elapsedSimSeconds: 0,
+        measuredHardwareMilliseconds: null,
+        basis: 'SIMULATED_READBACK',
+        status: 'NO_CAP_REQUESTED'
+      },
+      {
+        server: 3,
+        requestedW: null,
+        requestedAt: 0,
+        appliedW: null,
+        readbackAt: 0,
+        elapsedSimSeconds: 0,
+        measuredHardwareMilliseconds: null,
+        basis: 'SIMULATED_READBACK',
+        status: 'NO_CAP_REQUESTED'
+      },
+      {
+        server: 4,
+        requestedW: null,
+        requestedAt: 0,
+        appliedW: null,
+        readbackAt: 0,
+        elapsedSimSeconds: 0,
+        measuredHardwareMilliseconds: null,
+        basis: 'SIMULATED_READBACK',
+        status: 'NO_CAP_REQUESTED'
+      },
+      {
+        server: 5,
+        requestedW: null,
+        requestedAt: 0,
+        appliedW: null,
+        readbackAt: 0,
+        elapsedSimSeconds: 0,
+        measuredHardwareMilliseconds: null,
+        basis: 'SIMULATED_READBACK',
+        status: 'NO_CAP_REQUESTED'
+      },
+      {
+        server: 6,
+        requestedW: null,
+        requestedAt: 0,
+        appliedW: null,
+        readbackAt: 0,
+        elapsedSimSeconds: 0,
+        measuredHardwareMilliseconds: null,
+        basis: 'SIMULATED_READBACK',
+        status: 'NO_CAP_REQUESTED'
+      },
+      {
+        server: 7,
+        requestedW: null,
+        requestedAt: 0,
+        appliedW: null,
+        readbackAt: 0,
+        elapsedSimSeconds: 0,
+        measuredHardwareMilliseconds: null,
+        basis: 'SIMULATED_READBACK',
+        status: 'NO_CAP_REQUESTED'
+      },
+      {
+        server: 8,
+        requestedW: null,
+        requestedAt: 0,
+        appliedW: null,
+        readbackAt: 0,
+        elapsedSimSeconds: 0,
+        measuredHardwareMilliseconds: null,
+        basis: 'SIMULATED_READBACK',
+        status: 'NO_CAP_REQUESTED'
+      },
+      {
+        server: 9,
+        requestedW: null,
+        requestedAt: 0,
+        appliedW: null,
+        readbackAt: 0,
+        elapsedSimSeconds: 0,
+        measuredHardwareMilliseconds: null,
+        basis: 'SIMULATED_READBACK',
+        status: 'NO_CAP_REQUESTED'
+      }
+    ],
+    powerEvents: [],
+    shedRecoveryRequired: false,
+    shedRecoveryBasis: null,
+    observationHold: false,
+    observationHoldLatched: false,
+    restartHold: false,
+    restartDelayedS: 0,
+    alarmMonitoring: 'OBSERVATION_MONITORED',
+    alarmUnknown: [],
+    jobs: [
+      {
+        id: 'J-ALARM',
+        owner: 'LOCAL',
+        server: 1,
+        watts: 9000,
+        portable: true,
+        checkpoint: true
+      }
+    ],
+    buffered: 0,
+    dropped: 0
+  },
+  expected: {
+    profile: 'XS',
+    revision: 'P-002 Rev D',
+    at: 0,
+    pod: 'XS-01',
+    transport: 'FIBRE',
+    management: true,
+    bmsPower: 'MAINS',
+    fabric: true,
+    intactFeeds: 2,
+    running: 9,
+    servers: [
+      { id: 1, on: true, capW: null, capFault: false, priority: 1 },
+      { id: 2, on: true, capW: null, capFault: false, priority: 2 },
+      { id: 3, on: true, capW: null, capFault: false, priority: 3 },
+      { id: 4, on: true, capW: null, capFault: false, priority: 4 },
+      { id: 5, on: true, capW: null, capFault: false, priority: 5 },
+      { id: 6, on: true, capW: null, capFault: false, priority: 6 },
+      { id: 7, on: true, capW: null, capFault: false, priority: 7 },
+      { id: 8, on: true, capW: null, capFault: false, priority: 8 },
+      { id: 9, on: true, capW: null, capFault: false, priority: 9 }
+    ],
+    localAsh: false,
+    intake: 'NORMAL_SIMULATED',
+    trip: false,
+    gridAvailable: true,
+    alarms: [],
+    configHash: 'ea90c68932482013cd6e0bd3b5b8ee91c0c80b207e377810a81c0a8cc5652831',
+    configuration: {
+      profile: 'XS',
+      revision: 'P-002 Rev D',
+      version: 1,
+      settings: { samplePeriodS: 5 },
+      reference: {
+        mode: 'PUBLIC_MANUAL_SIMULATION',
+        modelVersion: '6.2',
+        profile: {
+          revision: 'P-002 Rev D',
+          servers: 9,
+          nominalW: 136000,
+          heat: 'air',
+          upsFabric: true,
+          fixtureMaxJobW: 14500
+        },
+        limits: {
+          upsEscalationS: 120,
+          networkCutS: 480,
+          restartDelayS: 120,
+          restartSpacingS: 30,
+          capDeadlineS: 10,
+          capLiftS: 300,
+          feedCapW: 11700,
+          fanCapW: 12200,
+          pduLimitA: 25.6,
+          shedSpacingS: 10
+        }
+      },
+      hash: 'ea90c68932482013cd6e0bd3b5b8ee91c0c80b207e377810a81c0a8cc5652831'
+    },
+    configurationActiveAt: 0,
+    powerHold: false,
+    capEvidence: [
+      {
+        server: 1,
+        requestedW: null,
+        requestedAt: 0,
+        appliedW: null,
+        readbackAt: 0,
+        elapsedSimSeconds: 0,
+        measuredHardwareMilliseconds: null,
+        basis: 'SIMULATED_READBACK',
+        status: 'NO_CAP_REQUESTED'
+      },
+      {
+        server: 2,
+        requestedW: null,
+        requestedAt: 0,
+        appliedW: null,
+        readbackAt: 0,
+        elapsedSimSeconds: 0,
+        measuredHardwareMilliseconds: null,
+        basis: 'SIMULATED_READBACK',
+        status: 'NO_CAP_REQUESTED'
+      },
+      {
+        server: 3,
+        requestedW: null,
+        requestedAt: 0,
+        appliedW: null,
+        readbackAt: 0,
+        elapsedSimSeconds: 0,
+        measuredHardwareMilliseconds: null,
+        basis: 'SIMULATED_READBACK',
+        status: 'NO_CAP_REQUESTED'
+      },
+      {
+        server: 4,
+        requestedW: null,
+        requestedAt: 0,
+        appliedW: null,
+        readbackAt: 0,
+        elapsedSimSeconds: 0,
+        measuredHardwareMilliseconds: null,
+        basis: 'SIMULATED_READBACK',
+        status: 'NO_CAP_REQUESTED'
+      },
+      {
+        server: 5,
+        requestedW: null,
+        requestedAt: 0,
+        appliedW: null,
+        readbackAt: 0,
+        elapsedSimSeconds: 0,
+        measuredHardwareMilliseconds: null,
+        basis: 'SIMULATED_READBACK',
+        status: 'NO_CAP_REQUESTED'
+      },
+      {
+        server: 6,
+        requestedW: null,
+        requestedAt: 0,
+        appliedW: null,
+        readbackAt: 0,
+        elapsedSimSeconds: 0,
+        measuredHardwareMilliseconds: null,
+        basis: 'SIMULATED_READBACK',
+        status: 'NO_CAP_REQUESTED'
+      },
+      {
+        server: 7,
+        requestedW: null,
+        requestedAt: 0,
+        appliedW: null,
+        readbackAt: 0,
+        elapsedSimSeconds: 0,
+        measuredHardwareMilliseconds: null,
+        basis: 'SIMULATED_READBACK',
+        status: 'NO_CAP_REQUESTED'
+      },
+      {
+        server: 8,
+        requestedW: null,
+        requestedAt: 0,
+        appliedW: null,
+        readbackAt: 0,
+        elapsedSimSeconds: 0,
+        measuredHardwareMilliseconds: null,
+        basis: 'SIMULATED_READBACK',
+        status: 'NO_CAP_REQUESTED'
+      },
+      {
+        server: 9,
+        requestedW: null,
+        requestedAt: 0,
+        appliedW: null,
+        readbackAt: 0,
+        elapsedSimSeconds: 0,
+        measuredHardwareMilliseconds: null,
+        basis: 'SIMULATED_READBACK',
+        status: 'NO_CAP_REQUESTED'
+      }
+    ],
+    powerEvents: [],
+    shedRecoveryRequired: false,
+    shedRecoveryBasis: null,
+    observationHold: false,
+    observationHoldLatched: false,
+    restartHold: false,
+    restartDelayedS: 0,
+    alarmMonitoring: 'OBSERVATION_MONITORED',
+    alarmUnknown: [],
+    jobs: [
+      {
+        id: 'J-ALARM',
+        owner: 'LOCAL',
+        server: 1,
+        watts: 9000,
+        portable: true,
+        checkpoint: true
+      }
+    ],
+    buffered: 0,
+    dropped: 0
+  },
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

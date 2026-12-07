@@ -1,0 +1,2 @@
+{"command":["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","tests/architecture-coverage-v4.js"],"cwd":"/workspace/scratch/e846d02d3ab4/snow-v62-clean","startedAt":"2026-12-07T21:05:49.386Z"}
+PASS V4 audit resolves all 36 established R/C requirements, implementation and check paths, scope, residual obligation and owner; no field acceptance claimed.

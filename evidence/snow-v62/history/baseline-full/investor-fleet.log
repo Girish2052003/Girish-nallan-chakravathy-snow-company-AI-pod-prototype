@@ -1,0 +1,23 @@
+$ node tests/investor-fleet.js
+Gateway XS-01 started; telemetry acknowledged.
+Gateway L-03 started; telemetry acknowledged.
+Gateway L-02 started; telemetry acknowledged.
+Gateway L-05 started; telemetry acknowledged.
+Gateway XS-04 started; telemetry acknowledged.
+PASS existing five gateway processes and seven new regional CPU workers visible together
+PASS actual acknowledged workset CPU batches visible through gateway process IPC
+SHOWCASE {"tenant":"fish-co","profile":"fish-sort","site":"IS-FLEET","state":"DEPLOYED","accuracy":0.9739583333333334,"trainingMs":17.119851,"digest":"5dbf0442b6c92595c7c0089695c2d63c9abcf82bda32b19a80e677f336c56f80","probability":0.987319204678987,"manifestHash":"5c7bf01a6ba2ca1595d26ea19b5ece39716a5a42a6a74e3e4987d93468f88992","adapter":"synthetic-domain-numeric-v1:fish-sort"}
+SHOWCASE {"tenant":"care-is","profile":"care-note","site":"IS-FLEET","state":"DEPLOYED","accuracy":1,"trainingMs":8.717827,"digest":"b96309adc585ede95af184168f6596a55ac3f1ba39e9bc280cb43813a60216e6","probability":0.9896824497118253,"manifestHash":"1c7ab9f53f35c37e3200d7a9ece9eb3d65f86a3620dd5fe3095c4bcaf136431a","adapter":"synthetic-domain-numeric-v1:care-note"}
+SHOWCASE {"tenant":"mine-za","profile":"mine-core","site":"ZA-MINE","state":"DEPLOYED","accuracy":0.9947916666666666,"trainingMs":14.525852,"digest":"0dbf9e56d07c102bced8ea9d6592717d3d354753543b78a918c386d409610e61","probability":0.9876936107995812,"manifestHash":"0fb0b2094437d3514efa7e4886b22d279b4d0aea4248fccea9fc7d3199c39cc6","adapter":"synthetic-domain-numeric-v1:mine-core"}
+SHOWCASE {"tenant":"mine-zm","profile":"mine-froth","site":"ZM-MINE","state":"DEPLOYED","accuracy":0.984375,"trainingMs":14.154324,"digest":"66fe412601d69cec84e7647305ecd760a95dcc9913be75759119c55441e8c131","probability":0.9896226659496897,"manifestHash":"cf8f7736ddd23dcf642d943ca66ec42e0d6b327dc4f07f937dc193e288db2b24","adapter":"synthetic-domain-numeric-v1:mine-froth"}
+SHOWCASE {"tenant":"mine-coal","profile":"mine-belt","site":"ZA-COAL","state":"DEPLOYED","accuracy":0.984375,"trainingMs":13.515048,"digest":"88241ba5ab434ae3321df8a04cb48361700d7d97acc938b1879a7c795a9a5db5","probability":0.9893167477109127,"manifestHash":"9063e5d57519241cfdeb5bbcfa9f7a2fb8e785d41e55f6fd5a57b86174de20d4","adapter":"synthetic-domain-numeric-v1:mine-belt"}
+SHOWCASE {"tenant":"vet-fr","profile":"vet-pack","site":"FR-CLINIC","state":"DEPLOYED","accuracy":0.984375,"trainingMs":16.391676,"digest":"801361f11bbc9a4834c9112bdffa76e4e0cc809baf6022e684d60ee3af3bd3fa","probability":0.986964282619813,"manifestHash":"e2c4f646e62fc0c9a1ad707ef8d5d1db9596ec623eb78e071b2c31ddda8583be","adapter":"synthetic-domain-numeric-v1:vet-pack"}
+SHOWCASE {"tenant":"community-ke","profile":"community-voice","site":"KE-COMMUNITY","state":"DEPLOYED","accuracy":0.953125,"trainingMs":14.226599,"digest":"9d17d9d170ac7b157f18f3426a8fc61d6a5f5dd0ce95780154c6a9f7e5dea082","probability":0.9906544131810792,"manifestHash":"6cb91e9230d5d0cbe8b18622c5990eb49edc22540e97f305dc23ef25b5f59b34","adapter":"synthetic-domain-numeric-v1:community-voice"}
+SHOWCASE {"tenant":"compute-eea","profile":"compute-benchmark","site":"FI-FIXTURE","state":"DEPLOYED","accuracy":1,"trainingMs":13.550721,"digest":"a88ae6e3c80e9f5fbca56b56be4508451dadf3163e993b98fe8b30a552ea32de","probability":0.9874602998310487,"manifestHash":"fda072d70bc09868722b744c31b7e28aef5c28a61953d43aad201d38579d97c4","adapter":"synthetic-domain-numeric-v1:compute-benchmark"}
+SHOWCASE Showcase finished: 8 actual generated-data CPU models delivered. Scripted fixture approvals are not independent human approval or domain validation. Sign in using the viewer token in the private access file.
+PASS eight authenticated training/validation/delivery/inference workflows with actual existing fleet context
+PASS fleet central outage prevents Iceland-site inference; original independent gateways remain available for status
+PASS all five gateway CPU leases and worker threads stop after central outage
+PASS original fleet restoration restores permitted CPU inference
+
+EXIT_CODE=0 ELAPSED_SECONDS=9.301

@@ -1,0 +1,21 @@
+{"command":["/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node","tests/investor-fleet.js"],"cwd":"/workspace/scratch/e846d02d3ab4/snow-v62-clean","startedAt":"2026-12-07T21:06:11.451Z"}
+Gateway L-03 started; telemetry acknowledged.
+Gateway XS-04 started; telemetry acknowledged.
+Gateway L-05 started; telemetry acknowledged.
+Gateway L-02 started; telemetry acknowledged.
+Gateway XS-01 started; telemetry acknowledged.
+PASS existing five gateway processes and seven new regional CPU workers visible together
+PASS actual acknowledged workset CPU batches visible through gateway process IPC
+SHOWCASE {"tenant":"fish-co","profile":"fish-sort","site":"IS-FLEET","state":"DEPLOYED","accuracy":0.9739583333333334,"trainingMs":19.452264,"digest":"07bb2c8d33126b225fab719e6a7ce746f5feed1e0bc48710599e461fdbf6c0ef","probability":0.9891782306422167,"manifestHash":"0f999fa054e8ab70d8265782ec2249d548344bb0cb06499e05337a5a93ff3804","adapter":"synthetic-domain-numeric-v1:fish-sort"}
+SHOWCASE {"tenant":"care-is","profile":"care-note","site":"IS-FLEET","state":"DEPLOYED","accuracy":0.9895833333333334,"trainingMs":9.074508,"digest":"e9444b786e7c2e703dda84e16ab58845421d3f47722b9bf093243cde7fedf28c","probability":0.989341367681515,"manifestHash":"a9ccd6271febfe524019e8eae190b22067fd5795ba9ff2e3dfc686a33613d2df","adapter":"synthetic-domain-numeric-v1:care-note"}
+SHOWCASE {"tenant":"mine-za","profile":"mine-core","site":"ZA-MINE","state":"DEPLOYED","accuracy":1,"trainingMs":15.529078,"digest":"4db669a295aaa5927a91f7f559d36282b2155c369d316177bb38a728fd74b47e","probability":0.9858603061962894,"manifestHash":"f0cb515336506f985bd83c1e791b503445900ecf8e4f2780e940814e7f127e1b","adapter":"synthetic-domain-numeric-v1:mine-core"}
+SHOWCASE {"tenant":"mine-zm","profile":"mine-froth","site":"ZM-MINE","state":"DEPLOYED","accuracy":0.9895833333333334,"trainingMs":20.289196,"digest":"7f5ac9cea8edd405031ab243898e0ccd1ad7cbc2d9efc70dbb1c97b53d493291","probability":0.9903977178774285,"manifestHash":"d18f370b598b94756384ce9b55f4cf4d56cf7a96ca765a587c04862f912c2517","adapter":"synthetic-domain-numeric-v1:mine-froth"}
+SHOWCASE {"tenant":"mine-coal","profile":"mine-belt","site":"ZA-COAL","state":"DEPLOYED","accuracy":0.9791666666666666,"trainingMs":13.064379,"digest":"636b47213f3bd40f1255dbf68432affe152a3d38a61063ca0db34be4c0fb922e","probability":0.9884341612269236,"manifestHash":"adef3f20004650562b1dc59aae88c316f8c5c8520333647bf24113f91dce06a5","adapter":"synthetic-domain-numeric-v1:mine-belt"}
+SHOWCASE {"tenant":"vet-fr","profile":"vet-pack","site":"FR-CLINIC","state":"DEPLOYED","accuracy":1,"trainingMs":17.530553,"digest":"d9f68eb79f83a93dca34d0747ba2282b8da99813ca2a3bb98bd4e065be1c85dc","probability":0.9860125607841206,"manifestHash":"d2068da104f38f39270020aa0a0115487e206c1a2711a8e1bd5e6982b12d6eec","adapter":"synthetic-domain-numeric-v1:vet-pack"}
+SHOWCASE {"tenant":"community-ke","profile":"community-voice","site":"KE-COMMUNITY","state":"DEPLOYED","accuracy":0.9947916666666666,"trainingMs":14.39263,"digest":"0f4672f83b20472914fbab849cc4d71fa0be9ab995627cdfdb73b5967149e515","probability":0.9899120273452989,"manifestHash":"e6b20311b269918200142874addb5b940d40f287c755328fd6ae1a4af558133a","adapter":"synthetic-domain-numeric-v1:community-voice"}
+SHOWCASE {"tenant":"compute-eea","profile":"compute-benchmark","site":"FI-FIXTURE","state":"DEPLOYED","accuracy":0.9739583333333334,"trainingMs":15.303525,"digest":"e52b50161a9e81d8d4da0ee6195509d17632023d55d58db65ed589065d05a8b5","probability":0.9883208215820831,"manifestHash":"d38a09958eae82d63a3df40e53e2ab91479dcdfe21c688d42c27fa7ca8a055c4","adapter":"synthetic-domain-numeric-v1:compute-benchmark"}
+SHOWCASE Showcase finished: 8 actual generated-data CPU models delivered. Scripted fixture approvals are not independent human approval or domain validation. Sign in using the viewer token in the private access file.
+PASS eight authenticated training/validation/delivery/inference workflows with actual existing fleet context
+PASS fleet central outage prevents Iceland-site inference; original independent gateways remain available for status
+PASS all five gateway CPU leases and worker threads stop after central outage
+PASS original fleet restoration restores permitted CPU inference

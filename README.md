@@ -76,3 +76,16 @@ The existing investor launcher also includes site-local dataset manifests, IANA 
 ## V5 remaining architecture implementation
 
 Run `node runtime/investor.js --showcase-all --mtls --ha --state-dir .nexus-investor` for the expanded local demo. [V5 runbook and remaining architecture audit](docs/architecture-v5.md), [36-requirement ledger](docs/architecture-status-v5.json), and [actual CI evidence](evidence/architecture-v5-ci.txt) describe executable increments for all 18 previously partial/blocked items. Actual CUDA hardware, geographic deployment, native Snow Power, domain validation and authorized commissioning remain separate; never claim them from local tests.
+
+### Snow Power reference demo (V6; simulation only)
+Run node runtime/snow-v6/demo.js for the one-XS/one-NOC timeline and second-site fixture. The [runbook](docs/snow-v6.md) describes the tests, source traceability and what is not verified. All previous V5 entry points remain unchanged.
+
+### Complete source review and integrated demonstration (V6.2)
+
+Run `node runtime/snow-v6/review-demo.js` for one XS reporting to one NOC, followed by a second P40 site. It executes local protocol reads, signed durable reporting and enrollment, real CPU stop/ownership acknowledgments, all 42 alarm groups plus the separate IRC condition, capture-configured meters, 14 named XS sensors and quality-aware accounting. Plant values, links and power timing remain simulated. See the [reproducible runbook](docs/snow-v62.md), [171-row source-to-test mapping](docs/snow-v62-requirements.json), [complete inventoried source corpus](docs/snow-v62-source-register.json) and [remaining evidence gates](docs/snow-v62-field-gates.md). The full verifier records raw current-checkout results; it never substitutes historical CI, YAML validation or a mock for a real cluster or hardware test. V5 commands and its 36 field-acceptance flags remain unchanged.
+
+The runbook also covers the self-contained read-only HTML report and the [isolated V6.2 deployment package](deploy/snow-v62/README.md). Local process/TLS/CPU evidence is separate from the still-open image build, actual cluster, browser layout and field acceptance gates.
+
+### V6.2 verification evidence and publication
+
+[Recorded clean-checkout evidence](evidence/snow-v62/README.md), [the detailed nine-result report](docs/snow-v62-verification-report.md), [the resolved source-to-test matrix](evidence/snow-v62/final/source-to-test-matrix.md) and [the generated read-only demo report](evidence/snow-v62/demo/demo.html) are included in this repository. Historical local browser blocks remain recorded. The V6.2 GitHub workflow separately runs full software/browser acceptance and a disposable cluster exercise; inspect the actual run results and artifacts before claiming those gates passed. Publication does not change any field-acceptance flag.

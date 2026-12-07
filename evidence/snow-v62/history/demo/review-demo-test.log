@@ -1,0 +1,4 @@
+PASS integrated review demo: one XS + one NOC, then a P40 edge; 77 actual loopback HTTP calls
+PASS T01–T09 executable simulation evidence: signed durable reporting, three protocol qualities, device keys, 42+1 alarms, CPU ownership, power/caps, capture provenance and advisory separation
+PASS source CPU termination precedes accepted stop readback and destination CPU execution; temporary state and runtime keys removed
+STILL OPEN: isolated Kubernetes execution, production transport/IAM, approved device/specification maps and authorized hardware measurements

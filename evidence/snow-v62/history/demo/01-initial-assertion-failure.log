@@ -1,0 +1,17 @@
+DEMO Start one XS pod and one logical NOC
+DEMO Exercise outbound WAN failover and durable reconnect
+DEMO Read synthetic Modbus, SNMP and Redfish endpoints
+DEMO Connect XS power constraints to running CPU worksets
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+null !== 11700
+
+    at runDemo (/workspace/scratch/e846d02d3ab4/snow-nexus/runtime/snow-v6/review-demo.js:262:37)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: null,
+  expected: 11700,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
