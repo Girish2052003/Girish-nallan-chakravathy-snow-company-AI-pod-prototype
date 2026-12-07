@@ -6,6 +6,8 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const http = require('node:http');
+const net = require('node:net');
 const {setTimeout:sleep} = require('node:timers/promises');
 const {create,step,snapshot} = require('../runtime/snow-v6/model');
 const {openCoordinator,createLocalEdge,fixtureIdentity,signedBytes} = require('../runtime/snow-v6/workload-bridge');
@@ -16,7 +18,7 @@ async function signedRequest(url,identity,boot,route,body,signer=identity.privat
   const raw=JSON.stringify(body);
   const signature=crypto.sign(null,signedBytes('POST',route,identity.pod,boot,raw),signer).toString('base64');
   const response=await fetch(url+route,{method:'POST',signal:AbortSignal.timeout(1500),
-    headers:{'Content-Type':'application/json',Authorization:'Bearer '+token,'X-Nexus-Boot':boot,
+    headers:{'Content-Type':'application/json',Connection:'close',Authorization:'Bearer '+token,'X-Nexus-Boot':boot,
       'X-Snow-Bridge-Signature':signature},body:raw});
   return {status:response.status,body:await response.json()};
 }
@@ -24,7 +26,111 @@ async function until(fn) {
   for(let n=0;n<100;n++) {const value=fn();if(value)return value;await sleep(20);}
   throw Error('CPU_RECEIPT_TIMEOUT');
 }
+async function unusedPort() {
+  const listener=net.createServer();await new Promise(resolve=>listener.listen(0,'127.0.0.1',resolve));
+  const port=listener.address().port;await new Promise(resolve=>listener.close(resolve));return port;
+}
+async function signedGet(url,identity,boot,route) {
+  const signature=crypto.sign(null,signedBytes('GET',route,identity.pod,boot,''),identity.privateKey).toString('base64');
+  const response=await fetch(url+route,{signal:AbortSignal.timeout(1500),headers:{
+    Connection:'close',Authorization:'Bearer '+identity.token,'X-Nexus-Boot':boot,'X-Snow-Bridge-Signature':signature}});
+  return {status:response.status,body:await response.json()};
+}
+async function acknowledgmentLossProxy(target) {
+  const observations=[];
+  const server=http.createServer(async(req,res)=>{
+    let body='';for await(const chunk of req)body+=chunk;
+    if(req.url==='/bridge/observation')observations.push(body);
+    const number=observations.length;
+    const upstream=http.request(target+req.url,{method:req.method,agent:false,
+      headers:{...req.headers,host:new URL(target).host,connection:'close'}},reply=>{
+      const chunks=[];reply.on('data',chunk=>chunks.push(chunk));reply.on('end',()=>{
+        // The second observation commits at the real coordinator, but its
+        // acknowledgment cannot reach the edge. All later replies pass intact.
+        if(req.url==='/bridge/observation' && number===2){res.destroy();return;}
+        res.writeHead(reply.statusCode,reply.headers);res.end(Buffer.concat(chunks));
+      });
+    });
+    upstream.on('error',()=>{res.destroy();});upstream.end(body);
+  });
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  return {url:'http://127.0.0.1:'+server.address().port,observations,
+    close:()=>new Promise(resolve=>{server.close(resolve);server.closeAllConnections();})};
+}
+async function observationRetryChecks() {
+  const directory=fs.mkdtempSync(path.join(os.tmpdir(),'snow-workload-observation-retry-'));
+  const s=site('XS-START','XS'),identity=fixtureIdentity(s.pod),port=await unusedPort();
+  const job={id:'J-START',originPod:s.pod,watts:9000,portable:false,checkpoint:true,
+    tenant:s.tenant,allowedPods:[s.pod],allowedCountries:['IS']};
+  const initial=go(create('XS',s.pod),0,'job',job);
+  let source,coordinator,proxy;
+  try {
+    source=createLocalEdge({site:s,identity,model:initial});source.connect('http://127.0.0.1:'+port);
+    await assert.rejects(()=>source.sync(),/fetch failed/);
+    coordinator=await openCoordinator({filename:path.join(directory,'startup.sqlite'),sites:[s],identities:[identity],port});
+    coordinator.registerJob(job);
+    await source.sync();await until(()=>source.snapshot().worker.execution.completedJobs===1);
+    assert.deepEqual(coordinator.snapshot().events.filter(e=>e.kind==='OBSERVATION_ACCEPTED').map(e=>e.body.sequence),[1,2]);
+    console.log('PASS initial observation lost before coordinator startup retries exact sequence1, publishes current sequence2 and completes real CPU work without resetting ownership');
+    await source.close();source=null;await coordinator.close();coordinator=null;
+
+    let now=Date.now();
+    const options={filename:path.join(directory,'lost-ack.sqlite'),sites:[s],identities:[identity],port,clock:()=>now};
+    coordinator=await openCoordinator(options);coordinator.registerJob(job);
+    proxy=await acknowledgmentLossProxy(coordinator.url);
+    source=createLocalEdge({site:s,identity,model:initial});source.connect(proxy.url);
+    await source.sync();await until(()=>source.snapshot().worker.execution.completedJobs===1);
+    let changed=go(initial,1,'clock');await source.observe(changed);
+    await assert.rejects(()=>source.sync(),/fetch failed/);
+    assert.equal(source.snapshot().worker.execution.activeLease,null);
+    assert.equal(source.snapshot().worker.execution.terminationPending,false);
+    const committed=JSON.parse(proxy.observations[1]);
+    assert.equal(committed.sequence,2);
+    assert.equal(coordinator.snapshot().events.filter(e=>e.kind==='OBSERVATION_ACCEPTED').length,2);
+    const retained=coordinator.snapshot().reservations;
+    assert.deepEqual(retained,[{pod:s.pod,jobs:['J-START']}]);
+
+    now+=6000;
+    const duplicate=await signedRequest(coordinator.url,identity,source.boot,'/bridge/observation',committed);
+    assert.deepEqual(duplicate,{status:200,body:{accepted:true,duplicate:true}});
+    assert.equal((await signedGet(coordinator.url,identity,source.boot,'/api/dispatch')).status,409,
+      'an identical replay must not refresh stale observation age');
+    changed=go(changed,2,'grid',{up:false});
+    const conflict=await signedRequest(coordinator.url,identity,source.boot,'/bridge/observation',
+      {...committed,snapshot:snapshot(changed)});
+    assert.equal(conflict.status,409);assert.equal(conflict.body.error,'OBSERVATION_REPLAY_CONFLICT');
+
+    await coordinator.close();coordinator=null;coordinator=await openCoordinator(options);
+    assert.deepEqual(coordinator.snapshot().reservations,retained);
+    assert.deepEqual(await signedRequest(coordinator.url,identity,source.boot,'/bridge/observation',committed),
+      {status:200,body:{accepted:true,duplicate:true}});
+    assert.equal((await signedGet(coordinator.url,identity,source.boot,'/api/dispatch')).status,409,
+      'an identical replay after durable reopen must not reconnect an old observation');
+    assert.equal((await signedRequest(coordinator.url,identity,crypto.randomUUID(),'/bridge/observation',
+      {mode:'SIMULATION_ONLY',pod:s.pod,sequence:1,snapshot:snapshot(changed)})).status,409,
+      'a new boot cannot inherit or release the retained previous owner');
+
+    await source.observe(changed);await source.sync();
+    assert.equal(proxy.observations[2],proxy.observations[1],'lost ACK retries exact bytes, not a rebuilt snapshot');
+    const current=JSON.parse(proxy.observations[3]);
+    assert.equal(current.sequence,3);assert.equal(current.snapshot.at,2);assert.equal(current.snapshot.running,0);
+    const events=coordinator.snapshot().events;
+    const observed=events.find(e=>e.kind==='OBSERVATION_ACCEPTED'&&e.body.sequence===3);
+    const offer=events.filter(e=>e.kind==='WORKSET_OFFER').at(-1);
+    assert(observed.seq<offer.seq);assert.deepEqual(offer.body.work,[]);
+    assert.deepEqual(coordinator.snapshot().reservations,[{pod:s.pod,jobs:[]}]);
+    assert.equal(source.snapshot().worker.execution.activeLease,null);
+    assert.equal(source.snapshot().worker.execution.completedJobs,1,'stale healthy replay cannot restart CPU');
+    const readback=source.snapshot().history.filter(e=>e.kind==='ACK_AFTER_CPU_STOP').at(-1);
+    assert.deepEqual(readback.body.applied,[]);assert.equal(readback.execution.terminationPending,false);
+    console.log('PASS accepted observation with lost ACK survives coordinator restart: exact duplicate neither refreshes stale authority nor changes owner; changed-payload replay and new-boot release denied; current grid-loss observation precedes dispatch and actual stopped-worker release');
+  }finally{
+    await source?.close();await proxy?.close();await coordinator?.close();
+    fs.rmSync(directory,{recursive:true,force:true});
+  }
+}
 async function main() {
+  await observationRetryChecks();
   const directory=fs.mkdtempSync(path.join(os.tmpdir(),'snow-workload-bridge-'));
   const sites=[site('XS-01','XS'),site('L-02','P40'),site('XS-OTHER','XS','tenant-b'),
     {...site('US-OTHER','XS'),country:'US'}];

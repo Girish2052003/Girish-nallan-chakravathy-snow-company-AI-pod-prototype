@@ -1,0 +1,18 @@
+namespace/snow-v62-fixture created
+service/snow-v62-noc created
+statefulset.apps/snow-v62-noc created
+service/snow-v62-xs created
+statefulset.apps/snow-v62-xs created
+service/snow-v62-p40 created
+statefulset.apps/snow-v62-p40 created
+networkpolicy.networking.k8s.io/default-deny created
+networkpolicy.networking.k8s.io/edge-to-noc-ingress created
+networkpolicy.networking.k8s.io/edge-outbound-only created
+secret/snow-v62-noc-credentials created
+secret/snow-v62-xs-credentials created
+secret/snow-v62-p40-credentials created
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+partitioned roll out complete: 1 new pods have been updated...
+Expected fixture state did not arrive for snow-v62-xs-0
+Private exercise evidence retained at /home/runner/work/_temp/snow-v62-cluster-evidence/acceptance (exit 1).

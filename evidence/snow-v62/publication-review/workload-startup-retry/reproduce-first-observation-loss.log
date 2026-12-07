@@ -1,0 +1,5 @@
+OBSERVED first observation transport failure before coordinator exists
+OBSERVED coordinator available, subsequent observation rejected409, attempt 2
+OBSERVED coordinator available, subsequent observation rejected409, attempt 3
+OBSERVED coordinator available, subsequent observation rejected409, attempt 4
+REPRODUCED initial observation loss leaves valid same-boot worker permanently rejected without any ownership reservation or process restart

@@ -1,0 +1,15 @@
+{"command":["/opt/hostedtoolcache/node/24.22.3/x64/bin/node","tests/architecture-v4.js"],"cwd":"/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype","startedAt":"2026-12-07T23:01:44.235Z"}
+PASS IANA calendar: daily/weekly, half-hour offset, spring gap skipped, autumn fold once, invalid inputs denied
+PASS Dataset manifest: exact row counts, cross-tenant denial, held-out split separation, tamper rejection
+PASS History: bounded retention, deduplication, future receipt rejection, unknown values and digest integrity
+PASS Regional protocol: signed request, payload tamper, replay, expiry, persisted sequence across restarts and pinned controller key
+PASS Exclusive company state owner rejects duplicate launch and live-state backup
+PASS Real API: idempotent job creation, local dataset persistence, signed manifest and actual model delivery
+PASS Persisted data tamper rejects inference; exact restored file permits same prediction
+PASS Exclusive logical CPU contract blocks another tenant inference until release
+PASS Durable calendar workflow create/replay, tenant-scoped pause/resume, invalid schedule modes denied
+PASS Killed regional subprocess is replaced, stable identity/artifact and matching inference
+PASS Future-dated receipt denied; durable modeled history records outage and enforces role/limit
+PASS Restart preserves calendar, idempotency ledger, history, model and inference
+PASS Offline backup checkpoint, byte verification, fresh restore and same signed inference; modified backup denied
+PASS Corrupted local audit chain prevents startup rather than authorizing new work

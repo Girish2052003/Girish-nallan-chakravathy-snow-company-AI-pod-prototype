@@ -2,6 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const {fork}=require('node:child_process'),{once}=require('node:events'),{setTimeout:sleep}=require('node:timers/promises');
 const https=require('node:https'),{randomUUID}=require('node:crypto');
+const net=require('node:net');
 const {generate,SERVICE}=require('../runtime/snow-v6/deployment-config');
 const {startEdgeAdapter}=require('../runtime/snow-v6/fixture-network');
 const {openEdge}=require('../runtime/snow-v6/push-sync');
@@ -65,9 +66,10 @@ async function main(){
   let noc,xs,p40;
   try{
     assert.throws(()=>generate(path.join(ROOT,'private-fixture-must-not-exist')),/PRIVATE_OUTPUT_OUTSIDE_CHECKOUT/);
-    const provision=generate(path.join(dir,'private'),{mode:'LOOPBACK_TEST',port:0,intervalMs:100});
+    const listener=net.createServer();await new Promise(resolve=>listener.listen(0,'127.0.0.1',resolve));
+    const port=listener.address().port;await new Promise(resolve=>listener.close(resolve));
+    const provision=generate(path.join(dir,'private'),{mode:'LOOPBACK_TEST',port,intervalMs:100});
     const configs=provision.configs,configFile=name=>path.join(dir,'private',name+'.json');
-    const saveConfig=(name,c)=>fs.writeFileSync(configFile(name),JSON.stringify(c));
     const nocDir=path.join(dir,'noc'),xsDir=path.join(dir,'xs'),p40Dir=path.join(dir,'p40');
     const commandDir=path.join(dir,'command-publication');fs.mkdirSync(commandDir);
     const commandId=queueCommand(commandDir,{action:'event',event:{kind:'ash',active:true}});
@@ -84,10 +86,13 @@ async function main(){
     e=openEdge({...opts,origin:configs.xs.origin});assert.equal(e.origin,configs.xs.origin);e.close();
     e=openEdge({...opts,filename:path.join(dir,'random-origin.sqlite')});assert.match(e.origin,/^[0-9a-f-]{36}$/);e.close();
     console.log('PASS T09 source-origin provisioning, durable mismatch denial, unchanged random default and cloned model accessor isolation');
-    noc=await launch(configFile('noc'),nocDir);const port=noc.info.port;
-    for(const name of ['noc','xs','p40']){configs[name].transport={...configs[name].transport,port};saveConfig(name,configs[name]);}
     xs=await launch(configFile('xs'),xsDir);
+    const early=await until(()=>state(xs),s=>s.lastWorkloadError&&s.adapter.failed>0,'EDGE_BEFORE_NOC');
+    assert.equal(active(early),null);assert.equal(early.workload.worker.execution.completedJobs,0);
+    assert(early.reporting.queued>0);assert.equal(early.healthy,true);
+    noc=await launch(configFile('noc'),nocDir);assert.equal(noc.info.port,port);
     await until(()=>state(xs),s=>s.workload.worker.execution.completedJobs>=2&&active(s)?.jobs.length===2,'XS_REAL_CPU');
+    console.log('PASS T09 real edge process starts before NOC listener: failed initial observation stays pending, signed reporting backlog and same-boot CPU work recover when NOC starts');
     await assert.rejects(launch(configFile('xs'),xsDir),/locked/);
     let n=await until(()=>state(noc),s=>s.sources['XS-01'].cursor>0&&s.sources['XS-01'].quality==='FIXTURE','SIGNED_OUTBOUND');
     assert.equal(n.sources['XS-01'].origin,configs.xs.origin);

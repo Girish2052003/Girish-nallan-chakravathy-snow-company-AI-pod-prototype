@@ -1,0 +1,6 @@
+$ node --no-warnings /workspace/scratch/e846d02d3ab4/research/ci-independent/workload-retry-review/independent-publish-race.js /workspace/scratch/e846d02d3ab4/snow-nexus
+{"scope":"INDEPENDENT_LOOPBACK_OBSERVATION_RETRY_WITNESS","sequences":[1,1,2,3,4,4,5],"requestBodies":[{"sequence":1,"sha256":"4144c32a95d5b7557ca6aa8c825b926358113454149ef7e286e1635c5406baf2"},{"sequence":1,"sha256":"4144c32a95d5b7557ca6aa8c825b926358113454149ef7e286e1635c5406baf2"},{"sequence":2,"sha256":"9312fba575b5d74dd2c5ccb74a48cdd899aae4aa3ec2fa636143edd6f8a9d62b"},{"sequence":3,"sha256":"ddab73e46f44f444f122dad2fcb0663504707d4c6fc230eb71c5a1f7aff3b8a0"},{"sequence":4,"sha256":"f0e45d1c570ba06db6c48b4c73b4ae6ed6db0933e7718904cd7e7a65b956f7f0"},{"sequence":4,"sha256":"f0e45d1c570ba06db6c48b4c73b4ae6ed6db0933e7718904cd7e7a65b956f7f0"},{"sequence":5,"sha256":"5a3f4b8395c186e6f9974df377c75e5fc3c6012e68678218156f5329187d9aac"}],"dispatchBeforeCurrentProtection":0,"actualCpuJobs":0,"privateStatePersisted":false}
+PASS exact lost-ACK retry; protection change during second publish fails closed before dispatch; next cycle publishes current held state before empty offer
+PASS malformed accepted acknowledgment retains identical pending bytes; no dispatch until a valid receipt and fresh current sequence
+
+exit=0

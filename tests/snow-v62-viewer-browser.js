@@ -106,6 +106,49 @@ async function main(){
         documentWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,
         internallyScrollingTables:[...document.querySelectorAll('.table-scroll')]
           .filter(node=>node.scrollWidth>node.clientWidth+1).length}));
+      if(layout.documentWidth>layout.viewport+1||layout.bodyWidth>layout.viewport+1){
+        // Failure diagnostics only: retain both strict overflow assertions below.
+        // Distinguish page/text overflow from content inside permitted table scrolls.
+        const diagnostics=await page.evaluate(()=>{
+          const label=node=>node.tagName.toLowerCase()+(node.id?'#'+node.id:'')+
+            (node.getAttribute('class')?'.'+node.getAttribute('class').trim().replace(/\s+/g,'.'):'');
+          const round=n=>Math.round(n*100)/100;
+          const nodes=[...document.querySelectorAll('body *')],findings=[];
+          for(const node of nodes.slice(0,4000)){
+            const rect=node.getBoundingClientRect(),style=getComputedStyle(node);
+            let ownTextRight=null;
+            for(const text of [...node.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim()).slice(0,8)){
+              const range=document.createRange();range.selectNodeContents(text);
+              for(const line of [...range.getClientRects()].slice(0,256))
+                ownTextRight=Math.max(ownTextRight??-Infinity,line.right+scrollX);
+            }
+            const right=rect.right+scrollX;
+            if(right<=innerWidth+1&&node.scrollWidth<=node.clientWidth+1&&
+                (ownTextRight===null||ownTextRight<=innerWidth+1))continue;
+            const table=node.closest('.table-scroll'),ancestors=[];
+            for(let parent=node.parentElement;parent&&ancestors.length<4;parent=parent.parentElement)
+              ancestors.push(label(parent));
+            findings.push({element:label(node),ancestors,
+              text:node.textContent.replace(/\s+/g,' ').trim().slice(0,160),
+              documentLeft:round(rect.left+scrollX),documentRight:round(right),width:round(rect.width),
+              clientWidth:node.clientWidth,scrollWidth:node.scrollWidth,
+              ownTextRight:ownTextRight===null?null:round(ownTextRight),
+              insideTableScroll:!!table&&table!==node,
+              style:{display:style.display,width:style.width,minWidth:style.minWidth,maxWidth:style.maxWidth,
+                overflowX:style.overflowX,overflowWrap:style.overflowWrap,wordBreak:style.wordBreak,
+                whiteSpace:style.whiteSpace,gridTemplateColumns:style.gridTemplateColumns,
+                fontSize:style.fontSize,fontFamily:style.fontFamily}});
+          }
+          const sorted=findings.sort((a,b)=>Math.max(b.documentRight,b.ownTextRight??0)-
+            Math.max(a.documentRight,a.ownTextRight??0));
+          return {scrollX,viewport:innerWidth,totalElements:nodes.length,scannedElements:Math.min(nodes.length,4000),
+            outsideTableScrollCount:sorted.filter(x=>!x.insideTableScroll).length,
+            outsideTableScroll:sorted.filter(x=>!x.insideTableScroll).slice(0,24),
+            insideTableScrollCount:sorted.filter(x=>x.insideTableScroll).length,
+            insideTableScroll:sorted.filter(x=>x.insideTableScroll).slice(0,8)};
+        });
+        console.error('VIEWER_OVERFLOW_DIAGNOSTICS '+JSON.stringify(diagnostics));
+      }
       assert(layout.documentWidth<=layout.viewport+1,'document overflows at '+viewport.width+'px: '+JSON.stringify(layout));
       assert(layout.bodyWidth<=layout.viewport+1,'body overflows at '+viewport.width+'px: '+JSON.stringify(layout));
       layouts.push({...layout,height:viewport.height,sensorRows:14,requirementRows:9});

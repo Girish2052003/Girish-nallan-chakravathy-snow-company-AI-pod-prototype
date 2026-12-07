@@ -1,0 +1,67 @@
+diff --git a/runtime/snow-v6/report-viewer.js b/runtime/snow-v6/report-viewer.js
+index ede7187..8995d8a 100644
+--- a/runtime/snow-v6/report-viewer.js
++++ b/runtime/snow-v6/report-viewer.js
+@@ -194,7 +194,7 @@ function renderReport(report){
+   const configs=new Map();
+   for(const s of sensor.readings)if(s.captureConfiguration)configs.set(s.captureConfiguration.hash,s.captureConfiguration);
+   for(const m of meters.rows)configs.set(m.configuration.hash,m.configuration);
+-  const css=`:root{color-scheme:light;--ink:#172b3a;--muted:#526773;--line:#d5e0e5;--paper:#f1f5f7;--blue:#16689c;--amber:#9a5c00;--red:#a12c32}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1240px;margin:auto;padding:40px 32px 80px}header{border-top:5px solid var(--blue);padding:26px 0 20px}.eyebrow{font-size:12px;letter-spacing:.15em;font-weight:750;color:var(--blue)}h1{font-size:42px;line-height:1.12;margin:12px 0}h2{font-size:27px;margin:0 0 10px}h3{font-size:18px;margin:0}p{margin:10px 0}section{margin-top:42px}.lead{max-width:850px;font-size:18px}.notice{border-left:4px solid #bd790b;background:#fff2d6;padding:14px 18px;margin:20px 0}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px}.stat strong{font-size:31px;display:block}.stat span,.muted{color:var(--muted)}.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.panel{min-width:0;overflow-wrap:anywhere;margin:16px 0}.panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.status{border:1px solid currentColor;border-radius:20px;padding:3px 11px;font-size:12px;font-weight:750;white-space:nowrap}.fault{color:var(--red);background:#fff0f1}.degraded,.unknown{color:var(--amber);background:#fff6e6}.normal{color:#315d50;background:#eff8f2}.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;text-align:left}th{background:#edf3f6;color:#314c5b;font-size:12px}th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}tbody tr:nth-child(even){background:#f8fafb}td{overflow-wrap:anywhere}.priority{display:inline-flex;align-items:center;gap:7px;min-width:145px;font-weight:650}.priority svg{width:26px;height:26px;flex-shrink:0;fill:#647581}.priority-1 svg{fill:var(--red)}.priority-2 svg{fill:#b87200}.priority svg text{font:bold 18px system-ui;fill:white}.hash{font-size:11px;word-break:break-all}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f8fa;border:1px solid var(--line);padding:15px;font-size:12px}.power-plot{display:block;width:100%;margin:15px 0;background:#f8fafb}.power-line{fill:none;stroke:var(--blue);stroke-width:3}.axis{fill:none;stroke:#8da2af;stroke-width:1}.gap-hatch{stroke:#b7c3ca;stroke-width:2}.power-plot text{fill:var(--muted);font:11px system-ui}ul{padding-left:22px}li{margin:7px 0}footer{margin-top:45px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}@media(max-width:800px){main{padding:22px 16px 45px}h1{font-size:34px}.columns{grid-template-columns:minmax(0,1fr)}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:26px}.panel{padding:14px}.panel-heading{flex-wrap:wrap}}@media print{body{background:white}main{max-width:none;padding:0}section{break-inside:avoid-page}.panel{break-inside:avoid}.table-scroll{overflow:visible}th,td{padding:6px}h1{font-size:30px}}`;
++  const css=`:root{color-scheme:light;--ink:#172b3a;--muted:#526773;--line:#d5e0e5;--paper:#f1f5f7;--blue:#16689c;--amber:#9a5c00;--red:#a12c32}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1240px;margin:auto;padding:40px 32px 80px}header{border-top:5px solid var(--blue);padding:26px 0 20px}.eyebrow{font-size:12px;letter-spacing:.15em;font-weight:750;color:var(--blue)}h1{font-size:42px;line-height:1.12;margin:12px 0}h2{font-size:27px;margin:0 0 10px}h3{font-size:18px;margin:0}p{margin:10px 0;overflow-wrap:anywhere}section{margin-top:42px}.lead{max-width:850px;font-size:18px}.notice{border-left:4px solid #bd790b;background:#fff2d6;padding:14px 18px;margin:20px 0}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px}.stat strong{font-size:31px;display:block}.stat span,.muted{color:var(--muted)}.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.panel{min-width:0;overflow-wrap:anywhere;margin:16px 0}.panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.status{border:1px solid currentColor;border-radius:20px;padding:3px 11px;font-size:12px;font-weight:750;white-space:nowrap}.fault{color:var(--red);background:#fff0f1}.degraded,.unknown{color:var(--amber);background:#fff6e6}.normal{color:#315d50;background:#eff8f2}.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px;text-align:left}th{background:#edf3f6;color:#314c5b;font-size:12px}th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}tbody tr:nth-child(even){background:#f8fafb}td{overflow-wrap:anywhere}.priority{display:inline-flex;align-items:center;gap:7px;min-width:145px;font-weight:650}.priority svg{width:26px;height:26px;flex-shrink:0;fill:#647581}.priority-1 svg{fill:var(--red)}.priority-2 svg{fill:#b87200}.priority svg text{font:bold 18px system-ui;fill:white}.hash{font-size:11px;word-break:break-all}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f8fa;border:1px solid var(--line);padding:15px;font-size:12px}.power-plot{display:block;width:100%;margin:15px 0;background:#f8fafb}.power-line{fill:none;stroke:var(--blue);stroke-width:3}.axis{fill:none;stroke:#8da2af;stroke-width:1}.gap-hatch{stroke:#b7c3ca;stroke-width:2}.power-plot text{fill:var(--muted);font:11px system-ui}ul{padding-left:22px}li{margin:7px 0}footer{margin-top:45px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}@media(max-width:800px){main{padding:22px 16px 45px}h1{font-size:34px}.columns{grid-template-columns:minmax(0,1fr)}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:26px}.panel{padding:14px}.panel-heading{flex-wrap:wrap}}@media print{body{background:white}main{max-width:none;padding:0}section{break-inside:avoid-page}.panel{break-inside:avoid}.table-scroll{overflow:visible}th,td{padding:6px}h1{font-size:30px}}`;
+   return `<!doctype html>
+ <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"><title>Snow Nexus V6.2 — executed review report</title><style>${css}</style></head>
+ <body><main><header><div class="eyebrow">SNOW NEXUS / V6.2</div><h1>Executed review report</h1><p class="lead">A read-only presentation of the supplied demonstration JSON. Local software evidence is preserved alongside its simulation, source and field limits.</p><div class="notice"><strong>Verified in simulation.</strong> Hardware and isolated Kubernetes acceptance remain open. This is a historical artifact, not a live operational dashboard. The renderer does not independently replay or attest the supplied results.</div><div class="stats"><div class="stat"><strong>${checks.size}</strong><span>Executed checks in supplied report</span></div><div class="stat"><strong>${report.requirements.length}</strong><span>Individually tracked Tim checks</span></div><div class="stat"><strong>0</strong><span>Hardware or cluster acceptance claims</span></div></div></header>
+diff --git a/tests/snow-v62-viewer-browser.js b/tests/snow-v62-viewer-browser.js
+index c55c6d4..2ed6996 100644
+--- a/tests/snow-v62-viewer-browser.js
++++ b/tests/snow-v62-viewer-browser.js
+@@ -106,6 +106,49 @@ async function main(){
+         documentWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,
+         internallyScrollingTables:[...document.querySelectorAll('.table-scroll')]
+           .filter(node=>node.scrollWidth>node.clientWidth+1).length}));
++      if(layout.documentWidth>layout.viewport+1||layout.bodyWidth>layout.viewport+1){
++        // Failure diagnostics only: retain both strict overflow assertions below.
++        // Distinguish page/text overflow from content inside permitted table scrolls.
++        const diagnostics=await page.evaluate(()=>{
++          const label=node=>node.tagName.toLowerCase()+(node.id?'#'+node.id:'')+
++            (node.getAttribute('class')?'.'+node.getAttribute('class').trim().replace(/\s+/g,'.'):'');
++          const round=n=>Math.round(n*100)/100;
++          const nodes=[...document.querySelectorAll('body *')],findings=[];
++          for(const node of nodes.slice(0,4000)){
++            const rect=node.getBoundingClientRect(),style=getComputedStyle(node);
++            let ownTextRight=null;
++            for(const text of [...node.childNodes].filter(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim()).slice(0,8)){
++              const range=document.createRange();range.selectNodeContents(text);
++              for(const line of [...range.getClientRects()].slice(0,256))
++                ownTextRight=Math.max(ownTextRight??-Infinity,line.right+scrollX);
++            }
++            const right=rect.right+scrollX;
++            if(right<=innerWidth+1&&node.scrollWidth<=node.clientWidth+1&&
++                (ownTextRight===null||ownTextRight<=innerWidth+1))continue;
++            const table=node.closest('.table-scroll'),ancestors=[];
++            for(let parent=node.parentElement;parent&&ancestors.length<4;parent=parent.parentElement)
++              ancestors.push(label(parent));
++            findings.push({element:label(node),ancestors,
++              text:node.textContent.replace(/\s+/g,' ').trim().slice(0,160),
++              documentLeft:round(rect.left+scrollX),documentRight:round(right),width:round(rect.width),
++              clientWidth:node.clientWidth,scrollWidth:node.scrollWidth,
++              ownTextRight:ownTextRight===null?null:round(ownTextRight),
++              insideTableScroll:!!table&&table!==node,
++              style:{display:style.display,width:style.width,minWidth:style.minWidth,maxWidth:style.maxWidth,
++                overflowX:style.overflowX,overflowWrap:style.overflowWrap,wordBreak:style.wordBreak,
++                whiteSpace:style.whiteSpace,gridTemplateColumns:style.gridTemplateColumns,
++                fontSize:style.fontSize,fontFamily:style.fontFamily}});
++          }
++          const sorted=findings.sort((a,b)=>Math.max(b.documentRight,b.ownTextRight??0)-
++            Math.max(a.documentRight,a.ownTextRight??0));
++          return {scrollX,viewport:innerWidth,totalElements:nodes.length,scannedElements:Math.min(nodes.length,4000),
++            outsideTableScrollCount:sorted.filter(x=>!x.insideTableScroll).length,
++            outsideTableScroll:sorted.filter(x=>!x.insideTableScroll).slice(0,24),
++            insideTableScrollCount:sorted.filter(x=>x.insideTableScroll).length,
++            insideTableScroll:sorted.filter(x=>x.insideTableScroll).slice(0,8)};
++        });
++        console.error('VIEWER_OVERFLOW_DIAGNOSTICS '+JSON.stringify(diagnostics));
++      }
+       assert(layout.documentWidth<=layout.viewport+1,'document overflows at '+viewport.width+'px: '+JSON.stringify(layout));
+       assert(layout.bodyWidth<=layout.viewport+1,'body overflows at '+viewport.width+'px: '+JSON.stringify(layout));
+       layouts.push({...layout,height:viewport.height,sensorRows:14,requirementRows:9});

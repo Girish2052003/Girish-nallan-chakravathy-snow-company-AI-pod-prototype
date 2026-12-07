@@ -1,0 +1,3 @@
+{"command":["/opt/hostedtoolcache/node/24.22.3/x64/bin/node","tests/compute-provider-v5.js"],"cwd":"/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype","startedAt":"2026-12-07T23:01:46.719Z"}
+PASS actual host inventory and shared CPU concurrency/idle dedicated capacity rules; strict GPU inventory parsing and no implicit GPU claim
+PASS CUDA provider Python syntax check; CUDA training requires approved physical GPU and is not executed in CI

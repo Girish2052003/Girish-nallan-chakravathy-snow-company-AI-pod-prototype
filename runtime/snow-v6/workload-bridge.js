@@ -268,7 +268,7 @@ async function openCoordinator({filename,sites,identities,port=0,clock=Date.now}
 function createLocalEdge({site,identity,model}) {
   requireThat(identity?.pod===site.pod,'EDGE_IDENTITY');
   let local = validateSnapshot(plantSnapshot(model),site), online=true, url=null,
-    sequence=0, offerWork=[], syncing=false, closed=false;
+    sequence=0, pendingObservation=null, offerWork=[], syncing=false, closed=false;
   const boot = crypto.randomUUID();
   const execution = createComputeExecutor();
   const history=[];
@@ -298,6 +298,22 @@ function createLocalEdge({site,identity,model}) {
     return response;
   }
   const worker = createWorker({fetchImpl:signedFetch,execution});
+  async function publishObservation() {
+    // Keep the exact bytes until an acknowledgment: the first send may never
+    // reach the coordinator, or the coordinator may commit before its reply is
+    // lost. Advancing early loses the first session; rebuilding the same
+    // sequence with a newer snapshot conflicts with an already committed send.
+    if (!pendingObservation) pendingObservation={sequence:sequence+1,snapshot:JSON.stringify(local),
+      body:JSON.stringify({mode:'SIMULATION_ONLY',pod:site.pod,sequence:sequence+1,snapshot:local})};
+    const response=await signedFetch(url+'/bridge/observation',{method:'POST',
+      headers:{'Content-Type':'application/json'},body:pendingObservation.body});
+    requireThat(response.ok,'OBSERVATION_REJECTED_'+response.status);
+    const receipt=await response.json();
+    requireThat(receipt?.accepted===true && typeof receipt.duplicate==='boolean','OBSERVATION_ACK');
+    const accepted={...pendingObservation,duplicate:receipt.duplicate};
+    sequence=accepted.sequence;pendingObservation=null;
+    return accepted;
+  }
   return {
     get boot() { return boot; },
     connect(origin) {
@@ -322,9 +338,16 @@ function createLocalEdge({site,identity,model}) {
     async sync() {
       requireThat(url && !syncing && !closed,'EDGE_SYNC_STATE');syncing=true;
       try {
-        const body=JSON.stringify({mode:'SIMULATION_ONLY',pod:site.pod,sequence:++sequence,snapshot:local});
-        const response=await signedFetch(url+'/bridge/observation',{method:'POST',headers:{'Content-Type':'application/json'},body});
-        requireThat(response.ok,'OBSERVATION_REJECTED_'+response.status);
+        const retry=pendingObservation!==null;
+        let accepted=await publishObservation();
+        // An identical replay is idempotent and does not refresh server-side
+        // observation age or reconnect authority. Publish CURRENT local safety
+        // state under a new sequence before requesting any work after a retry.
+        if (retry || accepted.duplicate || accepted.snapshot!==JSON.stringify(local))
+          accepted=await publishObservation();
+        // Bound each cycle to two sends. Concurrent local changes that outpace
+        // them stop CPU work and require a later fresh cycle, never stale work.
+        requireThat(!accepted.duplicate && accepted.snapshot===JSON.stringify(local),'LOCAL_OBSERVATION_CHANGED');
         await worker.sync({url,token:identity.token,pod_id:site.pod,boot_id:boot,
           locallyHeld:false,isLocallyHeld:localHold});
       } catch(e) { worker.protect();await execution.stop();throw e; }

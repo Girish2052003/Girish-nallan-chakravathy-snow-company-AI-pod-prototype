@@ -34,8 +34,8 @@
         "runtime/snow-v6/fixture-network.js",
         "runtime/snow-v6/deployment-process.js"
       ],
-      "positiveTest": "Fibre to 4G to fibre; offline local ash; ordered signed durable reconciliation after independent process termination/restart.; isolated process package also verifies pinned TLS reporting and disk projection preservation while the edge transport is cut",
-      "negativeTest": "Wrong keys, source replacement, rollback, lost ACK, replay, history gaps and stale observations are rejected or visibly uncertain.",
+      "positiveTest": "Fibre to 4G to fibre; offline local ash; ordered signed durable reconciliation after independent process termination/restart.; isolated process package also verifies pinned TLS reporting and disk projection preservation while the edge transport is cut Initial observation failure before NOC startup and an accepted observation with lost acknowledgment retain exact pending bytes/sequence; after retry, a current observation precedes dispatch. Actual process acceptance starts XS before NOC.",
+      "negativeTest": "Wrong keys, source replacement, rollback, lost ACK, replay, history gaps and stale observations are rejected or visibly uncertain. Duplicate acknowledgment cannot refresh stale authority, changed-payload replay and new-boot owner replacement remain denied, and a safety change during the second publication blocks dispatch with a maximum of two observation sends per cycle.",
       "tests": [
         "tests/snow-v62-sync.js",
         "tests/snow-v62-provenance.js",
@@ -169,8 +169,8 @@
         "runtime/snow-v6/workload-bridge.js",
         "runtime/snow-v6/push-sync.js"
       ],
-      "positiveTest": "Compute stops in model; network/battery milestones and staged restart; actual local CPU stop acknowledgment precedes destination execution; coordinator restart retains reservations.; deployed process entrypoints retain possible owners across NOC/edge SIGKILL and deny new-boot implicit release",
-      "negativeTest": "No transfer from desired move, stale/wrong-revision or forged stop flag; pinned/cross-tenant/locality moves denied; renewed grid loss resets wait; missing IRC holds stagger.",
+      "positiveTest": "Compute stops in model; network/battery milestones and staged restart; actual local CPU stop acknowledgment precedes destination execution; coordinator restart retains reservations.; deployed process entrypoints retain possible owners across NOC/edge SIGKILL and deny new-boot implicit release Initial observation failure before NOC startup and an accepted observation with lost acknowledgment retain exact pending bytes/sequence; after retry, a current observation precedes dispatch. Actual process acceptance starts XS before NOC.",
+      "negativeTest": "No transfer from desired move, stale/wrong-revision or forged stop flag; pinned/cross-tenant/locality moves denied; renewed grid loss resets wait; missing IRC holds stagger. Duplicate acknowledgment cannot refresh stale authority, changed-payload replay and new-boot owner replacement remain denied, and a safety change during the second publication blocks dispatch with a maximum of two observation sends per cycle.",
       "tests": [
         "tests/snow-v62-power.js",
         "tests/snow-v62-workloads.js",
@@ -325,8 +325,8 @@
         "deploy/snow-v61/fixture.yaml",
         "deploy/snow-v61/check-cluster.sh"
       ],
-      "positiveTest": "One XS and one NOC OS process first, then P40: pinned TLS 1.3, signed durable reporting, real CPU stop/readback/reassignment, cap failure, transport cut and exact NOC disk preservation through SIGKILL; edge restart retains source identity and cannot release an older possible job owner. Deployment source pins separate durable StatefulSets, default-deny policies and no edge network ingress.",
-      "negativeTest": "Wrong TLS identity/source binding, wrong NOC pin, remote reset route, nonfixture target, pinned move and new-boot implicit release are denied. CNI/storage/image/restart acceptance requires the actual disposable cluster; local processes and manifest inspection cannot mark it passed.",
+      "positiveTest": "One XS and one NOC OS process first, then P40: pinned TLS 1.3, signed durable reporting, real CPU stop/readback/reassignment, cap failure, transport cut and exact NOC disk preservation through SIGKILL; edge restart retains source identity and cannot release an older possible job owner. Deployment source pins separate durable StatefulSets, default-deny policies and no edge network ingress. Initial observation failure before NOC startup and an accepted observation with lost acknowledgment retain exact pending bytes/sequence; after retry, a current observation precedes dispatch. Actual process acceptance starts XS before NOC.",
+      "negativeTest": "Wrong TLS identity/source binding, wrong NOC pin, remote reset route, nonfixture target, pinned move and new-boot implicit release are denied. CNI/storage/image/restart acceptance requires the actual disposable cluster; local processes and manifest inspection cannot mark it passed. Duplicate acknowledgment cannot refresh stale authority, changed-payload replay and new-boot owner replacement remain denied, and a safety change during the second publication blocks dispatch with a maximum of two observation sends per cycle.",
       "tests": [
         "tests/snow-v62-sync.js",
         "tests/snow-v62-demo.js",
