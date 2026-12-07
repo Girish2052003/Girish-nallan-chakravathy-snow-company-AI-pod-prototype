@@ -20,7 +20,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/snow-v62-browsers
       CI: 'true'
     steps:
       - name: Check out the exact candidate
@@ -40,7 +39,9 @@ jobs:
           python-version: '3.12'
       - name: Prepare evidence outside the checkout
         if: always()
-        run: mkdir -p "$RUNNER_TEMP/snow-v62-regression"
+        run: |
+          mkdir -p "$RUNNER_TEMP/snow-v62-regression"
+          echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TEMP/snow-v62-browsers" >> "$GITHUB_ENV"
       - name: Install pinned browser prerequisites outside the checkout
         # A dependency failure must still reach the verifier, which records an
         # actual BLOCKED/FAILED browser result and returns a nonzero exit code.
