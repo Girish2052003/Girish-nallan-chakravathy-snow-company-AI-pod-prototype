@@ -1,0 +1,3033 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "apps/v1",
+            "kind": "StatefulSet",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"StatefulSet\",\"metadata\":{\"annotations\":{},\"name\":\"snow-v62-noc\",\"namespace\":\"snow-v62-fixture\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"snow-v62-noc\"}},\"serviceName\":\"snow-v62-noc\",\"template\":{\"metadata\":{\"labels\":{\"app\":\"snow-v62-noc\",\"role\":\"noc\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"args\":[\"start\",\"/fixture/credential.json\",\"/state\"],\"command\":[\"node\",\"runtime/snow-v6/deployment-process.js\"],\"env\":[{\"name\":\"SNOW_V62_ISOLATED_CLUSTER\",\"value\":\"yes\"},{\"name\":\"NODE_NO_WARNINGS\",\"value\":\"1\"}],\"image\":\"snow-v62:local\",\"imagePullPolicy\":\"Never\",\"livenessProbe\":{\"exec\":{\"command\":[\"node\",\"runtime/snow-v6/deployment-process.js\",\"health\",\"/state\"]},\"initialDelaySeconds\":10,\"periodSeconds\":10},\"name\":\"noc\",\"ports\":[{\"containerPort\":8443}],\"readinessProbe\":{\"exec\":{\"command\":[\"node\",\"runtime/snow-v6/deployment-process.js\",\"health\",\"/state\"]},\"initialDelaySeconds\":2,\"periodSeconds\":5},\"resources\":{\"limits\":{\"cpu\":\"1000m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]},\"readOnlyRootFilesystem\":true},\"volumeMounts\":[{\"mountPath\":\"/state\",\"name\":\"state\"},{\"mountPath\":\"/fixture\",\"name\":\"credentials\",\"readOnly\":true}]}],\"enableServiceLinks\":false,\"securityContext\":{\"fsGroup\":1000,\"runAsGroup\":1000,\"runAsNonRoot\":true,\"runAsUser\":1000,\"seccompProfile\":{\"type\":\"RuntimeDefault\"}},\"terminationGracePeriodSeconds\":10,\"volumes\":[{\"name\":\"credentials\",\"secret\":{\"defaultMode\":288,\"secretName\":\"snow-v62-noc-credentials\"}}]}},\"volumeClaimTemplates\":[{\"metadata\":{\"name\":\"state\"},\"spec\":{\"accessModes\":[\"ReadWriteOnce\"],\"resources\":{\"requests\":{\"storage\":\"1Gi\"}}}}]}}\n"
+                },
+                "creationTimestamp": "2026-12-07T23:18:30Z",
+                "generation": 1,
+                "name": "snow-v62-noc",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "857",
+                "uid": "c3f0f9cc-58a9-4772-8872-2a55322c119f"
+            },
+            "spec": {
+                "persistentVolumeClaimRetentionPolicy": {
+                    "whenDeleted": "Retain",
+                    "whenScaled": "Retain"
+                },
+                "podManagementPolicy": "OrderedReady",
+                "replicas": 1,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "app": "snow-v62-noc"
+                    }
+                },
+                "serviceName": "snow-v62-noc",
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app": "snow-v62-noc",
+                            "role": "noc"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "args": [
+                                    "start",
+                                    "/fixture/credential.json",
+                                    "/state"
+                                ],
+                                "command": [
+                                    "node",
+                                    "runtime/snow-v6/deployment-process.js"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "SNOW_V62_ISOLATED_CLUSTER",
+                                        "value": "yes"
+                                    },
+                                    {
+                                        "name": "NODE_NO_WARNINGS",
+                                        "value": "1"
+                                    }
+                                ],
+                                "image": "snow-v62:local",
+                                "imagePullPolicy": "Never",
+                                "livenessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "node",
+                                            "runtime/snow-v6/deployment-process.js",
+                                            "health",
+                                            "/state"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "initialDelaySeconds": 10,
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "name": "noc",
+                                "ports": [
+                                    {
+                                        "containerPort": 8443,
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "node",
+                                            "runtime/snow-v6/deployment-process.js",
+                                            "health",
+                                            "/state"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "initialDelaySeconds": 2,
+                                    "periodSeconds": 5,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "1",
+                                        "memory": "512Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "128Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "capabilities": {
+                                        "drop": [
+                                            "ALL"
+                                        ]
+                                    },
+                                    "readOnlyRootFilesystem": true
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/state",
+                                        "name": "state"
+                                    },
+                                    {
+                                        "mountPath": "/fixture",
+                                        "name": "credentials",
+                                        "readOnly": true
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "enableServiceLinks": false,
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "fsGroup": 1000,
+                            "runAsGroup": 1000,
+                            "runAsNonRoot": true,
+                            "runAsUser": 1000,
+                            "seccompProfile": {
+                                "type": "RuntimeDefault"
+                            }
+                        },
+                        "terminationGracePeriodSeconds": 10,
+                        "volumes": [
+                            {
+                                "name": "credentials",
+                                "secret": {
+                                    "defaultMode": 288,
+                                    "secretName": "snow-v62-noc-credentials"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "updateStrategy": {
+                    "rollingUpdate": {
+                        "partition": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "volumeClaimTemplates": [
+                    {
+                        "apiVersion": "v1",
+                        "kind": "PersistentVolumeClaim",
+                        "metadata": {
+                            "name": "state"
+                        },
+                        "spec": {
+                            "accessModes": [
+                                "ReadWriteOnce"
+                            ],
+                            "resources": {
+                                "requests": {
+                                    "storage": "1Gi"
+                                }
+                            },
+                            "volumeMode": "Filesystem"
+                        },
+                        "status": {
+                            "phase": "Pending"
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "availableReplicas": 1,
+                "collisionCount": 0,
+                "currentReplicas": 1,
+                "currentRevision": "snow-v62-noc-5666bb9857",
+                "observedGeneration": 1,
+                "readyReplicas": 1,
+                "replicas": 1,
+                "updateRevision": "snow-v62-noc-5666bb9857",
+                "updatedReplicas": 1
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "StatefulSet",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"StatefulSet\",\"metadata\":{\"annotations\":{},\"name\":\"snow-v62-p40\",\"namespace\":\"snow-v62-fixture\"},\"spec\":{\"replicas\":0,\"selector\":{\"matchLabels\":{\"app\":\"snow-v62-p40\"}},\"serviceName\":\"snow-v62-p40\",\"template\":{\"metadata\":{\"labels\":{\"app\":\"snow-v62-p40\",\"fixture-wan\":\"enabled\",\"role\":\"edge\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"args\":[\"start\",\"/fixture/credential.json\",\"/state\"],\"command\":[\"node\",\"runtime/snow-v6/deployment-process.js\"],\"env\":[{\"name\":\"SNOW_V62_ISOLATED_CLUSTER\",\"value\":\"yes\"},{\"name\":\"NODE_NO_WARNINGS\",\"value\":\"1\"}],\"image\":\"snow-v62:local\",\"imagePullPolicy\":\"Never\",\"livenessProbe\":{\"exec\":{\"command\":[\"node\",\"runtime/snow-v6/deployment-process.js\",\"health\",\"/state\"]},\"initialDelaySeconds\":10,\"periodSeconds\":10},\"name\":\"edge\",\"readinessProbe\":{\"exec\":{\"command\":[\"node\",\"runtime/snow-v6/deployment-process.js\",\"health\",\"/state\"]},\"initialDelaySeconds\":2,\"periodSeconds\":5},\"resources\":{\"limits\":{\"cpu\":\"1000m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]},\"readOnlyRootFilesystem\":true},\"volumeMounts\":[{\"mountPath\":\"/state\",\"name\":\"state\"},{\"mountPath\":\"/fixture\",\"name\":\"credentials\",\"readOnly\":true}]}],\"enableServiceLinks\":false,\"securityContext\":{\"fsGroup\":1000,\"runAsGroup\":1000,\"runAsNonRoot\":true,\"runAsUser\":1000,\"seccompProfile\":{\"type\":\"RuntimeDefault\"}},\"terminationGracePeriodSeconds\":10,\"volumes\":[{\"name\":\"credentials\",\"secret\":{\"defaultMode\":288,\"secretName\":\"snow-v62-p40-credentials\"}}]}},\"volumeClaimTemplates\":[{\"metadata\":{\"name\":\"state\"},\"spec\":{\"accessModes\":[\"ReadWriteOnce\"],\"resources\":{\"requests\":{\"storage\":\"1Gi\"}}}}]}}\n"
+                },
+                "creationTimestamp": "2026-12-07T23:18:30Z",
+                "generation": 2,
+                "name": "snow-v62-p40",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "924",
+                "uid": "0e04c2af-eb75-4b6c-b2b1-c21a294dd0fd"
+            },
+            "spec": {
+                "persistentVolumeClaimRetentionPolicy": {
+                    "whenDeleted": "Retain",
+                    "whenScaled": "Retain"
+                },
+                "podManagementPolicy": "OrderedReady",
+                "replicas": 1,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "app": "snow-v62-p40"
+                    }
+                },
+                "serviceName": "snow-v62-p40",
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app": "snow-v62-p40",
+                            "fixture-wan": "enabled",
+                            "role": "edge"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "args": [
+                                    "start",
+                                    "/fixture/credential.json",
+                                    "/state"
+                                ],
+                                "command": [
+                                    "node",
+                                    "runtime/snow-v6/deployment-process.js"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "SNOW_V62_ISOLATED_CLUSTER",
+                                        "value": "yes"
+                                    },
+                                    {
+                                        "name": "NODE_NO_WARNINGS",
+                                        "value": "1"
+                                    }
+                                ],
+                                "image": "snow-v62:local",
+                                "imagePullPolicy": "Never",
+                                "livenessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "node",
+                                            "runtime/snow-v6/deployment-process.js",
+                                            "health",
+                                            "/state"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "initialDelaySeconds": 10,
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "name": "edge",
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "node",
+                                            "runtime/snow-v6/deployment-process.js",
+                                            "health",
+                                            "/state"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "initialDelaySeconds": 2,
+                                    "periodSeconds": 5,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "1",
+                                        "memory": "512Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "128Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "capabilities": {
+                                        "drop": [
+                                            "ALL"
+                                        ]
+                                    },
+                                    "readOnlyRootFilesystem": true
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/state",
+                                        "name": "state"
+                                    },
+                                    {
+                                        "mountPath": "/fixture",
+                                        "name": "credentials",
+                                        "readOnly": true
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "enableServiceLinks": false,
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "fsGroup": 1000,
+                            "runAsGroup": 1000,
+                            "runAsNonRoot": true,
+                            "runAsUser": 1000,
+                            "seccompProfile": {
+                                "type": "RuntimeDefault"
+                            }
+                        },
+                        "terminationGracePeriodSeconds": 10,
+                        "volumes": [
+                            {
+                                "name": "credentials",
+                                "secret": {
+                                    "defaultMode": 288,
+                                    "secretName": "snow-v62-p40-credentials"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "updateStrategy": {
+                    "rollingUpdate": {
+                        "partition": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "volumeClaimTemplates": [
+                    {
+                        "apiVersion": "v1",
+                        "kind": "PersistentVolumeClaim",
+                        "metadata": {
+                            "name": "state"
+                        },
+                        "spec": {
+                            "accessModes": [
+                                "ReadWriteOnce"
+                            ],
+                            "resources": {
+                                "requests": {
+                                    "storage": "1Gi"
+                                }
+                            },
+                            "volumeMode": "Filesystem"
+                        },
+                        "status": {
+                            "phase": "Pending"
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "availableReplicas": 1,
+                "collisionCount": 0,
+                "currentReplicas": 1,
+                "currentRevision": "snow-v62-p40-6f75ff946",
+                "observedGeneration": 2,
+                "readyReplicas": 1,
+                "replicas": 1,
+                "updateRevision": "snow-v62-p40-6f75ff946",
+                "updatedReplicas": 1
+            }
+        },
+        {
+            "apiVersion": "apps/v1",
+            "kind": "StatefulSet",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"StatefulSet\",\"metadata\":{\"annotations\":{},\"name\":\"snow-v62-xs\",\"namespace\":\"snow-v62-fixture\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app\":\"snow-v62-xs\"}},\"serviceName\":\"snow-v62-xs\",\"template\":{\"metadata\":{\"labels\":{\"app\":\"snow-v62-xs\",\"fixture-wan\":\"enabled\",\"role\":\"edge\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"args\":[\"start\",\"/fixture/credential.json\",\"/state\"],\"command\":[\"node\",\"runtime/snow-v6/deployment-process.js\"],\"env\":[{\"name\":\"SNOW_V62_ISOLATED_CLUSTER\",\"value\":\"yes\"},{\"name\":\"NODE_NO_WARNINGS\",\"value\":\"1\"}],\"image\":\"snow-v62:local\",\"imagePullPolicy\":\"Never\",\"livenessProbe\":{\"exec\":{\"command\":[\"node\",\"runtime/snow-v6/deployment-process.js\",\"health\",\"/state\"]},\"initialDelaySeconds\":10,\"periodSeconds\":10},\"name\":\"edge\",\"readinessProbe\":{\"exec\":{\"command\":[\"node\",\"runtime/snow-v6/deployment-process.js\",\"health\",\"/state\"]},\"initialDelaySeconds\":2,\"periodSeconds\":5},\"resources\":{\"limits\":{\"cpu\":\"1000m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]},\"readOnlyRootFilesystem\":true},\"volumeMounts\":[{\"mountPath\":\"/state\",\"name\":\"state\"},{\"mountPath\":\"/fixture\",\"name\":\"credentials\",\"readOnly\":true}]}],\"enableServiceLinks\":false,\"securityContext\":{\"fsGroup\":1000,\"runAsGroup\":1000,\"runAsNonRoot\":true,\"runAsUser\":1000,\"seccompProfile\":{\"type\":\"RuntimeDefault\"}},\"terminationGracePeriodSeconds\":10,\"volumes\":[{\"name\":\"credentials\",\"secret\":{\"defaultMode\":288,\"secretName\":\"snow-v62-xs-credentials\"}}]}},\"volumeClaimTemplates\":[{\"metadata\":{\"name\":\"state\"},\"spec\":{\"accessModes\":[\"ReadWriteOnce\"],\"resources\":{\"requests\":{\"storage\":\"1Gi\"}}}}]}}\n"
+                },
+                "creationTimestamp": "2026-12-07T23:18:30Z",
+                "generation": 1,
+                "name": "snow-v62-xs",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "970",
+                "uid": "ee1f3dec-364a-4969-ae92-fb07aa5ffbaa"
+            },
+            "spec": {
+                "persistentVolumeClaimRetentionPolicy": {
+                    "whenDeleted": "Retain",
+                    "whenScaled": "Retain"
+                },
+                "podManagementPolicy": "OrderedReady",
+                "replicas": 1,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "app": "snow-v62-xs"
+                    }
+                },
+                "serviceName": "snow-v62-xs",
+                "template": {
+                    "metadata": {
+                        "labels": {
+                            "app": "snow-v62-xs",
+                            "fixture-wan": "enabled",
+                            "role": "edge"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "args": [
+                                    "start",
+                                    "/fixture/credential.json",
+                                    "/state"
+                                ],
+                                "command": [
+                                    "node",
+                                    "runtime/snow-v6/deployment-process.js"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "SNOW_V62_ISOLATED_CLUSTER",
+                                        "value": "yes"
+                                    },
+                                    {
+                                        "name": "NODE_NO_WARNINGS",
+                                        "value": "1"
+                                    }
+                                ],
+                                "image": "snow-v62:local",
+                                "imagePullPolicy": "Never",
+                                "livenessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "node",
+                                            "runtime/snow-v6/deployment-process.js",
+                                            "health",
+                                            "/state"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "initialDelaySeconds": 10,
+                                    "periodSeconds": 10,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "name": "edge",
+                                "readinessProbe": {
+                                    "exec": {
+                                        "command": [
+                                            "node",
+                                            "runtime/snow-v6/deployment-process.js",
+                                            "health",
+                                            "/state"
+                                        ]
+                                    },
+                                    "failureThreshold": 3,
+                                    "initialDelaySeconds": 2,
+                                    "periodSeconds": 5,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 1
+                                },
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "1",
+                                        "memory": "512Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "128Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "capabilities": {
+                                        "drop": [
+                                            "ALL"
+                                        ]
+                                    },
+                                    "readOnlyRootFilesystem": true
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/state",
+                                        "name": "state"
+                                    },
+                                    {
+                                        "mountPath": "/fixture",
+                                        "name": "credentials",
+                                        "readOnly": true
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "enableServiceLinks": false,
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "fsGroup": 1000,
+                            "runAsGroup": 1000,
+                            "runAsNonRoot": true,
+                            "runAsUser": 1000,
+                            "seccompProfile": {
+                                "type": "RuntimeDefault"
+                            }
+                        },
+                        "terminationGracePeriodSeconds": 10,
+                        "volumes": [
+                            {
+                                "name": "credentials",
+                                "secret": {
+                                    "defaultMode": 288,
+                                    "secretName": "snow-v62-xs-credentials"
+                                }
+                            }
+                        ]
+                    }
+                },
+                "updateStrategy": {
+                    "rollingUpdate": {
+                        "partition": 0
+                    },
+                    "type": "RollingUpdate"
+                },
+                "volumeClaimTemplates": [
+                    {
+                        "apiVersion": "v1",
+                        "kind": "PersistentVolumeClaim",
+                        "metadata": {
+                            "name": "state"
+                        },
+                        "spec": {
+                            "accessModes": [
+                                "ReadWriteOnce"
+                            ],
+                            "resources": {
+                                "requests": {
+                                    "storage": "1Gi"
+                                }
+                            },
+                            "volumeMode": "Filesystem"
+                        },
+                        "status": {
+                            "phase": "Pending"
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "availableReplicas": 1,
+                "collisionCount": 0,
+                "currentReplicas": 1,
+                "currentRevision": "snow-v62-xs-7d84f8ff86",
+                "observedGeneration": 1,
+                "readyReplicas": 1,
+                "replicas": 1,
+                "updateRevision": "snow-v62-xs-7d84f8ff86",
+                "updatedReplicas": 1
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "annotations": {
+                    "cni.projectcalico.org/containerID": "f8a2ff67084b2985f64f0ead1a3eb682e6e40a6a6e15d0e768cfbe835491cd1a",
+                    "cni.projectcalico.org/podIP": "192.168.79.73/32",
+                    "cni.projectcalico.org/podIPs": "192.168.79.73/32"
+                },
+                "creationTimestamp": "2026-12-07T23:18:48Z",
+                "generateName": "snow-v62-noc-",
+                "generation": 1,
+                "labels": {
+                    "app": "snow-v62-noc",
+                    "apps.kubernetes.io/pod-index": "0",
+                    "controller-revision-hash": "snow-v62-noc-5666bb9857",
+                    "role": "noc",
+                    "statefulset.kubernetes.io/pod-name": "snow-v62-noc-0"
+                },
+                "name": "snow-v62-noc-0",
+                "namespace": "snow-v62-fixture",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "StatefulSet",
+                        "name": "snow-v62-noc",
+                        "uid": "c3f0f9cc-58a9-4772-8872-2a55322c119f"
+                    }
+                ],
+                "resourceVersion": "854",
+                "uid": "fe31dfc8-0522-4c3c-8182-013cfc608c9a"
+            },
+            "spec": {
+                "automountServiceAccountToken": false,
+                "containers": [
+                    {
+                        "args": [
+                            "start",
+                            "/fixture/credential.json",
+                            "/state"
+                        ],
+                        "command": [
+                            "node",
+                            "runtime/snow-v6/deployment-process.js"
+                        ],
+                        "env": [
+                            {
+                                "name": "SNOW_V62_ISOLATED_CLUSTER",
+                                "value": "yes"
+                            },
+                            {
+                                "name": "NODE_NO_WARNINGS",
+                                "value": "1"
+                            }
+                        ],
+                        "image": "snow-v62:local",
+                        "imagePullPolicy": "Never",
+                        "livenessProbe": {
+                            "exec": {
+                                "command": [
+                                    "node",
+                                    "runtime/snow-v6/deployment-process.js",
+                                    "health",
+                                    "/state"
+                                ]
+                            },
+                            "failureThreshold": 3,
+                            "initialDelaySeconds": 10,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "name": "noc",
+                        "ports": [
+                            {
+                                "containerPort": 8443,
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "exec": {
+                                "command": [
+                                    "node",
+                                    "runtime/snow-v6/deployment-process.js",
+                                    "health",
+                                    "/state"
+                                ]
+                            },
+                            "failureThreshold": 3,
+                            "initialDelaySeconds": 2,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/state",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/fixture",
+                                "name": "credentials",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": false,
+                "hostname": "snow-v62-noc-0",
+                "nodeName": "snow-v62-ci-control-plane",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 1000,
+                    "runAsGroup": 1000,
+                    "runAsNonRoot": true,
+                    "runAsUser": 1000,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "subdomain": "snow-v62-noc",
+                "terminationGracePeriodSeconds": 10,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "state",
+                        "persistentVolumeClaim": {
+                            "claimName": "state-snow-v62-noc-0"
+                        }
+                    },
+                    {
+                        "name": "credentials",
+                        "secret": {
+                            "defaultMode": 288,
+                            "secretName": "snow-v62-noc-credentials"
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-07T23:18:49Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-07T23:18:48Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-07T23:18:50Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-07T23:18:50Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-07T23:18:48Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "allocatedResources": {
+                            "cpu": "100m",
+                            "memory": "128Mi"
+                        },
+                        "containerID": "containerd://2fa4c67b14955ef64151d7d80522ec59de23a3a36171fd295e805b76a2ad5216",
+                        "image": "docker.io/library/snow-v62:local",
+                        "imageID": "docker.io/library/import-2026-12-07@sha256:04b65d77535ac7e29893d4aa930ffbeef5b1856e3de7f03a70ca5cf7f8b04c6b",
+                        "lastState": {},
+                        "name": "noc",
+                        "ready": true,
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-07T23:18:48Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 1000,
+                                "supplementalGroups": [
+                                    1000
+                                ],
+                                "uid": 1000
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/state",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/fixture",
+                                "name": "credentials",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "172.18.0.2",
+                "hostIPs": [
+                    {
+                        "ip": "172.18.0.2"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "192.168.79.73",
+                "podIPs": [
+                    {
+                        "ip": "192.168.79.73"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-12-07T23:18:48Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "annotations": {
+                    "cni.projectcalico.org/containerID": "14ee217ab368c580abb1bc7708f2421811b445d9a926ec2a444e7b081ef6ae5e",
+                    "cni.projectcalico.org/podIP": "192.168.79.75/32",
+                    "cni.projectcalico.org/podIPs": "192.168.79.75/32"
+                },
+                "creationTimestamp": "2026-12-07T23:18:55Z",
+                "generateName": "snow-v62-p40-",
+                "generation": 1,
+                "labels": {
+                    "app": "snow-v62-p40",
+                    "apps.kubernetes.io/pod-index": "0",
+                    "controller-revision-hash": "snow-v62-p40-6f75ff946",
+                    "fixture-wan": "enabled",
+                    "role": "edge",
+                    "statefulset.kubernetes.io/pod-name": "snow-v62-p40-0"
+                },
+                "name": "snow-v62-p40-0",
+                "namespace": "snow-v62-fixture",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "StatefulSet",
+                        "name": "snow-v62-p40",
+                        "uid": "0e04c2af-eb75-4b6c-b2b1-c21a294dd0fd"
+                    }
+                ],
+                "resourceVersion": "921",
+                "uid": "191c84ea-0a08-40fa-b005-8598e9b0a6a2"
+            },
+            "spec": {
+                "automountServiceAccountToken": false,
+                "containers": [
+                    {
+                        "args": [
+                            "start",
+                            "/fixture/credential.json",
+                            "/state"
+                        ],
+                        "command": [
+                            "node",
+                            "runtime/snow-v6/deployment-process.js"
+                        ],
+                        "env": [
+                            {
+                                "name": "SNOW_V62_ISOLATED_CLUSTER",
+                                "value": "yes"
+                            },
+                            {
+                                "name": "NODE_NO_WARNINGS",
+                                "value": "1"
+                            }
+                        ],
+                        "image": "snow-v62:local",
+                        "imagePullPolicy": "Never",
+                        "livenessProbe": {
+                            "exec": {
+                                "command": [
+                                    "node",
+                                    "runtime/snow-v6/deployment-process.js",
+                                    "health",
+                                    "/state"
+                                ]
+                            },
+                            "failureThreshold": 3,
+                            "initialDelaySeconds": 10,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "name": "edge",
+                        "readinessProbe": {
+                            "exec": {
+                                "command": [
+                                    "node",
+                                    "runtime/snow-v6/deployment-process.js",
+                                    "health",
+                                    "/state"
+                                ]
+                            },
+                            "failureThreshold": 3,
+                            "initialDelaySeconds": 2,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/state",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/fixture",
+                                "name": "credentials",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": false,
+                "hostname": "snow-v62-p40-0",
+                "nodeName": "snow-v62-ci-control-plane",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 1000,
+                    "runAsGroup": 1000,
+                    "runAsNonRoot": true,
+                    "runAsUser": 1000,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "subdomain": "snow-v62-p40",
+                "terminationGracePeriodSeconds": 10,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "state",
+                        "persistentVolumeClaim": {
+                            "claimName": "state-snow-v62-p40-0"
+                        }
+                    },
+                    {
+                        "name": "credentials",
+                        "secret": {
+                            "defaultMode": 288,
+                            "secretName": "snow-v62-p40-credentials"
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-07T23:19:01Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-07T23:18:59Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-07T23:19:02Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-07T23:19:02Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-07T23:18:59Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "allocatedResources": {
+                            "cpu": "100m",
+                            "memory": "128Mi"
+                        },
+                        "containerID": "containerd://3acd7bbcd1551fb62432d70745de0cf81feecc3c03246620d6e553b0ee220d26",
+                        "image": "docker.io/library/snow-v62:local",
+                        "imageID": "docker.io/library/import-2026-12-07@sha256:04b65d77535ac7e29893d4aa930ffbeef5b1856e3de7f03a70ca5cf7f8b04c6b",
+                        "lastState": {},
+                        "name": "edge",
+                        "ready": true,
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-07T23:19:00Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 1000,
+                                "supplementalGroups": [
+                                    1000
+                                ],
+                                "uid": 1000
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/state",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/fixture",
+                                "name": "credentials",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "172.18.0.2",
+                "hostIPs": [
+                    {
+                        "ip": "172.18.0.2"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "192.168.79.75",
+                "podIPs": [
+                    {
+                        "ip": "192.168.79.75"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-12-07T23:18:59Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "Pod",
+            "metadata": {
+                "annotations": {
+                    "cni.projectcalico.org/containerID": "c29d6a392de079a4bdd52d2f54d394191a1172c01b64405c1a0e5dfd61d1e2f5",
+                    "cni.projectcalico.org/podIP": "192.168.79.76/32",
+                    "cni.projectcalico.org/podIPs": "192.168.79.76/32"
+                },
+                "creationTimestamp": "2026-12-07T23:19:06Z",
+                "generateName": "snow-v62-xs-",
+                "generation": 1,
+                "labels": {
+                    "app": "snow-v62-xs",
+                    "apps.kubernetes.io/pod-index": "0",
+                    "controller-revision-hash": "snow-v62-xs-7d84f8ff86",
+                    "fixture-wan": "enabled",
+                    "role": "edge",
+                    "statefulset.kubernetes.io/pod-name": "snow-v62-xs-0"
+                },
+                "name": "snow-v62-xs-0",
+                "namespace": "snow-v62-fixture",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "apps/v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "StatefulSet",
+                        "name": "snow-v62-xs",
+                        "uid": "ee1f3dec-364a-4969-ae92-fb07aa5ffbaa"
+                    }
+                ],
+                "resourceVersion": "967",
+                "uid": "d4892a82-363b-4cff-b00a-4ee9896ef509"
+            },
+            "spec": {
+                "automountServiceAccountToken": false,
+                "containers": [
+                    {
+                        "args": [
+                            "start",
+                            "/fixture/credential.json",
+                            "/state"
+                        ],
+                        "command": [
+                            "node",
+                            "runtime/snow-v6/deployment-process.js"
+                        ],
+                        "env": [
+                            {
+                                "name": "SNOW_V62_ISOLATED_CLUSTER",
+                                "value": "yes"
+                            },
+                            {
+                                "name": "NODE_NO_WARNINGS",
+                                "value": "1"
+                            }
+                        ],
+                        "image": "snow-v62:local",
+                        "imagePullPolicy": "Never",
+                        "livenessProbe": {
+                            "exec": {
+                                "command": [
+                                    "node",
+                                    "runtime/snow-v6/deployment-process.js",
+                                    "health",
+                                    "/state"
+                                ]
+                            },
+                            "failureThreshold": 3,
+                            "initialDelaySeconds": 10,
+                            "periodSeconds": 10,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "name": "edge",
+                        "readinessProbe": {
+                            "exec": {
+                                "command": [
+                                    "node",
+                                    "runtime/snow-v6/deployment-process.js",
+                                    "health",
+                                    "/state"
+                                ]
+                            },
+                            "failureThreshold": 3,
+                            "initialDelaySeconds": 2,
+                            "periodSeconds": 5,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/state",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/fixture",
+                                "name": "credentials",
+                                "readOnly": true
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": false,
+                "hostname": "snow-v62-xs-0",
+                "nodeName": "snow-v62-ci-control-plane",
+                "preemptionPolicy": "PreemptLowerPriority",
+                "priority": 0,
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 1000,
+                    "runAsGroup": 1000,
+                    "runAsNonRoot": true,
+                    "runAsUser": 1000,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "default",
+                "serviceAccountName": "default",
+                "subdomain": "snow-v62-xs",
+                "terminationGracePeriodSeconds": 10,
+                "tolerations": [
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/not-ready",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    },
+                    {
+                        "effect": "NoExecute",
+                        "key": "node.kubernetes.io/unreachable",
+                        "operator": "Exists",
+                        "tolerationSeconds": 300
+                    }
+                ],
+                "volumes": [
+                    {
+                        "name": "state",
+                        "persistentVolumeClaim": {
+                            "claimName": "state-snow-v62-xs-0"
+                        }
+                    },
+                    {
+                        "name": "credentials",
+                        "secret": {
+                            "defaultMode": 288,
+                            "secretName": "snow-v62-xs-credentials"
+                        }
+                    }
+                ]
+            },
+            "status": {
+                "conditions": [
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-07T23:19:07Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodReadyToStartContainers"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-07T23:19:06Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Initialized"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-07T23:19:09Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "Ready"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-07T23:19:09Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "ContainersReady"
+                    },
+                    {
+                        "lastProbeTime": null,
+                        "lastTransitionTime": "2026-12-07T23:19:06Z",
+                        "observedGeneration": 1,
+                        "status": "True",
+                        "type": "PodScheduled"
+                    }
+                ],
+                "containerStatuses": [
+                    {
+                        "allocatedResources": {
+                            "cpu": "100m",
+                            "memory": "128Mi"
+                        },
+                        "containerID": "containerd://6ca506b5db021a5a7543a21f77be386d94631bf1bef3815d6d22cd34a080b549",
+                        "image": "docker.io/library/snow-v62:local",
+                        "imageID": "docker.io/library/import-2026-12-07@sha256:04b65d77535ac7e29893d4aa930ffbeef5b1856e3de7f03a70ca5cf7f8b04c6b",
+                        "lastState": {},
+                        "name": "edge",
+                        "ready": true,
+                        "resources": {
+                            "limits": {
+                                "cpu": "1",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "restartCount": 0,
+                        "started": true,
+                        "state": {
+                            "running": {
+                                "startedAt": "2026-12-07T23:19:07Z"
+                            }
+                        },
+                        "user": {
+                            "linux": {
+                                "gid": 1000,
+                                "supplementalGroups": [
+                                    1000
+                                ],
+                                "uid": 1000
+                            }
+                        },
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/state",
+                                "name": "state"
+                            },
+                            {
+                                "mountPath": "/fixture",
+                                "name": "credentials",
+                                "readOnly": true,
+                                "recursiveReadOnly": "Disabled"
+                            }
+                        ]
+                    }
+                ],
+                "hostIP": "172.18.0.2",
+                "hostIPs": [
+                    {
+                        "ip": "172.18.0.2"
+                    }
+                ],
+                "observedGeneration": 1,
+                "phase": "Running",
+                "podIP": "192.168.79.76",
+                "podIPs": [
+                    {
+                        "ip": "192.168.79.76"
+                    }
+                ],
+                "qosClass": "Burstable",
+                "startTime": "2026-12-07T23:19:06Z"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "PersistentVolumeClaim",
+            "metadata": {
+                "annotations": {
+                    "pv.kubernetes.io/bind-completed": "yes",
+                    "pv.kubernetes.io/bound-by-controller": "yes",
+                    "volume.beta.kubernetes.io/storage-provisioner": "rancher.io/local-path",
+                    "volume.kubernetes.io/selected-node": "snow-v62-ci-control-plane",
+                    "volume.kubernetes.io/storage-provisioner": "rancher.io/local-path"
+                },
+                "creationTimestamp": "2026-12-07T23:18:30Z",
+                "finalizers": [
+                    "kubernetes.io/pvc-protection"
+                ],
+                "labels": {
+                    "app": "snow-v62-noc"
+                },
+                "name": "state-snow-v62-noc-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "772",
+                "uid": "710e501d-0ee2-4d14-b684-0941fe898688"
+            },
+            "spec": {
+                "accessModes": [
+                    "ReadWriteOnce"
+                ],
+                "resources": {
+                    "requests": {
+                        "storage": "1Gi"
+                    }
+                },
+                "storageClassName": "standard",
+                "volumeMode": "Filesystem",
+                "volumeName": "pvc-710e501d-0ee2-4d14-b684-0941fe898688"
+            },
+            "status": {
+                "accessModes": [
+                    "ReadWriteOnce"
+                ],
+                "capacity": {
+                    "storage": "1Gi"
+                },
+                "phase": "Bound"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "PersistentVolumeClaim",
+            "metadata": {
+                "annotations": {
+                    "pv.kubernetes.io/bind-completed": "yes",
+                    "pv.kubernetes.io/bound-by-controller": "yes",
+                    "volume.beta.kubernetes.io/storage-provisioner": "rancher.io/local-path",
+                    "volume.kubernetes.io/selected-node": "snow-v62-ci-control-plane",
+                    "volume.kubernetes.io/storage-provisioner": "rancher.io/local-path"
+                },
+                "creationTimestamp": "2026-12-07T23:18:55Z",
+                "finalizers": [
+                    "kubernetes.io/pvc-protection"
+                ],
+                "labels": {
+                    "app": "snow-v62-p40"
+                },
+                "name": "state-snow-v62-p40-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "904",
+                "uid": "bcdbba4d-7ac6-44b0-a100-6472ccf19f6c"
+            },
+            "spec": {
+                "accessModes": [
+                    "ReadWriteOnce"
+                ],
+                "resources": {
+                    "requests": {
+                        "storage": "1Gi"
+                    }
+                },
+                "storageClassName": "standard",
+                "volumeMode": "Filesystem",
+                "volumeName": "pvc-bcdbba4d-7ac6-44b0-a100-6472ccf19f6c"
+            },
+            "status": {
+                "accessModes": [
+                    "ReadWriteOnce"
+                ],
+                "capacity": {
+                    "storage": "1Gi"
+                },
+                "phase": "Bound"
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "kind": "PersistentVolumeClaim",
+            "metadata": {
+                "annotations": {
+                    "pv.kubernetes.io/bind-completed": "yes",
+                    "pv.kubernetes.io/bound-by-controller": "yes",
+                    "volume.beta.kubernetes.io/storage-provisioner": "rancher.io/local-path",
+                    "volume.kubernetes.io/selected-node": "snow-v62-ci-control-plane",
+                    "volume.kubernetes.io/storage-provisioner": "rancher.io/local-path"
+                },
+                "creationTimestamp": "2026-12-07T23:18:30Z",
+                "finalizers": [
+                    "kubernetes.io/pvc-protection"
+                ],
+                "labels": {
+                    "app": "snow-v62-xs"
+                },
+                "name": "state-snow-v62-xs-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "760",
+                "uid": "c5d4249b-bc43-4d8c-82e6-6ee3571cc44a"
+            },
+            "spec": {
+                "accessModes": [
+                    "ReadWriteOnce"
+                ],
+                "resources": {
+                    "requests": {
+                        "storage": "1Gi"
+                    }
+                },
+                "storageClassName": "standard",
+                "volumeMode": "Filesystem",
+                "volumeName": "pvc-c5d4249b-bc43-4d8c-82e6-6ee3571cc44a"
+            },
+            "status": {
+                "accessModes": [
+                    "ReadWriteOnce"
+                ],
+                "capacity": {
+                    "storage": "1Gi"
+                },
+                "phase": "Bound"
+            }
+        },
+        {
+            "apiVersion": "networking.k8s.io/v1",
+            "kind": "NetworkPolicy",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"networking.k8s.io/v1\",\"kind\":\"NetworkPolicy\",\"metadata\":{\"annotations\":{},\"name\":\"default-deny\",\"namespace\":\"snow-v62-fixture\"},\"spec\":{\"podSelector\":{},\"policyTypes\":[\"Ingress\",\"Egress\"]}}\n"
+                },
+                "creationTimestamp": "2026-12-07T23:18:30Z",
+                "generation": 1,
+                "name": "default-deny",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "707",
+                "uid": "2cd0ba83-9b65-4d8f-aecd-494f2be0c454"
+            },
+            "spec": {
+                "podSelector": {},
+                "policyTypes": [
+                    "Ingress",
+                    "Egress"
+                ]
+            }
+        },
+        {
+            "apiVersion": "networking.k8s.io/v1",
+            "kind": "NetworkPolicy",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"networking.k8s.io/v1\",\"kind\":\"NetworkPolicy\",\"metadata\":{\"annotations\":{},\"name\":\"edge-outbound-only\",\"namespace\":\"snow-v62-fixture\"},\"spec\":{\"egress\":[{\"ports\":[{\"port\":8443,\"protocol\":\"TCP\"}],\"to\":[{\"podSelector\":{\"matchLabels\":{\"role\":\"noc\"}}}]},{\"ports\":[{\"port\":53,\"protocol\":\"UDP\"},{\"port\":53,\"protocol\":\"TCP\"}],\"to\":[{\"namespaceSelector\":{\"matchLabels\":{\"kubernetes.io/metadata.name\":\"kube-system\"}},\"podSelector\":{\"matchLabels\":{\"k8s-app\":\"kube-dns\"}}}]}],\"podSelector\":{\"matchLabels\":{\"fixture-wan\":\"enabled\",\"role\":\"edge\"}},\"policyTypes\":[\"Egress\"]}}\n"
+                },
+                "creationTimestamp": "2026-12-07T23:18:30Z",
+                "generation": 1,
+                "name": "edge-outbound-only",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "717",
+                "uid": "85e9909e-a3ab-46e2-9804-9502219fc113"
+            },
+            "spec": {
+                "egress": [
+                    {
+                        "ports": [
+                            {
+                                "port": 8443,
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "to": [
+                            {
+                                "podSelector": {
+                                    "matchLabels": {
+                                        "role": "noc"
+                                    }
+                                }
+                            }
+                        ]
+                    },
+                    {
+                        "ports": [
+                            {
+                                "port": 53,
+                                "protocol": "UDP"
+                            },
+                            {
+                                "port": 53,
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "to": [
+                            {
+                                "namespaceSelector": {
+                                    "matchLabels": {
+                                        "kubernetes.io/metadata.name": "kube-system"
+                                    }
+                                },
+                                "podSelector": {
+                                    "matchLabels": {
+                                        "k8s-app": "kube-dns"
+                                    }
+                                }
+                            }
+                        ]
+                    }
+                ],
+                "podSelector": {
+                    "matchLabels": {
+                        "fixture-wan": "enabled",
+                        "role": "edge"
+                    }
+                },
+                "policyTypes": [
+                    "Egress"
+                ]
+            }
+        },
+        {
+            "apiVersion": "networking.k8s.io/v1",
+            "kind": "NetworkPolicy",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"networking.k8s.io/v1\",\"kind\":\"NetworkPolicy\",\"metadata\":{\"annotations\":{},\"name\":\"edge-to-noc-ingress\",\"namespace\":\"snow-v62-fixture\"},\"spec\":{\"ingress\":[{\"from\":[{\"podSelector\":{\"matchLabels\":{\"fixture-wan\":\"enabled\",\"role\":\"edge\"}}}],\"ports\":[{\"port\":8443,\"protocol\":\"TCP\"}]}],\"podSelector\":{\"matchLabels\":{\"role\":\"noc\"}},\"policyTypes\":[\"Ingress\"]}}\n"
+                },
+                "creationTimestamp": "2026-12-07T23:18:30Z",
+                "generation": 1,
+                "name": "edge-to-noc-ingress",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "716",
+                "uid": "1a596a59-f2a4-46ff-b5c8-41fb534a4f6d"
+            },
+            "spec": {
+                "ingress": [
+                    {
+                        "from": [
+                            {
+                                "podSelector": {
+                                    "matchLabels": {
+                                        "fixture-wan": "enabled",
+                                        "role": "edge"
+                                    }
+                                }
+                            }
+                        ],
+                        "ports": [
+                            {
+                                "port": 8443,
+                                "protocol": "TCP"
+                            }
+                        ]
+                    }
+                ],
+                "podSelector": {
+                    "matchLabels": {
+                        "role": "noc"
+                    }
+                },
+                "policyTypes": [
+                    "Ingress"
+                ]
+            }
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:35Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "snow-v62-noc-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "686",
+                "uid": "5f52560d-0af2-4e36-8641-da0077307897"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:35Z",
+            "message": "Successfully assigned snow-v62-fixture/snow-v62-noc-0 to snow-v62-ci-control-plane",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:35Z",
+                "name": "snow-v62-noc-0.18ef1bf4f58af70d",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "785",
+                "uid": "9667617b-5ce4-44a9-8588-ff1398d2a28d"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:35Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{noc}",
+                "kind": "Pod",
+                "name": "snow-v62-noc-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "784",
+                "uid": "5f52560d-0af2-4e36-8641-da0077307897"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:35Z",
+            "message": "Container image \"snow-v62:local\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:35Z",
+                "name": "snow-v62-noc-0.18ef1bf513d58957",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "790",
+                "uid": "49afe6c0-57dc-4a61-b099-2c353ea449e9"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "snow-v62-ci-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "snow-v62-ci-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:35Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{noc}",
+                "kind": "Pod",
+                "name": "snow-v62-noc-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "784",
+                "uid": "5f52560d-0af2-4e36-8641-da0077307897"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:35Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:35Z",
+                "name": "snow-v62-noc-0.18ef1bf514a54ce7",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "791",
+                "uid": "c76ecb35-09cb-47a9-bd15-1c4b41aa853a"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "snow-v62-ci-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "snow-v62-ci-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:35Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{noc}",
+                "kind": "Pod",
+                "name": "snow-v62-noc-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "784",
+                "uid": "5f52560d-0af2-4e36-8641-da0077307897"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:35Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:35Z",
+                "name": "snow-v62-noc-0.18ef1bf519bcc3fe",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "792",
+                "uid": "1a5d532f-4b4e-4335-8896-08e06bf4d064"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "snow-v62-ci-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "snow-v62-ci-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:47Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{noc}",
+                "kind": "Pod",
+                "name": "snow-v62-noc-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "784",
+                "uid": "5f52560d-0af2-4e36-8641-da0077307897"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:47Z",
+            "message": "Stopping container noc",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:47Z",
+                "name": "snow-v62-noc-0.18ef1bf7c7e9acea",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "825",
+                "uid": "077500cb-2973-43bb-8594-0e5bf8614118"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "snow-v62-ci-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "snow-v62-ci-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:48Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "snow-v62-noc-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "836",
+                "uid": "fe31dfc8-0522-4c3c-8182-013cfc608c9a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:48Z",
+            "message": "Successfully assigned snow-v62-fixture/snow-v62-noc-0 to snow-v62-ci-control-plane",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:48Z",
+                "name": "snow-v62-noc-0.18ef1bf7f957ec51",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "840",
+                "uid": "489f0dea-1298-4df9-8afe-a2d9cc0c02cf"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:48Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{noc}",
+                "kind": "Pod",
+                "name": "snow-v62-noc-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "837",
+                "uid": "fe31dfc8-0522-4c3c-8182-013cfc608c9a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:48Z",
+            "message": "Container image \"snow-v62:local\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:48Z",
+                "name": "snow-v62-noc-0.18ef1bf8184505f5",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "847",
+                "uid": "f49539b1-c7de-4b32-9cea-d9095b620f55"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "snow-v62-ci-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "snow-v62-ci-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:48Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{noc}",
+                "kind": "Pod",
+                "name": "snow-v62-noc-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "837",
+                "uid": "fe31dfc8-0522-4c3c-8182-013cfc608c9a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:48Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:48Z",
+                "name": "snow-v62-noc-0.18ef1bf818cc9239",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "848",
+                "uid": "341147a1-70f6-422a-9308-2b6f9c4aba1d"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "snow-v62-ci-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "snow-v62-ci-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:48Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{noc}",
+                "kind": "Pod",
+                "name": "snow-v62-noc-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "837",
+                "uid": "fe31dfc8-0522-4c3c-8182-013cfc608c9a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:48Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:48Z",
+                "name": "snow-v62-noc-0.18ef1bf81e42f0c7",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "849",
+                "uid": "c69cdd04-5acb-4271-8ce3-04dd471d2974"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "snow-v62-ci-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "snow-v62-ci-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:30Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "StatefulSet",
+                "name": "snow-v62-noc",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "677",
+                "uid": "c3f0f9cc-58a9-4772-8872-2a55322c119f"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:30Z",
+            "message": "Create Claim state-snow-v62-noc-0 Pod snow-v62-noc-0 in StatefulSet snow-v62-noc success",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:30Z",
+                "name": "snow-v62-noc.18ef1bf3c9f89e6c",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "685",
+                "uid": "58856e35-689e-48de-b1ad-a51e577fb6a6"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "statefulset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "statefulset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:30Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "StatefulSet",
+                "name": "snow-v62-noc",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "677",
+                "uid": "c3f0f9cc-58a9-4772-8872-2a55322c119f"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:48Z",
+            "message": "Create Pod snow-v62-noc-0 in StatefulSet snow-v62-noc successful",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:30Z",
+                "name": "snow-v62-noc.18ef1bf3ca4a1c26",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "838",
+                "uid": "645d3066-2b21-4772-a4d1-a6c4104a7fae"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "statefulset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "statefulset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:59Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "snow-v62-p40-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "872",
+                "uid": "191c84ea-0a08-40fa-b005-8598e9b0a6a2"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:59Z",
+            "message": "Successfully assigned snow-v62-fixture/snow-v62-p40-0 to snow-v62-ci-control-plane",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:59Z",
+                "name": "snow-v62-p40-0.18ef1bfab4043680",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "907",
+                "uid": "287ef46f-c99c-42c4-b00a-14061c445a1c"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:19:00Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{edge}",
+                "kind": "Pod",
+                "name": "snow-v62-p40-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "906",
+                "uid": "191c84ea-0a08-40fa-b005-8598e9b0a6a2"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:19:00Z",
+            "message": "Container image \"snow-v62:local\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:19:00Z",
+                "name": "snow-v62-p40-0.18ef1bfad56f3420",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "913",
+                "uid": "dec81bff-d2d6-4606-b760-03090bb99c71"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "snow-v62-ci-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "snow-v62-ci-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:19:00Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{edge}",
+                "kind": "Pod",
+                "name": "snow-v62-p40-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "906",
+                "uid": "191c84ea-0a08-40fa-b005-8598e9b0a6a2"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:19:00Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:19:00Z",
+                "name": "snow-v62-p40-0.18ef1bfad603e512",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "914",
+                "uid": "62c2908e-f885-4ce8-aea2-3b794ce8cfce"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "snow-v62-ci-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "snow-v62-ci-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:19:00Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{edge}",
+                "kind": "Pod",
+                "name": "snow-v62-p40-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "906",
+                "uid": "191c84ea-0a08-40fa-b005-8598e9b0a6a2"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:19:00Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:19:00Z",
+                "name": "snow-v62-p40-0.18ef1bfadb296e6f",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "915",
+                "uid": "c4efe87a-c41b-4d1f-a6e6-6d2ef76570ca"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "snow-v62-ci-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "snow-v62-ci-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:55Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "StatefulSet",
+                "name": "snow-v62-p40",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "868",
+                "uid": "0e04c2af-eb75-4b6c-b2b1-c21a294dd0fd"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:55Z",
+            "message": "Create Claim state-snow-v62-p40-0 Pod snow-v62-p40-0 in StatefulSet snow-v62-p40 success",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:55Z",
+                "name": "snow-v62-p40.18ef1bf9c434277f",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "870",
+                "uid": "1543a528-7b8d-45d5-9dcc-7a3f95ab9355"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "statefulset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "statefulset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:55Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "StatefulSet",
+                "name": "snow-v62-p40",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "868",
+                "uid": "0e04c2af-eb75-4b6c-b2b1-c21a294dd0fd"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:55Z",
+            "message": "Create Pod snow-v62-p40-0 in StatefulSet snow-v62-p40 successful",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:55Z",
+                "name": "snow-v62-p40.18ef1bf9c4911f1f",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "873",
+                "uid": "75f2b506-0031-4f7d-85ea-4d8c0b97d1d7"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "statefulset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "statefulset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "snow-v62-xs-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "695",
+                "uid": "cbfa1ebd-342a-4b62-a90a-9ecf4f861b56"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:34Z",
+            "message": "Successfully assigned snow-v62-fixture/snow-v62-xs-0 to snow-v62-ci-control-plane",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:34Z",
+                "name": "snow-v62-xs-0.18ef1bf4bab91d5e",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "764",
+                "uid": "0709e7a6-c893-4ccb-a774-63d292236806"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{edge}",
+                "kind": "Pod",
+                "name": "snow-v62-xs-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "763",
+                "uid": "cbfa1ebd-342a-4b62-a90a-9ecf4f861b56"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:34Z",
+            "message": "Container image \"snow-v62:local\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:34Z",
+                "name": "snow-v62-xs-0.18ef1bf4d9b4e578",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "777",
+                "uid": "f21218b4-b020-4529-80ae-9e31d04469f4"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "snow-v62-ci-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "snow-v62-ci-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{edge}",
+                "kind": "Pod",
+                "name": "snow-v62-xs-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "763",
+                "uid": "cbfa1ebd-342a-4b62-a90a-9ecf4f861b56"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:34Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:34Z",
+                "name": "snow-v62-xs-0.18ef1bf4da3c450a",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "778",
+                "uid": "7fde5e84-a809-4f67-be9a-a82e897b8f38"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "snow-v62-ci-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "snow-v62-ci-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{edge}",
+                "kind": "Pod",
+                "name": "snow-v62-xs-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "763",
+                "uid": "cbfa1ebd-342a-4b62-a90a-9ecf4f861b56"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:34Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:34Z",
+                "name": "snow-v62-xs-0.18ef1bf4df645c3a",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "779",
+                "uid": "91d11622-bd4e-47e3-aecf-680eee3bd172"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "snow-v62-ci-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "snow-v62-ci-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:19:05Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{edge}",
+                "kind": "Pod",
+                "name": "snow-v62-xs-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "763",
+                "uid": "cbfa1ebd-342a-4b62-a90a-9ecf4f861b56"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:19:05Z",
+            "message": "Stopping container edge",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:19:05Z",
+                "name": "snow-v62-xs-0.18ef1bfc1a184a11",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "932",
+                "uid": "55b79cf1-a168-4cc0-b564-e0afaee7e05a"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "snow-v62-ci-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "snow-v62-ci-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:19:06Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{edge}",
+                "kind": "Pod",
+                "name": "snow-v62-xs-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "763",
+                "uid": "cbfa1ebd-342a-4b62-a90a-9ecf4f861b56"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:19:06Z",
+            "message": "Readiness probe errored and resulted in unknown state: rpc error: code = Canceled desc = context canceled",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:19:06Z",
+                "name": "snow-v62-xs-0.18ef1bfc262b56a5",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "938",
+                "uid": "9a215115-5019-4b32-8c05-826857c05bdc"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "snow-v62-ci-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "snow-v62-ci-control-plane"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:19:06Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "snow-v62-xs-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "948",
+                "uid": "d4892a82-363b-4cff-b00a-4ee9896ef509"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:19:06Z",
+            "message": "Successfully assigned snow-v62-fixture/snow-v62-xs-0 to snow-v62-ci-control-plane",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:19:06Z",
+                "name": "snow-v62-xs-0.18ef1bfc3f8a42cd",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "952",
+                "uid": "bc7ebdf4-ae00-49b1-854a-975a97e5e55b"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:19:07Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{edge}",
+                "kind": "Pod",
+                "name": "snow-v62-xs-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "949",
+                "uid": "d4892a82-363b-4cff-b00a-4ee9896ef509"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:19:07Z",
+            "message": "Container image \"snow-v62:local\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:19:07Z",
+                "name": "snow-v62-xs-0.18ef1bfc5e833427",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "958",
+                "uid": "b045b0f1-8ae7-4eec-9a53-86e179c1b94e"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "snow-v62-ci-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "snow-v62-ci-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:19:07Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{edge}",
+                "kind": "Pod",
+                "name": "snow-v62-xs-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "949",
+                "uid": "d4892a82-363b-4cff-b00a-4ee9896ef509"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:19:07Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:19:07Z",
+                "name": "snow-v62-xs-0.18ef1bfc5f0dfc27",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "959",
+                "uid": "d60db4c6-907a-4bdc-8c04-f4e3cd4b24cf"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "snow-v62-ci-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "snow-v62-ci-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:19:07Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{edge}",
+                "kind": "Pod",
+                "name": "snow-v62-xs-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "949",
+                "uid": "d4892a82-363b-4cff-b00a-4ee9896ef509"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:19:07Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:19:07Z",
+                "name": "snow-v62-xs-0.18ef1bfc644fc027",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "961",
+                "uid": "0350808c-44b3-4528-a22d-dd5c987d2dda"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "snow-v62-ci-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "snow-v62-ci-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:30Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "StatefulSet",
+                "name": "snow-v62-xs",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "682",
+                "uid": "ee1f3dec-364a-4969-ae92-fb07aa5ffbaa"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:30Z",
+            "message": "Create Claim state-snow-v62-xs-0 Pod snow-v62-xs-0 in StatefulSet snow-v62-xs success",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:30Z",
+                "name": "snow-v62-xs.18ef1bf3cabb8dc6",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "696",
+                "uid": "57f6916d-c41e-4933-9161-7ed184d6de5a"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "statefulset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "statefulset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:30Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "StatefulSet",
+                "name": "snow-v62-xs",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "682",
+                "uid": "ee1f3dec-364a-4969-ae92-fb07aa5ffbaa"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:19:06Z",
+            "message": "Create Pod snow-v62-xs-0 in StatefulSet snow-v62-xs successful",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:30Z",
+                "name": "snow-v62-xs.18ef1bf3cb1493db",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "951",
+                "uid": "adeb1e91-d902-496c-bb19-9a4e841e4ed3"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "statefulset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "statefulset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:30Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "state-snow-v62-noc-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "683",
+                "uid": "710e501d-0ee2-4d14-b684-0941fe898688"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:30Z",
+            "message": "waiting for first consumer to be created before binding",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:30Z",
+                "name": "state-snow-v62-noc-0.18ef1bf3c9f8e454",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "694",
+                "uid": "afb3d6f3-05b5-43e3-a6aa-c524690eb177"
+            },
+            "reason": "WaitForFirstConsumer",
+            "reportingComponent": "persistentvolume-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "persistentvolume-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:30Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "state-snow-v62-noc-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "701",
+                "uid": "710e501d-0ee2-4d14-b684-0941fe898688"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:30Z",
+            "message": "Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:30Z",
+                "name": "state-snow-v62-noc-0.18ef1bf3cb791421",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "711",
+                "uid": "ba48d2bb-938b-43b8-ac3c-74d990522749"
+            },
+            "reason": "ExternalProvisioning",
+            "reportingComponent": "persistentvolume-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "persistentvolume-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:30Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "state-snow-v62-noc-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "701",
+                "uid": "710e501d-0ee2-4d14-b684-0941fe898688"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:30Z",
+            "message": "External provisioner is provisioning volume for claim \"snow-v62-fixture/state-snow-v62-noc-0\"",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:30Z",
+                "name": "state-snow-v62-noc-0.18ef1bf3cbcc0a0b",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "708",
+                "uid": "98ffdf47-0f67-4e84-a306-fd0195e61676"
+            },
+            "reason": "Provisioning",
+            "reportingComponent": "rancher.io/local-path_local-path-provisioner-67b778fdf6-7wxcj_6180a511-e8ae-427a-881f-4cfc234ddd83",
+            "reportingInstance": "",
+            "source": {
+                "component": "rancher.io/local-path_local-path-provisioner-67b778fdf6-7wxcj_6180a511-e8ae-427a-881f-4cfc234ddd83"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "state-snow-v62-noc-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "701",
+                "uid": "710e501d-0ee2-4d14-b684-0941fe898688"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:34Z",
+            "message": "Successfully provisioned volume pvc-710e501d-0ee2-4d14-b684-0941fe898688",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:34Z",
+                "name": "state-snow-v62-noc-0.18ef1bf4c02cb034",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "769",
+                "uid": "64e4eb5c-20cd-4612-8d6c-3d3ada440ece"
+            },
+            "reason": "ProvisioningSucceeded",
+            "reportingComponent": "rancher.io/local-path_local-path-provisioner-67b778fdf6-7wxcj_6180a511-e8ae-427a-881f-4cfc234ddd83",
+            "reportingInstance": "",
+            "source": {
+                "component": "rancher.io/local-path_local-path-provisioner-67b778fdf6-7wxcj_6180a511-e8ae-427a-881f-4cfc234ddd83"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:55Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "state-snow-v62-p40-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "869",
+                "uid": "bcdbba4d-7ac6-44b0-a100-6472ccf19f6c"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:55Z",
+            "message": "waiting for first consumer to be created before binding",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:55Z",
+                "name": "state-snow-v62-p40-0.18ef1bf9c429f71b",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "871",
+                "uid": "880b9d1c-45e0-4cf1-a161-f27dbbdd65b4"
+            },
+            "reason": "WaitForFirstConsumer",
+            "reportingComponent": "persistentvolume-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "persistentvolume-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:55Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "state-snow-v62-p40-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "877",
+                "uid": "bcdbba4d-7ac6-44b0-a100-6472ccf19f6c"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:55Z",
+            "message": "Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:55Z",
+                "name": "state-snow-v62-p40-0.18ef1bf9c5e2a7c7",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "878",
+                "uid": "7b0888d7-d2ff-4016-8511-8a2cac15cb71"
+            },
+            "reason": "ExternalProvisioning",
+            "reportingComponent": "persistentvolume-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "persistentvolume-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:55Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "state-snow-v62-p40-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "877",
+                "uid": "bcdbba4d-7ac6-44b0-a100-6472ccf19f6c"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:55Z",
+            "message": "External provisioner is provisioning volume for claim \"snow-v62-fixture/state-snow-v62-p40-0\"",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:55Z",
+                "name": "state-snow-v62-p40-0.18ef1bf9c6f83245",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "880",
+                "uid": "812a9284-cd6e-4080-a705-ce548dcb545e"
+            },
+            "reason": "Provisioning",
+            "reportingComponent": "rancher.io/local-path_local-path-provisioner-67b778fdf6-7wxcj_6180a511-e8ae-427a-881f-4cfc234ddd83",
+            "reportingInstance": "",
+            "source": {
+                "component": "rancher.io/local-path_local-path-provisioner-67b778fdf6-7wxcj_6180a511-e8ae-427a-881f-4cfc234ddd83"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:58Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "state-snow-v62-p40-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "877",
+                "uid": "bcdbba4d-7ac6-44b0-a100-6472ccf19f6c"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:58Z",
+            "message": "Successfully provisioned volume pvc-bcdbba4d-7ac6-44b0-a100-6472ccf19f6c",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:58Z",
+                "name": "state-snow-v62-p40-0.18ef1bfa7c236f57",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "901",
+                "uid": "2a49679d-95b0-4f75-b408-894a772fc9bc"
+            },
+            "reason": "ProvisioningSucceeded",
+            "reportingComponent": "rancher.io/local-path_local-path-provisioner-67b778fdf6-7wxcj_6180a511-e8ae-427a-881f-4cfc234ddd83",
+            "reportingInstance": "",
+            "source": {
+                "component": "rancher.io/local-path_local-path-provisioner-67b778fdf6-7wxcj_6180a511-e8ae-427a-881f-4cfc234ddd83"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:30Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "state-snow-v62-xs-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "688",
+                "uid": "c5d4249b-bc43-4d8c-82e6-6ee3571cc44a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:30Z",
+            "message": "waiting for first consumer to be created before binding",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:30Z",
+                "name": "state-snow-v62-xs-0.18ef1bf3cab09797",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "699",
+                "uid": "54d173dd-207b-4997-ae35-4f36216f3670"
+            },
+            "reason": "WaitForFirstConsumer",
+            "reportingComponent": "persistentvolume-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "persistentvolume-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:30Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "state-snow-v62-xs-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "709",
+                "uid": "c5d4249b-bc43-4d8c-82e6-6ee3571cc44a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:30Z",
+            "message": "External provisioner is provisioning volume for claim \"snow-v62-fixture/state-snow-v62-xs-0\"",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:30Z",
+                "name": "state-snow-v62-xs-0.18ef1bf3cc6ba2b5",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "713",
+                "uid": "92933309-a109-43e1-a96e-89dfc402b13c"
+            },
+            "reason": "Provisioning",
+            "reportingComponent": "rancher.io/local-path_local-path-provisioner-67b778fdf6-7wxcj_6180a511-e8ae-427a-881f-4cfc234ddd83",
+            "reportingInstance": "",
+            "source": {
+                "component": "rancher.io/local-path_local-path-provisioner-67b778fdf6-7wxcj_6180a511-e8ae-427a-881f-4cfc234ddd83"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:30Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "state-snow-v62-xs-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "709",
+                "uid": "c5d4249b-bc43-4d8c-82e6-6ee3571cc44a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:30Z",
+            "message": "Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:30Z",
+                "name": "state-snow-v62-xs-0.18ef1bf3cc89d1d4",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "715",
+                "uid": "0b6a3c9e-237a-4bc5-89ad-df39f80f3fa3"
+            },
+            "reason": "ExternalProvisioning",
+            "reportingComponent": "persistentvolume-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "persistentvolume-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-12-07T23:18:33Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "state-snow-v62-xs-0",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "709",
+                "uid": "c5d4249b-bc43-4d8c-82e6-6ee3571cc44a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-12-07T23:18:33Z",
+            "message": "Successfully provisioned volume pvc-c5d4249b-bc43-4d8c-82e6-6ee3571cc44a",
+            "metadata": {
+                "creationTimestamp": "2026-12-07T23:18:33Z",
+                "name": "state-snow-v62-xs-0.18ef1bf48503fd16",
+                "namespace": "snow-v62-fixture",
+                "resourceVersion": "758",
+                "uid": "b4d77a31-86f2-4415-b670-b85168bd10cb"
+            },
+            "reason": "ProvisioningSucceeded",
+            "reportingComponent": "rancher.io/local-path_local-path-provisioner-67b778fdf6-7wxcj_6180a511-e8ae-427a-881f-4cfc234ddd83",
+            "reportingInstance": "",
+            "source": {
+                "component": "rancher.io/local-path_local-path-provisioner-67b778fdf6-7wxcj_6180a511-e8ae-427a-881f-4cfc234ddd83"
+            },
+            "type": "Normal"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

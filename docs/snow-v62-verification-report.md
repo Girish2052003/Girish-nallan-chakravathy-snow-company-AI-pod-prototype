@@ -1,5 +1,7 @@
 # Snow Nexus V6.2 — implementation and verification report
 
+> **Historical local verification record.** The report below preserves the original **40 passed, 0 failed, 2 blocked** local result and its original scope. It is not the current publication outcome. The accepted GitHub result is **43 passed, 0 failed, 0 blocked**, with actual Chromium rendering at 390 px and 1440 px and a separately verified one-node Kubernetes fixture. See the [current publication results](snow-v62-publication-results.md) and [accepted combined 171-row matrix](../evidence/snow-v62/accepted-20261208/source-to-test-matrix.md) for the exact tested source and raw proof. Hardware, operator usability, accessibility, multi-host resilience and previous-owner recovery remain open.
+
 This report records the local verification completed before publication authorization. On 8 December 2026 the user explicitly authorized publishing and merging the completed work into GitHub `main`. Later CI evidence is separate from this frozen local run.
 
 ## Tim’s nine requirements: result first

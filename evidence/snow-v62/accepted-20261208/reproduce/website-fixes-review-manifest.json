@@ -1,0 +1,17 @@
+{
+  "scope": "HELPER_FIXES_AND_ACTUAL_REQUIRED_CLUSTER_FILE_CENSUS_ONLY; NOT_A_NEW_CLUSTER_RUN",
+  "requiredClusterFiles": 35,
+  "actualRun": "47942842366",
+  "allRequiredPresentAndHashesMatch": true,
+  "helperGuards": {
+    "command": "node research/publication/test-combine-acceptance.js",
+    "exitCode": 0,
+    "log": "website-path-census-fixes-guard.log",
+    "scope": "SYNTHETIC_REPORTING_GUARDS_ONLY"
+  },
+  "files": {
+    "combine-acceptance.js": "4f0b1167bae013203b316163c7d94d0622d62ae4ae11348ff5a1f79782bb4eff",
+    "test-combine-acceptance.js": "b58049a098a365f55f5fb6c07bae1dfbbd634fc7401f5e0aaac42c48940a8989",
+    "README.md": "6ee596b75dc872021aefca40523bd6688b68adab9e287fbc1394963c3ea14e78"
+  }
+}

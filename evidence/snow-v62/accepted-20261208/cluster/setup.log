@@ -1,0 +1,237 @@
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+100 10.0M  100 10.0M    0     0  40.4M      0 --:--:-- --:--:-- --:--:-- 40.4M
+/home/runner/work/_temp/snow-v62-cluster-private.lu78Ao/bin/kind: OK
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 56.3M  100 56.3M    0     0   240M      0 --:--:-- --:--:-- --:--:--  240M
+/home/runner/work/_temp/snow-v62-cluster-private.lu78Ao/bin/kubectl: OK
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  714k  100  714k    0     0  4318k      0 --:--:-- --:--:-- --:--:-- 4333k
+/home/runner/work/_temp/snow-v62-cluster-evidence/calico.yaml: OK
+kind v0.33.0 go1.26.7 linux/amd64
+{
+  "clientVersion": {
+    "major": "1",
+    "minor": "35",
+    "gitVersion": "v1.35.8",
+    "gitCommit": "1c2e10a409eb1b03f2f28f401ce935312e20d9fb",
+    "gitTreeState": "clean",
+    "buildDate": "2026-08-20T15:19:06Z",
+    "goVersion": "go1.26.5",
+    "compiler": "gc",
+    "platform": "linux/amd64"
+  },
+  "kustomizeVersion": "v5.7.1"
+}
+Client: Docker Engine - Community
+ Version:           28.0.4
+ API version:       1.48
+ Go version:        go1.23.7
+ Git commit:        b8034c0
+ Built:             Tue Mar 25 15:07:16 2025
+ OS/Arch:           linux/amd64
+ Context:           default
+
+Server: Docker Engine - Community
+ Engine:
+  Version:          28.0.4
+  API version:      1.48 (minimum version 1.24)
+  Go version:       go1.23.7
+  Git commit:       6430e49
+  Built:            Tue Mar 25 15:07:16 2025
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.4.2
+  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51
+ runc:
+  Version:          1.5.3
+  GitCommit:        v1.5.3-0-g46365c62
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+No kind clusters found.
+docker.io/library/node@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530: Pulling from library/node
+b1dd3d113aab: Pulling fs layer
+b65f2e54b23e: Pulling fs layer
+fa47c2d97c6f: Pulling fs layer
+1b1d337d4a7c: Pulling fs layer
+bfaf5d99692a: Pulling fs layer
+1b1d337d4a7c: Waiting
+bfaf5d99692a: Waiting
+b65f2e54b23e: Verifying Checksum
+b65f2e54b23e: Download complete
+b1dd3d113aab: Download complete
+fa47c2d97c6f: Verifying Checksum
+fa47c2d97c6f: Download complete
+1b1d337d4a7c: Verifying Checksum
+1b1d337d4a7c: Download complete
+bfaf5d99692a: Verifying Checksum
+bfaf5d99692a: Download complete
+b1dd3d113aab: Pull complete
+b65f2e54b23e: Pull complete
+fa47c2d97c6f: Pull complete
+1b1d337d4a7c: Pull complete
+bfaf5d99692a: Pull complete
+Digest: sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+Status: Downloaded newer image for node@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+docker.io/library/node:24.22.3-bookworm-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 282B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:24.22.3-bookworm-slim
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 591.19kB done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/node:24.22.3-bookworm-slim
+#5 DONE 0.0s
+
+#6 [2/5] WORKDIR /app
+#6 DONE 0.0s
+
+#7 [3/5] COPY --chown=1000:1000 runtime ./runtime
+#7 DONE 0.0s
+
+#8 [4/5] COPY --chown=1000:1000 model ./model
+#8 DONE 0.0s
+
+#9 [5/5] COPY --chown=1000:1000 engine.js ./engine.js
+#9 DONE 0.0s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 0.9s done
+#10 writing image sha256:f29986ab84f99efd517eee29c7bb56df9fcde05d4a5560b27ddd60f38b7bd7f2 done
+#10 naming to docker.io/library/snow-v62:local done
+#10 DONE 0.9s
+Creating cluster "snow-v62-ci" ...
+ • Ensuring node image (kindest/node:v1.35.8) 🖼️  ...
+ ✓ Ensuring node image (kindest/node:v1.35.8) 🖼️
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+Set kubectl context to "kind-snow-v62-ci"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-snow-v62-ci
+
+Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂
+poddisruptionbudget.policy/calico-kube-controllers created
+serviceaccount/calico-kube-controllers created
+serviceaccount/calico-node created
+serviceaccount/calico-cni-plugin created
+configmap/calico-config created
+customresourcedefinition.apiextensions.k8s.io/bgpconfigurations.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/bgpfilters.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/bgppeers.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/blockaffinities.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/caliconodestatuses.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/clusterinformations.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/felixconfigurations.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/globalnetworkpolicies.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/globalnetworksets.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/hostendpoints.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/ipamblocks.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/ipamconfigs.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/ipamhandles.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/ippools.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/ipreservations.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/kubecontrollersconfigurations.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/networkpolicies.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/networksets.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/stagedglobalnetworkpolicies.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/stagedkubernetesnetworkpolicies.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/stagednetworkpolicies.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/tiers.crd.projectcalico.org created
+customresourcedefinition.apiextensions.k8s.io/clusternetworkpolicies.policy.networking.k8s.io created
+clusterrole.rbac.authorization.k8s.io/calico-kube-controllers created
+clusterrole.rbac.authorization.k8s.io/calico-node created
+clusterrole.rbac.authorization.k8s.io/calico-cni-plugin created
+clusterrole.rbac.authorization.k8s.io/calico-tier-getter created
+clusterrolebinding.rbac.authorization.k8s.io/calico-kube-controllers created
+clusterrolebinding.rbac.authorization.k8s.io/calico-node created
+clusterrolebinding.rbac.authorization.k8s.io/calico-cni-plugin created
+clusterrolebinding.rbac.authorization.k8s.io/calico-tier-getter created
+daemonset.apps/calico-node created
+deployment.apps/calico-kube-controllers created
+Waiting for daemon set spec update to be observed...
+Waiting for daemon set "calico-node" rollout to finish: 0 of 1 updated pods are available...
+daemon set "calico-node" successfully rolled out
+deployment "calico-kube-controllers" successfully rolled out
+node/snow-v62-ci-control-plane condition met
+deployment "coredns" successfully rolled out
+deployment "local-path-provisioner" successfully rolled out
+Image: "snow-v62:local" with ID "sha256:f29986ab84f99efd517eee29c7bb56df9fcde05d4a5560b27ddd60f38b7bd7f2" not yet present on node "snow-v62-ci-control-plane", loading...
+{"directory":"/home/runner/work/_temp/snow-v62-cluster-private.lu78Ao/credentials","scope":"EPHEMERAL_ISOLATED_FIXTURE_KEYS_ONLY","expires":"TLS certificates valid for one day; do not reuse for production"}
+namespace/snow-v62-fixture created
+service/snow-v62-noc created
+statefulset.apps/snow-v62-noc created
+service/snow-v62-xs created
+statefulset.apps/snow-v62-xs created
+service/snow-v62-p40 created
+statefulset.apps/snow-v62-p40 created
+networkpolicy.networking.k8s.io/default-deny created
+networkpolicy.networking.k8s.io/edge-to-noc-ingress created
+networkpolicy.networking.k8s.io/edge-outbound-only created
+secret/snow-v62-noc-credentials created
+secret/snow-v62-xs-credentials created
+secret/snow-v62-p40-credentials created
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+partitioned roll out complete: 1 new pods have been updated...
+PASS one XS and one NOC: actual signed reporting and actual synthetic CPU work
+pod/snow-v62-xs-0 unlabeled
+d875a140-eefc-4e7e-bcfa-784700db3338
+pod "snow-v62-noc-0" deleted from snow-v62-fixture namespace
+pod/snow-v62-noc-0 condition met
+PASS replacement NOC retained exact projection and owner reservations while the source remained unreachable
+pod/snow-v62-xs-0 labeled
+statefulset.apps/snow-v62-p40 scaled
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+24be0703-1c05-4aa4-a586-519e3e9e98b5
+PASS second P40 CPU execution after exclusive source release; pinned ownership remains at XS
+pod "snow-v62-xs-0" deleted from snow-v62-fixture namespace
+pod/snow-v62-xs-0 condition met
+PASS replaced edge preserves telemetry origin/ash; new CPU boot remains fenced from old ownership
+NAME                            READY   AGE   CONTAINERS   IMAGES
+statefulset.apps/snow-v62-noc   1/1     39s   noc          snow-v62:local
+statefulset.apps/snow-v62-p40   1/1     39s   edge         snow-v62:local
+statefulset.apps/snow-v62-xs    1/1     39s   edge         snow-v62:local
+
+NAME                 READY   STATUS    RESTARTS   AGE   IP              NODE                        NOMINATED NODE   READINESS GATES
+pod/snow-v62-noc-0   1/1     Running   0          21s   192.168.79.73   snow-v62-ci-control-plane   <none>           <none>
+pod/snow-v62-p40-0   1/1     Running   0          14s   192.168.79.75   snow-v62-ci-control-plane   <none>           <none>
+pod/snow-v62-xs-0    1/1     Running   0          3s    192.168.79.76   snow-v62-ci-control-plane   <none>           <none>
+
+NAME                                         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/state-snow-v62-noc-0   Bound    pvc-710e501d-0ee2-4d14-b684-0941fe898688   1Gi        RWO            standard       <unset>                 39s   Filesystem
+persistentvolumeclaim/state-snow-v62-p40-0   Bound    pvc-bcdbba4d-7ac6-44b0-a100-6472ccf19f6c   1Gi        RWO            standard       <unset>                 14s   Filesystem
+persistentvolumeclaim/state-snow-v62-xs-0    Bound    pvc-c5d4249b-bc43-4d8c-82e6-6ee3571cc44a   1Gi        RWO            standard       <unset>                 39s   Filesystem
+
+NAME                                                  POD-SELECTOR                    AGE
+networkpolicy.networking.k8s.io/default-deny          <none>                          39s
+networkpolicy.networking.k8s.io/edge-outbound-only    fixture-wan=enabled,role=edge   39s
+networkpolicy.networking.k8s.io/edge-to-noc-ingress   role=noc                        39s
+Exercise retained in kind-snow-v62-ci/snow-v62-fixture. No cleanup or production operation was performed.
+Old CPU-owner recovery remains open; a telemetry reconnect is not authorization to release it.
+Private exercise evidence retained at /home/runner/work/_temp/snow-v62-cluster-evidence/acceptance (exit 0).
+Cluster command sequence exited 0; sealing the complete setup log.

@@ -73,3 +73,11 @@ Owner: integration author. Branch snow-v6-verification, parent 7021425. Scope: p
 
 ## Snow Power V6.1 recovery
 The additive recovery follow-up uses separate edge/NOC processes and SQLite checkpoints; see [proof, scope and commands](snow-v61.md) and [external acceptance gates](snow-v61-field-gates.md). A locally tested fixture is not production acceptance.
+
+## V6.2 current acceptance and authorized main publication — 8 December 2026
+
+Root owns final integration/publication for T01–T09 and all 171 traceability rows on `review/snow-v62-requirements`; independent baseline, website and email/source reviewers covered the implementation, security/ownership, rendering, evidence integrity and public-data boundaries. GitHub run47942842366 passed43 software commands with0failed/0blocked and the one-node kind/Calico cluster exercise. Investor47942842553 and specialist47942842386 also passed. Actual tested commit1881911b60a15efc381a5fbc44b9ec186b601cf5, treef40ebfc23ffb17b81347b8a266f8a2f5351fd379; clean/unchanged source and raw hashes were independently verified.
+
+The [current report](snow-v62-publication-results.md) starts with each of Tim’s nine results. The [171-row combined matrix](../evidence/snow-v62/accepted-20261208/source-to-test-matrix.md), actual command/log manifests, cluster records, fresh local demo and reproducible evidence-combination helper are retained under `evidence/snow-v62/accepted-20261208/`. Only T09 receives the narrowly defined isolated-cluster level. All field flags remain false. Actual browser rendering at1440/390px passed; operator/accessibility acceptance remains open. Production/multi-host/physical/GPU and previous-owner recovery require the [named gates](snow-v62-field-gates.md). Earlier failed and blocked runs remain intact.
+
+The user explicitly authorized publishing and merging PR#5 into main, including disposable CI, without another approval request. Final publication changes documentation/evidence only relative to the accepted executable tree. GitHub records the PR merge commit and subsequent main CI. No production connection, physical write, real alert, remote safety reset or contact with Tim is authorized or performed by this publication.

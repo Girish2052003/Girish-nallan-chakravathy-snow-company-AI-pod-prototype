@@ -1,0 +1,7 @@
+{"command":["/opt/hostedtoolcache/node/24.22.3/x64/bin/node","tests/snow-v62-workloads.js"],"cwd":"/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype","startedAt":"2026-12-07T23:19:36.882Z"}
+PASS initial observation lost before coordinator startup retries exact sequence1, publishes current sequence2 and completes real CPU work without resetting ownership
+PASS accepted observation with lost ACK survives coordinator restart: exact duplicate neither refreshes stale authority nor changes owner; changed-payload replay and new-boot release denied; current grid-loss observation precedes dispatch and actual stopped-worker release
+PASS V6 XS cap, simulated cap failure and recovery gate actual V5 CPU worksets; actual thread termination precedes accepted readback
+PASS disconnected source, forged signature/token, wrong-site receipt, new-boot replacement and stop-receipt flag cannot release portable work; pinned, cross-tenant and US/EEA-policy moves denied
+PASS actual coordinator restart preserves ownership; destination runs only after authenticated current-revision stop acknowledgment; replayed old revision denied
+PASS actual destination CPU receipt: one synthetic matrix job, 32768 multiply-accumulates, digest checked; physical GPU, thermal and Redfish timing remain outside this test

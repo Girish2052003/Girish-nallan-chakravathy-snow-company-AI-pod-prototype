@@ -1,0 +1,37 @@
+{
+  "scope": "FINAL_DOCUMENTATION_AND_EVIDENCE_PUBLICATION_ONLY",
+  "acceptedLocalCommit": "68c4c3eb2560e1d474f3149386e1b1a714ab0d0a",
+  "acceptedRemoteCandidate": "2e3c2a85bfe2a2a521144cd13eb7e2af717cfd3a",
+  "acceptedTree": "f40ebfc23ffb17b81347b8a266f8a2f5351fd379",
+  "acceptedSourcePaths": 730,
+  "changedExistingPaths": [
+    "README.md",
+    "deploy/snow-v62/README.md",
+    "docs/progress.md",
+    "docs/snow-v62-field-gates.md",
+    "docs/snow-v62-verification-report.md",
+    "docs/snow-v62-work-log.md",
+    "docs/snow-v62.md",
+    "evidence/snow-v62/README.md"
+  ],
+  "unchangedAcceptedPaths": 722,
+  "applicationTestWorkflowDeploymentSourceUnchanged": true,
+  "newPathPolicy": "docs/snow-v62-publication-results.md or evidence/snow-v62/accepted-20261208/**",
+  "localMarkdownLinksResolved": 166,
+  "v5": {
+    "paths": 142,
+    "unchanged": 138,
+    "changed": [
+      "PLAN.md",
+      "README.md",
+      "docs/progress.md",
+      "tests/edge-process.test.js"
+    ],
+    "deleted": []
+  },
+  "requirements": 171,
+  "fieldAcceptedFlags": 0,
+  "note": "This verifies publication-only changes relative to already accepted CI, not a new application/cluster execution. Fresh main CI is separately recorded by GitHub after merge.",
+  "gitDiffCheckAuthoredDocumentation": "PASSED",
+  "gitDiffCheckRawEvidence": "Original trailing whitespace / generated final blank lines retained byte-for-byte; full staged check output saved in reproduce/publication-whitespace-check.log."
+}

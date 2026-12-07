@@ -7,7 +7,7 @@ fixtures remain available.
 **Current evidence, 8 December 2026: verified in simulation and in an authorized
 isolated Kubernetes cluster.** The fixture image was built and executed on one
 kind node with Kubernetes 1.35.8, Calico 3.33.1 and Node 24.22.3. The
-[independent review](../../evidence/snow-v62/github-acceptance/47937458882/cluster-independent-review.md)
+[independent review](../../evidence/snow-v62/accepted-20261208/independent-review/cluster-47942842366-evidence-review.md)
 records the actual result and its limits. The run covers synthetic CPU work,
 signed reporting, network isolation and persistent fixture state. Hardware,
 multi-host availability and production acceptance remain open. Use the cluster
@@ -88,37 +88,44 @@ history and must not be reported as a complete reconnect history.
 
 ## Executed isolated cluster evidence
 
-[GitHub run 47937458882](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/47937458882),
-cluster job `147041801216`, passed on 8 December 2026 Helsinki time. The tested
-PR merge commit is `536f0d5619f8fd0b67b827fb247b42000fa4299c`, with exact source
-tree `4a8f74d34e7b38c07fcaa791b47caf8672af4263`. The retained
-[CI result](../../evidence/snow-v62/github-acceptance/47937458882/cluster/ci-result.json),
-[acceptance result](../../evidence/snow-v62/github-acceptance/47937458882/cluster/acceptance/result.json)
-and [raw job log](../../evidence/snow-v62/github-acceptance/47937458882/cluster-job.log)
-record the actual execution. Independent review recomputed all 41 evidence-file
-hashes and all 504 source hashes against that tree; the checkout was clean and
-unchanged.
+[GitHub run 47942842366](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/47942842366),
+cluster job `147060528066`, passed on 8 December 2026 Helsinki time. Its paired
+software job passed **43 commands, 0 failed, 0 blocked** on the same clean tested
+PR merge commit `1881911b60a15efc381a5fbc44b9ec186b601cf5`, exact source tree
+`f40ebfc23ffb17b81347b8a266f8a2f5351fd379`. The retained
+[CI result](../../evidence/snow-v62/accepted-20261208/cluster/ci-result.json),
+[acceptance log](../../evidence/snow-v62/accepted-20261208/cluster/acceptance/run.log),
+[raw job log](../../evidence/snow-v62/accepted-20261208/independent-review/v62-cluster-147060528066.log)
+and [combined matrix](../../evidence/snow-v62/accepted-20261208/source-to-test-matrix.md)
+record the execution and its exact scope. Independent review recomputed all
+41 recorded evidence-file hashes and all 730 source hashes against the tested
+Git tree; the checkout was clean and unchanged.
 
 | Check | Observed result |
 |---|---|
-| Image, CNI and storage | The image was built and loaded, Calico/CoreDNS/storage reached readiness, and all three fixture pods ended Running/Ready with Bound PVCs. |
-| One XS and one NOC | Signed reporting and two actual synthetic CPU jobs ran before the second site started. |
-| Actual NetworkPolicy cut | The worker timed out and stopped; the NOC marked its last observation stale. Local ash state and queued reports progressed while the simulated transport still said `FIBRE`. |
-| NOC replacement while disconnected | A different Pod/process retained the exact source origin, cursor, history, snapshot, receipt timestamp and workload reservations before the edge reconnected. |
-| Second P40 and portable work | Source release at audit sequence 48 preceded the destination offer at sequence 50. P40 produced a 32,768-multiply-accumulate CPU result; pinned work remained at XS. |
-| Cold XS replacement | Telemetry was acknowledged and its cursor advanced from 19 to 20. The new worker boot remained `OBSERVATION_REJECTED_409`, with no active CPU lease or completed job. |
+| Image, CNI and storage | The pinned fixture image was built and loaded; Calico, CoreDNS and storage became ready. Three fixture pods ended Running/Ready with separate Bound PVCs on one kind node. |
+| One XS and one NOC | Signed reporting and two actual synthetic CPU jobs ran before the second site started. Four initial adapter failures were retained; the pending observation and then current state were accepted before the first workset offer. |
+| Actual NetworkPolicy cut | The worker timed out and stopped; the NOC marked its last observation stale. Local ash state and queued reports progressed while modeled transport still said `FIBRE`. |
+| NOC replacement while disconnected | A new Pod/process with zero accepted adapter requests retained the exact source origin, cursor, history, snapshot, receipt timestamp and workload reservations before reconnect. |
+| Second P40 and portable work | Source release at audit sequence 50 preceded the destination offer at sequence 52. P40 produced a 32,768-multiply-accumulate CPU result; pinned work remained at XS. |
+| Cold XS replacement | Telemetry retained its origin and ash state; its acknowledged cursor advanced from 22 to 25. The new worker boot remained `OBSERVATION_REJECTED_409`, without an active CPU lease or completed job. |
 
-The [structured review](../../evidence/snow-v62/github-acceptance/47937458882/cluster-independent-review.json)
-links these conclusions to retained snapshots and records one canceled readiness
-probe on the old XS Pod at its deliberate deletion; the replacement was Ready.
-The [privacy review](../../evidence/snow-v62/github-acceptance/47937458882/cluster-privacy-review.json)
-cleared all 42 artifact files for public fixture evidence. Credential files,
-Secret values, kubeconfig and state databases are excluded.
+The [independent review](../../evidence/snow-v62/accepted-20261208/independent-review/cluster-47942842366-evidence-review.md)
+links these conclusions to the original snapshots. It retains one canceled
+readiness probe on the deliberately deleted XS Pod; the replacement was Ready.
+The [privacy review](../../evidence/snow-v62/accepted-20261208/independent-review/cluster-47942842366-privacy-review.json)
+checks the 42-file cluster artifact. Credential files, Secret values, kubeconfig
+and state databases are excluded.
 
-**Historical boundary:** before this authorized CI run, the initial handoff had
-local process/TLS/CPU evidence and shell-syntax checks only. Earlier evidence
-keeps that original scope. This cluster result also does not determine the
-outcome of the separate regression or browser jobs.
+The paired [Chromium report log](../../evidence/snow-v62/accepted-20261208/software/viewer-browser.log)
+passed at 390 px and 1440 px with no document/body overflow, external requests or
+browser errors; all three browser entrypoints passed. Those are rendering checks,
+not operator or accessibility acceptance. See the [publication results](../../docs/snow-v62-publication-results.md).
+
+**Historical boundary:** initial local process/syntax evidence and earlier CI
+runs remain unchanged under their original paths. The current combined result
+uses the successful pair from one tested commit/tree; an older cluster pass does
+not replace a failed software result or a later source revision.
 
 ## Reproduce the local process acceptance
 
@@ -222,5 +229,5 @@ Cold-edge previous-owner recovery still needs the explicit, authorized fencing
 protocol described above. Production identity management, router/switch/BMC
 provisioning, actual WAN carriers, physical sensor/actuator behavior, GPU work,
 tenant checkpoint transfer and all original physical field gates remain outside
-this package's demonstrated scope. The cluster job cannot substitute for the
-separate final-checkout browser, operator or accessibility acceptance.
+this package's demonstrated scope. The separate same-source browser smoke runs
+also passed, while operator and accessibility acceptance remain open.

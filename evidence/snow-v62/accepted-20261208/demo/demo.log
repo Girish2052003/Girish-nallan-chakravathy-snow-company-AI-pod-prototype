@@ -1,0 +1,10 @@
+DEMO Start one XS pod and one logical NOC
+DEMO Exercise outbound WAN failover and durable reconnect
+DEMO Read synthetic Modbus, SNMP and Redfish endpoints
+DEMO Connect XS power constraints to running CPU worksets
+DEMO Add the second site with the 40 ft profile
+DEMO Prove ownership remains reserved until the source has stopped and acknowledged
+DEMO Carry electrical and thermal readings through configuration changes and restart
+DEMO Derive alarms from observations and retain unknown input states
+DEMO Carry all fourteen XS sensor tags through the same local and NOC path
+DEMO Report actual alarm transitions and time-weighted PM-01 evidence

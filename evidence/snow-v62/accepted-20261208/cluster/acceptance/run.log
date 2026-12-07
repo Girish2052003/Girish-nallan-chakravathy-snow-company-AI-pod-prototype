@@ -1,0 +1,53 @@
+namespace/snow-v62-fixture created
+service/snow-v62-noc created
+statefulset.apps/snow-v62-noc created
+service/snow-v62-xs created
+statefulset.apps/snow-v62-xs created
+service/snow-v62-p40 created
+statefulset.apps/snow-v62-p40 created
+networkpolicy.networking.k8s.io/default-deny created
+networkpolicy.networking.k8s.io/edge-to-noc-ingress created
+networkpolicy.networking.k8s.io/edge-outbound-only created
+secret/snow-v62-noc-credentials created
+secret/snow-v62-xs-credentials created
+secret/snow-v62-p40-credentials created
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+partitioned roll out complete: 1 new pods have been updated...
+PASS one XS and one NOC: actual signed reporting and actual synthetic CPU work
+pod/snow-v62-xs-0 unlabeled
+d875a140-eefc-4e7e-bcfa-784700db3338
+pod "snow-v62-noc-0" deleted from snow-v62-fixture namespace
+pod/snow-v62-noc-0 condition met
+PASS replacement NOC retained exact projection and owner reservations while the source remained unreachable
+pod/snow-v62-xs-0 labeled
+statefulset.apps/snow-v62-p40 scaled
+Waiting for 1 pods to be ready...
+partitioned roll out complete: 1 new pods have been updated...
+24be0703-1c05-4aa4-a586-519e3e9e98b5
+PASS second P40 CPU execution after exclusive source release; pinned ownership remains at XS
+pod "snow-v62-xs-0" deleted from snow-v62-fixture namespace
+pod/snow-v62-xs-0 condition met
+PASS replaced edge preserves telemetry origin/ash; new CPU boot remains fenced from old ownership
+NAME                            READY   AGE   CONTAINERS   IMAGES
+statefulset.apps/snow-v62-noc   1/1     39s   noc          snow-v62:local
+statefulset.apps/snow-v62-p40   1/1     39s   edge         snow-v62:local
+statefulset.apps/snow-v62-xs    1/1     39s   edge         snow-v62:local
+
+NAME                 READY   STATUS    RESTARTS   AGE   IP              NODE                        NOMINATED NODE   READINESS GATES
+pod/snow-v62-noc-0   1/1     Running   0          21s   192.168.79.73   snow-v62-ci-control-plane   <none>           <none>
+pod/snow-v62-p40-0   1/1     Running   0          14s   192.168.79.75   snow-v62-ci-control-plane   <none>           <none>
+pod/snow-v62-xs-0    1/1     Running   0          3s    192.168.79.76   snow-v62-ci-control-plane   <none>           <none>
+
+NAME                                         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/state-snow-v62-noc-0   Bound    pvc-710e501d-0ee2-4d14-b684-0941fe898688   1Gi        RWO            standard       <unset>                 39s   Filesystem
+persistentvolumeclaim/state-snow-v62-p40-0   Bound    pvc-bcdbba4d-7ac6-44b0-a100-6472ccf19f6c   1Gi        RWO            standard       <unset>                 14s   Filesystem
+persistentvolumeclaim/state-snow-v62-xs-0    Bound    pvc-c5d4249b-bc43-4d8c-82e6-6ee3571cc44a   1Gi        RWO            standard       <unset>                 39s   Filesystem
+
+NAME                                                  POD-SELECTOR                    AGE
+networkpolicy.networking.k8s.io/default-deny          <none>                          39s
+networkpolicy.networking.k8s.io/edge-outbound-only    fixture-wan=enabled,role=edge   39s
+networkpolicy.networking.k8s.io/edge-to-noc-ingress   role=noc                        39s
+Exercise retained in kind-snow-v62-ci/snow-v62-fixture. No cleanup or production operation was performed.
+Old CPU-owner recovery remains open; a telemetry reconnect is not authorization to release it.
+Private exercise evidence retained at /home/runner/work/_temp/snow-v62-cluster-evidence/acceptance (exit 0).
