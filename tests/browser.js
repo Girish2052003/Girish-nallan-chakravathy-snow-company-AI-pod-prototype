@@ -16,6 +16,7 @@ async function run() {
     args: ['--disable-dev-shm-usage', '--disable-gpu'],
   });
   const page = await browser.newPage({ viewport: { width: 1300, height: 900 } });
+  page.setDefaultTimeout(30_000);
   const failures = [];
   page.on('pageerror', (error) => failures.push(error.message));
   const pageAssets = new Set(['script', 'stylesheet']);
@@ -26,7 +27,15 @@ async function run() {
     if (pageAssets.has(response.request().resourceType()) && response.status() >= 400)
       failures.push('Asset HTTP ' + response.status() + ': ' + response.url());
   });
-  let demo;
+  let demo, demoClosing;
+  const errors = [];
+  function closeDemo() {
+    // Retain the first completion: a repeated demo.close() returns immediately
+    // once shutdown has started. Collect any rejection now and rethrow below,
+    // after both owned resources have had a chance to release their handles.
+    if (demo && !demoClosing) demoClosing = demo.close().catch(error => { errors.push(error); });
+    return demoClosing;
+  }
   const textIncludes = (selector, value) =>
     page.waitForFunction(
       ([s, v]) => document.querySelector(s)?.textContent.includes(v),
@@ -159,18 +168,24 @@ async function run() {
       'PASS — distributed HTTP dashboard, five gateways, device registry, exercise advisories, local sensor fault and two-stage recovery',
     );
 
-    await demo.close();
-    demo = undefined;
+    closeDemo();
     await textIncludes('#mode', 'Central service unreachable');
     assert.equal(await page.locator('#pod-rows tr').count(), 5);
     assert.ok(await page.locator('[data-action="cold"]').isDisabled());
     assert.ok(await page.locator('[data-warning-ack]').first().isDisabled());
     console.log('PASS — service loss preserves last snapshot and disables commands');
     assert.deepEqual(failures, []);
+  } catch (error) {
+    errors.unshift(error);
   } finally {
-    if (demo) await demo.close();
-    await browser.close();
+    closeDemo();
+    // Release the client before awaiting graceful server drain, including on a
+    // failed assertion. Do not let an open browser prevent its own cleanup.
+    try { await browser.close(); } catch (error) { errors.push(error); }
+    if (demoClosing) await demoClosing;
   }
+  if (errors.length === 1) throw errors[0];
+  if (errors.length) throw new AggregateError(errors, 'Browser acceptance or resource cleanup failed');
 }
 run().catch((error) => {
   console.error(error);

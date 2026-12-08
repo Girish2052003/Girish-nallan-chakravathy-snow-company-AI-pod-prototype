@@ -38,6 +38,7 @@ These are behavior changes supported by retained counterexamples and regression 
 | Partial fire evidence could imply de-escalation | Retain the last known severe stage with UNKNOWN confidence until usable complete evidence supports recovery; explicit UNKNOWN clauses count even without a redundant aggregate | `snow-v62-reporting` |
 | A negative leak reading could imply clearance while PCP was blind, or reappear after PCP returned | Require usable PCP continuity and a negative capture at/after dependency recovery; positive leak evidence remains protective and no priority is invented | `snow-v62-alarms`, `snow-v62-alarm-integration` |
 | A governance test raced the scheduler between contract release and approval | Hold the old entitlement-denial probe through the existing consent API; approve the new contract before creating its separate metering job; keep the V5 `INVENTORY_BUSY` guard | `governance-v5` |
+| Full acceptance found the original browser waiting indefinitely for fleet shutdown | Refuse new requests on retained HTTP connections during CLOSING with503 and Connection:close; preserve admitted-request completion and await original cleanup promises | `edge-process.test`, `browser`; [shutdown contract](snow-v63-shutdown-contract.md) |
 
 The workload bridge also receives a regression for the related expired-observation/clock-rollback authorization case. A durable coordinator clock fence preserves the existing source-owner reservation and exact duplicate acknowledgment rules; it adds no owner-release permission. Its final implementation and raw results are included in `snow-v62-workloads` and the acceptance archive.
 
@@ -61,6 +62,8 @@ The [source-review inventory](snow-v63-source-review.json) records capture times
 Equal manual article counts and character totals are not a complete old/new byte-equality claim: the older full rendered body was not retained locally. The current complete capture has per-article hashes. Source bodies, private correspondence and runtime credentials are excluded from the public repository.
 
 The six Heat-tour steps map to existing accounting, useful/rejected heat, demand, infrastructure and owner-boundary requirements. They introduce no new actuator authority or numeric protection threshold. The newly read team and career material assigns responsibilities rather than proving commissioned systems. The mine hot-water hygiene note remains a local physical owner responsibility, not a Nexus heater command or P40 cap.
+
+The V5 server shutdown correction is an explicit exception to the earlier byte-identical runtime claim. All original requirement IDs and wording remain; R13’s implementation and test mapping now records this lifecycle correction. Core dispatch, worker ownership, model and local protection remain preserved.
 
 The mapping contains 9 Tim checks, 55 additional public items,43 alarm predicates,36 preserved V5 rows,12 earlier user clauses,7 email scope/background items and10 current user constraints. The source review does not pretend that editor instructions, marketing claims, clinical/mining illustrations or physical protections are executable Nexus requirements.
 

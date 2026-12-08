@@ -93,6 +93,13 @@ async function startFleetCore({port=0, stateDir=join(tmpdir(),'snow-nexus-fleet'
     res.setHeader('X-Content-Type-Options','nosniff');
     res.setHeader('Referrer-Policy','no-referrer');
     res.setHeader('X-Frame-Options','DENY');
+    // Graceful listener shutdown leaves an admitted request's connection alive.
+    // A polling client must not keep that connection (and the database owner)
+    // open indefinitely by sending new requests while the service is draining.
+    if (closing) {
+      res.setHeader('Connection','close');
+      return writeJson(res,503,{error:'Central service closing'});
+    }
     try {
       const portNumber = req.socket.localPort;
       const authority = req.headers.host;

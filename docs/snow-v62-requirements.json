@@ -4173,10 +4173,12 @@
       "implementation": [
         "runtime/edge.js",
         "runtime/demo.js",
-        "engine.js"
+        "engine.js",
+        "runtime/server.js",
+        "docs/snow-v63-shutdown-contract.md"
       ],
-      "positiveTest": "Existing controlled-recovery assertions retained. The gateway process test waits at most3seconds for same-boot central telemetry at or after the acknowledged local sequence before checking the unchanged heat/trip assertions.",
-      "negativeTest": "Original strict negative-path assertions are preserved and rerun. Missing, stale, wrong-boot, old-sequence or wrong-value observation cannot satisfy the bounded delivery wait; field acceptance remains false.",
+      "positiveTest": "Existing controlled-recovery assertions retained. The gateway process test waits at most3seconds for same-boot central telemetry at or after the acknowledged local sequence before checking the unchanged heat/trip assertions. The real HTTP shutdown regression completes an admitted request, rejects a subsequent GET or POST on the same connection with503 and Connection:close, awaits actual socket/service closure, verifies listener refusal and lock release, and reopens the unchanged persisted state.",
+      "negativeTest": "Original strict negative-path assertions are preserved and rerun. Missing, stale, wrong-boot, old-sequence or wrong-value observation cannot satisfy the bounded delivery wait; field acceptance remains false. A retained keep-alive socket must not admit new observations or commands after shutdown begins; partial browser PASS messages cannot establish suite completion. Browser cleanup retains and awaits the original demo-close promise.",
       "tests": [
         "tests/edge-process.test.js",
         "tests/investor-launcher.js",

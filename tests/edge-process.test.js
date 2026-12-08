@@ -4,7 +4,13 @@ const {test} = require("node:test");
 const assert = require("node:assert/strict");
 const {setTimeout: delay} = require("node:timers/promises");
 const {performance} = require("node:perf_hooks");
+const http = require("node:http");
+const {once} = require("node:events");
+const {mkdtemp, rm, access} = require("node:fs/promises");
+const {tmpdir} = require("node:os");
+const {join} = require("node:path");
 const {launch} = require("../runtime/demo");
+const {startFleet} = require("../runtime/server");
 const {PODS, devicesFor} = require("../runtime/devices");
 
 async function exerciseFleet(t, mtls) {
@@ -106,3 +112,76 @@ async function exerciseFleet(t, mtls) {
 }
 test("five child gateways deliver measured bench data, keep local authority offline and reconcile", {timeout: 20_000}, t => exerciseFleet(t, false));
 test("five gateways reconcile through mutual TLS", {timeout: 20_000}, t => exerciseFleet(t, true));
+
+test("graceful central shutdown drains admitted requests and rejects keep-alive retries", {timeout: 8_000}, async t => {
+  for (const method of ["GET", "POST"]) await t.test(method, async t => {
+    const dir = await mkdtemp(join(tmpdir(), "snow-closing-"));
+    const agent = new http.Agent({keepAlive:true, maxSockets:1});
+    let service, closing, restarted;
+    t.after(async () => {
+      // The test owns this client: release it even when the regression assertion
+      // fails, so a failed drain cannot trap the test's own cleanup.
+      agent.destroy();
+      if (restarted) await restarted.close();
+      if (service) await (closing || service.close());
+      await rm(dir, {recursive:true, force:true});
+    });
+    service = await startFleet({port:0, stateDir:dir});
+    const body = JSON.stringify({id:"tick"});
+    function send(verb, route, expectContinue=false) {
+      const headers = {Connection:"keep-alive"};
+      if (verb === "POST") Object.assign(headers, {
+        Origin:service.url, "Content-Type":"application/json", "Content-Length":Buffer.byteLength(body),
+      });
+      if (expectContinue) headers.Expect = "100-continue";
+      const request = http.request(service.url + route, {method:verb, agent, headers});
+      const response = new Promise((resolve, reject) => {
+        request.once("error", reject);
+        request.once("response", incoming => {
+          incoming.setEncoding("utf8");
+          let text = "";
+          incoming.on("data", chunk => { text += chunk; });
+          incoming.once("error", reject);
+          incoming.once("end", () => resolve({status:incoming.statusCode, headers:incoming.headers, text}));
+        });
+      });
+      return {request, response};
+    }
+    const admitted = send("POST", "/api/scenario", true);
+    const continued = once(admitted.request, "continue");
+    admitted.request.flushHeaders();
+    await continued; // Real 100 Continue proves the request was admitted before close.
+    const socket = admitted.request.socket;
+    let closed = false;
+    closing = service.close().then(() => { closed = true; });
+    await access(join(dir, ".fleet-db.lock"));
+    assert.equal(closed, false, "the active request retains the database owner until it finishes");
+    admitted.request.end(body);
+    const first = await admitted.response;
+    assert.equal(first.status, 200, "an already admitted request completes normally");
+    const acceptedStep = JSON.parse(first.text).step;
+    assert.equal(closed, false, "the active keep-alive client is the remaining drain dependency");
+
+    const socketClosed = once(socket, "close");
+    const retry = send(method, method === "GET" ? "/api/fleet" : "/api/scenario");
+    retry.request.end(method === "POST" ? body : undefined);
+    const rejected = await retry.response;
+    assert.equal(retry.request.reusedSocket, true, "exercise the existing connection after listener shutdown");
+    assert.equal(retry.request.socket, socket);
+    assert.equal(rejected.status, 503, "requests arriving during shutdown must not keep serving normal traffic");
+    assert.equal(rejected.headers.connection, "close");
+    assert.match(JSON.parse(rejected.text).error, /closing/i);
+    await socketClosed;
+    await closing;
+    assert.equal(closed, true);
+    await assert.rejects(access(join(dir, ".fleet-db.lock")), {code:"ENOENT"});
+    await assert.rejects(fetch(service.url + "/api/fleet", {signal:AbortSignal.timeout(1000)}),
+      error => error.cause?.code === "ECONNREFUSED");
+
+    // Successful reopening demonstrates released SQLite/lock ownership, while
+    // the journal proves a POST received after close did not advance the model.
+    restarted = await startFleet({port:0, stateDir:dir});
+    const restored = await (await fetch(restarted.url + "/api/fleet")).json();
+    assert.equal(restored.step, acceptedStep);
+  });
+});

@@ -1,3 +1,9 @@
+# V6.3 shutdown regression discovered by complete CI — 8 December 2026
+
+Run47964488331 passed46 commands and the real disposable cluster, but the original browser command timed out180 seconds while awaiting actual demo shutdown. The exact failed artifacts and independent disclosure/hash review are retained under `evidence/snow-v63/failed-47964488331/`. A deterministic real-socket witness shows an existing active connection can continue receiving200 responses while graceful server close remains pending. This is a concrete lifecycle defect; it must be corrected before merge.
+
+`/root/snow_source_review` now owns the narrowly scoped `runtime/server.js` closing-request guard and regression in `tests/edge-process.test.js`, plus necessary `tests/browser.js` cleanup ordering. Root owns integration and all evidence/documentation updates. `/root/runtime_independent_review` will independently review the exact fix. No authorization, workload ownership, protective latch, field control or normal request behavior may be weakened. The earlier claim that every V5 runtime byte is unchanged will be qualified to disclose this justified shutdown fix; all other preserved behavior and gates remain. Fresh complete47-command and matched-cluster evidence is required.
+
 # Active V6.3 completion — 8 December 2026
 
 Continuation starts at public PR #6 head `3770229ebc91ed514095cd38aa009cd6dfff0056`, tree `af9723e8c3441902d03a698a2b2697d3c506ce8c`. Its same-tree GitHub run `47954322738` passed 46 commands and the disposable one-node cluster; those results are retained as the pre-IDS candidate, not acceptance of subsequent source changes. The current review found a previously unseparated `part-ids` clause: IDS-01 reports directly to the NOC on its own path and separately to BMS-01. W35 records that requirement; W34 retains physical equipment authority and acceptance.
