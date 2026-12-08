@@ -1,0 +1,7 @@
+PASS independent receiver probes: 28 authenticated rejection cases; fresh/backlog/active/stale/clock controls and exact immutable replay
+PASS independent source probes: 9 malicious ACK variants rejected; correct pinned ACK advances only intended route
+{
+  "result": "PASS",
+  "independentAssertions": 108,
+  "scope": "Local signed HTTP and SQLite only; no physical IDS, carrier diversity or real alert"
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "snow-v63-independent-source-review-20261208/1",
+  "reviewedAt": "2026-12-08T01:16:33.507807+00:00",
+  "sourceCommit": "3770229ebc91ed514095cd38aa009cd6dfff0056",
+  "sourceTree": "af9723e8c3441902d03a698a2b2697d3c506ce8c",
+  "reuse": {
+    "manualFullCapture": "/workspace/scratch/e846d02d3ab4/research/v63/website/manual-articles.json",
+    "sha256": "20dede0945e391a46dbbf9583aa93e3d38681333820d7604f4861aa61b4eec28",
+    "capturedAt": "2026-12-07T23:55:59.768Z",
+    "articleCount": 121,
+    "characters": 119000,
+    "priorFullReview": "docs/snow-v63-source-review.json",
+    "rationale": "Full corpus captured earlier on the same Helsinki date; reuse it and conduct targeted independent reconciliation rather than silently claim a new recursive crawl."
+  },
+  "currentPublicCheck": {
+    "url": "https://power.snowpod.eu/",
+    "method": "Rendered Manual UI opened; navigation and introductory and field-alarms articles inspected",
+    "navigationTitles": 121,
+    "introCharacters": 2167,
+    "alarmCharacters": 4796,
+    "result": "Current selected clauses and priorities match retained text. Character counts alone are not byte-equality proof of the whole corpus."
+  },
+  "reviewedCode": [
+    "runtime/snow-v6/alarm-observations.js",
+    "runtime/snow-v6/reporting.js",
+    "runtime/snow-v6/manual-sensors.js",
+    "runtime/snow-v6/thermal-reference.js",
+    "runtime/snow-v6/push-sync.js",
+    "runtime/snow-v6/recovery.js"
+  ],
+  "findings": [
+    {
+      "id": "IDS-INDEPENDENT-PATH",
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "part-ids"
+      },
+      "requirement": "IDS-01 reports to the control room over its own path and also to BMS-01. In the exercise, one path failure must not block delivery through the other.",
+      "existingRows": [
+        "W34",
+        "ALARM-intrusion",
+        "FG05"
+      ],
+      "observation": "The existing source row broadly records observed intrusion state but does not state route independence. Searches of runtime/model/tests find normalized armed/triggered alarm derivation and no separate IDS reporting transport.",
+      "status": "IMPLEMENTED_AND_VERIFIED_IN_SIMULATION",
+      "implementationProposal": "Versioned loopback-only read-only IDS source with separate durable signed destinations/queues/receipts for NOC_DIRECT and BMS_LOCAL. No actual arming/unsetting/reset or physical alerts. Independent outage/restart/ACK-loss tests, exact capture age, wrong identity/destination/replay rejection.",
+      "fieldGap": "Approved IDS device interface, delivery acknowledgment/routing policy and topology plus witnessed real independent-path loss test remain necessary.",
+      "implementationFiles": {
+        "runtime/snow-v6/intrusion-reporting.js": "ca0a9ccd67019c0e0d11f7be1a05512b64639157b9ee17ae48efcc531f859da6",
+        "runtime/snow-v6/intrusion-demo.js": "75ec39f36367d51ccc8300b4a4fa1d672c4b20f7a3290ce675cfd7de44ce4c58",
+        "tests/snow-v63-intrusion.js": "36b632af48d6f2668055849f500aafa5ea98b642355f2c84e91eff9dc484c032"
+      },
+      "implementationResult": "Separate pinned-recipient signed IDS reports and durable independent ACK cursors, capture-time freshness/current-frontier backlog fence, strict schema/identity checks, bounded backpressure, loopback-only read-only transport, restart/dedup and modeled BMS intrusion P1/local protective hold verified.",
+      "matrixRow": "W35",
+      "verification": {
+        "command": "node --no-warnings tests/snow-v63-intrusion.js",
+        "exitCode": 0,
+        "rawLog": "intrusion-final-authored.log",
+        "boundedTraces": 64,
+        "acceptedDeliveries": 256,
+        "mutationsRejected": [
+          "shared ACK cursor",
+          "receipt-age freshness",
+          "missing destination guard"
+        ],
+        "bound": "Two captures, two independent routes, all16 delivery/no-delivery schedules, restart/no restart, XS/P40; signed real loopback HTTP and SQLite."
+      }
+    }
+  ],
+  "existingBoundaries": [
+    "Private supplier specifications remain inaccessible; no fabricated installed maps or approved thresholds.",
+    "P40 one-feed exception remains distinct from educational TCS values; no published numeric room-cap step exists.",
+    "PCP continuity is required for negative leak evidence; missing data cannot establish all-clear.",
+    "Qualified field owners retain EPO/FACP/earthing/pump/damper/reset and actual site acceptance."
+  ],
+  "rowCountReviewed": 171,
+  "codeHashes": {
+    "runtime/snow-v6/alarm-observations.js": "1faba2240168f35a8f71049ee8908c3faf70a14cd85eeb83d05a3ee9635acd43",
+    "runtime/snow-v6/reporting.js": "978232fa27ea41d8034c6b081f2aaaa091888117f8a5b537415cd085f51232bf",
+    "runtime/snow-v6/manual-sensors.js": "d40637b3de9e0c9acdb1de7593b87452ac8743c16e5dab3bc38df1855b613a41",
+    "runtime/snow-v6/thermal-reference.js": "837f3c4509e2ea61c491488acec843e857dbd6ed01967907ec93bf57e84c5465",
+    "runtime/snow-v6/push-sync.js": "2072983d9867b311d9c420f100864104ab5dd7240636ea681811da2098753119",
+    "runtime/snow-v6/recovery.js": "9b7e742c6ff436b009ba4846322679693c2c365a8b4a87db996ff1b5ffe0a2aa"
+  },
+  "completedAt": "2026-12-08T01:27:35.165016+00:00",
+  "verificationLimits": "Simulation/loopback fixture only. No actual IDS OEM mapping, commissioning, physical carrier diversity, real alerts, remote safety resets or production connections."
+}

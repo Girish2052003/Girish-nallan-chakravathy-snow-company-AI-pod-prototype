@@ -1,0 +1,203 @@
+{
+  "retrievedAt": "2026-12-08T01:15:23.644Z",
+  "repository": "Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype",
+  "head": "3770229ebc91ed514095cd38aa009cd6dfff0056",
+  "artifacts": {
+    "artifacts": [
+      {
+        "id": 16120996301,
+        "name": "snow-v62-regressions-47954322738-1",
+        "size_in_bytes": 236917,
+        "url": "https://api.github.com/repos/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/artifacts/16120996301",
+        "archive_download_url": "https://api.github.com/repos/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/artifacts/16120996301/zip",
+        "expired": false,
+        "created_at": "2026-12-08T00:33:37Z",
+        "expires_at": "2027-01-07T00:33:35Z",
+        "updated_at": "2026-12-08T00:33:37Z",
+        "digest": "sha256:b5d291d546936867ef6b1121d024e0a466764e4eb24f5b4c9171f4c7d5386890",
+        "workflow_run": {
+          "id": 47954322738,
+          "repository_id": 1476072812,
+          "head_repository_id": 1476072812,
+          "head_branch": "review/snow-v63-spec-code-20261208",
+          "head_sha": "3770229ebc91ed514095cd38aa009cd6dfff0056"
+        }
+      },
+      {
+        "id": 16120892749,
+        "name": "snow-v62-cluster-47954322738-1",
+        "size_in_bytes": 225299,
+        "url": "https://api.github.com/repos/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/artifacts/16120892749",
+        "archive_download_url": "https://api.github.com/repos/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/artifacts/16120892749/zip",
+        "expired": false,
+        "created_at": "2026-12-08T00:32:36Z",
+        "expires_at": "2027-01-07T00:32:35Z",
+        "updated_at": "2026-12-08T00:32:36Z",
+        "digest": "sha256:121b844e53940cc47e3abd8ddfd6ca238b4c985fe47d54b99c7277a10fd7aa94",
+        "workflow_run": {
+          "id": 47954322738,
+          "repository_id": 1476072812,
+          "head_repository_id": 1476072812,
+          "head_branch": "review/snow-v63-spec-code-20261208",
+          "head_sha": "3770229ebc91ed514095cd38aa009cd6dfff0056"
+        }
+      }
+    ]
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": 147100264115,
+        "name": "Preserved regressions, V6.2 and all browser suites",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47954322738,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Check out the exact candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Node used by the local acceptance and fixture image",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Python for the preserved investor browser suite",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Prepare evidence outside the checkout",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Install pinned browser prerequisites outside the checkout",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Record browser dependency versions",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Execute every preserved and V6.2 acceptance entrypoint",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Render results without promoting browser, cluster or field claims",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Retain raw verification results, including failures",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Post Python for the preserved investor browser suite",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Post Node used by the local acceptance and fixture image",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          },
+          {
+            "name": "Post Check out the exact candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 20
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 21
+          }
+        ]
+      },
+      {
+        "id": 147100264426,
+        "name": "Disposable kind, enforced NetworkPolicy and durable CPU ownership",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 47954322738,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Check out the exact candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Build and exercise the isolated fixture on an enforcing CNI",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Retain setup, image, cluster and failure evidence without credentials",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Post Check out the exact candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          }
+        ]
+      }
+    ]
+  }
+}

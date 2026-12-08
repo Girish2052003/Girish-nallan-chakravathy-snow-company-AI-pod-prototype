@@ -1,0 +1,33 @@
+{
+  "reviewer": "/root/runtime_independent_review",
+  "requirement_ids": [
+    "T01",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T09"
+  ],
+  "scope": "Independent critical runtime and bounded-contract review; no physical acceptance",
+  "branch": "review/snow-v63-final-20261208",
+  "commit": "3770229ebc91ed514095cd38aa009cd6dfff0056",
+  "tree": "af9723e8c3441902d03a698a2b2697d3c506ce8c",
+  "source_files": {
+    "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+    "runtime/snow-v6/workload-bridge.js": "a857c5a52fd738fc1f7c33530f155f3b4d1145f190211e23c08c4e5003f667fb",
+    "runtime/snow-v6/push-sync.js": "2072983d9867b311d9c420f100864104ab5dd7240636ea681811da2098753119",
+    "runtime/snow-v6/recovery.js": "9b7e742c6ff436b009ba4846322679693c2c365a8b4a87db996ff1b5ffe0a2aa",
+    "runtime/snow-v6/validation.js": "64e69231e16ea73317d7321ace56c6aad627d5543a0630bb2505f15df519f905",
+    "runtime/snow-v6/alarms.js": "b5bba78481f31bba7d0875418c5f8ea469e7dd61ad3b6416f2de25a8a12b686e",
+    "verification/snow-v63-contracts.js": "362d0eef477f0cfce4286b40567165a50576dd0529935d1a13251967c599a3a6",
+    "tests/snow-v63-contracts.js": "19aae9f7f2ed90321af257aea53743e5a3db846c174f5835c0bbea7ecc929fe0",
+    "tests/snow-v63-freshness.js": "36c8f408874eb6b9f6d8db2fb4785058900f30d2304b31b69adde32a0b48a797",
+    "tests/snow-v62-workloads.js": "add79c3e5cfce9c07306c968dff1799a913fce7d44bff081810bd24c63954811"
+  },
+  "status": "review_in_progress",
+  "tests_planned": [
+    "node --no-warnings tests/snow-v63-contracts.js",
+    "node --no-warnings tests/snow-v63-freshness.js",
+    "node --no-warnings tests/snow-v62-workloads.js"
+  ]
+}

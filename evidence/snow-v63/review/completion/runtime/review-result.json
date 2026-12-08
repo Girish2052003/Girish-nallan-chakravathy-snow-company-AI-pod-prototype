@@ -1,0 +1,90 @@
+{
+  "reviewer": "/root/runtime_independent_review",
+  "requirement_ids": [
+    "T01",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T09"
+  ],
+  "scope": "Independent critical runtime and bounded-contract review; no physical acceptance",
+  "branch": "review/snow-v63-final-20261208",
+  "commit": "3770229ebc91ed514095cd38aa009cd6dfff0056",
+  "tree": "af9723e8c3441902d03a698a2b2697d3c506ce8c",
+  "source_files": {
+    "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+    "runtime/snow-v6/workload-bridge.js": "a857c5a52fd738fc1f7c33530f155f3b4d1145f190211e23c08c4e5003f667fb",
+    "runtime/snow-v6/push-sync.js": "2072983d9867b311d9c420f100864104ab5dd7240636ea681811da2098753119",
+    "runtime/snow-v6/recovery.js": "9b7e742c6ff436b009ba4846322679693c2c365a8b4a87db996ff1b5ffe0a2aa",
+    "runtime/snow-v6/validation.js": "64e69231e16ea73317d7321ace56c6aad627d5543a0630bb2505f15df519f905",
+    "runtime/snow-v6/alarms.js": "b5bba78481f31bba7d0875418c5f8ea469e7dd61ad3b6416f2de25a8a12b686e",
+    "verification/snow-v63-contracts.js": "362d0eef477f0cfce4286b40567165a50576dd0529935d1a13251967c599a3a6",
+    "tests/snow-v63-contracts.js": "19aae9f7f2ed90321af257aea53743e5a3db846c174f5835c0bbea7ecc929fe0",
+    "tests/snow-v63-freshness.js": "36c8f408874eb6b9f6d8db2fb4785058900f30d2304b31b69adde32a0b48a797",
+    "tests/snow-v62-workloads.js": "add79c3e5cfce9c07306c968dff1799a913fce7d44bff081810bd24c63954811"
+  },
+  "status": "PASS_WITH_STATED_SCOPE",
+  "tests_planned": [
+    "node --no-warnings tests/snow-v63-contracts.js",
+    "node --no-warnings tests/snow-v63-freshness.js",
+    "node --no-warnings tests/snow-v62-workloads.js"
+  ],
+  "completed_utc": "2026-12-08T01:15:51.698058+00:00",
+  "tests": [
+    {
+      "command": [
+        "node",
+        "--no-warnings",
+        "tests/snow-v63-contracts.js"
+      ],
+      "exit": 0,
+      "seconds": 5.426,
+      "log": "snow-v63-contracts.log",
+      "sha256": "4e3eb42930d5fc019c65354800574276ea4951d79ccb5945a490d1e263d4020c",
+      "output_tail": "eal sensor, Redfish timing or hardware proof\"]}\nPASS negative control rejects actual implementation mutation: reversed priority\nPASS negative control rejects actual implementation mutation: unrelated recovery\nPASS negative control rejects actual implementation mutation: missing server stop\nPASS negative control rejects actual implementation mutation: missing energized stability\nLIMIT: bounded executable source contracts, not an unbounded formal refinement proof or authorized hardware acceptance\n"
+    },
+    {
+      "command": [
+        "node",
+        "--no-warnings",
+        "tests/snow-v63-freshness.js"
+      ],
+      "exit": 0,
+      "seconds": 1.729,
+      "log": "snow-v63-freshness.log",
+      "sha256": "5c7a9aa928ba259aadd69a09a383e297fe1bb0991d73313a61877ab33dfe6d3c",
+      "output_tail": "on witness killed: ignore-frontier by first-delivery freshness assertion\nPASS actual-code mutation witness killed: receipt-age-only by first-delivery freshness assertion\nPASS actual-code mutation witness killed: forget-read-clock by durable read-clock assertion\nVERIFIED IN SIMULATION: local signed reporting freshness under shared nonregressing fixture clocks, bounded history/replay retention and a trusted source key. No hardware-clock, physical WAN, multi-host or workload-owner authority claim.\n"
+    },
+    {
+      "command": [
+        "node",
+        "--no-warnings",
+        "tests/snow-v62-workloads.js"
+      ],
+      "exit": 0,
+      "seconds": 0.774,
+      "log": "snow-v62-workloads.log",
+      "sha256": "0fe11348295469b1a8f121e752667bd8b066db376ce10aeb183fcf3806e27d58",
+      "output_tail": "ed signature/token, wrong-site receipt, new-boot replacement and stop-receipt flag cannot release portable work; pinned, cross-tenant and US/EEA-policy moves denied\nPASS actual coordinator restart preserves ownership; destination runs only after authenticated current-revision stop acknowledgment; replayed old revision denied\nPASS actual destination CPU receipt: one synthetic matrix job, 32768 multiply-accumulates, digest checked; physical GPU, thermal and Redfish timing remain outside this test\n"
+    }
+  ],
+  "findings": [],
+  "scope_limits": [
+    "Read-only independent review of the named V6.3 critical paths; not a new claim to inspect every historical tracked file.",
+    "No unbounded formal refinement proof of full JavaScript/SQLite/network/hardware stack.",
+    "No physical device or production acceptance.",
+    "No independent cluster run was performed by this reviewer; root must validate matched GitHub artifacts."
+  ],
+  "source_unchanged": true,
+  "claims_reviewed": [
+    "Power/intake contracts call the actual model.step implementation with an independently computed ordinal oracle and nonvacuous controls.",
+    "The 2738-case count matches the declared finite dimensions; mutation controls edit specific runtime expressions only in memory and require behavior-assertion failure.",
+    "Signed freshness tests exercise real local HTTP and SQLite with immutable pages, separate authenticated frontier, original page ACK retention and durable global receiver clock.",
+    "The 48-case product includes both fresh and stale controls; three mutations must die on the expected freshness/clock assertion, not syntax errors.",
+    "Current workload bridge never treats a desired move, stale/duplicated observation or local timeout alone as previous-owner release.",
+    "Current coordinator clock is sampled once per authority request and durably fenced across all pods; exact duplicate ACK remains a historical read-only path.",
+    "Capture configuration registration binds profile even on meter-first pages, and current snapshots cannot trail newer known configuration versions.",
+    "Local blocked-intake protection retains P2 classification while latching modeled stop; feed-restoration authority cannot release unrelated fan-only shedding."
+  ]
+}

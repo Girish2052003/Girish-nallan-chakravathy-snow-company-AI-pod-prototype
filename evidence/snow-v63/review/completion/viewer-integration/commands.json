@@ -1,0 +1,26 @@
+[
+  {
+    "command": [
+      "node",
+      "--no-warnings",
+      "tests/snow-v62-demo.js"
+    ],
+    "startedAtUtc": "2026-12-08T01:27:12.804526+00:00",
+    "durationSeconds": 3.928,
+    "exitCode": 0,
+    "log": "snow-v62-demo.log",
+    "sha256": "677ce1b08b1ccb5c21b5db9b449c16df2c79d2f155768dba1855d34ae77293fa"
+  },
+  {
+    "command": [
+      "node",
+      "--no-warnings",
+      "tests/snow-v62-viewer.js"
+    ],
+    "startedAtUtc": "2026-12-08T01:27:12.805474+00:00",
+    "durationSeconds": 4.214,
+    "exitCode": 0,
+    "log": "snow-v62-viewer.log",
+    "sha256": "2f078168848d41686e02cf0943b70e2c67109cd8b4094a906511232cb193b430"
+  }
+]

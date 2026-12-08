@@ -1,0 +1,29 @@
+PASS {"independentPathDuringBmsLoss":true,"restartQueued":true,"staleNotClear":true,"clockRollbackDenied":true}
+PASS IDS-I2 recipient binding
+PASS IDS-I3/4/5 ACK loss, capture age, backlog, missing evidence and restart clock fences
+AssertionError [ERR_ASSERTION]: Missing expected exception.
+    at authenticationAndShape (/workspace/scratch/ebd431242791/snow-nexus/tests/snow-v63-intrusion.js:167:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async main (/workspace/scratch/ebd431242791/snow-nexus/tests/snow-v63-intrusion.js:215:3) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: /./,
+  operator: 'throws',
+  diff: 'simple'
+}
+/workspace/scratch/ebd431242791/snow-nexus/runtime/snow-v6/intrusion-reporting.js:20
+function fail(message){throw Error('IDS_'+message);}
+                             ^
+
+Error: IDS_ROLE
+    at fail (/workspace/scratch/ebd431242791/snow-nexus/runtime/snow-v6/intrusion-reporting.js:20:30)
+    at Object.deliver (/workspace/scratch/ebd431242791/snow-nexus/runtime/snow-v6/intrusion-reporting.js:147:39)
+    at /workspace/scratch/ebd431242791/snow-nexus/tests/snow-v63-intrusion.js:167:47
+    at getActual (node:assert:611:5)
+    at strict.throws (node:assert:759:24)
+    at authenticationAndShape (/workspace/scratch/ebd431242791/snow-nexus/tests/snow-v63-intrusion.js:167:27)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async main (/workspace/scratch/ebd431242791/snow-nexus/tests/snow-v63-intrusion.js:215:3)
+
+Node.js v24.22.3
