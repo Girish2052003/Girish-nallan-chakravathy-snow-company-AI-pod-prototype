@@ -1,0 +1,304 @@
+{
+  "schema": "snow.v63.independent-review/1",
+  "recordedDate": "2026-12-08",
+  "dateZone": "Europe/Helsinki",
+  "baseCommit": "45df256c1427130ce4446b53dde4bcd06ab8cf06",
+  "reviewedState": "working-tree V6.3 deltas; exact reviewed file hashes identify this checkpoint, not a candidate commit",
+  "publicationSafe": true,
+  "scope": {
+    "reviewedDeltas": [
+      "alarm/reporting/PCP and blocked-intake behavior",
+      "identity persisted-record validation and legacy orphan handling (source only)",
+      "signed reporting freshness/projection and fixture header forwarding",
+      "workload coordinator clock high-water"
+    ],
+    "independence": "Reviewer did not author the reviewed V6.3 deltas. Earlier contributions to baseline modules and separate T07 guards are not represented as independent authorship review.",
+    "sourceEditsPerformedDuringTheseReviews": false,
+    "productionConnections": false,
+    "identityExecutionByReviewer": false,
+    "identityOrdinaryUnitExecutionOwner": "root integrator; results are not claimed here as independently executed",
+    "excluded": "Private email corpus, addresses, notification URLs, full copied webpage bodies, runtime databases and credential material are not included.",
+    "finalGate": "The root integrator's clean-checkout verification and later exact-commit CI are authoritative final gates; this is a focused review record."
+  },
+  "findings": [
+    {
+      "id": "PCP-PRE-OUTAGE-CLEAR",
+      "status": "RESOLVED",
+      "discoveredBy": "independent review",
+      "description": "PCP recovery reused a negative leak capture from before the outage and resumed work.",
+      "resolution": "Persisted availability continuity fences negative leak captures until recovery; positive leak remains protective.",
+      "verification": "Ordinary model reproduction passed after JSON reconstruction and a healthy heartbeat; fresh post-recovery negative permits nonlatched recovery."
+    },
+    {
+      "id": "FIRE-UNKNOWN-CLAUSE",
+      "status": "RESOLVED",
+      "discoveredBy": "independent review",
+      "description": "Omitting the optional alarmUnknown aggregate erased explicit UNKNOWN fire clauses and falsely de-escalated stage3 to1.",
+      "resolution": "Uncertainty is derived from accepted UNKNOWN clauses; last known worse stage is retained.",
+      "verification": "Ordinary reporter reproduction after JSON restart produced EVIDENCE_LOST, retained stage3/UNKNOWN confidence and uncertain header."
+    },
+    {
+      "id": "IDENTITY-LEGACY-ORPHAN",
+      "status": "RESOLVED_BY_SOURCE_REVIEW",
+      "discoveredBy": "independent source review",
+      "description": "A valid older checkpoint could retain an unusable enrollment challenge after its permit was superseded, causing the new validator to reject restore.",
+      "resolution": "Pure restore helper discards only matching orphan enrollment challenges with absent permits, then validates the remaining records; replacement permits/scopes are preserved.",
+      "verification": "Source and detached-fixture inspection only. No identity execution or flagged-witness retry by this reviewer."
+    },
+    {
+      "id": "NOC-READ-CLOCK",
+      "status": "RESOLVED",
+      "discoveredBy": "root and independent reviewer separately",
+      "description": "An old NOC snapshot marked stale at40002 became FIXTURE after rollback to1001 and after restart.",
+      "resolution": "Separate durable global NOC clock high-water, inherited from legacy frontier/snapshot/original page ACK times.",
+      "verification": "Actual loopback/SQLite reproduction now returns CLOCK_UNCERTAIN after rollback and restart. Suite also covers another pod and legacy meter-only partial-page receipts."
+    },
+    {
+      "id": "WORKLOAD-READ-CLOCK",
+      "status": "RESOLVED",
+      "discoveredBy": "baseline reviewer; counterexample inspected here",
+      "description": "Dispatch eligibility for the same expired observation returned after coordinator clock rollback. No duplicate execution or owner release was demonstrated.",
+      "resolution": "Durable global bridge_clock plus one checked time per request/fleet evaluation; duplicate observation ACK remains before freshness mutation.",
+      "verification": "Independent actual loopback reproduction returns409 BRIDGE_CLOCK before and after restart, with the original job reservation unchanged."
+    }
+  ],
+  "independentlyExecutedCommands": [
+    {
+      "command": "node --no-warnings tests/snow-v62-alarms.js",
+      "workingDirectory": "repository root",
+      "executionOwner": "independent reviewer",
+      "exitCode": 0,
+      "result": "58 tests passed; 0 failed, cancelled, skipped or todo.",
+      "counts": {
+        "tests": 58,
+        "passed": 58,
+        "failed": 0
+      },
+      "recordType": "transcribed observed result; not a full raw log"
+    },
+    {
+      "command": "node --no-warnings tests/snow-v62-reporting.js",
+      "workingDirectory": "repository root",
+      "executionOwner": "independent reviewer",
+      "exitCode": 0,
+      "result": "24 tests passed; 0 failed, cancelled, skipped or todo.",
+      "counts": {
+        "tests": 24,
+        "passed": 24,
+        "failed": 0
+      },
+      "recordType": "transcribed observed result; not a full raw log"
+    },
+    {
+      "command": "node --no-warnings tests/snow-v62-sensors.js",
+      "workingDirectory": "repository root",
+      "executionOwner": "independent reviewer",
+      "exitCode": 0,
+      "result": "All reported tagged-sensor checks passed, including 150 Pa P2 work hold and actual local persistence.",
+      "recordType": "transcribed observed result; not a full raw log"
+    },
+    {
+      "command": "node --no-warnings tests/snow-v62-alarm-integration.js",
+      "workingDirectory": "repository root",
+      "executionOwner": "independent reviewer",
+      "exitCode": 0,
+      "result": "Alarm/local hold/NOC integration passed; D33 at150Pa stops modeled servers and later clear cannot reset the confirmed latch.",
+      "recordType": "transcribed observed result; not a full raw log"
+    },
+    {
+      "command": "node --no-warnings tests/snow-v63-freshness.js",
+      "workingDirectory": "repository root",
+      "executionOwner": "independent reviewer",
+      "exitCode": 0,
+      "result": "Actual signed HTTP/SQLite bounded cases, request rejection, clock/legacy cases and actual-code mutation witnesses passed.",
+      "counts": {
+        "boundedScenarios": 48,
+        "rejectedRequestCases": 26,
+        "mutationKills": 3
+      },
+      "recordType": "transcribed observed result; not a full raw log"
+    },
+    {
+      "command": "node --no-warnings tests/snow-v62-sync.js",
+      "workingDirectory": "repository root",
+      "executionOwner": "independent reviewer",
+      "exitCode": 0,
+      "result": "Signed outbound loopback, independent OS-process SIGKILL/restart, immutable lost-ACK retry and bounded gap cases passed.",
+      "recordType": "transcribed observed result; not a full raw log"
+    },
+    {
+      "command": "node --no-warnings tests/snow-v62-provenance.js",
+      "workingDirectory": "repository root",
+      "executionOwner": "independent reviewer",
+      "exitCode": 0,
+      "result": "Meter/configuration provenance, first-meter profile binding, learned-configuration rollback rejection and legitimate late captures passed.",
+      "recordType": "transcribed observed result; not a full raw log"
+    },
+    {
+      "command": "node --no-warnings tests/snow-v62-workloads.js",
+      "workingDirectory": "repository root",
+      "executionOwner": "independent reviewer",
+      "exitCode": 0,
+      "result": "Coordinator clock checks and existing actual CPU stop/readback, ownership, lost-ACK and restart checks passed.",
+      "recordType": "transcribed observed result; not a full raw log"
+    }
+  ],
+  "inlineReproductions": [
+    {
+      "id": "pcp-and-fire-after",
+      "execution": "node --no-warnings with inline JavaScript on stdin",
+      "exitCode": 0,
+      "result": {
+        "pcpRecoveredWithoutNewLeak": "UNKNOWN / THROTTLED",
+        "pcpAfterFreshNegative": "INACTIVE / LOCAL",
+        "fireEvents": [
+          "EVIDENCE_LOST"
+        ],
+        "fireRetainedStage": 3,
+        "fireConfidence": "UNKNOWN",
+        "fireHeaderUncertain": true
+      },
+      "scriptRetention": "Scenario and observed results are transcribed here; this record is not the complete stdin script or raw output."
+    },
+    {
+      "id": "noc-clock-before",
+      "execution": "node --no-warnings with inline JavaScript on stdin",
+      "exitCode": 0,
+      "resultClassification": "COUNTEREXAMPLE_REPRODUCED; exit0 means the observational script completed, not that the invariant passed",
+      "result": {
+        "receivedAt1000": "FIXTURE",
+        "evaluatedAt40002": "STALE_OBSERVATION",
+        "rolledBackTo1001": "FIXTURE",
+        "restartedAt1001": "FIXTURE"
+      }
+    },
+    {
+      "id": "noc-clock-after",
+      "execution": "node --no-warnings with inline JavaScript on stdin",
+      "exitCode": 0,
+      "result": {
+        "receivedAt1000": "FIXTURE",
+        "evaluatedAt40002": "STALE_OBSERVATION",
+        "rolledBackTo1001": "CLOCK_UNCERTAIN",
+        "restartedAt1001": "CLOCK_UNCERTAIN"
+      }
+    },
+    {
+      "id": "workload-clock-after",
+      "execution": "node --no-warnings with inline JavaScript on stdin",
+      "exitCode": 0,
+      "result": {
+        "initialDispatchStatus": 200,
+        "agedDispatchAt10000": {
+          "status": 409,
+          "error": "FRESH_EDGE_SESSION_REQUIRED"
+        },
+        "rollbackAt2000": {
+          "status": 409,
+          "error": "BRIDGE_CLOCK"
+        },
+        "afterRestart": {
+          "status": 409,
+          "error": "BRIDGE_CLOCK"
+        },
+        "reservationUnchanged": true,
+        "cpuWorkerUsedInProbe": false,
+        "ownerReleaseInProbe": false
+      }
+    }
+  ],
+  "reviewedFiles": [
+    {
+      "path": "runtime/snow-v6/alarm-observations.js",
+      "sha256": "1faba2240168f35a8f71049ee8908c3faf70a14cd85eeb83d05a3ee9635acd43",
+      "hashRecheckedAtRecordCreation": true
+    },
+    {
+      "path": "runtime/snow-v6/manual-sensors.js",
+      "sha256": "d40637b3de9e0c9acdb1de7593b87452ac8743c16e5dab3bc38df1855b613a41",
+      "hashRecheckedAtRecordCreation": true
+    },
+    {
+      "path": "runtime/snow-v6/reporting.js",
+      "sha256": "978232fa27ea41d8034c6b081f2aaaa091888117f8a5b537415cd085f51232bf",
+      "hashRecheckedAtRecordCreation": true
+    },
+    {
+      "path": "tests/snow-v62-alarms.js",
+      "sha256": "170a56f1a135cc203be294fe713fb12af1ab53f0b6be46d1401924fb47c50b92",
+      "hashRecheckedAtRecordCreation": true
+    },
+    {
+      "path": "tests/snow-v62-sensors.js",
+      "sha256": "3e85196a8dfe932a8db5c12abfc0fd43ba95dd2ba86dc70b86832707e8b8d08e",
+      "hashRecheckedAtRecordCreation": true
+    },
+    {
+      "path": "tests/snow-v62-reporting.js",
+      "sha256": "0683fd0998e92d70e247b3a303548913212dfdb7f6361dacba90dbf16f152887",
+      "hashRecheckedAtRecordCreation": true
+    },
+    {
+      "path": "tests/snow-v62-alarm-integration.js",
+      "sha256": "3b57fb0c388108292368cc4a0fff34e8afa62b3fae042cff7b84c0769c874756",
+      "hashRecheckedAtRecordCreation": true
+    },
+    {
+      "path": "runtime/snow-v6/identity.js",
+      "sha256": "274fda89edacc732601fa3f5d8174af65bc7efd4bda7672c03a399cb5c122e58",
+      "hashRecheckedAtRecordCreation": true
+    },
+    {
+      "path": "tests/snow-v62-identity.js",
+      "sha256": "8203cd172a97126ab7b3d730716a918ad86f5f9790a347e0b51ed5f52c5c9878",
+      "hashRecheckedAtRecordCreation": true
+    },
+    {
+      "path": "runtime/snow-v6/push-sync.js",
+      "sha256": "2072983d9867b311d9c420f100864104ab5dd7240636ea681811da2098753119",
+      "hashRecheckedAtRecordCreation": true
+    },
+    {
+      "path": "runtime/snow-v6/recovery.js",
+      "sha256": "9b7e742c6ff436b009ba4846322679693c2c365a8b4a87db996ff1b5ffe0a2aa",
+      "hashRecheckedAtRecordCreation": true
+    },
+    {
+      "path": "runtime/snow-v6/fixture-network.js",
+      "sha256": "19b4aede1961c6cb74b2eae47e6d99c4cd247ea1481c651b7ac8d55382d47de8",
+      "hashRecheckedAtRecordCreation": true
+    },
+    {
+      "path": "tests/snow-v62-sync.js",
+      "sha256": "f9e0076c5d8abe79ca3066211a9a7980798baf3b4ee8bfb1e0a542fb85d8110c",
+      "hashRecheckedAtRecordCreation": true
+    },
+    {
+      "path": "tests/snow-v63-freshness.js",
+      "sha256": "36c8f408874eb6b9f6d8db2fb4785058900f30d2304b31b69adde32a0b48a797",
+      "hashRecheckedAtRecordCreation": true
+    },
+    {
+      "path": "tests/snow-v62-provenance.js",
+      "sha256": "66cd0b163ddfe3fb0898723c5ed6534a9207874b89707d90f3c3bad83ec4ec44",
+      "hashRecheckedAtRecordCreation": true
+    },
+    {
+      "path": "runtime/snow-v6/workload-bridge.js",
+      "sha256": "a857c5a52fd738fc1f7c33530f155f3b4d1145f190211e23c08c4e5003f667fb",
+      "hashRecheckedAtRecordCreation": true
+    },
+    {
+      "path": "tests/snow-v62-workloads.js",
+      "sha256": "add79c3e5cfce9c07306c968dff1799a913fce7d44bff081810bd24c63954811",
+      "hashRecheckedAtRecordCreation": true
+    }
+  ],
+  "limits": [
+    "Verified in simulation only for executed fixture checks; no field acceptance or isolated-cluster execution was performed by this review.",
+    "Signed reporting freshness concerns fixture-record production time under trusted source keys and shared nonregressing clocks, not attested hardware capture or cross-host clock synchronization.",
+    "Replay/history bounds remain explicit; 48 scenarios and3 mutation kills are bounded executable checks, not exhaustive proof.",
+    "Installed mappings, clock quality, calibration, commissioned freshness limits, leak priority and physical protective/reset authority remain separate field inputs.",
+    "Identity review establishes local record-consistency and compatibility inspection, not authenticated storage or arbitrary-administrator tamper resistance."
+  ]
+}

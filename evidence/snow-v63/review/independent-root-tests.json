@@ -1,0 +1,45 @@
+[
+  {
+    "command": [
+      "node",
+      "--no-warnings",
+      "tests/snow-v62-power.js"
+    ],
+    "startedAt": "2026-12-08T00:17:36.672647+00:00",
+    "exitCode": 0,
+    "log": "/workspace/scratch/e846d02d3ab4/research/v63/website/independent-snow-v62-power.log",
+    "sha256": "96bb4a2cac4a2089aa55ac5fea338addc91d18c3b97a5e09502c331a582bc778"
+  },
+  {
+    "command": [
+      "node",
+      "--no-warnings",
+      "tests/snow-v62-alarm-integration.js"
+    ],
+    "startedAt": "2026-12-08T00:17:37.481259+00:00",
+    "exitCode": 0,
+    "log": "/workspace/scratch/e846d02d3ab4/research/v63/website/independent-snow-v62-alarm-integration.log",
+    "sha256": "14939754edc7e570c0134a7210a75031e9ed66b9c55182c2b63a2ababc3ca8a6"
+  },
+  {
+    "command": [
+      "node",
+      "--no-warnings",
+      "tests/snow-v63-contracts.js"
+    ],
+    "startedAt": "2026-12-08T00:17:54.059740+00:00",
+    "exitCode": 0,
+    "log": "/workspace/scratch/e846d02d3ab4/research/v63/website/independent-snow-v63-contracts.log",
+    "sha256": "16e7220cc2688946d43d12ffb48185f4dae0e4ed64c3acd2a0f153ba904cf840"
+  },
+  {
+    "command": [
+      "node",
+      "--no-warnings",
+      "tests/snow-v61-advisories.js"
+    ],
+    "exitCode": 0,
+    "log": "/workspace/scratch/e846d02d3ab4/research/v63/website/independent-snow-v61-advisories.log",
+    "sha256": "879652bca439f00407d2a753369f47f5d6a8f2974e9245acbff820b5a6899e13"
+  }
+]

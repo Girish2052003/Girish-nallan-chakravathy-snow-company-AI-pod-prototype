@@ -1,0 +1,338 @@
+{
+  "schema": "snow-v63-focused-review-1",
+  "scope": "verified in simulation; no new hardware or cluster result",
+  "baseMainCommit": "45df256c1427130ce4446b53dde4bcd06ab8cf06",
+  "localHeadAtManifest": "45df256c1427130ce4446b53dde4bcd06ab8cf06",
+  "branchAtManifest": "review/snow-v63-spec-code-20261208",
+  "ownedFilesFrozen": true,
+  "ownedFiles": [
+    {
+      "path": "runtime/snow-v6/push-sync.js",
+      "bytes": 21559,
+      "sha256": "2072983d9867b311d9c420f100864104ab5dd7240636ea681811da2098753119"
+    },
+    {
+      "path": "runtime/snow-v6/recovery.js",
+      "bytes": 16493,
+      "sha256": "9b7e742c6ff436b009ba4846322679693c2c365a8b4a87db996ff1b5ffe0a2aa"
+    },
+    {
+      "path": "runtime/snow-v6/fixture-network.js",
+      "bytes": 6263,
+      "sha256": "19b4aede1961c6cb74b2eae47e6d99c4cd247ea1481c651b7ac8d55382d47de8"
+    },
+    {
+      "path": "runtime/snow-v6/workload-bridge.js",
+      "bytes": 22444,
+      "sha256": "a857c5a52fd738fc1f7c33530f155f3b4d1145f190211e23c08c4e5003f667fb"
+    },
+    {
+      "path": "tests/snow-v62-sync.js",
+      "bytes": 15331,
+      "sha256": "f9e0076c5d8abe79ca3066211a9a7980798baf3b4ee8bfb1e0a542fb85d8110c"
+    },
+    {
+      "path": "tests/snow-v63-freshness.js",
+      "bytes": 24709,
+      "sha256": "36c8f408874eb6b9f6d8db2fb4785058900f30d2304b31b69adde32a0b48a797"
+    },
+    {
+      "path": "tests/snow-v62-workloads.js",
+      "bytes": 23094,
+      "sha256": "add79c3e5cfce9c07306c968dff1799a913fce7d44bff081810bd24c63954811"
+    }
+  ],
+  "reviewedIntegrationFiles": [
+    {
+      "path": "runtime/snow-v6/model.js",
+      "bytes": 20262,
+      "sha256": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f"
+    },
+    {
+      "path": "runtime/snow-v6/validation.js",
+      "bytes": 11628,
+      "sha256": "64e69231e16ea73317d7321ace56c6aad627d5543a0630bb2505f15df519f905"
+    },
+    {
+      "path": "verification/snow-v63-contracts.js",
+      "bytes": 7391,
+      "sha256": "362d0eef477f0cfce4286b40567165a50576dd0529935d1a13251967c599a3a6"
+    },
+    {
+      "path": "tests/snow-v63-contracts.js",
+      "bytes": 2099,
+      "sha256": "19aae9f7f2ed90321af257aea53743e5a3db846c174f5835c0bbea7ecc929fe0"
+    },
+    {
+      "path": "tests/snow-v62-power.js",
+      "bytes": 8562,
+      "sha256": "8d5f39bcab2a55e22fc92ea98dfb1e72f38b4d740576fc28dbd289d4068f177c"
+    },
+    {
+      "path": "runtime/dispatch.js",
+      "bytes": 5168,
+      "sha256": "e3b52ebf37593637f2b1f3bf9ee9ce691516cb8204e5867b8403747eac0c8bfe"
+    },
+    {
+      "path": "runtime/worker.js",
+      "bytes": 3437,
+      "sha256": "48cf1ec6274ee03a39b7022316f70127f8fd5e8fe842d60faf3b23cea0be2e73"
+    },
+    {
+      "path": "runtime/workset-compute.js",
+      "bytes": 3821,
+      "sha256": "5ef76ee4cde057f05497a322113a023418d7e1543691524f240c0e086a7405f3"
+    }
+  ],
+  "focusedResults": [
+    {
+      "command": "node --no-warnings tests/snow-v63-freshness.js",
+      "exitCode": 0,
+      "log": "freshness-frozen.log"
+    },
+    {
+      "command": "node --no-warnings tests/snow-v62-sync.js",
+      "exitCode": 0,
+      "log": "sync-clock-review-fix.log"
+    },
+    {
+      "command": "node --no-warnings tests/snow-v62-workloads.js",
+      "exitCode": 0,
+      "log": "workload-clock-first.log"
+    },
+    {
+      "command": "node --no-warnings tests/snow-v62-deployment.js",
+      "exitCode": 0,
+      "log": "deployment-frozen.log"
+    },
+    {
+      "command": "node --no-warnings tests/snow-v62-demo.js",
+      "exitCode": 0,
+      "log": "demo-frozen.log"
+    },
+    {
+      "command": "node --no-warnings tests/snow-v62-provenance.js",
+      "exitCode": 0,
+      "log": "provenance-integrated.log"
+    },
+    {
+      "command": "node --no-warnings tests/snow-v61-recovery.js",
+      "exitCode": 0,
+      "log": "recovery-integrated.log"
+    },
+    {
+      "command": "node --no-warnings tests/snow-v62-power.js",
+      "exitCode": 0,
+      "log": "root-power-independent.log"
+    },
+    {
+      "command": "node --no-warnings tests/snow-v63-contracts.js",
+      "exitCode": 0,
+      "log": "root-contracts-independent.log"
+    }
+  ],
+  "whitespaceCheck": {
+    "command": "git diff --check",
+    "exitCode": 0,
+    "stdout": ""
+  },
+  "originalCounterexamples": [
+    {
+      "program": "replay-freshness-counterexample.js",
+      "log": "replay-freshness-counterexample.log",
+      "exitCode": 0,
+      "meaning": "defective pre-fix behavior reproduced; not a corrected-contract pass"
+    },
+    {
+      "program": "fan-recovery-counterexample.js",
+      "log": "fan-recovery-counterexample.log",
+      "exitCode": 0,
+      "meaning": "defective pre-fix behavior reproduced; not a corrected-contract pass"
+    },
+    {
+      "program": "noc-clock-counterexample.js",
+      "log": "noc-clock-counterexample.log",
+      "exitCode": 0,
+      "meaning": "defective pre-fix behavior reproduced; not a corrected-contract pass"
+    },
+    {
+      "program": "workload-clock-counterexample.js",
+      "log": "workload-clock-counterexample.log",
+      "exitCode": 0,
+      "meaning": "defective pre-fix behavior reproduced; not a corrected-contract pass"
+    }
+  ],
+  "boundedFreshness": {
+    "cases": 48,
+    "captureAgesMs": [
+      0,
+      30000,
+      30001,
+      90000
+    ],
+    "queuedUpdates": [
+      0,
+      1,
+      10
+    ],
+    "lostAck": [
+      false,
+      true
+    ],
+    "restart": [
+      false,
+      true
+    ],
+    "rejectedFrontiers": 26,
+    "runtimeMutationKills": 3
+  },
+  "independentRootContract": {
+    "cases": 2738,
+    "runtimeMutationKills": 4
+  },
+  "independentReview": "email_sources approved reporting/recovery/adapter and coordinator clock changes; root independently reviewed reporting and integration",
+  "limits": [
+    "trusted source fixture keys",
+    "shared nonregressing fixture epoch for signed reporting",
+    "no physical capture or sensor-time attestation",
+    "no changed lease or owner-release policy",
+    "no new cluster, GPU, physical WAN or hardware acceptance"
+  ],
+  "evidenceFiles": [
+    {
+      "path": "HANDOFF.md",
+      "bytes": 10148,
+      "sha256": "906afde902542bd957c38d01beb88ceba13ed6dee468fc1c9c3de08a6ae0b3b5"
+    },
+    {
+      "path": "REVIEW.md",
+      "bytes": 7940,
+      "sha256": "999df8a54a013856923951b53407f37c8f9a4bd4e50302add2cd8d2e1af08c72"
+    },
+    {
+      "path": "demo-clock-review-fix.log",
+      "bytes": 699,
+      "sha256": "9790fd4013b308c6c1e989c0643770ca5ff84aaf32516f2af40b92afa5f057e4"
+    },
+    {
+      "path": "demo-frozen.log",
+      "bytes": 699,
+      "sha256": "9790fd4013b308c6c1e989c0643770ca5ff84aaf32516f2af40b92afa5f057e4"
+    },
+    {
+      "path": "demo-integrated.log",
+      "bytes": 699,
+      "sha256": "9790fd4013b308c6c1e989c0643770ca5ff84aaf32516f2af40b92afa5f057e4"
+    },
+    {
+      "path": "deployment-clock-review-fix.log",
+      "bytes": 1455,
+      "sha256": "9b4c788ce6014bd683d92e1d239547d24c3225626c256aff32f4d19cfbee97d8"
+    },
+    {
+      "path": "deployment-frozen.log",
+      "bytes": 1455,
+      "sha256": "9b4c788ce6014bd683d92e1d239547d24c3225626c256aff32f4d19cfbee97d8"
+    },
+    {
+      "path": "deployment-integrated.log",
+      "bytes": 1455,
+      "sha256": "9b4c788ce6014bd683d92e1d239547d24c3225626c256aff32f4d19cfbee97d8"
+    },
+    {
+      "path": "fan-recovery-counterexample.js",
+      "bytes": 2004,
+      "sha256": "c0cd791bd0d9f7f68ec22e6bb892652ecfee282cce89e343ad2838dc71ce7463"
+    },
+    {
+      "path": "fan-recovery-counterexample.log",
+      "bytes": 548,
+      "sha256": "f32d43aef2b84fc30a4fef50990d0aa2a0e35f7cfcad5557813dd33a91aa2f83"
+    },
+    {
+      "path": "freshness-clock-review-fix.log",
+      "bytes": 1416,
+      "sha256": "bb44fee7023bc99812c019267cdf7f12f59d983cad14c333332d6bd5f76a3235"
+    },
+    {
+      "path": "freshness-final.log",
+      "bytes": 1592,
+      "sha256": "d191c643f2a98bbb0cf5fa5efe30da520bbcc236131a878bff816c60a903012e"
+    },
+    {
+      "path": "freshness-first.log",
+      "bytes": 1142,
+      "sha256": "b69300ee35b32c651b176bd8d18a1c7011d23853563d3cf979c4e09106d07af0"
+    },
+    {
+      "path": "freshness-frozen.log",
+      "bytes": 1592,
+      "sha256": "d191c643f2a98bbb0cf5fa5efe30da520bbcc236131a878bff816c60a903012e"
+    },
+    {
+      "path": "noc-clock-counterexample.js",
+      "bytes": 1819,
+      "sha256": "0555043bccff2e3e037aedb67a10d4bae239d36300a9ce60da1de3aa6c65ea04"
+    },
+    {
+      "path": "noc-clock-counterexample.log",
+      "bytes": 435,
+      "sha256": "daa6638317ea42a35e6ea5164b8d8f5326cb6074d2262b3d78261bd50c83820c"
+    },
+    {
+      "path": "provenance-integrated.log",
+      "bytes": 628,
+      "sha256": "e59bcda009a1f58f74e69c4de811be0e8c4768e526d5e20670794265d70d828b"
+    },
+    {
+      "path": "recovery-integrated.log",
+      "bytes": 271,
+      "sha256": "f4f0387979f454761af2dfca48fd12c45b3bca89e89eb80921fa4c0c87416851"
+    },
+    {
+      "path": "replay-freshness-counterexample.js",
+      "bytes": 3090,
+      "sha256": "0df13d7c27f77f0dbf97dceb133228f7b04b2442e1f48ae3bd2a679b87966d5c"
+    },
+    {
+      "path": "replay-freshness-counterexample.log",
+      "bytes": 995,
+      "sha256": "e472f361e77052d49e0487a3f52a8023e5308876801d6d3dcd85f0f7a130d62c"
+    },
+    {
+      "path": "root-contracts-independent.log",
+      "bytes": 1206,
+      "sha256": "e7fc7af7a0a9e9c32b4423756f30657fe5d5d45e05c955f82d52b5f906fd4152"
+    },
+    {
+      "path": "root-power-independent.log",
+      "bytes": 703,
+      "sha256": "7184a97af194c18f9cf546e0a032fe772184e7508a80ed35ea8ad345d0c0e001"
+    },
+    {
+      "path": "sync-clock-review-fix.log",
+      "bytes": 1163,
+      "sha256": "6cf84ecc041baba80fd0ee13a03ed177f91761108796da7a82c73b80bcd3e4e3"
+    },
+    {
+      "path": "sync-freshness-first.log",
+      "bytes": 1163,
+      "sha256": "6cf84ecc041baba80fd0ee13a03ed177f91761108796da7a82c73b80bcd3e4e3"
+    },
+    {
+      "path": "workload-clock-counterexample.js",
+      "bytes": 2932,
+      "sha256": "2bab9def9f6fa9eae871a5abbe5bbe1a44108fc2d645ebfeb5bc2ebeb2f9020e"
+    },
+    {
+      "path": "workload-clock-counterexample.log",
+      "bytes": 536,
+      "sha256": "48693262ef7e2b21414836f3d1dd9c29c8f03532b44450cb27bc312067f1fc24"
+    },
+    {
+      "path": "workload-clock-first.log",
+      "bytes": 1321,
+      "sha256": "23d5ea53f086e35c2665779cb8e53b32fecbd94523975839ca397cc9502f1dd4"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "head": "45df256c1427130ce4446b53dde4bcd06ab8cf06",
+  "blocked": {
+    "source": "path-09-air: At 150 Pa the intake is declared blocked and the servers stop (D33).",
+    "alarm": {
+      "id": "blocked-intake",
+      "priority": 2,
+      "profile": "XS",
+      "status": "ACTIVE",
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "article": "field-alarms",
+        "reviewedAt": "2026-12-07",
+        "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+      },
+      "supplemental": false,
+      "clauses": [
+        {
+          "id": "at-least-150",
+          "status": "ACTIVE",
+          "missing": [],
+          "observationKind": "RAW_NUMERIC_PREDICATE"
+        }
+      ],
+      "missing": [],
+      "basis": "OBSERVATION_DERIVED",
+      "observationKind": "RAW_NUMERIC_PREDICATE",
+      "evidenceScope": "SIMULATION_ONLY"
+    },
+    "hold": false,
+    "job": {
+      "id": "BLOCKED-INTAKE-WORK",
+      "owner": "LOCAL",
+      "server": 1,
+      "watts": 9000,
+      "portable": false,
+      "checkpoint": true
+    }
+  },
+  "shedding": {
+    "source": "part-b200: Shed priority (1 = shed first), Workload.",
+    "candidates": [
+      {
+        "server": 1,
+        "priority": 1
+      },
+      {
+        "server": 2,
+        "priority": 9
+      }
+    ],
+    "events": [
+      {
+        "at": 12,
+        "kind": "SHED_SIMULATED",
+        "server": 2,
+        "pdu": "PDU-X",
+        "currentA": 30,
+        "observedAt": 2,
+        "basis": "PUBLIC_MANUAL_MODEL"
+      }
+    ]
+  },
+  "fireUnknownTransition": {
+    "header": {
+      "pod": "AUDIT-XS",
+      "profile": "XS",
+      "at": 1,
+      "status": "Fault",
+      "counts": {
+        "P1": 1,
+        "P2": 0,
+        "P3": 0
+      },
+      "uncertain": true,
+      "observationQuality": "FRESH",
+      "protectiveHold": false,
+      "unknown": [
+        {
+          "id": "fire-escalation",
+          "priority": 1,
+          "missing": [
+            "gas_released"
+          ],
+          "partial": true,
+          "status": "UNKNOWN"
+        }
+      ],
+      "unclassified": null,
+      "alarms": [
+        {
+          "id": "fire-escalation",
+          "priority": 1,
+          "status": "ACTIVE",
+          "basis": "OBSERVATION_DERIVED",
+          "clauses": [
+            {
+              "id": "alarm",
+              "status": "ACTIVE"
+            }
+          ],
+          "symbol": {
+            "number": 1,
+            "shape": "square",
+            "glyph": "■",
+            "colour": "red",
+            "text": "P1 — act now"
+          },
+          "priorityText": "P1 — act now"
+        }
+      ],
+      "mode": "SIMULATION_ONLY",
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "articles": [
+          "start-console",
+          "start-trend"
+        ]
+      }
+    },
+    "events": [
+      {
+        "at": 1,
+        "pod": "AUDIT-XS",
+        "kind": "DEESCALATED",
+        "id": "fire-escalation",
+        "alarmIds": [
+          "fire-escalation"
+        ],
+        "priorityBefore": 1,
+        "priorityAfter": 1,
+        "stageBefore": 3,
+        "stageAfter": 1,
+        "basis": "OBSERVATION_DERIVED",
+        "symbol": {
+          "number": 1,
+          "shape": "square",
+          "glyph": "■",
+          "colour": "red",
+          "text": "P1 — act now"
+        },
+        "mode": "SIMULATION_ONLY"
+      }
+    ],
+    "duplicate": false
+  }
+}

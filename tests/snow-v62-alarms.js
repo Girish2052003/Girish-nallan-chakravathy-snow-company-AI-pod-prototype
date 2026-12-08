@@ -202,6 +202,88 @@ test('profile-specific detection and supplementary all-IRC-off are separate from
   assert.ok(e.openObligations.some(x=>x.includes('not proof')));
 });
 
+test('PCP availability gates leak clearance while a positive leak survives dependency loss',()=>{
+  assert.equal(evaluate(seed('P40'),0,'P40').unclassified.status,'INACTIVE');
+  for(const quality of ['SIMULATED','MISSING','UNAVAILABLE','INVALID','STALE','SUSPECT']){
+    let s=send(seed('P40'),'pcp_available',false,1,{quality});
+    let leak=evaluate(s,1,'P40').unclassified;
+    assert.equal(leak.status,'UNKNOWN',quality);assert.equal(leak.uncertain,true);
+    assert(leak.missing.includes('pcp_available'));assert.equal(leak.priority,null);
+    s=send(s,'leak_detected',true,2);leak=evaluate(s,2,'P40').unclassified;
+    assert.equal(leak.status,'ACTIVE',quality);assert.equal(leak.uncertain,true);
+    assert.equal(leak.priorityOpen,true);
+    s=send(s,'pcp_available',true,3);leak=evaluate(s,3,'P40').unclassified;
+    assert.equal(leak.status,'ACTIVE');assert.equal(leak.uncertain,true);
+    assert.equal(leak.dependency.recoveredAt,3);assert.equal(leak.dependency.leakCaptureCurrent,false);
+    s=send(s,'leak_detected',false,4);leak=evaluate(s,4,'P40').unclassified;
+    assert.equal(leak.status,'INACTIVE');assert.deepEqual(leak.missing,[]);
+  }
+  let missing=seed('P40');delete missing.points.pcp_available;
+  assert.equal(evaluate(missing,0,'P40').unclassified.status,'UNKNOWN');
+  const atBoundary=evaluate(seed('P40'),60,'P40').unclassified;
+  assert.equal(atBoundary.status,'INACTIVE');assert.equal(atBoundary.uncertain,false);
+  const stalePcp=send(seed('P40'),'leak_detected',false,61);
+  assert.equal(evaluate(stalePcp,61,'P40').unclassified.status,'UNKNOWN');
+  assert.equal(evaluate(stalePcp,61,'P40').unclassified.dependency.status,'UNKNOWN');
+});
+
+test('PCP recovery fences pre-outage negative captures across quality loss, freshness gaps and JSON restart',()=>{
+  for(const quality of ['SIMULATED','MISSING','UNAVAILABLE','INVALID','STALE','SUSPECT']){
+    let s=send(seed('P40'),'pcp_available',false,1,{quality});
+    s=send(s,'pcp_available',true,2);
+    assert.equal(evaluate(s,2,'P40').unclassified.status,'UNKNOWN',quality);
+    s=JSON.parse(JSON.stringify(s));
+    s=send(s,'pcp_available',true,3); // an uninterrupted heartbeat preserves recovery at 2
+    s=send(s,'leak_detected',false,3,{observedAt:1});
+    let leak=evaluate(s,3,'P40').unclassified;
+    assert.equal(leak.status,'UNKNOWN');assert.equal(leak.dependency.recoveredAt,2);
+    assert(leak.missing.includes('leak_detected'));
+    s=send(s,'leak_detected',false,4,{observedAt:2});
+    leak=evaluate(s,4,'P40').unclassified;
+    assert.equal(leak.status,'INACTIVE');assert.equal(leak.uncertain,false);
+  }
+  let gap=send(seed('P40'),'leak_detected',false,59);
+  assert.equal(evaluate(gap,60,'P40').unclassified.status,'INACTIVE');
+  gap=send(JSON.parse(JSON.stringify(gap)),'pcp_available',true,61);
+  assert.equal(evaluate(gap,61,'P40').unclassified.status,'UNKNOWN');
+  assert.equal(evaluate(gap,61,'P40').unclassified.dependency.recoveredAt,61);
+  gap=send(gap,'leak_detected',false,61);
+  assert.equal(evaluate(gap,61,'P40').unclassified.status,'INACTIVE');
+  const continuous=send(seed('P40'),'pcp_available',true,59);
+  assert.equal(evaluate(continuous,59,'P40').unclassified.status,'INACTIVE');
+  assert.equal(evaluate(continuous,59,'P40').unclassified.dependency.recoveredAt,0);
+  let legacy=send(seed('P40'),'pcp_available',true,10);delete legacy.timers.pcpAvailable;
+  assert.equal(evaluate(legacy,10,'P40').unclassified.status,'UNKNOWN');
+  legacy=send(legacy,'leak_detected',false,10);
+  assert.equal(evaluate(legacy,10,'P40').unclassified.status,'INACTIVE');
+  let conflict=send(seed('P40'),'pcp_available',false,0);
+  assert.equal(conflict.points.pcp_available.quality,'INVALID');
+  conflict=send(conflict,'pcp_available',true,1);
+  assert.equal(evaluate(conflict,1,'P40').unclassified.status,'UNKNOWN');
+});
+
+test('an unavailable PCP holds modeled P40 work without assigning a leak priority or clearing a positive latch',()=>{
+  const {create,step,snapshot}=require('../runtime/snow-v6/model');
+  const {applyNominal}=require('../runtime/snow-v6/observation-fixture');
+  const {alarmHeader}=require('../runtime/snow-v6/reporting');
+  const observeAt=(s,at,point,value)=>step(s,{kind:'observation',at,observedAt:at,quality:'SIMULATED',point,value});
+  let s=applyNominal(create('P40','PCP-REVIEW'));
+  s=step(s,{kind:'job',at:0,id:'PCP-WORK',watts:9000,portable:false,checkpoint:true});
+  s=observeAt(s,1,'pcp_available',false);
+  assert(s.observationHold);assert.equal(s.observationHoldLatched,false);assert.equal(s.jobs[0].owner,'THROTTLED');
+  assert.equal(snapshot(s).alarmUnclassified.status,'UNKNOWN');assert(alarmHeader(snapshot(s)).uncertain);
+  assert(snapshot(s).alarms.some(a=>a.id==='pcp-unavailable'&&a.priority===2));
+  assert(!snapshot(s).alarms.some(a=>a.id==='leak-detected'));
+  s=observeAt(s,2,'pcp_available',true);assert.equal(s.jobs[0].owner,'THROTTLED');
+  assert.equal(snapshot(s).alarmUnclassified.status,'UNKNOWN');
+  s=JSON.parse(JSON.stringify(s));s=observeAt(s,3,'leak_detected',false);assert.equal(s.jobs[0].owner,'LOCAL');
+  s=observeAt(s,4,'leak_detected',true);assert(s.observationHoldLatched);
+  s=observeAt(s,5,'pcp_available',false);
+  assert.equal(snapshot(s).alarmUnclassified.status,'ACTIVE');assert(alarmHeader(snapshot(s)).uncertain);
+  s=observeAt(s,6,'pcp_available',true);s=observeAt(s,7,'leak_detected',false);
+  assert(s.observationHoldLatched);assert.equal(s.jobs[0].owner,'THROTTLED');
+});
+
 test('all three IRCs reported failed remains P1 even if running count conflicts',()=>{
   const s=seed('P40',{ircs_failed:3,ircs_running:1});
   const a=active(s,'irc-unavailable');

@@ -1,0 +1,3 @@
+FAIL T07 fixed pod profile across meter-first stream: contradictory stream accepted
+FAIL T07 snapshot cannot regress configuration learned from meter: contradictory stream accepted
+{"scope":"DIRECT_RUNTIME_INGESTION_REVIEW","failedInvariants":2,"externalConnections":false,"physicalWrites":false}

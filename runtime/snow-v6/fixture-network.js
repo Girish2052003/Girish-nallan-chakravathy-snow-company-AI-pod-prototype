@@ -14,7 +14,8 @@ function send(res,status,value){if(!res.destroyed){res.writeHead(status,{'Conten
 function limit(server){server.requestTimeout=2000;server.headersTimeout=2000;server.maxConnections=16;}
 async function listen(server,host,port){await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,host,()=>{server.off('error',reject);resolve();});});}
 const close=server=>new Promise(resolve=>{server.close(resolve);server.closeAllConnections();});
-function headers(req){return Object.fromEntries(['authorization','content-type','x-nexus-boot','x-snow-bridge-signature']
+function headers(req){return Object.fromEntries(['authorization','content-type','x-nexus-boot','x-snow-bridge-signature',
+  ...(req.url==='/report'?['x-snow-frontier']:[])]
   .filter(k=>req.headers[k]!==undefined).map(k=>[k,req.headers[k]]));}
 async function localFetch(url,req,bytes){
   const u=new URL(url);if(u.protocol!=='http:'||u.hostname!=='127.0.0.1')throw Error('LOCAL_CORE_REQUIRED');

@@ -91,6 +91,44 @@ function mainRecords(dir){
   console.log('PASS T07 electrical/thermal cumulative energy; exact full configuration; late order, duplicate/conflict, restart, reset epochs and no guessed cross-version energy split');
   console.log('PASS T01/T07/T08 impossible snapshot and meter rejection; NOC durable de-duplication; catchup/gap/age/clock uncertainty never presents fresh local ash');
 }
+function configurationHistoryBindings(dir){
+  const pod='CAPTURE-FIRST',stream=randomUUID();
+  const empty=()=>({stream:null,cursor:0,head:0,latest:null,gaps:0,saved:[]});
+  const page=row=>({schema:SCHEMA,mode:'SIMULATION_ONLY',stream,pod,head:row.seq,events:[row]});
+  const stateRow=(state,seq)=>({pod,seq,at:state.now,kind:'state',value:snapshot(state)});
+  function capture(state,sampleId,observedAt,at,seq){
+    const captured=step(state,{kind:'meter',id:'PM-01',quantity:'energy',sampleId,observedAt,at,value:100,
+      configVersion:state.config.version,configHash:state.config.hash});
+    return {...captured.noc.receipts.findLast(r=>r.kind==='meter'),seq};
+  }
+  const first=create('XS',pod);
+  const foreign=step(create('P40',pod),{kind:'config',at:10,version:2,settings:{samplePeriodS:10}});
+  const filename=path.join(dir,'meter-first-noc.sqlite');
+  let db=checkpoint(filename,'meter-first',empty());
+  db.write(acceptPage(db.read(),page(capture(first,'first',0,0,1)),pod,{receivedAt:1000}));
+  db.close();db=checkpoint(filename,'meter-first',{});
+  assert.equal(db.read().latest,null);
+  assert.throws(()=>acceptPage(db.read(),page(capture(foreign,'foreign',15,20,2)),pod,{receivedAt:1001}),/SOURCE_PROFILE_CONFLICT/);
+  assert.throws(()=>acceptPage(db.read(),page(stateRow(step(foreign,{kind:'clock',at:20}),2)),pod,{receivedAt:1001}),/SOURCE_PROFILE_CONFLICT/);
+  assert.equal(db.read().cursor,1);assert.equal(db.read().configurations[1].definition.profile,'XS');
+  db.close();
+  const second=step(first,{kind:'config',at:10,version:2,settings:{samplePeriodS:10}});
+  const third=step(second,{kind:'config',at:20,version:3,settings:{samplePeriodS:15}});
+  let projection=acceptPage(empty(),page(stateRow(second,1)),pod,{profile:'XS',receivedAt:1000});
+  projection=acceptPage(projection,page(capture(third,'new-definition',25,30,2)),pod,{profile:'XS',receivedAt:1001});
+  const historyFile=path.join(dir,'meter-definition-noc.sqlite');
+  db=checkpoint(historyFile,'known-definition',projection);db.close();db=checkpoint(historyFile,'known-definition',{});
+  projection=db.read();
+  assert.equal(projection.latest.configuration.version,2);assert.equal(projection.configurations[3].activeAt,20);
+  assert.throws(()=>acceptPage(projection,page(stateRow(step(second,{kind:'clock',at:30}),3)),pod,{profile:'XS',receivedAt:1002}),/SNAPSHOT_PROFILE_OR_CONFIG_ROLLBACK/);
+  const current=acceptPage(projection,page(stateRow(step(third,{kind:'clock',at:30}),3)),pod,{profile:'XS',receivedAt:1002});
+  const late=acceptPage(current,page(capture(second,'legitimate-late',15,31,4)),pod,{profile:'XS',receivedAt:1003});
+  assert.equal(late.latest.configuration.version,3);
+  assert.equal(late.saved.at(-1).value.configHash,second.config.hash);
+  assert.equal(late.saved.at(-1).value.observedAt,15);
+  db.close();
+  console.log('PASS T07 first meter binds pod profile across NOC restart; meter-learned configuration prevents current snapshot rollback; legitimately late old-configuration readings remain accepted');
+}
 async function stalledSource(dir){
   const edge=start({role:'edge',filename:path.join(dir,'live-edge.sqlite'),interval:10,scenario:[{kind:'clock',at:0}]});
   await once(edge,'listening');
@@ -109,5 +147,5 @@ async function stalledSource(dir){
     console.log('PASS reachable loopback edge with no new observation ages stale; successful HTTP polling does not refresh plant observation');
   }finally{await Promise.all([edge,noc].map(s=>new Promise(r=>s.close(r))));}
 }
-async function main(){const dir=fs.mkdtempSync(path.join(os.tmpdir(),'snow-v62-provenance-'));try{mainRecords(dir);await stalledSource(dir);}finally{fs.rmSync(dir,{recursive:true,force:true});}}
+async function main(){const dir=fs.mkdtempSync(path.join(os.tmpdir(),'snow-v62-provenance-'));try{mainRecords(dir);configurationHistoryBindings(dir);await stalledSource(dir);}finally{fs.rmSync(dir,{recursive:true,force:true});}}
 main().catch(e=>{console.error(e);process.exitCode=1;});

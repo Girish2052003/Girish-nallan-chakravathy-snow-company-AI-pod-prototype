@@ -100,6 +100,44 @@ let sensorHistory=acceptPage({stream:null,cursor:0,head:0,latest:null,gaps:0,sav
 sensorHistory=JSON.parse(JSON.stringify(sensorHistory)); // durable-format reconstruction
 const hiddenTransition=go(go(create(),10,'config',{version:2,settings:{samplePeriodS:10}}),20,'clock');
 assert.throws(()=>acceptPage(sensorHistory,sensorPage(2,hiddenTransition),sensorOld.pod),/SENSOR_CONFIGURATION_HISTORY/);
+// D33 is a stop rule independently of the CTL alarm's P2 notification class.
+for(const pressure of [149.99,150,151]){
+  let intake=applyNominal(create());
+  intake=go(intake,0,'job',{id:'J-INTAKE',watts:9000,portable:false,checkpoint:true});
+  intake=observation(intake,1,'intake_dp_pa',pressure);
+  const view=snapshot(intake),blocked=pressure>=150;
+  assert.equal(view.alarms.some(a=>a.id==='blocked-intake'&&a.priority===2),blocked);
+  assert.equal(view.running,blocked?0:9);assert.equal(view.observationHold,blocked);
+  assert.equal(intake.jobs[0].owner,blocked?'THROTTLED':'LOCAL');
+  assert.equal(consume(intake).latest.running,view.running);
+  if(blocked){
+    const impossible=structuredClone(view);impossible.running=9;
+    for(const server of impossible.servers)server.on=true;
+    assert.throws(()=>require('../runtime/snow-v6/validation').snapshot(impossible,intake.pod,intake.now),/SNAPSHOT_BLOCKED_INTAKE/);
+    intake=observation(intake,2,'intake_dp_pa',50);
+    assert.equal(snapshot(intake).running,0);assert(intake.observationHoldLatched);
+    assert.equal(intake.jobs[0].owner,'THROTTLED');
+  }
+}
+for(const quality of ['MISSING','STALE','INVALID']){
+  let unknown=applyNominal(create());
+  unknown=go(unknown,0,'job',{id:'J-INTAKE-UNKNOWN',watts:9000,portable:false,checkpoint:true});
+  unknown=observation(unknown,1,'intake_dp_pa',50,quality);
+  assert(snapshot(unknown).alarmUnknown.some(a=>a.id==='blocked-intake'&&a.priority===2));
+  assert(unknown.observationHold&&!unknown.observationHoldLatched);
+  assert.equal(unknown.jobs[0].owner,'THROTTLED');assert.equal(snapshot(unknown).running,9);
+  unknown=observation(unknown,2,'intake_dp_pa',50);
+  assert.equal(unknown.jobs[0].owner,'LOCAL');
+}
+let taggedIntake=tagFrame(create(),0);
+taggedIntake=go(taggedIntake,0,'job',{id:'J-TAG-INTAKE',watts:9000,portable:false,checkpoint:true});
+taggedIntake=tagFrame(taggedIntake,1,{'PDT-102':150});
+assert.equal(snapshot(taggedIntake).running,0);assert(taggedIntake.observationHoldLatched);
+assert.equal(taggedIntake.jobs[0].owner,'THROTTLED');
+assert.equal(consume(taggedIntake).latest.running,0);
+taggedIntake=tagFrame(taggedIntake,2);
+assert.equal(snapshot(taggedIntake).running,0);assert(taggedIntake.observationHold);
 console.log('PASS T04 alarm observations -> local hold -> queued priority-ordered NOC receipts; clearing an alarm never clears a severe latch; missing inputs hold work');
 console.log('PASS T05 P40 all-IRC loss pauses staged restart; no accumulated mass restart; explicit leak/trip holds preserve V5 protection without inventing CTL priority');
 console.log('PASS W18 all14 tagged XS sensors -> offline local holds -> durable capture-configured NOC view; simultaneous hot/cold rack evidence; invalid projection denied');
+console.log('PASS D33 blocked intake at exactly 150 Pa retains P2 and stops modeled servers/work; unknown pressure holds work; clear readings cannot reset confirmed local stop');

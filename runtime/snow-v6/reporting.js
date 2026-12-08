@@ -32,8 +32,14 @@ function alarmInput(snapshot,quality){
     seen.add(a.id);
   }
   if(!Array.isArray(unknown)||unknown.length>64||unknown.some(a=>!a||!idOk(a.id)||![1,2,3].includes(a.priority)))throw Error('REPORT_UNKNOWN_ROW');
+  // A caller may omit the optional aggregate, but an explicitly unknown
+  // clause is still missing evidence. It must not be erased by that omission.
+  for(const a of alarms)if(a.clauses?.some(c=>c.status==='UNKNOWN')&&!unknown.some(x=>x.id===a.id))
+    unknown.push({id:a.id,priority:a.priority,status:'UNKNOWN',partial:true,
+      missingClauses:a.clauses.filter(c=>c.status==='UNKNOWN').map(c=>c.id)});
   const unclassified=snapshot.alarmUnclassified??null;
-  if(unclassified&&(!idOk(unclassified.id)||!['ACTIVE','INACTIVE','UNKNOWN'].includes(unclassified.status)||unclassified.priority!==null))throw Error('REPORT_UNCLASSIFIED');
+  if(unclassified&&(!idOk(unclassified.id)||!['ACTIVE','INACTIVE','UNKNOWN'].includes(unclassified.status)||unclassified.priority!==null||
+    unclassified.uncertain!==undefined&&typeof unclassified.uncertain!=='boolean'))throw Error('REPORT_UNCLASSIFIED');
   return {pod:snapshot.pod,profile:snapshot.profile,at:snapshot.at,quality,
     alarms:alarms.sort((a,b)=>a.priority-b.priority||a.id.localeCompare(b.id)),
     unknown:unknown.sort((a,b)=>a.id.localeCompare(b.id)),unclassified:clone(unclassified),
@@ -41,7 +47,7 @@ function alarmInput(snapshot,quality){
 }
 function headerFor(v){
   const counts={P1:0,P2:0,P3:0};for(const a of v.alarms)counts['P'+a.priority]++;
-  const uncertain=v.quality!=='FRESH'||v.unknown.length>0||v.unclassified?.status==='UNKNOWN';
+  const uncertain=v.quality!=='FRESH'||v.unknown.length>0||v.unclassified?.status==='UNKNOWN'||v.unclassified?.uncertain===true;
   // Unknown is an explicit prototype extension: unavailable evidence is never a
   // Normal indication. A known P1/P2 keeps its severity and discloses uncertainty.
   const status=counts.P1?'Fault':counts.P2?'Degraded':uncertain?'Unknown':v.protectiveHold||v.unclassified?.status==='ACTIVE'?'Degraded':'Normal';
@@ -93,10 +99,23 @@ function createAlarmReporter({state}={}){
         if(v.quality!=='FRESH'){
           next[id]={...(old??a),confidence:'UNKNOWN'};if(old?.confidence==='KNOWN')emit('EVIDENCE_LOST',old,old);continue;
         }
+        const partial=unknown.has(id);
+        // A grouped alarm can remain active while a more severe subordinate
+        // condition becomes unknown (for example fire alarm still reported,
+        // gas-release feedback missing). That is lost evidence, not recovery.
+        // Keep the previous severity/stage until fresh complete evidence can
+        // lower it; independently observed worsening remains reportable.
+        if(partial&&old&&(a.priority>old.priority||a.priority===old.priority&&a.stage<old.stage)){
+          next[id]={...old,confidence:'UNKNOWN'};
+          if(old.confidence==='KNOWN')emit('EVIDENCE_LOST',old,old);
+          continue;
+        }
+        next[id].confidence=partial?'UNKNOWN':'KNOWN';
         if(!old)emit('RAISED',a);
         else if(a.priority<old.priority||a.priority===old.priority&&a.stage>old.stage)emit('ESCALATED',a,old);
         else if(a.priority>old.priority||a.priority===old.priority&&a.stage<old.stage)emit('DEESCALATED',a,old);
-        else if(old.confidence==='UNKNOWN')emit('EVIDENCE_RESTORED',a,old);
+        else if(partial&&old.confidence==='KNOWN')emit('EVIDENCE_LOST',old,old);
+        else if(!partial&&old.confidence==='UNKNOWN')emit('EVIDENCE_RESTORED',a,old);
       }
       for(const [id,old] of Object.entries(saved.active))if(!current[id]){
         if(v.quality!=='FRESH'||unknown.has(id)){

@@ -1,0 +1,48 @@
+{
+  "source": "p40-06-leaks: with PCP-01 dead a leak goes unseen until coolant runs low.",
+  "alarm": {
+    "id": "pcp-unavailable",
+    "priority": 2,
+    "profile": "P40",
+    "status": "ACTIVE",
+    "source": {
+      "url": "https://power.snowpod.eu/",
+      "article": "field-alarms",
+      "reviewedAt": "2026-12-07",
+      "basis": "PUBLIC_EDUCATIONAL_MANUAL"
+    },
+    "supplemental": false,
+    "clauses": [
+      {
+        "id": "pcp-dead",
+        "status": "ACTIVE",
+        "missing": [],
+        "observationKind": "REPORTED_LOCAL_STATUS"
+      }
+    ],
+    "missing": [],
+    "basis": "OBSERVATION_DERIVED",
+    "observationKind": "REPORTED_LOCAL_STATUS",
+    "evidenceScope": "SIMULATION_ONLY"
+  },
+  "leak": {
+    "id": "leak-detected",
+    "status": "INACTIVE",
+    "priority": null,
+    "source": {
+      "url": "https://power.snowpod.eu/",
+      "article": "part-pcp01"
+    },
+    "basis": "REPORTED_LOCAL_STATUS",
+    "priorityOpen": true
+  },
+  "hold": false,
+  "job": {
+    "id": "LEAK-UNKNOWN",
+    "owner": "LOCAL",
+    "server": 1,
+    "watts": 9000,
+    "portable": false,
+    "checkpoint": true
+  }
+}

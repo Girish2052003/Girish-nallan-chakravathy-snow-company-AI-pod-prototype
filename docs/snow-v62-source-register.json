@@ -1,5 +1,5 @@
 {
-  "reviewedAt": "2026-12-07",
+  "reviewedAt": "2026-12-08",
   "manual": {
     "retrievedAt": "2026-12-07",
     "source": "https://power.snowpod.eu/",
@@ -19,7 +19,10 @@
         "requirementIds": [
           "W31"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "89036b55184083ef0ba634de4901700199e16359e8c2d314c251696f3cde145d",
+        "currentRenderedCharacters": 2167,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "start-controls",
@@ -30,7 +33,10 @@
         "requirementIds": [
           "W31"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "d8feab44e8f1d310dd01072cb62b12519d4909abe0c063fe7bde000e3deb4eee",
+        "currentRenderedCharacters": 1574,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "start-wires",
@@ -41,7 +47,10 @@
         "requirementIds": [
           "W31"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "28d64ddcfb3e2153111de36307ff6d5edf00003ab199355b6ee67594448e9ffc",
+        "currentRenderedCharacters": 2462,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "start-console",
@@ -52,7 +61,10 @@
         "requirementIds": [
           "W25"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "5d7349d8f3ce2c407877e8fbd6b65df2770da3bc4a86eba70c3d85c4cb4cb907",
+        "currentRenderedCharacters": 3638,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "start-trend",
@@ -63,7 +75,10 @@
         "requirementIds": [
           "W25"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "3e9a8a95d88fc784058ae87490a6bc6c5411f8a9931290eb86343c92d7a5414b",
+        "currentRenderedCharacters": 2537,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "path-01-station",
@@ -74,7 +89,10 @@
         "requirementIds": [
           "W29"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "de17bedd937598a2fd689dd823756d77880388f687e7fcb00ac4776d98a43470",
+        "currentRenderedCharacters": 1475,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "path-02-grid",
@@ -85,7 +103,10 @@
         "requirementIds": [
           "W29"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "9bf1a117289a538a7c1878da1ab82cc015bb1454185e485283377fbf3f990774",
+        "currentRenderedCharacters": 1312,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "path-03-kiosk",
@@ -96,7 +117,10 @@
         "requirementIds": [
           "W29"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "7e68b4da833f48614ccb664aa15f6bb674a54ea0ee0208fcaecaa643a9391b1c",
+        "currentRenderedCharacters": 1820,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "path-04-cable-earth",
@@ -107,7 +131,10 @@
         "requirementIds": [
           "W29"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "bf95180a196f2d8eaac6e50afa4bbe0a3951969f35eb741d66c77a53c30e4543",
+        "currentRenderedCharacters": 2408,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "path-05-msb",
@@ -118,7 +145,10 @@
         "requirementIds": [
           "W29"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "b32ec491b877bd58bcf9211b8789b34c5d7b4fa52ccc6e91a843cb6eadc5fa4f",
+        "currentRenderedCharacters": 1832,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "path-06-busways",
@@ -130,7 +160,10 @@
           "W05",
           "W07"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "0d7aad4d5da70263cf538ec9b953f5778f0cfe0f8405e7327198c646180bda74",
+        "currentRenderedCharacters": 1926,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "path-07-racks",
@@ -139,7 +172,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "SUPPORTING_CONTEXT"
+        "classification": "SUPPORTING_CONTEXT",
+        "currentRenderedTextSha256": "49801e02b1a3674772d14adea41f365d3ad3c5ab9ba91bcb9e7e079abf1ab3ee",
+        "currentRenderedCharacters": 1599,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "path-08-ups",
@@ -151,7 +187,10 @@
           "W09",
           "W10"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "c3abd06c1832cb29ab90fedfd4908830590d9df6133141fc07877c28e692bec1",
+        "currentRenderedCharacters": 1827,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "path-09-air",
@@ -162,7 +201,10 @@
         "requirementIds": [
           "W18"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "2b6def894b1ce5e26266815310a0396f195155850913c5c03157d74ca917a224",
+        "currentRenderedCharacters": 1986,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "path-10-bms",
@@ -175,7 +217,10 @@
           "W06",
           "W08"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "2ece4f0d085d9fb69a7b8e3219ad464f36c80ee73d6b2bf7223086653ebc9c16",
+        "currentRenderedCharacters": 1629,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "path-11-fire",
@@ -186,7 +231,10 @@
         "requirementIds": [
           "W26"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "62cc9efd485e0bb8a9af4ebe86110606c3e0a065e340dc4ecb96d5d4c663c352",
+        "currentRenderedCharacters": 2288,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "path-12-people",
@@ -195,7 +243,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "SUPPORTING_CONTEXT"
+        "classification": "SUPPORTING_CONTEXT",
+        "currentRenderedTextSha256": "9798c73900db17db89066ae224c876ba5e85480697de0306f2d08718beb5994b",
+        "currentRenderedCharacters": 1381,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "path-13-other-sources",
@@ -206,7 +257,10 @@
         "requirementIds": [
           "W33"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "039bcdef94601d5d6314d7c90faf3e8d0c21c845c3c32a39df6a5e431229e696",
+        "currentRenderedCharacters": 1420,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "p40-01-liquid",
@@ -215,7 +269,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "SUPPORTING_CONTEXT"
+        "classification": "SUPPORTING_CONTEXT",
+        "currentRenderedTextSha256": "465d8840bf6d235f04d77e4cc2b142feaca6ccc6093d01e6915e1868674568ed",
+        "currentRenderedCharacters": 1662,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "p40-02-cdus",
@@ -226,7 +283,10 @@
         "requirementIds": [
           "W19"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "8bb2165f165f11f430770a1e63783a3ae0379b11bd8e3537f4d6ff4d68f071e6",
+        "currentRenderedCharacters": 1830,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "p40-03-hveragerdi",
@@ -237,7 +297,10 @@
         "requirementIds": [
           "W20"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "d1b0a25f7c394a2774f6b36e085c00e960e7d1350294174af1ca95c8d32bcf93",
+        "currentRenderedCharacters": 1663,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "p40-04-glycol",
@@ -249,7 +312,10 @@
           "W21",
           "W22"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "59289c800c459577a0affb0596c94b2fb154ca5a2d0425aac6995dfd0ae57e58",
+        "currentRenderedCharacters": 1718,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "p40-05-air",
@@ -261,7 +327,10 @@
           "W14",
           "W23"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "8ee3dcb666be8011b34816f8088a88817a5b68e09d0b9a7aa33cd43987f117bb",
+        "currentRenderedCharacters": 1456,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "p40-06-leaks",
@@ -272,7 +341,10 @@
         "requirementIds": [
           "W15"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "31265dc6a9866e2c913e519afb1d93f960919214ce3118c110eca4d8eb23bc97",
+        "currentRenderedCharacters": 1194,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "heat-bambahus",
@@ -283,7 +355,10 @@
         "requirementIds": [
           "W24"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "cdcb008340c704e209d3bc56daa86f3fa9c792fc7159a9af1f8415981edfd1b6",
+        "currentRenderedCharacters": 1232,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "field-energise",
@@ -294,7 +369,10 @@
         "requirementIds": [
           "W30"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "3c4314b8d869e64093e33c01b8a21c0c57c0a22f57eedbd8bff8ccf3d2caeee7",
+        "currentRenderedCharacters": 1992,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "field-alarms",
@@ -306,7 +384,10 @@
           "W13",
           "W16"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "560a8cd99785d337055afed335ac8c285de1e936643cc4a424eec42dd0a97046",
+        "currentRenderedCharacters": 4796,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "field-faults",
@@ -317,7 +398,10 @@
         "requirementIds": [
           "W30"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "51f7ddc23c5d6e7bbdf6fd5476fa90f499adcf10e7725ee51ad2613d7fa67ab4",
+        "currentRenderedCharacters": 1709,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "field-earthing",
@@ -328,7 +412,10 @@
         "requirementIds": [
           "W28"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "5782bc7ab8611363a6eb9027585bd73158d7768089d526a960d1c99ccade9f80",
+        "currentRenderedCharacters": 1209,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "field-epo-test",
@@ -339,7 +426,10 @@
         "requirementIds": [
           "W27"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "26c6c43075eb1c234b3c0f7780ea0221b28debbcd4ae7415e14288eceb831dfc",
+        "currentRenderedCharacters": 1716,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "field-numbers",
@@ -350,7 +440,10 @@
         "requirementIds": [
           "W30"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "562623b2bf2034b395d22a436b38c1784874d0f5003e0933a662319a04c39656",
+        "currentRenderedCharacters": 1428,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "phys-why-high-voltage",
@@ -361,7 +454,10 @@
         "requirementIds": [
           "W32"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "763f7396bd35e4c6d8fa9244f38326ae83a65bdc86f71d3c0f9ac01c170ee517",
+        "currentRenderedCharacters": 700,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "phys-three-phase",
@@ -372,7 +468,10 @@
         "requirementIds": [
           "W32"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "2d4f20e35b4a223d4c16bcbbf6fa5d588b0081983ec43eb9a5f84065c98c675f",
+        "currentRenderedCharacters": 1053,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "phys-kw-kva",
@@ -383,7 +482,10 @@
         "requirementIds": [
           "W32"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "a7a9d01ddf7b35dfa0446276994f8766280685e193ad3c71d96674b8da101901",
+        "currentRenderedCharacters": 615,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "phys-volt-drop",
@@ -394,7 +496,10 @@
         "requirementIds": [
           "W32"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "b64e0bd5648104004e74edb0998674eb41aabdb28d9ecb12e3273f8b8077324c",
+        "currentRenderedCharacters": 608,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "phys-fault-current",
@@ -405,7 +510,10 @@
         "requirementIds": [
           "W32"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "9c19fa90c37c7f7029b6f3dd9cffa3bf1eb1282d8cc43707487dd485faeae141",
+        "currentRenderedCharacters": 976,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "phys-selectivity",
@@ -416,7 +524,10 @@
         "requirementIds": [
           "W32"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "5a4e4b2e62d148b76bbcc12df9a4e2db4722ef216d5ecffcb76e197c07e718a2",
+        "currentRenderedCharacters": 845,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "phys-earthing",
@@ -427,7 +538,10 @@
         "requirementIds": [
           "W28"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "8a54bc2af20c2dad715be02a74d9c9f65df8efbb2d418a63b0cce36d9b9eebe2",
+        "currentRenderedCharacters": 1214,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "phys-rcd",
@@ -438,7 +552,10 @@
         "requirementIds": [
           "W28"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "71eef19fc762b5de119211537873abd0e723b4a80aba6c0f0be23c9426e38499",
+        "currentRenderedCharacters": 899,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "phys-derating",
@@ -449,7 +566,10 @@
         "requirementIds": [
           "W32"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "ca7a0aa6dc77a27fc35d37f1fb2f037f36ab26c04f788e620065f7871be3be81",
+        "currentRenderedCharacters": 774,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-plant_geo",
@@ -460,7 +580,10 @@
         "requirementIds": [
           "W33"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "45a3e34994d7016f6edf79fedc239ce5b12eee7eb0bb84e3b92399605b40326b",
+        "currentRenderedCharacters": 502,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-plant_hydro",
@@ -471,7 +594,10 @@
         "requirementIds": [
           "W33"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "ec371fcd11738da2d9a597a59fc23fab07d91070228d5dd9a473dea99a5db1ed",
+        "currentRenderedCharacters": 485,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-line_hv",
@@ -480,7 +606,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "77ce664dcc856b46bd5ab5e90279223e383d4297960c0336e80a43bdf3c2f45b",
+        "currentRenderedCharacters": 452,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-substation",
@@ -489,7 +618,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "d530c3c420e1b601d2f1a8c71ff929661827185f638d1bed7268f04e46ec63bb",
+        "currentRenderedCharacters": 493,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-line_mv",
@@ -498,7 +630,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "4f012f3438c6edff01efdfc8713d894564e2382b40a2cab8aff326e549f3d60b",
+        "currentRenderedCharacters": 474,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-farm_db",
@@ -507,7 +642,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "336bda9345decfc6be1fdd9ef0c8a19eea3e596d83eacd450e96e668b2405ac4",
+        "currentRenderedCharacters": 611,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-gen_dsl",
@@ -518,7 +656,10 @@
         "requirementIds": [
           "W33"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "a11e70f7e716727c66a2447fe3581e703ba9d237ca29e869d16661b32300b049",
+        "currentRenderedCharacters": 648,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-bess",
@@ -529,7 +670,10 @@
         "requirementIds": [
           "W33"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "8f205321e08352de4914c11c6eb1668144297dc33d7f96dd8759f6e9238703f1",
+        "currentRenderedCharacters": 615,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-ats",
@@ -540,7 +684,10 @@
         "requirementIds": [
           "W33"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "a1ebce4735ec5a0bd94d645ee36d19f710cc2eecf299ce591b1d6d885da0750e",
+        "currentRenderedCharacters": 644,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-rmu",
@@ -549,7 +696,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "b4f7f55f93ff4780fe55090c36442f831dfdbb99aaf0de147613689ad3e6c808",
+        "currentRenderedCharacters": 471,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-tx",
@@ -558,7 +708,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "85c478e6236416f9e75eaf85acc9b057e007667408affab0c88c632706bc974f",
+        "currentRenderedCharacters": 1013,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-lv_fs",
@@ -567,7 +720,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "c67eae801f76b5fd39a5674e5376cd08a2c753fb4fc5a6b8ab277669e3cb4deb",
+        "currentRenderedCharacters": 702,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-cable_lv",
@@ -576,7 +732,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "fd9b796610080e87724476d202ecf0c63b57d0723c1f8be51212061108c6c749",
+        "currentRenderedCharacters": 553,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-earth",
@@ -587,7 +746,10 @@
         "requirementIds": [
           "W28"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "f8634fbd4a65587e9d8184bf9acade16227292d75b90f995a8cbb860a60b0fee",
+        "currentRenderedCharacters": 664,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-cable_al",
@@ -596,7 +758,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "5154570656a04f4400cc34ddb5980bf4852b567932770e58c865b8db9e815ed2",
+        "currentRenderedCharacters": 554,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-mccb",
@@ -605,7 +770,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "ab1adebe56669583e1a8e4981f8dc2d0c108e64b24008a5fa1337528347f2f1f",
+        "currentRenderedCharacters": 1143,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-meter",
@@ -616,7 +784,10 @@
         "requirementIds": [
           "W03"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "bd58e3c529f1da6a418e3136c0044a6ee26c3a026588f3b5f058bab52b362b67",
+        "currentRenderedCharacters": 652,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-spd",
@@ -625,7 +796,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "ce6b31589205298cdd76908fa2c80d7a3e3e3bd2c4be6acc32bb72398128edad",
+        "currentRenderedCharacters": 405,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-busbar",
@@ -634,7 +808,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "502f944e480b6693d57bc8559d7dc197e2560a790ac632cc949331425678cafa",
+        "currentRenderedCharacters": 833,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-mcb4",
@@ -643,7 +820,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "f415cac07ad0a2f19d08b4b7d34a79f9c1fa91af57de7648373b52acbaf77e83",
+        "currentRenderedCharacters": 473,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-mcb1",
@@ -652,7 +832,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "62808ee615b5d9fe4b4f13ed6adc869e6e4b8c4083a5c4af0b8d2b3e57075a21",
+        "currentRenderedCharacters": 559,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-met",
@@ -663,7 +846,10 @@
         "requirementIds": [
           "W28"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "b14f7692dc767ab4818bb7ef044820f6e32869bb1eefe0d82ced7104c9f74773",
+        "currentRenderedCharacters": 438,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-cable_fdr",
@@ -672,7 +858,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "80021a67979991f012001f2ea1cff1a8cba1d5e12d55a291d4330fd3cf632867",
+        "currentRenderedCharacters": 507,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-acb",
@@ -681,7 +870,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "b2fa6c5e55f3b733e5ec4cbbf34985772d373e627e79c3cdff662966a0a22e0c",
+        "currentRenderedCharacters": 524,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-ups",
@@ -693,7 +885,10 @@
           "W09",
           "W11"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "2113f68f396a76f210e278c9b273a52689fe7be354785feb444c14f4bca9193d",
+        "currentRenderedCharacters": 1108,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-db_ups",
@@ -702,7 +897,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "2e4d6b65342d6c1dd004b4da1532736b975171c64d575c52411d939ac5041dcb",
+        "currentRenderedCharacters": 422,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-db_f",
@@ -711,7 +909,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "9c5991c2fb211dfb90770fa2466253d8aace4336e64476da07c52024b4e6e00d",
+        "currentRenderedCharacters": 694,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-cb103",
@@ -720,7 +921,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "08e8fea2b2094a61f5f157aa8b4381187a42b59b1936b99bf0e00ff6eaa33b1f",
+        "currentRenderedCharacters": 527,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-htr131",
@@ -729,7 +933,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "4c088740b4d540ec486c2563a35563d3b9419b5f93832e6fa66d7564f01cc9b1",
+        "currentRenderedCharacters": 478,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-tf01",
@@ -738,7 +945,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "26488b0ec4af73e5c0d95be6d769464434fd1162efa6c0f2caeded7bab7593e0",
+        "currentRenderedCharacters": 459,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-epo",
@@ -749,7 +959,10 @@
         "requirementIds": [
           "W27"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "5de12b3f4f7906602d1f9dc081a46851ae54bcf18427ca50faa9889cd396363e",
+        "currentRenderedCharacters": 712,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-bms",
@@ -760,7 +973,10 @@
         "requirementIds": [
           "W12"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "6119fb10deb09533143450bdb5df999c55df65ca5cfee8b242d524fbdebe5815",
+        "currentRenderedCharacters": 963,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-facp",
@@ -772,7 +988,10 @@
           "W12",
           "W26"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "d51a957b9dfa88fc1d69724c64202213e8f231a47dc536fa1968ad36017c1899",
+        "currentRenderedCharacters": 1072,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-ig55",
@@ -783,7 +1002,10 @@
         "requirementIds": [
           "W26"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "0edca54a25f08ee4e655966a8f1684a31ee3add5df053df3ec7473470b9f6a34",
+        "currentRenderedCharacters": 596,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-asd",
@@ -794,7 +1016,10 @@
         "requirementIds": [
           "W26"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "67d32ac7c53181d14e1ee5e5d93afb150277d2033cad6951861b1de29fc9e1b4",
+        "currentRenderedCharacters": 540,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-busway",
@@ -803,7 +1028,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "d195a0a667d52c801f30875317f1ae7a7594ea94b67429c1adec1fe47f7d02d2",
+        "currentRenderedCharacters": 795,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-tapoff",
@@ -812,7 +1040,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "cf20085f23710eab2d40d3c1e8d668dc73298ef0cd5942e012c4eacf15a95dd6",
+        "currentRenderedCharacters": 890,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-pdu",
@@ -821,7 +1052,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "728061d257062a9e0fdd80a3688cc86a5a4c4c294b7aa42a3fc37db45b91a8da",
+        "currentRenderedCharacters": 1281,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-b200",
@@ -830,7 +1064,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "c40e58e2ca0540bbeba3f804565e09a6563204d7a974b28ac9b9060713fe53ff",
+        "currentRenderedCharacters": 1097,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-sn5600",
@@ -839,7 +1076,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "aac5769e52dcad0abcd13e25bb3c0f04f0b6e76f01e8c6217a1148dcc841d8af",
+        "currentRenderedCharacters": 415,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-storage",
@@ -848,7 +1088,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "b9e05b3f83396ac80a28e2275c91c3d566408ee3c4082612168a43ca6270bc9b",
+        "currentRenderedCharacters": 427,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-mgmt_sw",
@@ -859,7 +1102,10 @@
         "requirementIds": [
           "W02"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "fcaf8b05b3dbfacc1565d0159211608fcae0ba5d9a73c49e9a9c130aae0d170e",
+        "currentRenderedCharacters": 437,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-router",
@@ -871,7 +1117,10 @@
           "W01",
           "W02"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "64272f52a99830ca20fbe8193e7d46f7ee8d1a0a10742ca9926305feee0a439f",
+        "currentRenderedCharacters": 393,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-r1pdu",
@@ -882,7 +1131,10 @@
         "requirementIds": [
           "W11"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "5fe4dc7c3769db71338ffefa78b56f4f3edb2e075fbe62f8509b6aa3fde462bc",
+        "currentRenderedCharacters": 495,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-fibre",
@@ -893,7 +1145,10 @@
         "requirementIds": [
           "W02"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "b70ca5731125f83c0152463e1ab581e57722ca6c2ceca5c3d0a5af653bf6f66a",
+        "currentRenderedCharacters": 398,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-odf",
@@ -902,7 +1157,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "67430699af5dbbc327745b9c72ea77936ba189fc910effcaec7ac1d7e99668f9",
+        "currentRenderedCharacters": 470,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-htr103",
@@ -911,7 +1169,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "7f2b865e4682429e8fa54f43c400c372393657416e4a04b79e91881fa75e190d",
+        "currentRenderedCharacters": 694,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-md01",
@@ -923,7 +1184,10 @@
           "W16",
           "W17"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "87b3962e6033056431ebde149ea214fc439fd40e8c3d536af7fec8584c7c0d25",
+        "currentRenderedCharacters": 483,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-md02",
@@ -934,7 +1198,10 @@
         "requirementIds": [
           "W17"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "1a2a875c61a0256cac65869d590171b8e4023ab0454d65bbb1c7efeacfdc36fb",
+        "currentRenderedCharacters": 674,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-md04",
@@ -943,7 +1210,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "c513df4d2555f6c298bffd5648da967e0ac90289462be1a6d29bc368bc2f96da",
+        "currentRenderedCharacters": 566,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-fan",
@@ -952,7 +1222,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "5c2cfd7037c3436d6e5512c25d128831ad19f74eeecc7ae62e5ad40a6a311c21",
+        "currentRenderedCharacters": 827,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-sensor",
@@ -964,7 +1237,10 @@
           "W16",
           "W18"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "7b15fcbc4dfc0fbf0e5043ef4c62a30ac1553196f8e6ed4bf43e4fc08e159423",
+        "currentRenderedCharacters": 1132,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-busway8",
@@ -973,7 +1249,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "f037b4feb27e087fd6d6b3b3bf127d569520a749f8405bc5660f3596d2e628f7",
+        "currentRenderedCharacters": 671,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-b200l",
@@ -984,7 +1263,10 @@
         "requirementIds": [
           "W22"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "cb8f4691060a1824f5f621e64f11e5b3e3af8836188249979ea444fc1f902b73",
+        "currentRenderedCharacters": 1100,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-cdm",
@@ -993,7 +1275,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "d9064dfed7ea483f8cb97585535a0aabeea380d8bfa1908dd47d71ec126c5749",
+        "currentRenderedCharacters": 660,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-irc",
@@ -1002,7 +1287,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "7a5a5145da2dff6f8ee89130b3f2945aa6cba142b146f574b3a6e026a94f9829",
+        "currentRenderedCharacters": 806,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-r1pdu3",
@@ -1013,7 +1301,10 @@
         "requirementIds": [
           "W11"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "1c31fdc7df03597f4e5304f0ee84e54d48c6d6457d196e5f1cf818320190536c",
+        "currentRenderedCharacters": 625,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-sse_t8264",
@@ -1022,7 +1313,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "5a7fa9b4002097c4eb3caee0f9f4328d6fde3e490444cb016f41b8ba48064b65",
+        "currentRenderedCharacters": 514,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-asg_storage",
@@ -1031,7 +1325,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "e6d976c6892ce3992c789cb6c23b22e7603bbfc193a3c593ae065c7a674a2f03",
+        "currentRenderedCharacters": 483,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-tcs_main",
@@ -1040,7 +1337,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "ca203aaaaae99a4604aeea40f8f05194f3672051954936baa81fec0c85e655b4",
+        "currentRenderedCharacters": 746,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-cdu_farm",
@@ -1051,7 +1351,10 @@
         "requirementIds": [
           "W19"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "83c24ff207a9ba0d807aab08d0d40c8dbfebe69c604a3fee10ad86a1dfb69cf3",
+        "currentRenderedCharacters": 999,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-cdu_gly",
@@ -1062,7 +1365,10 @@
         "requirementIds": [
           "W19"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "f77af1e95f61e6f564f4145a1bd342eafd7858db097910b4c6cc18177b38437c",
+        "currentRenderedCharacters": 668,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-pcp01",
@@ -1074,7 +1380,10 @@
           "W04",
           "W15"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "c5e90355593da419cc0beaa7f211fbc1d9be02e81299a6d17dc4774073411628",
+        "currentRenderedCharacters": 522,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-leak",
@@ -1085,7 +1394,10 @@
         "requirementIds": [
           "W15"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "bec926c4473bd17aa8d905bfbd8f060e700d48c3fc9a0e8e8a47d9b64543f05d",
+        "currentRenderedCharacters": 595,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-heatmeter",
@@ -1096,7 +1408,10 @@
         "requirementIds": [
           "W04"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "c8d7f2be551ad33d632c4bda58d6f0d19b936712c9cc071de42949b7900ab391",
+        "currentRenderedCharacters": 488,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-gly_main",
@@ -1105,7 +1420,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "3b06a607b22f8fa1c9185a993f65b2ea640ad061f81ce47a9f3ef2be856b3c12",
+        "currentRenderedCharacters": 525,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-hm01",
@@ -1116,7 +1434,10 @@
         "requirementIds": [
           "W21"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "455cb9da22af0f0748d73b8821c50af1ec2c57d096d586dc6e4ad399afa827a4",
+        "currentRenderedCharacters": 663,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-dc01",
@@ -1127,7 +1448,10 @@
         "requirementIds": [
           "W21"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "1a25e8a17a83261d98062ceabdfc51761aed90513c28d99c1209d1ea5295167a",
+        "currentRenderedCharacters": 884,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-farm_pipe",
@@ -1138,7 +1462,10 @@
         "requirementIds": [
           "W20"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "9524ec9722f04ee62de7815d5d337d8a3142159983d6f0dc902a57341a99e487",
+        "currentRenderedCharacters": 553,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-gh_water",
@@ -1149,7 +1476,10 @@
         "requirementIds": [
           "W20"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "5aa4d6d042c831b760ce3d2d2267cb75e56a070117f83413237d0d0af20ff3b2",
+        "currentRenderedCharacters": 1168,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-bambahus",
@@ -1160,7 +1490,10 @@
         "requirementIds": [
           "W24"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "20d562d5908f31ab060d7accad194307c5452f91c2dc36aed8bc8ef15f9aec07",
+        "currentRenderedCharacters": 666,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-batten",
@@ -1171,7 +1504,10 @@
         "requirementIds": [
           "W34"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "543ebdba601a57857a5083c753e5b5233ba08401ccef02bd93144e9d71a98a99",
+        "currentRenderedCharacters": 501,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-emlum",
@@ -1182,7 +1518,10 @@
         "requirementIds": [
           "W34"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "49e934ca126251a571384777f531ef66db0aaf667923d6d7ee8c79fe44dc6628",
+        "currentRenderedCharacters": 453,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-socket",
@@ -1193,7 +1532,10 @@
         "requirementIds": [
           "W34"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "21ef24b89e31fb16660fb391c3cbc6c8059d2bf73b6e1ad885a685fa88f0029c",
+        "currentRenderedCharacters": 757,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-sd",
@@ -1204,7 +1546,10 @@
         "requirementIds": [
           "W34"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "f7d1c828cc9e6bbc2aad6413e70d3ce4ec9fc7683dcb0b7842f65ad9ecd6ade4",
+        "currentRenderedCharacters": 482,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-sounder",
@@ -1215,7 +1560,10 @@
         "requirementIds": [
           "W34"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "ea95c955b9268342183032a78a04a734b7a02cad24d667d66e24c24fbf259860",
+        "currentRenderedCharacters": 450,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-fbs",
@@ -1226,7 +1574,10 @@
         "requirementIds": [
           "W34"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "fef1897d56416d8de73e8e34c1c93bfa8a5c22e663b54ffe4549dd7604f5056b",
+        "currentRenderedCharacters": 624,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-door",
@@ -1237,7 +1588,10 @@
         "requirementIds": [
           "W34"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "9d256a8640104119196ffc2424bb783731b958cee4f18781aa2f42df45459d2e",
+        "currentRenderedCharacters": 458,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-ids",
@@ -1248,7 +1602,10 @@
         "requirementIds": [
           "W34"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "88533b963d21ed2bd53cd8c8e8fac6cf63565dbc8c9388f9cb3b6309fea638dc",
+        "currentRenderedCharacters": 550,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-pir",
@@ -1259,7 +1616,10 @@
         "requirementIds": [
           "W34"
         ],
-        "classification": "MAPPED_REQUIREMENT"
+        "classification": "MAPPED_REQUIREMENT",
+        "currentRenderedTextSha256": "fc74918d36fa9717bc7032f87a9f355dd7371f069f124976d6663f3d7f151955",
+        "currentRenderedCharacters": 359,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       },
       {
         "id": "part-fault",
@@ -1268,7 +1628,10 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [],
-        "classification": "PHYSICAL_COMPONENT_BACKGROUND"
+        "classification": "PHYSICAL_COMPONENT_BACKGROUND",
+        "currentRenderedTextSha256": "779b4a74ed14d8a8b89420146f372a0c680445559260e818d8019dc214431da9",
+        "currentRenderedCharacters": 1000,
+        "currentRetrievedAt": "2026-12-07T23:55:59.768Z"
       }
     ],
     "restrictedSource": {
@@ -1276,7 +1639,8 @@
       "access": "SUPPLIER_SIGN_IN_REQUIRED",
       "observedPageTitle": "Supplier sign-in · Snow",
       "required": "Authorized revisioned specs and as-built maps; no login or email access request performed."
-    }
+    },
+    "currentComparison": "All121 ordered navigation IDs and119000 characters match earlier census. Earlier complete manual text was not retained locally; equal census/character count is NOT a complete bytewise-content comparison. Reviewed prior exact excerpts and current full text; no changed public cap/alarm/thermal threshold identified."
   },
   "requirements": [
     {
@@ -1728,120 +2092,369 @@
       "slug": "african-solarpunk",
       "date": "2026-09-24",
       "renderedLines": 183,
-      "coverage": "Fullarticle+notes"
+      "coverage": "Fullarticle+notes",
+      "url": "https://snowpod.eu/blog/african-solarpunk/",
+      "currentRenderedTextSha256": "ab67d2605f91ccfb1403648fe4078441032d7f0b761e0ada25966323c8fb51da",
+      "currentRenderedCharacters": 31276,
+      "currentRetrievedAt": "2026-12-08T00:06:25.979Z"
     },
     {
       "number": "001",
       "slug": "you-are-the-oil",
       "date": "2026-09-26",
       "renderedLines": 256,
-      "coverage": "Fullarticle+notes"
+      "coverage": "Fullarticle+notes",
+      "url": "https://snowpod.eu/blog/you-are-the-oil/",
+      "currentRenderedTextSha256": "70843678c0bb2bfbc96ea778f44075e21adf8cb702353f2173c5271be370d1d5",
+      "currentRenderedCharacters": 37789,
+      "currentRetrievedAt": "2026-12-08T00:06:25.979Z"
     },
     {
       "number": "002",
       "slug": "agriculture-intelligence",
       "date": "2026-10-05",
       "renderedLines": 94,
-      "coverage": "Fullarticle+notes"
+      "coverage": "Fullarticle+notes",
+      "url": "https://snowpod.eu/blog/agriculture-intelligence/",
+      "currentRenderedTextSha256": "0aa03f58cd6ed300d4664d5738568f022546c1fa5d1c6d75f3dd108b393cd9c8",
+      "currentRenderedCharacters": 3884,
+      "currentRetrievedAt": "2026-12-08T00:06:25.979Z"
     },
     {
       "number": "003",
       "slug": "agriculture-intelligence-xs",
       "date": "2026-10-05",
       "renderedLines": 78,
-      "coverage": "Fullarticle+notes"
+      "coverage": "Fullarticle+notes",
+      "url": "https://snowpod.eu/blog/agriculture-intelligence-xs/",
+      "currentRenderedTextSha256": "fedb7ceafe61a5ab9712d9181e731ee1c78ac6182b3a6ca62f50c8dc877ec0a4",
+      "currentRenderedCharacters": 1988,
+      "currentRetrievedAt": "2026-12-08T00:06:25.979Z"
     },
     {
       "number": "004",
       "slug": "the-bambahus",
       "date": "2026-10-15",
       "renderedLines": 144,
-      "coverage": "Fullarticle+notes"
+      "coverage": "Fullarticle+notes",
+      "url": "https://snowpod.eu/blog/the-bambahus/",
+      "currentRenderedTextSha256": "9d78d5761ec6fdce83e1f1c5e6dc1551b1f0174b55f04f8d168f62ff76700497",
+      "currentRenderedCharacters": 9183,
+      "currentRetrievedAt": "2026-12-08T00:06:25.979Z"
     },
     {
       "number": "005",
       "slug": "icelandic-solarpunk",
       "date": "2026-11-08",
       "renderedLines": 97,
-      "coverage": "Fullarticle+notes"
+      "coverage": "Fullarticle+notes",
+      "url": "https://snowpod.eu/blog/icelandic-solarpunk/",
+      "currentRenderedTextSha256": "cc5563576dbdf98f62709d1be3b59361dbcb259bd42b75dd4565709d2c75d2ab",
+      "currentRenderedCharacters": 8489,
+      "currentRetrievedAt": "2026-12-08T00:06:25.979Z"
     },
     {
       "number": "006",
       "slug": "lessons-from-life-on-earth",
       "date": "2026-11-12",
       "renderedLines": 144,
-      "coverage": "Fullarticle+notes"
+      "coverage": "Fullarticle+notes",
+      "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+      "currentRenderedTextSha256": "1d974cfc04659e421073d64a9d85bdc347d262f683ca13473fa02ba6f7cb94ad",
+      "currentRenderedCharacters": 11988,
+      "currentRetrievedAt": "2026-12-08T00:06:25.979Z"
     },
     {
       "number": "007",
       "slug": "applied-robotics",
       "date": "2026-11-13",
       "renderedLines": 98,
-      "coverage": "Fullarticle+notes"
+      "coverage": "Fullarticle+notes",
+      "url": "https://snowpod.eu/blog/applied-robotics/",
+      "currentRenderedTextSha256": "914fc5814269e7d8d053195ed454f80062390dc22595af6722243156ef9c2d6a",
+      "currentRenderedCharacters": 6017,
+      "currentRetrievedAt": "2026-12-08T00:06:25.979Z"
     },
     {
       "number": "008",
       "slug": "applied-ai-to-africas-mines",
       "date": "2026-11-15",
       "renderedLines": 275,
-      "coverage": "Fullarticle+64notes"
+      "coverage": "Fullarticle+64notes",
+      "url": "https://snowpod.eu/blog/applied-ai-to-africas-mines/",
+      "currentRenderedTextSha256": "e9443e76581fdf8ea8e9734a842c2af2d626707bdd28ce1568774f12f72dd3fb",
+      "currentRenderedCharacters": 44569,
+      "currentRetrievedAt": "2026-12-08T00:06:25.979Z"
     },
     {
       "number": "009",
       "slug": "applied-ai-in-a-vet-clinic",
       "date": "2026-11-24",
       "renderedLines": 112,
-      "coverage": "Fullarticle+notes"
+      "coverage": "Fullarticle+notes",
+      "url": "https://snowpod.eu/blog/applied-ai-in-a-vet-clinic/",
+      "currentRenderedTextSha256": "73fcdf3a1574dd215be490024d45d64630b9e3bdf83faaaabee46b856eac357a",
+      "currentRenderedCharacters": 9395,
+      "currentRetrievedAt": "2026-12-08T00:06:25.979Z"
     }
   ],
   "companyPages": [
     {
-      "url": "https://snowpod.eu/",
-      "status": "READ",
-      "class": "Farm intake/site screening"
-    },
-    {
       "url": "https://snowpod.eu/about/",
+      "view": null,
       "status": "READ",
-      "class": "Current eight farms/zero pods/2027 target; organisation/background"
-    },
-    {
-      "url": "https://compute.snowpod.eu/",
-      "status": "READ",
-      "class": "Whole server exclusivity/EEA/colocation/on-demand offers; contracts required"
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "3c3f94b985d270b66538f16bc83d0e2c8aca0dfe890febc78381b844396b76aa",
+      "currentRenderedCharacters": 2470
     },
     {
       "url": "https://snowpod.eu/careers/",
+      "view": null,
       "status": "READ",
-      "class": "Organisation/recruiting background"
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "26bc899ed399d46dfdfa937773c012bfd22fae49e38465c177f49b31b88244b6",
+      "currentRenderedCharacters": 4117
     },
     {
       "url": "https://snowpod.eu/contact/",
+      "view": null,
       "status": "READ",
-      "class": "Public enquiry form; not NOC escalation SLA; no message sent"
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "f74030b8cb9d1276830fa73ebf407c9fdc99857c4a05d995da9160965b6704f9",
+      "currentRenderedCharacters": 646
+    },
+    {
+      "url": "https://snowpod.eu/specifications/",
+      "view": null,
+      "status": "SIGN_IN_WALL_READ_PRIVATE_CONTENT_UNAVAILABLE",
+      "class": "ACCESS_BLOCKER",
+      "currentRenderedTextSha256": "de107f64ac939f51f3b055c59c56df747dee6a7a32e74be234c6b6456b181a8d",
+      "currentRenderedCharacters": 563
     },
     {
       "url": "https://snowpod.eu/team/",
-      "status": "WEB_TOOL_UNAVAILABLE",
-      "class": "About includes team; independent team route not verified"
-    },
-    {
-      "url": "https://snowpod.eu/blog/",
+      "view": null,
       "status": "READ",
-      "class": "Ten article census"
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "5d38c0eb1918a68714ee76ecbcc49b0298ce491274a8fec7afd6ae4a0c3f5e07",
+      "currentRenderedCharacters": 708
     },
     {
-      "url": "https://snowpod.eu/harvest/",
-      "status": "BROWSER_PARTIAL",
-      "class": "Static content and seven of eight tours,44steps read; heat tour button no visible effect. Sample amounts explicitly labelled; not monetary or supply-chain measurement."
+      "url": "https://snowpod.eu/about/tshimega-molefe/",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "1598b670189345d6c996fddbba614796f7af8fe026596645ba8bac8dc6fbc498",
+      "currentRenderedCharacters": 213
+    },
+    {
+      "url": "https://snowpod.eu/about/sara-romac/",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "80eae537be4492825eea0258497b6df66e8928be91ac7c16f74157d1e8af4d1b",
+      "currentRenderedCharacters": 827
+    },
+    {
+      "url": "https://snowpod.eu/about/aditya-samant/",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "1a4d1bb88c42ea19695642260303a926696186314ab00b53697132019db49dc8",
+      "currentRenderedCharacters": 413
+    },
+    {
+      "url": "https://snowpod.eu/about/girish-nallan-chakravathy/",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "c890e5f0892e2b08715e8356ea17599137e4db544e5b7542af010974fe8f9611",
+      "currentRenderedCharacters": 919
+    },
+    {
+      "url": "https://snowpod.eu/about/simon-allen/",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "2f4a7ea220860b12ce995ddc72adebcaf98d0ae3f0cc396006b0a6c75c60b5cc",
+      "currentRenderedCharacters": 1337
+    },
+    {
+      "url": "https://snowpod.eu/",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "8990c00f28e037001f4dcb54d3eb057165eeff01296edf05cfaed6764b55fd12",
+      "currentRenderedCharacters": 686
+    },
+    {
+      "url": "https://compute.snowpod.eu/",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "4e20bf37f2be7b269632d12cb67f703cee5ad4459152fd3727f9165d63ecd15d",
+      "currentRenderedCharacters": 822
+    },
+    {
+      "url": "https://compute.snowpod.eu/",
+      "view": "How it works",
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "abef40aa9f455cda3722c3330f029eec1b3fbb2988fed6cb70e041ef9f4a7a03",
+      "currentRenderedCharacters": 1994
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=pod-site-lead",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "cbaf9a1eff86c9490e685e0c5d1f1f5e5bbfe1293555dc30044faf705053b1a3",
+      "currentRenderedCharacters": 1541
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=data-centre-technician",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "1aaf73ed42b3712a09e012ab82d4c3e92076b2d2a5acfa942fe191c7a4397232",
+      "currentRenderedCharacters": 1420
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=electrical-engineer",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "10e6d2e4b0c70c9f1ff752e3963b22a3babbffb365ac5f70ec9a9136f0467e2c",
+      "currentRenderedCharacters": 1436
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=heat-and-water-engineer",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "9c5dfe1a55ef80b9de9ba7443e045b814d263857c503c7a46d227130570eeea4",
+      "currentRenderedCharacters": 1534
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=controls-engineer",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "f6068de536fcc6d84e6a82b9a4f35a319a5312e26e74daf6bcae02d5df464bed",
+      "currentRenderedCharacters": 1868
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=gpu-platform-engineer",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "5908e175392b9f63838319648f5861afb945195fba13bbd580fe575d79e149ee",
+      "currentRenderedCharacters": 1338
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=network-engineer",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "1e2dfa444fc30803ed7a98f1549cf5e56710da42e1f9568e4a38739c324af16d",
+      "currentRenderedCharacters": 1316
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=machine-learning-engineer",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "340cffe0bbf10acc8a8e3d0b837d7a1c370a921e8998b243cd6d9628b036dab5",
+      "currentRenderedCharacters": 1582
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=mining-engineer",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "e1800ba8696f46f1465fe6f64527862c8c4d6a052d3552d776b226e6c723774d",
+      "currentRenderedCharacters": 2356
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=fish-processing-engineer",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "e7a19106e860e324305bf8f8c8692847a88a4b2a2144bfe6ccc59a84a90edb01",
+      "currentRenderedCharacters": 1795
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=clinical-lead",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "f064ac5fb73b3688bbe0617168227282103da4b0d79aa81751265845fd8f2f28",
+      "currentRenderedCharacters": 1646
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=robotics-engineer",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "fc6f456c8b4d215eb0e52c7c4202485ed2299023d459337f77b9a4e1fd56ba04",
+      "currentRenderedCharacters": 1737
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=farm-partnerships-lead",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "b70e9bcf0fe7473246e70f4a35594c0bd289ab26fa332d45c1eedb869f95128d",
+      "currentRenderedCharacters": 1321
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=compute-sales-lead",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "b5129117b897f323fd63927aa95a052283db28dc1f98215727f496d671f9c25e",
+      "currentRenderedCharacters": 1271
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=industry-partnerships-lead",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "f988344178e71b78e47f8074af48b57953c670b021155997b7378dd14bf0fd86",
+      "currentRenderedCharacters": 1426
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=security-and-compliance-lead",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "2496f8ae072be9e313fc3b52995235652eab5d3b54e5ab6763e3f128968956cb",
+      "currentRenderedCharacters": 1330
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=finance-and-procurement",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "b846d93218a88b700d8e43d44170bbc8ea5dfadffca0be266f3774e48b13f35e",
+      "currentRenderedCharacters": 1239
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=people-coordinator",
+      "view": null,
+      "status": "READ",
+      "class": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+      "currentRenderedTextSha256": "bc75b22311c5c6eb52a1ea209efae32e986d1a2eb9f8ffb05503fdd50acdc24e",
+      "currentRenderedCharacters": 1678
     }
   ],
   "limits": [
-    "Supplier specifications require sign-in; no authorized private specifications were opened.",
-    "No complete website sitemap was obtained. Scope is discovered English navigation, 121 public manual articles, 10 indexed Harvest articles, company/compute pages and public map content.",
-    "Translations, downloadable assets, hidden map data and every third-party bibliography target were not inspected. Article bibliographies were read; engineering clauses here come from official Snow material.",
-    "The public manual is an educational simulation, not as-built acceptance.",
-    "No production communication, control, real alerts or remote resets were performed."
+    "Not an exhaustive sitemap crawl, translation audit, or enumeration of every animated canvas/3D frame or every external bibliography source.",
+    "Web search successfully identified sources but some multi-page retrievals were truncated/empty; the browser text captures supplement those results and are the complete retained English text for the stated pages.",
+    "No claim that website marketing, scripted demos, jobs listings, normative-standard names or bibliography facts establish certification, physical conformance, authorization or measured performance.",
+    "Public source capture and semantic reconciliation are not runtime verification. Current software results are only the exact raw command results; prior accepted CI stays historical until the changed source is rerun.",
+    "Private supplier specifications remain inaccessible; the public educational model is not approved as-built acceptance.",
+    "No production communication, physical control, real alerts or remote resets were performed."
   ],
   "conflicts": [
     "HTR-103: 3.3 kW versus three 2.3 kW stages across manual sections is unresolved.",
@@ -1853,13 +2466,23 @@
   "emailReview": {
     "sourceId": "TIM-2026-12-01",
     "date": "2026-12-01",
-    "completeThreadsRead": 5,
-    "messagesRead": 25,
+    "completeThreadsRead": 9,
+    "messagesRead": 29,
     "accountsSearched": 3,
     "allSearchMatchesRead": true,
     "technicalAttachmentsFound": false,
     "privateBodiesIncluded": false,
-    "scope": "All matches in the explicitly recorded Snow email search; not a claim about every mailbox message or every possible private document."
+    "scope": "All matches in the explicitly recorded Snow email search; not a claim about every mailbox message or every possible private document.",
+    "refreshDate": "2026-12-08",
+    "previouslyRetainedMessages": 25,
+    "unchangedPreviouslyRetainedMimeBodies": 25,
+    "additionalMessages": "Four GitHub CI notifications; no new technical Snow requirement or specification attachment.",
+    "searchCounts": [
+      28,
+      0,
+      0
+    ],
+    "paginationComplete": true
   },
   "repoReview": {
     "remoteBaseline": "7021425cc08297d6edfc8d6bbfbd1e42615bee49",
@@ -1867,6 +2490,170 @@
     "baselineTrackedFiles": 166,
     "textRead": 165,
     "imagesViewed": 1,
-    "historicalEvidenceIsCurrentVerification": false
+    "historicalEvidenceIsCurrentVerification": false,
+    "followupBase": "45df256c1427130ce4446b53dde4bcd06ab8cf06",
+    "followupScope": "Preserved full prior repo/handoff review; current main inspected, critical implementation changes independently reviewed, complete tracked-file hashes recorded by each fresh acceptance job."
+  },
+  "currentReview": "docs/snow-v63-source-review.json",
+  "harvestReview": {
+    "url": "https://snowpod.eu/harvest/",
+    "retrievedAt": "2026-12-08T00:06:07.057Z",
+    "tours": 8,
+    "steps": 50,
+    "rows": [
+      {
+        "name": "The heat we throw away",
+        "steps": 6,
+        "sha256": "395f0a65a105493ce72df757785326105ba94fd4176fe62ae47ad49954c0d203",
+        "readCurrent": true
+      },
+      {
+        "name": "Where your $20 goes",
+        "steps": 8,
+        "sha256": "046626a077219389e1893488638930c26a10bd07b0eb794c3f44f36b49282522",
+        "readCurrent": true
+      },
+      {
+        "name": "Copper’s long way round",
+        "steps": 4,
+        "sha256": "976ac1d012b438195f898e42f52624bfaee249d8307e47c720373310dcd45b1e",
+        "readCurrent": true
+      },
+      {
+        "name": "When the Red Sea closes",
+        "steps": 4,
+        "sha256": "6950dd952cdc86d77d73aa8c9721f5680fc794550b038e158e6009209005fbc1",
+        "readCurrent": true
+      },
+      {
+        "name": "A chip’s journey",
+        "steps": 7,
+        "sha256": "e077c11a85de2718c773caa7549419eb77e9ea00359c90c42157a1bce349674e",
+        "readCurrent": true
+      },
+      {
+        "name": "The narrow places",
+        "steps": 8,
+        "sha256": "a3c5d6ef6c59cfad3a89c49f05e5f8a710610aff2bba5224f0a516c893ff3a36",
+        "readCurrent": true
+      },
+      {
+        "name": "Iceland: power, metal and data",
+        "steps": 7,
+        "sha256": "3d5a94001f516a6157386ed3cdacc120e6138296d0c32e844290f58e519ab6b4",
+        "readCurrent": true
+      },
+      {
+        "name": "Where Africa’s cloud comes ashore",
+        "steps": 6,
+        "sha256": "b47a530a75c4d3178277599ad8f96d62ddd9a8a56fdb33504272a4a4e65616bb",
+        "readCurrent": true
+      }
+    ],
+    "newAccess": "The heat tour now opened through its visible button. All six steps were captured and read; earlier review covered7/8 tours44 steps. Current total8/8 tours50 steps.",
+    "heatTourReconciliation": [
+      {
+        "step": 1,
+        "classification": "BACKGROUND",
+        "meaning": "Concentration of data centres in Northern Virginia; illustrative global context.",
+        "matrix": [
+          "A02",
+          "A06",
+          "H001"
+        ],
+        "implementationRequired": false,
+        "capturedTextSha256": "7d6c0817c7284a5e313e0031c3ee13a567e58da7c4b975744ed2baaac1076516"
+      },
+      {
+        "step": 2,
+        "classification": "BACKGROUND",
+        "meaning": "Subscription payments contribute to electricity costs; no tariff, billing algorithm or measurement contract is specified.",
+        "matrix": [
+          "H001",
+          "W25"
+        ],
+        "implementationRequired": false,
+        "capturedTextSha256": "925838e35aef89b4a1ddc96c19e55858b5f1871c1d0f871764770320c0909933"
+      },
+      {
+        "step": 3,
+        "classification": "ENERGY_ACCOUNTING_RATIONALE",
+        "meaning": "Input electricity becomes heat; rejected heat and delivered heat must remain separate. Does not specify 100% useful greenhouse capture.",
+        "matrix": [
+          "A01",
+          "W24",
+          "W25",
+          "H004"
+        ],
+        "implementationRequired": true,
+        "existingCode": [
+          "engine.js",
+          "runtime/snow-v6/reporting.js"
+        ],
+        "existingTests": [
+          "tests/integration-model.js",
+          "tests/snow-v62-reporting.js"
+        ],
+        "capturedTextSha256": "3ed2ef51241c925d1280b9fa96ac596a05dbdc9d8ca65ac15379c510e220bf35"
+      },
+      {
+        "step": 4,
+        "classification": "BACKGROUND",
+        "meaning": "Existing Nordic district-heating examples; does not establish a Snow pod connection or permit its controls.",
+        "matrix": [
+          "A01",
+          "A08",
+          "H004"
+        ],
+        "implementationRequired": false,
+        "capturedTextSha256": "65fe81f91f167d7dd51fc780dfcb45ae88fcbd712399a7a2757374779a53ac40"
+      },
+      {
+        "step": 5,
+        "classification": "PLANNING_RATIONALE",
+        "meaning": "Farm heat demand and compute heat production have different timing and magnitude; actual useful heat is bounded by demand and available heat.",
+        "matrix": [
+          "A01",
+          "A07",
+          "A08",
+          "H004"
+        ],
+        "implementationRequired": true,
+        "existingCode": [
+          "engine.js",
+          "model/scheduling.js"
+        ],
+        "existingTests": [
+          "tests/integration-model.js",
+          "tests/architecture-v4.js"
+        ],
+        "capturedTextSha256": "81a2648d8bd3072048588bd29376b8ad6f82b4ffb2cb21a1a51c7b414c9e1a8b"
+      },
+      {
+        "step": 6,
+        "classification": "CONCEPT_AND_OWNER_BOUNDARY",
+        "meaning": "Small farm pods share local infrastructure and useful heat. Water is a profile/site-specific physical interface, not an instruction to add a water loop to XS.",
+        "matrix": [
+          "A01",
+          "A04",
+          "A10",
+          "W20",
+          "W24",
+          "H004"
+        ],
+        "implementationRequired": true,
+        "existingCode": [
+          "engine.js",
+          "runtime/commissioning.js"
+        ],
+        "existingTests": [
+          "tests/integration-model.js",
+          "tests/commissioning-v5.js"
+        ],
+        "capturedTextSha256": "530e7920bdb6dabebea65a1057e441db274c3535f548558f5ffc3e6ff067003b"
+      }
+    ],
+    "newUncoveredImplementableBehavior": [],
+    "limits": "Tour text and visible landing/assumptions/legend controls captured; every individual map node, private graph state and arbitrary query result were not exhaustively enumerated. The page labels monetary amounts as examples."
   }
 }

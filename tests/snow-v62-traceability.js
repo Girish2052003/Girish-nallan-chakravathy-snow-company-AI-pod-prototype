@@ -32,5 +32,5 @@ for(const r of matrix.requirements){
 }
 assert.equal(require('../docs/architecture-status-v5.json').requirements.filter(r=>r.fieldAccepted).length,0);
 for(const f of ['docs/snow-v62.md','docs/snow-v62-field-gates.md','docs/snow-v62-work-log.md'])assert(fs.statSync(path.join(root,f)).isFile());
-assert.equal(SUITES.length,38);
+assert.equal(SUITES.length,41);
 console.log('PASS mapping consistency only: 171 rows, 9 Tim checks, 54 additional public items, 43 alarm predicates, 36 preserved V5 rows, 121 manual articles, 10 Harvest articles; no field flags promoted');

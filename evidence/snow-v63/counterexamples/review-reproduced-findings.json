@@ -1,0 +1,132 @@
+{
+  "pcp": {
+    "during": {
+      "leak": {
+        "id": "leak-detected",
+        "status": "UNKNOWN",
+        "priority": null,
+        "uncertain": true,
+        "missing": [
+          "pcp_available"
+        ],
+        "dependency": {
+          "point": "pcp_available",
+          "status": "UNAVAILABLE"
+        },
+        "source": {
+          "url": "https://power.snowpod.eu/",
+          "article": "part-pcp01",
+          "supportingArticles": [
+            "p40-06-leaks"
+          ]
+        },
+        "basis": "REPORTED_LOCAL_STATUS",
+        "priorityOpen": true
+      },
+      "owner": "THROTTLED"
+    },
+    "after": {
+      "leak": {
+        "id": "leak-detected",
+        "status": "INACTIVE",
+        "priority": null,
+        "uncertain": false,
+        "missing": [],
+        "dependency": {
+          "point": "pcp_available",
+          "status": "AVAILABLE"
+        },
+        "source": {
+          "url": "https://power.snowpod.eu/",
+          "article": "part-pcp01",
+          "supportingArticles": [
+            "p40-06-leaks"
+          ]
+        },
+        "basis": "REPORTED_LOCAL_STATUS",
+        "priorityOpen": true
+      },
+      "owner": "LOCAL",
+      "leakObservedAt": 0
+    }
+  },
+  "fire": {
+    "header": {
+      "pod": "FIRE-REVIEW",
+      "profile": "XS",
+      "at": 2,
+      "status": "Fault",
+      "counts": {
+        "P1": 1,
+        "P2": 0,
+        "P3": 0
+      },
+      "uncertain": false,
+      "observationQuality": "FRESH",
+      "protectiveHold": false,
+      "unknown": [],
+      "unclassified": null,
+      "alarms": [
+        {
+          "id": "fire-escalation",
+          "priority": 1,
+          "clauses": [
+            {
+              "id": "alarm",
+              "status": "ACTIVE"
+            },
+            {
+              "id": "confirmed",
+              "status": "INACTIVE"
+            },
+            {
+              "id": "released",
+              "status": "UNKNOWN"
+            }
+          ],
+          "symbol": {
+            "number": 1,
+            "shape": "square",
+            "glyph": "■",
+            "colour": "red",
+            "text": "P1 — act now"
+          },
+          "priorityText": "P1 — act now"
+        }
+      ],
+      "mode": "SIMULATION_ONLY",
+      "source": {
+        "url": "https://power.snowpod.eu/",
+        "articles": [
+          "start-console",
+          "start-trend"
+        ]
+      }
+    },
+    "events": [
+      {
+        "at": 2,
+        "pod": "FIRE-REVIEW",
+        "kind": "DEESCALATED",
+        "id": "fire-escalation",
+        "alarmIds": [
+          "fire-escalation"
+        ],
+        "priorityBefore": 1,
+        "priorityAfter": 1,
+        "stageBefore": 3,
+        "stageAfter": 1,
+        "basis": "UNSPECIFIED_FIXTURE_BASIS",
+        "symbol": {
+          "number": 1,
+          "shape": "square",
+          "glyph": "■",
+          "colour": "red",
+          "text": "P1 — act now"
+        },
+        "mode": "SIMULATION_ONLY"
+      }
+    ],
+    "duplicate": false
+  }
+}

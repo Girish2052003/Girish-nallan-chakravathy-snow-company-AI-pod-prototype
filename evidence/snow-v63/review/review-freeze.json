@@ -1,0 +1,53 @@
+{
+  "reviewedAtUtc": "2026-12-08T00:20:31.443323+00:00",
+  "ownedFiles": {
+    "runtime/snow-v6/alarm-observations.js": "1faba2240168f35a8f71049ee8908c3faf70a14cd85eeb83d05a3ee9635acd43",
+    "runtime/snow-v6/manual-sensors.js": "d40637b3de9e0c9acdb1de7593b87452ac8743c16e5dab3bc38df1855b613a41",
+    "runtime/snow-v6/reporting.js": "978232fa27ea41d8034c6b081f2aaaa091888117f8a5b537415cd085f51232bf",
+    "tests/snow-v62-alarms.js": "170a56f1a135cc203be294fe713fb12af1ab53f0b6be46d1401924fb47c50b92",
+    "tests/snow-v62-sensors.js": "3e85196a8dfe932a8db5c12abfc0fd43ba95dd2ba86dc70b86832707e8b8d08e",
+    "tests/snow-v62-reporting.js": "0683fd0998e92d70e247b3a303548913212dfdb7f6361dacba90dbf16f152887"
+  },
+  "independentlyReviewedRootFiles": {
+    "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+    "runtime/snow-v6/validation.js": "64e69231e16ea73317d7321ace56c6aad627d5543a0630bb2505f15df519f905",
+    "tests/snow-v62-power.js": "8d5f39bcab2a55e22fc92ea98dfb1e72f38b4d740576fc28dbd289d4068f177c",
+    "tests/snow-v62-alarm-integration.js": "3b57fb0c388108292368cc4a0fff34e8afa62b3fae042cff7b84c0769c874756",
+    "verification/snow-v63-contracts.js": "362d0eef477f0cfce4286b40567165a50576dd0529935d1a13251967c599a3a6",
+    "tests/snow-v63-contracts.js": "19aae9f7f2ed90321af257aea53743e5a3db846c174f5835c0bbea7ecc929fe0"
+  },
+  "researchArtifacts": {
+    "alarms-after-review.log": "bb157c5ff28adf07ae77d43abd360c3ee1ee42f9219d4649ba7c7b3341d2af90",
+    "alarms-after.log": "2616528077f13b4a1ccf84f5ab4a8f0b2f8f15d983acc2f44c81b4fb08ce05fd",
+    "blog-articles.json": "096e3f4a066934b058097fbc9a52a19918238c10e7d1b807ad7583e065fc5512",
+    "company-pages.json": "9c1fe8b6eafebf579818e8c2576eecdde5fc65524ba0c6420a27a560efaa9fef",
+    "current-background-blogs-click.json": "35b1842b3aa190c4bef9e32b3db957cd482222a0bdc2fa3eca31a4ce7bc9d498",
+    "current-company-index-retrieval.json": "761f1e3f62a232c1457ed59fb487edbd637e279c763834e74768f900ca5a8a7a",
+    "current-engineering-blog-retrieval.json": "705e9df44c42b7cd1b7d5a12294fc196e77a32d68590d937110c473799c76c88",
+    "current-source-inventory.json": "37aea4bdec289ab2c381e67ac456816e758fe1b876d0d7a7e024867574182f4c",
+    "current-workload-blog-retrieval.json": "84ea75579dd1ab6a962c0f3671fcfcfd9d9249252bffa9d15013e0df90ccece1",
+    "current-workload-blogs-click.json": "f61405f5351ba7c14a455db4ee6243098b1240cfc4ae1bb0954c7602660f6cf4",
+    "feed-grid-interruption-after.json": "d32da63d0b2ef13076ae5dfca5de57f554cf404785b9c81cc52bdf9a7044d162",
+    "feed-grid-interruption-review.json": "369a560ed81c7816a37ba0aa8e16b99bda479427fc99ebe4d2a3fa5b286216ce",
+    "feed-grid-interruption-witness.json": "03413fd89e52af874c97e9f7847165162678b1438ea679fb87a2286aaeec7869",
+    "harvest-tours.json": "691a13171b110f60891bbd3b31c923269484474382f86261ca72393366252e3e",
+    "heat-tour-reconciliation.json": "f82c49f6a2f155256eb3a0fb52ce0c30984bffb7af8b50e126778817aabdb546",
+    "independent-root-tests.json": "a303f1fc37e115eede08c28ba06ef01bc6f754e2026137ea3e381bf178dced61",
+    "independent-snow-v61-advisories.log": "879652bca439f00407d2a753369f47f5d6a8f2974e9245acbff820b5a6899e13",
+    "independent-snow-v62-alarm-integration.log": "14939754edc7e570c0134a7210a75031e9ed66b9c55182c2b63a2ababc3ca8a6",
+    "independent-snow-v62-power.log": "96bb4a2cac4a2089aa55ac5fea338addc91d18c3b97a5e09502c331a582bc778",
+    "independent-snow-v63-contracts.log": "16e7220cc2688946d43d12ffb48185f4dae0e4ed64c3acd2a0f153ba904cf840",
+    "initial-reproduced-findings.json": "ebedb31a5477aa68b4883b4bddc752f2f4efed7a7f052f69bb16a0b47563252a",
+    "manual-articles.json": "20dede0945e391a46dbbf9583aa93e3d38681333820d7604f4861aa61b4eec28",
+    "manual-census-comparison.json": "c5f0c36450a79d17e99fafa0f3c59a7136b2e8547210897eb8edcef0b42364a3",
+    "pcp-dependency-witness.json": "442cbbc0c73cbd9438edbfc119ae0f27179ac05b2dd82ffe7345de717eb32e31",
+    "reporting-after-pcp.log": "232b4822c49ad23cf9ee209b1cac0d033d180b504b3e798705b26068afec8296",
+    "reporting-after-review.log": "04c7cf83cfbbc71b5b86e28750e5a05b25817a196bc5419df5b7adc2eb86a228",
+    "reporting-after.log": "4fcc138b8dc3b7c9d021c384d6b583cac8bb8ceb058f4f2122a2b97272b59f34",
+    "review-reproduced-findings.json": "230c73aaac24c0fdf6a878da55766e4dd0fc22ce816f206cb50002eb65badaee",
+    "sensors-after.log": "f3d7903a431efef6dc76b14a6ecad754f679e086cec9aa8695abf5ff7bd7e5d2",
+    "source-code-reconciliation.json": "d4202ff00ff11527cb13817cc52670fe7fe12b5a2dd2018e8d42cb1cfe461e14",
+    "source-handoff.md": "f0da8c0984310574ecdf59264bea3957ad711a52deb86682268f41f0612a0b8d"
+  },
+  "boundary": "Current local source/code review and explicit simulated tests only. No commit, push, remote execution, device connection or field acceptance by this reviewer."
+}

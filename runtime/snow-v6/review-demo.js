@@ -257,7 +257,7 @@ async function runDemo({progress=()=>{}}={}){
     assert.equal(xs.worker.snapshot().worker.execution.activeLease,null);await xs.worker.sync();
     await at(xs,16,'clock');assert.equal(state(xs).powerEvents.length,0);
     await at(xs,17,'clock');await at(xs,27,'clock');
-    assert.deepEqual(state(xs).powerEvents.map(x=>[x.at,x.server]),[[17,1],[27,2]]);
+    assert.deepEqual(state(xs).powerEvents.map(x=>[x.at,x.server]),[[17,3],[27,2]]);
     await at(xs,28,'pdu-observation',{id:'OVERLOAD-FIXTURE',servers:[1,2,3],currentA:24,quality:'SIMULATED',observedAt:28});
     await at(xs,37,'clock');assert.equal(state(xs).powerEvents.length,2);
     const shed=state(xs).powerEvents;

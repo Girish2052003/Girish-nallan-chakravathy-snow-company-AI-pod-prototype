@@ -88,6 +88,7 @@ function snapshot(v,pod,at){
   }
   const servers=new Set(), jobs=new Set(), occupied=new Set();
   for(const s of v.servers){
+    if(!Number.isInteger(s.priority)||s.priority<1||s.priority>1000)throw Error('SNAPSHOT_PRIORITY');
     if(!Number.isInteger(s.id)||s.id<1||s.id>v.servers.length||servers.has(s.id)||typeof s.on!=='boolean'||typeof s.capFault!=='boolean'||
       !(s.capW===null||[LIMITS.feedCapW,LIMITS.fanCapW].includes(s.capW))||!s.on&&s.capW!==null||v.profile==='P40'&&s.capW!==null)throw Error('SNAPSHOT');
     servers.add(s.id);
@@ -113,8 +114,10 @@ function snapshot(v,pod,at){
     lastPriority=a.priority;alarms.add(a.id);
   }
   if(v.alarmMonitoring==='OBSERVATION_MONITORED'&&!v.observationHold&&
-    (v.alarms.some(a=>a.basis==='OBSERVATION_DERIVED'&&a.priority===1)||v.alarmUnknown.some(a=>a.priority===1)||
+    (v.alarms.some(a=>a.basis==='OBSERVATION_DERIVED'&&a.priority===1)||v.alarmUnknown.some(a=>a.priority===1||a.id==='blocked-intake')||
      v.alarmUnclassified&&v.alarmUnclassified.status!=='INACTIVE'))throw Error('SNAPSHOT');
+  if(v.alarms.some(a=>a.id==='blocked-intake'&&a.basis==='OBSERVATION_DERIVED')&&
+    (!v.observationHold||!v.observationHoldLatched||v.running!==0))throw Error('SNAPSHOT_BLOCKED_INTAKE');
   if(v.alarmMonitoring==='OBSERVATION_MONITORED'&&v.profile==='P40'){
     if(v.alarmUnclassified?.id!=='leak-detected'||v.alarmUnclassified.priority!==null||
       !['ACTIVE','INACTIVE','UNKNOWN'].includes(v.alarmUnclassified.status))throw Error('SNAPSHOT');

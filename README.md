@@ -80,6 +80,10 @@ Run `node runtime/investor.js --showcase-all --mtls --ha --state-dir .nexus-inve
 ### Snow Power reference demo (V6; simulation only)
 Run node runtime/snow-v6/demo.js for the one-XS/one-NOC timeline and second-site fixture. The [runbook](docs/snow-v6.md) describes the tests, source traceability and what is not verified. All previous V5 entry points remain unchanged.
 
+### Current spec-to-code follow-up (V6.3)
+
+The [current review](docs/snow-v63-review.md), [reproducible runbook](docs/snow-v63-runbook.md), [fresh source census](docs/snow-v63-source-review.json) and [verification evidence](evidence/snow-v63/README.md) cover the follow-up from merged V6.2. The complete verifier now runs46 commands, including actual-code bounded power contracts and signed freshness/clock regressions. All nine Tim checks remain individually mapped within171 requirements. See the evidence index for exact current results; the43-command records below are preserved historical V6.2 acceptance.
+
 ### Complete source review and integrated demonstration (V6.2)
 
 Run `node runtime/snow-v6/review-demo.js` for one XS reporting to one NOC, followed by a second P40 site. It executes local protocol reads, signed durable reporting and enrollment, real CPU stop/ownership acknowledgments, all 42 alarm groups plus the separate IRC condition, capture-configured meters, 14 named XS sensors and quality-aware accounting. Plant values, links and power timing remain simulated. See the [reproducible runbook](docs/snow-v62.md), [171-row source-to-test mapping](docs/snow-v62-requirements.json), [complete inventoried source corpus](docs/snow-v62-source-register.json) and [remaining evidence gates](docs/snow-v62-field-gates.md). The full verifier records raw current-checkout results; it never substitutes historical CI, YAML validation or a mock for a real cluster or hardware test. V5 commands and its 36 field-acceptance flags remain unchanged.

@@ -1,0 +1,20 @@
+{"command": ["node", "--no-warnings", "tests/snow-v63-contracts.js"], "cwd": "/workspace/scratch/e846d02d3ab4/snow-nexus", "startedAt": "2026-12-08T00:11:55.581281+00:00"}
+/workspace/scratch/e846d02d3ab4/snow-nexus/runtime/snow-v6/model.js:223
+        event.quality==='SIMULATED'&&(!Number.isFinite(event.currentA)||event.currentA<0))throw Error('PDU_OBSERVATION');
+                                                                                          ^
+
+Error: PDU_OBSERVATION
+    at Object.step (/workspace/scratch/e846d02d3ab4/snow-nexus/runtime/snow-v6/model.js:223:97)
+    at go (/workspace/scratch/e846d02d3ab4/snow-nexus/verification/snow-v63-contracts.js:8:37)
+    at shedding (/workspace/scratch/e846d02d3ab4/snow-nexus/verification/snow-v63-contracts.js:19:5)
+    at Object.run (/workspace/scratch/e846d02d3ab4/snow-nexus/verification/snow-v63-contracts.js:77:9)
+    at Object.<anonymous> (/workspace/scratch/e846d02d3ab4/snow-nexus/tests/snow-v63-contracts.js:5:23)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+
+Node.js v24.22.3
+
+{"exitCode": 1}

@@ -1,0 +1,161 @@
+{
+  "url": "https://snowpod.eu/harvest/",
+  "retrievedAt": "2026-12-08T00:06:07.057Z",
+  "tours": 8,
+  "steps": 50,
+  "rows": [
+    {
+      "name": "The heat we throw away",
+      "steps": 6,
+      "sha256": "395f0a65a105493ce72df757785326105ba94fd4176fe62ae47ad49954c0d203",
+      "readCurrent": true
+    },
+    {
+      "name": "Where your $20 goes",
+      "steps": 8,
+      "sha256": "046626a077219389e1893488638930c26a10bd07b0eb794c3f44f36b49282522",
+      "readCurrent": true
+    },
+    {
+      "name": "Copper’s long way round",
+      "steps": 4,
+      "sha256": "976ac1d012b438195f898e42f52624bfaee249d8307e47c720373310dcd45b1e",
+      "readCurrent": true
+    },
+    {
+      "name": "When the Red Sea closes",
+      "steps": 4,
+      "sha256": "6950dd952cdc86d77d73aa8c9721f5680fc794550b038e158e6009209005fbc1",
+      "readCurrent": true
+    },
+    {
+      "name": "A chip’s journey",
+      "steps": 7,
+      "sha256": "e077c11a85de2718c773caa7549419eb77e9ea00359c90c42157a1bce349674e",
+      "readCurrent": true
+    },
+    {
+      "name": "The narrow places",
+      "steps": 8,
+      "sha256": "a3c5d6ef6c59cfad3a89c49f05e5f8a710610aff2bba5224f0a516c893ff3a36",
+      "readCurrent": true
+    },
+    {
+      "name": "Iceland: power, metal and data",
+      "steps": 7,
+      "sha256": "3d5a94001f516a6157386ed3cdacc120e6138296d0c32e844290f58e519ab6b4",
+      "readCurrent": true
+    },
+    {
+      "name": "Where Africa’s cloud comes ashore",
+      "steps": 6,
+      "sha256": "b47a530a75c4d3178277599ad8f96d62ddd9a8a56fdb33504272a4a4e65616bb",
+      "readCurrent": true
+    }
+  ],
+  "newAccess": "The heat tour now opened through its visible button. All six steps were captured and read; earlier review covered7/8 tours44 steps. Current total8/8 tours50 steps.",
+  "heatTourReconciliation": [
+    {
+      "step": 1,
+      "classification": "BACKGROUND",
+      "meaning": "Concentration of data centres in Northern Virginia; illustrative global context.",
+      "matrix": [
+        "A02",
+        "A06",
+        "H001"
+      ],
+      "implementationRequired": false,
+      "capturedTextSha256": "7d6c0817c7284a5e313e0031c3ee13a567e58da7c4b975744ed2baaac1076516"
+    },
+    {
+      "step": 2,
+      "classification": "BACKGROUND",
+      "meaning": "Subscription payments contribute to electricity costs; no tariff, billing algorithm or measurement contract is specified.",
+      "matrix": [
+        "H001",
+        "W25"
+      ],
+      "implementationRequired": false,
+      "capturedTextSha256": "925838e35aef89b4a1ddc96c19e55858b5f1871c1d0f871764770320c0909933"
+    },
+    {
+      "step": 3,
+      "classification": "ENERGY_ACCOUNTING_RATIONALE",
+      "meaning": "Input electricity becomes heat; rejected heat and delivered heat must remain separate. Does not specify 100% useful greenhouse capture.",
+      "matrix": [
+        "A01",
+        "W24",
+        "W25",
+        "H004"
+      ],
+      "implementationRequired": true,
+      "existingCode": [
+        "engine.js",
+        "runtime/snow-v6/reporting.js"
+      ],
+      "existingTests": [
+        "tests/integration-model.js",
+        "tests/snow-v62-reporting.js"
+      ],
+      "capturedTextSha256": "3ed2ef51241c925d1280b9fa96ac596a05dbdc9d8ca65ac15379c510e220bf35"
+    },
+    {
+      "step": 4,
+      "classification": "BACKGROUND",
+      "meaning": "Existing Nordic district-heating examples; does not establish a Snow pod connection or permit its controls.",
+      "matrix": [
+        "A01",
+        "A08",
+        "H004"
+      ],
+      "implementationRequired": false,
+      "capturedTextSha256": "65fe81f91f167d7dd51fc780dfcb45ae88fcbd712399a7a2757374779a53ac40"
+    },
+    {
+      "step": 5,
+      "classification": "PLANNING_RATIONALE",
+      "meaning": "Farm heat demand and compute heat production have different timing and magnitude; actual useful heat is bounded by demand and available heat.",
+      "matrix": [
+        "A01",
+        "A07",
+        "A08",
+        "H004"
+      ],
+      "implementationRequired": true,
+      "existingCode": [
+        "engine.js",
+        "model/scheduling.js"
+      ],
+      "existingTests": [
+        "tests/integration-model.js",
+        "tests/architecture-v4.js"
+      ],
+      "capturedTextSha256": "81a2648d8bd3072048588bd29376b8ad6f82b4ffb2cb21a1a51c7b414c9e1a8b"
+    },
+    {
+      "step": 6,
+      "classification": "CONCEPT_AND_OWNER_BOUNDARY",
+      "meaning": "Small farm pods share local infrastructure and useful heat. Water is a profile/site-specific physical interface, not an instruction to add a water loop to XS.",
+      "matrix": [
+        "A01",
+        "A04",
+        "A10",
+        "W20",
+        "W24",
+        "H004"
+      ],
+      "implementationRequired": true,
+      "existingCode": [
+        "engine.js",
+        "runtime/commissioning.js"
+      ],
+      "existingTests": [
+        "tests/integration-model.js",
+        "tests/commissioning-v5.js"
+      ],
+      "capturedTextSha256": "530e7920bdb6dabebea65a1057e441db274c3535f548558f5ffc3e6ff067003b"
+    }
+  ],
+  "newUncoveredImplementableBehavior": [],
+  "limits": "Tour text and visible landing/assumptions/legend controls captured; every individual map node, private graph state and arbitrary query result were not exhaustively enumerated. The page labels monetary amounts as examples."
+}

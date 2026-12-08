@@ -1,0 +1,22 @@
+{"command": ["node", "--no-warnings", "tests/snow-v63-evidence.js"], "cwd": "/workspace/scratch/e846d02d3ab4/snow-nexus", "startedAt": "2026-12-08T00:19:24.974472+00:00"}
+PASS synthetic reporting fixture preserves all171 mappings and every fieldAccepted=false; this is not Snow acceptance
+PASS embedded software-manifest pointer resolves; original software matrix is copied byte-for-byte
+PASS refusal: failed command
+PASS refusal: blocked browser
+PASS refusal: missing browser
+PASS refusal: software log hash
+PASS refusal: dirty source
+PASS refusal: different commit
+PASS refusal: different tree
+PASS refusal: failed cluster
+PASS refusal: cluster file hash
+PASS refusal: missing cluster readback census
+PASS refusal: missing output parent
+PASS refusal: symlink output inside input
+PASS refusal: field accepted
+PASS refusal: missing requirement
+PASS refusal: wrong test mapping
+PASS refusal: altered requirement wording
+SYNTHETIC REPORTING-GUARD TESTS ONLY. All temporary input/output fixtures removed; no product acceptance result generated.
+
+{"exitCode": 0}

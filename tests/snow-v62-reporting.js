@@ -37,6 +37,11 @@ test('unknown or unclassified evidence and retained local holds cannot display N
   assert(alarmHeader(view(1,[alarm('grid-lost',1)]),{quality:'STALE'}).uncertain);
   assert.equal(alarmHeader(view(1,[],{observationHoldLatched:true})).status,'Degraded');
   assert.equal(alarmHeader(view(1,[],{alarmUnclassified:{id:'leak-detected',status:'ACTIVE',priority:null}})).status,'Degraded');
+  const activeUncertain=alarmHeader(view(1,[alarm('pcp-unavailable',2)],{
+    alarmUnclassified:{id:'leak-detected',status:'ACTIVE',priority:null,uncertain:true}}));
+  assert.equal(activeUncertain.status,'Degraded');assert(activeUncertain.uncertain);
+  assert.equal(activeUncertain.unclassified.status,'ACTIVE');
+  assert.throws(()=>alarmHeader(view(1,[],{alarmUnclassified:{id:'leak-detected',status:'ACTIVE',priority:null,uncertain:'yes'}})),/REPORT_UNCLASSIFIED/);
 });
 
 test('observed model timeline records UPS raised, 120-second escalation and recovery without double counting',()=>{
@@ -70,6 +75,56 @@ test('missing evidence never clears an alarm and JSON restart retains the unreso
   const stillUnknown=reporter.observe(view(3),{quality:'MISSING'});assert.deepEqual(stillUnknown.events,[]);
   const clear=reporter.observe(view(4));assert.deepEqual(clear.events.map(e=>e.kind),['CLEARED']);
   assert.deepEqual(Object.keys(reporter.snapshot().active),[]);
+});
+
+test('partial unknown fire feedback cannot lower a retained stage across duplicates or JSON restart',()=>{
+  let reporter=createAlarmReporter();
+  const fire=stage=>alarm('fire-escalation',1,{clauses:['alarm','confirmed','released'].map((id,i)=>({id,status:i<=stage?'ACTIVE':'INACTIVE'}))});
+  reporter.observe(view(1,[fire(2)]),{sequence:1});
+  const partial=view(2,[fire(0)],{alarmUnknown:[{id:'fire-escalation',priority:1,status:'UNKNOWN',partial:true,missing:['gas_released','fire_confirmed']}]});
+  const lost=reporter.observe(partial,{sequence:2});
+  assert.deepEqual(lost.events.map(e=>e.kind),['EVIDENCE_LOST']);assert(lost.header.uncertain);
+  assert.equal(reporter.snapshot().active['fire-escalation'].stage,3);
+  assert.equal(reporter.snapshot().active['fire-escalation'].confidence,'UNKNOWN');
+  assert(reporter.observe(partial,{sequence:2}).duplicate);
+  reporter=createAlarmReporter({state:JSON.parse(JSON.stringify(reporter.snapshot()))});
+  assert.deepEqual(reporter.observe({...partial,at:3},{sequence:3}).events,[]);
+  assert.equal(reporter.snapshot().active['fire-escalation'].stage,3);
+  const complete=reporter.observe(view(4,[fire(0)]),{sequence:4});
+  assert.deepEqual(complete.events.map(e=>[e.kind,e.stageBefore,e.stageAfter]),[['DEESCALATED',3,1]]);
+  assert.equal(reporter.snapshot().active['fire-escalation'].confidence,'KNOWN');
+  assert.equal(reporter.observe(view(5),{sequence:5}).events[0].kind,'CLEARED');
+});
+
+test('explicit unknown fire clauses retain uncertainty even when the optional aggregate is omitted',()=>{
+  let reporter=createAlarmReporter();
+  const fire=states=>alarm('fire-escalation',1,{clauses:['alarm','confirmed','released'].map((id,i)=>({id,status:states[i]}))});
+  reporter.observe(view(1,[fire(['ACTIVE','ACTIVE','ACTIVE'])]));
+  reporter=createAlarmReporter({state:JSON.parse(JSON.stringify(reporter.snapshot()))});
+  const partial=view(2,[fire(['ACTIVE','INACTIVE','UNKNOWN'])]);delete partial.alarmUnknown;
+  const lost=reporter.observe(partial);
+  assert.deepEqual(lost.events.map(e=>e.kind),['EVIDENCE_LOST']);assert(lost.header.uncertain);
+  assert.equal(reporter.snapshot().active['fire-escalation'].stage,3);
+  assert.equal(reporter.snapshot().active['fire-escalation'].confidence,'UNKNOWN');
+  assert(lost.header.unknown.some(x=>x.id==='fire-escalation'&&x.missingClauses.includes('released')));
+  assert.deepEqual(reporter.observe({...partial,at:3}).events,[]);
+  const fresh=reporter.observe(view(4,[fire(['ACTIVE','INACTIVE','INACTIVE'])]));
+  assert.deepEqual(fresh.events.map(e=>[e.kind,e.stageBefore,e.stageAfter]),[['DEESCALATED',3,1]]);
+  assert.equal(fresh.header.uncertain,false);
+});
+
+test('independent fresh worsening survives partial unknowns without falsely restoring complete evidence',()=>{
+  const reporter=createAlarmReporter();
+  const fire=stage=>alarm('fire-escalation',1,{clauses:['alarm','confirmed','released'].map((id,i)=>({id,status:i<=stage?'ACTIVE':'INACTIVE'}))});
+  reporter.observe(view(1,[fire(0)]));
+  const partial={alarmUnknown:[{id:'fire-escalation',priority:1,status:'UNKNOWN',partial:true,missing:['gas_released']}]};
+  const worse=reporter.observe(view(2,[fire(1)],partial));
+  assert.deepEqual(worse.events.map(e=>[e.kind,e.stageBefore,e.stageAfter]),[['ESCALATED',1,2]]);
+  assert.equal(reporter.snapshot().active['fire-escalation'].confidence,'UNKNOWN');
+  assert.deepEqual(reporter.observe(view(3,[fire(1)],partial)).events,[]);
+  const restored=reporter.observe(view(4,[fire(1)]));
+  assert.deepEqual(restored.events.map(e=>e.kind),['EVIDENCE_RESTORED']);
+  assert.equal(reporter.snapshot().active['fire-escalation'].confidence,'KNOWN');
 });
 
 test('stale snapshots cannot lower saved alarm severity; restored fresh evidence remains explicit',()=>{

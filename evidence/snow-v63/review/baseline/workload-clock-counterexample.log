@@ -1,0 +1,14 @@
+{
+  "counterexample": "COORDINATOR_CLOCK_ROLLBACK_REVIVES_OLD_OBSERVATION",
+  "sourceSha256": "06b02d686c3a16a578d684cdb320a12636ff0e1129165ea785e4b69f0c156f1c",
+  "receivedAt": 1000,
+  "freshWindowMs": 5000,
+  "agedRequestAt": 10000,
+  "agedStatus": 409,
+  "reversedRequestAt": 2000,
+  "reversedStatus": 200,
+  "work": [
+    "J-CLOCK"
+  ],
+  "scope": "Coordinator freshness check accepts the same old signed observation after clock reversal. No new observation, owner release, second-site transfer or actual CPU execution occurred."
+}

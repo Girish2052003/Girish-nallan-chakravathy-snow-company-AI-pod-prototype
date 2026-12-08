@@ -1,0 +1,3 @@
+PASS T07 fixed pod profile across meter-first stream: SOURCE_PROFILE_CONFLICT
+PASS T07 snapshot cannot regress configuration learned from meter: SNAPSHOT_PROFILE_OR_CONFIG_ROLLBACK
+{"scope":"DIRECT_RUNTIME_INGESTION_REVIEW","failedInvariants":0,"externalConnections":false,"physicalWrites":false}

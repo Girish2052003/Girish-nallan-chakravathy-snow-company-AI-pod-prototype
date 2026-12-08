@@ -1,0 +1,33 @@
+{
+  "counterexample": "OLD_FIRST_DELIVERY_IS_RECLASSIFIED_FRESH",
+  "sourceFile": "runtime/snow-v6/push-sync.js",
+  "sourceSha256": "737d30df8107c82f0e5c67dd094f74ea6db3b10988d3826d03185b2b4b01429b",
+  "initialCaptureClockMs": 1000,
+  "currentClockMs": 101000,
+  "nocStaleAfterMs": 30000,
+  "ack": {
+    "sent": true,
+    "acknowledged": true,
+    "cursor": 1,
+    "remaining": 1,
+    "path": "FIBRE",
+    "trafficClass": "FULL_FIXTURE_TELEMETRY"
+  },
+  "noc": {
+    "quality": "FIXTURE",
+    "snapshotAt": 0,
+    "snapshotReceivedAt": 101000,
+    "running": 9,
+    "gridAvailable": true,
+    "cursor": 1,
+    "head": 1
+  },
+  "actualEdge": {
+    "snapshotAt": 100,
+    "running": 0,
+    "gridAvailable": false,
+    "queued": 1
+  },
+  "scope": "Reporting freshness only; no claim of duplicate job execution or physical behavior."
+}
+After a separate second sync, NOC receives the current grid-loss state. The first accepted old page was incorrectly labeled FIXTURE rather than stale/catching up.

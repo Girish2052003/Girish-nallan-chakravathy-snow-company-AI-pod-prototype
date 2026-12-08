@@ -1,0 +1,2 @@
+PASS independent edge/NOC processes: fibre, 4G, WAN down, SIGKILL of both processes, retained ash history, reconnect and exactly-once receipt ingestion
+PASS explicit retained-history gap, replacement/rollback detection, checkpoint corruption and competing writer fencing

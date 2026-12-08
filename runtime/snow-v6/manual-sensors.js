@@ -145,7 +145,11 @@ function view(state,now,{maxAgeS=60}={}){
   });
   const alarms=alarmCandidates.filter(a=>a.status==='ACTIVE');
   const unknownTags=readings.filter(p=>!p.known).map(p=>p.tag);
-  const holdsWork=unknownTags.length>0||alarms.some(a=>a.priority===1);
+  // path-09-air D33 explicitly stops compute at PDT-102 >=150 Pa. The
+  // field-alarms table still assigns this condition P2: workload protection
+  // must not be inferred from priority alone. This is a local fixture hold,
+  // not a command to the physical damper or a reset of local protection.
+  const holdsWork=unknownTags.length>0||alarms.some(a=>a.priority===1||a.id==='blocked-intake');
   return {schema:SCHEMA,profile:'XS',at:now,readings,alarmCandidates,alarms,unknownTags,holdsWork,
     status:holdsWork?'HOLD':alarms.length?'DEGRADED':'READY',policy:{...POLICY,maxAgeS,
       freshnessProvenance:'FIXTURE_AGE_LIMIT_NOT_SNOW_REQUIREMENT'},receipts:{...state.receipts},

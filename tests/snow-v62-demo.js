@@ -33,7 +33,7 @@ async function main(){
   assert.equal(result('identity').devices.length,11);
   assert(result('identity').devices.every(d=>d.version===2&&d.oldKeyRejected&&d.currentKeyAccepted));
   assert.equal(result('identity').revokedAfterRestart,11);
-  assert.deepEqual(result('cap').shed.map(s=>[s.at,s.server]),[[17,1],[27,2]]);
+  assert.deepEqual(result('cap').shed.map(s=>[s.at,s.server]),[[17,3],[27,2]]);
   assert(result('cap').perServerCapEvidence.every(c=>c.measuredHardwareMilliseconds===null));
   assert.equal(result('p40').deviceKeys,23);assert.equal(result('p40').oneFeedCaps,0);
   const ownership=result('ownership');

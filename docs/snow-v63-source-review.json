@@ -1,0 +1,2237 @@
+{
+  "schema": "snow.source-review.v63/1",
+  "reviewDateHelsinki": "2026-12-08",
+  "completedAtUtc": "2026-12-08T00:15:02.140048+00:00",
+  "sourceScope": "Public English rendered text, all manual navigation entries, article-index entries, company listing/detail pages and all visible Harvest tour steps.",
+  "manual": {
+    "url": "https://power.snowpod.eu/",
+    "retrievedAt": "2026-12-07T23:55:59.768Z",
+    "articleCount": 121,
+    "characters": 119000,
+    "articles": [
+      {
+        "id": "start-here",
+        "title": "What this is",
+        "characters": 2167,
+        "sha256": "89036b55184083ef0ba634de4901700199e16359e8c2d314c251696f3cde145d",
+        "mapping": [
+          "W31",
+          "W32"
+        ],
+        "classification": "EDITOR_INSTRUCTION_OR_MODEL_BACKGROUND",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "start-controls",
+        "title": "Controls",
+        "characters": 1574,
+        "sha256": "d8feab44e8f1d310dd01072cb62b12519d4909abe0c063fe7bde000e3deb4eee",
+        "mapping": [
+          "W31"
+        ],
+        "classification": "EDITOR_INSTRUCTION_OR_MODEL_BACKGROUND",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "start-wires",
+        "title": "Reading the wires",
+        "characters": 2462,
+        "sha256": "28d64ddcfb3e2153111de36307ff6d5edf00003ab199355b6ee67594448e9ffc",
+        "mapping": [
+          "W31",
+          "W29",
+          "W32"
+        ],
+        "classification": "EDITOR_INSTRUCTION_OR_MODEL_BACKGROUND",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "start-console",
+        "title": "The console (MEMORY / STATE)",
+        "characters": 3638,
+        "sha256": "5d7349d8f3ce2c407877e8fbd6b65df2770da3bc4a86eba70c3d85c4cb4cb907",
+        "mapping": [
+          "W25",
+          "W31"
+        ],
+        "classification": "DISPLAY_ACCOUNTING_REQUIREMENTS_PLUS_EDITOR_LAYOUT",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "start-trend",
+        "title": "The trend: kW against time",
+        "characters": 2537,
+        "sha256": "3e9a8a95d88fc784058ae87490a6bc6c5411f8a9931290eb86343c92d7a5414b",
+        "mapping": [
+          "W25",
+          "W31"
+        ],
+        "classification": "DISPLAY_ACCOUNTING_REQUIREMENTS_PLUS_EDITOR_LAYOUT",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "path-01-station",
+        "title": "01 · The power station",
+        "characters": 1475,
+        "sha256": "de17bedd937598a2fd689dd823756d77880388f687e7fcb00ac4776d98a43470",
+        "mapping": [
+          "W29",
+          "W32"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "path-02-grid",
+        "title": "02 · Substation and the RARIK line",
+        "characters": 1312,
+        "sha256": "9bf1a117289a538a7c1878da1ab82cc015bb1454185e485283377fbf3f990774",
+        "mapping": [
+          "W29",
+          "A04"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "path-03-kiosk",
+        "title": "03 · The kiosk: TX-01",
+        "characters": 1820,
+        "sha256": "7e68b4da833f48614ccb664aa15f6bb674a54ea0ee0208fcaecaa643a9391b1c",
+        "mapping": [
+          "W28",
+          "W29"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "path-04-cable-earth",
+        "title": "04 · Fuse-switch, cable and the earth",
+        "characters": 2408,
+        "sha256": "bf95180a196f2d8eaac6e50afa4bbe0a3951969f35eb741d66c77a53c30e4543",
+        "mapping": [
+          "W28",
+          "W29"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "path-05-msb",
+        "title": "05 · MSB-01, the main switchboard",
+        "characters": 1832,
+        "sha256": "b32ec491b877bd58bcf9211b8789b34c5d7b4fa52ccc6e91a843cb6eadc5fa4f",
+        "mapping": [
+          "W03",
+          "W28",
+          "W29"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "path-06-busways",
+        "title": "06 · Two feeds: busways and tap-offs",
+        "characters": 1926,
+        "sha256": "0d7aad4d5da70263cf538ec9b953f5778f0cfe0f8405e7327198c646180bda74",
+        "mapping": [
+          "W05",
+          "W07",
+          "W29"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "path-07-racks",
+        "title": "07 · Rack PDUs and the B200",
+        "characters": 1599,
+        "sha256": "49801e02b1a3674772d14adea41f365d3ad3c5ab9ba91bcb9e7e079abf1ab3ee",
+        "mapping": [
+          "W02",
+          "W05",
+          "W07",
+          "W08"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "path-08-ups",
+        "title": "08 · UPS-01 and the network",
+        "characters": 1827,
+        "sha256": "c3abd06c1832cb29ab90fedfd4908830590d9df6133141fc07877c28e692bec1",
+        "mapping": [
+          "W09",
+          "W10",
+          "W11",
+          "W12",
+          "W27"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "path-09-air",
+        "title": "09 · The air room",
+        "characters": 1986,
+        "sha256": "2b6def894b1ce5e26266815310a0396f195155850913c5c03157d74ca917a224",
+        "mapping": [
+          "W06",
+          "W13",
+          "W16",
+          "W17",
+          "W18"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "path-10-bms",
+        "title": "10 · BMS-01, the controller",
+        "characters": 1629,
+        "sha256": "2ece4f0d085d9fb69a7b8e3219ad464f36c80ee73d6b2bf7223086653ebc9c16",
+        "mapping": [
+          "W01",
+          "W02",
+          "W05",
+          "W06",
+          "W07",
+          "W08",
+          "W09",
+          "W10",
+          "W12",
+          "W16",
+          "W18"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "path-11-fire",
+        "title": "11 · Fire, gas and the emergency stop",
+        "characters": 2288,
+        "sha256": "62cc9efd485e0bb8a9af4ebe86110606c3e0a065e340dc4ecb96d5d4c663c352",
+        "mapping": [
+          "W26",
+          "W27"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "path-12-people",
+        "title": "12 · Lights, sockets and security",
+        "characters": 1381,
+        "sha256": "9798c73900db17db89066ae224c876ba5e85480697de0306f2d08718beb5994b",
+        "mapping": [
+          "W28",
+          "W34"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "path-13-other-sources",
+        "title": "13 · Other ways in: farm board, generator, battery",
+        "characters": 1420,
+        "sha256": "039bcdef94601d5d6314d7c90faf3e8d0c21c845c3c32a39df6a5e431229e696",
+        "mapping": [
+          "W33"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "p40-01-liquid",
+        "title": "40·01 · Why liquid",
+        "characters": 1662,
+        "sha256": "465d8840bf6d235f04d77e4cc2b142feaca6ccc6093d01e6915e1868674568ed",
+        "mapping": [
+          "W08",
+          "W19",
+          "W22",
+          "W23",
+          "W29"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "p40-02-cdus",
+        "title": "40·02 · The water room: CDU-01 and CDU-02",
+        "characters": 1830,
+        "sha256": "8bb2165f165f11f430770a1e63783a3ae0379b11bd8e3537f4d6ff4d68f071e6",
+        "mapping": [
+          "W19",
+          "W20"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "p40-03-hveragerdi",
+        "title": "40·03 · Heat to Hveragerði",
+        "characters": 1663,
+        "sha256": "d1b0a25f7c394a2774f6b36e085c00e960e7d1350294174af1ca95c8d32bcf93",
+        "mapping": [
+          "W04",
+          "W20"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "p40-04-glycol",
+        "title": "40·04 · Glycol, HM-01 and the dry cooler",
+        "characters": 1718,
+        "sha256": "59289c800c459577a0affb0596c94b2fb154ca5a2d0425aac6995dfd0ae57e58",
+        "mapping": [
+          "W21",
+          "W22"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "p40-05-air",
+        "title": "40·05 · In-row coolers and the room's air",
+        "characters": 1456,
+        "sha256": "8ee3dcb666be8011b34816f8088a88817a5b68e09d0b9a7aa33cd43987f117bb",
+        "mapping": [
+          "W14",
+          "W23"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "p40-06-leaks",
+        "title": "40·06 · Leaks",
+        "characters": 1194,
+        "sha256": "31265dc6a9866e2c913e519afb1d93f960919214ce3118c110eca4d8eb23bc97",
+        "mapping": [
+          "W15"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "heat-bambahus",
+        "title": "Heat to a Bambahús (XS)",
+        "characters": 1232,
+        "sha256": "cdcb008340c704e209d3bc56daa86f3fa9c792fc7159a9af1f8415981edfd1b6",
+        "mapping": [
+          "W24",
+          "H004"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "field-energise",
+        "title": "Energising a pod, in order",
+        "characters": 1992,
+        "sha256": "3c4314b8d869e64093e33c01b8a21c0c57c0a22f57eedbd8bff8ccf3d2caeee7",
+        "mapping": [
+          "W29",
+          "W30"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "field-alarms",
+        "title": "Every alarm, and what to do",
+        "characters": 4796,
+        "sha256": "560a8cd99785d337055afed335ac8c285de1e936643cc4a424eec42dd0a97046",
+        "mapping": [
+          "W13",
+          "W25"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "field-faults",
+        "title": "Fault-finding playbook",
+        "characters": 1709,
+        "sha256": "51f7ddc23c5d6e7bbdf6fd5476fa90f499adcf10e7725ee51ad2613d7fa67ab4",
+        "mapping": [
+          "W13",
+          "W30"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "field-earthing",
+        "title": "Earthing checks: TN-C-S, TT, unearthed",
+        "characters": 1209,
+        "sha256": "5782bc7ab8611363a6eb9027585bd73158d7768089d526a960d1c99ccade9f80",
+        "mapping": [
+          "W28",
+          "W30"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "field-epo-test",
+        "title": "Testing the EPO and the fire sequence",
+        "characters": 1716,
+        "sha256": "26c6c43075eb1c234b3c0f7780ea0221b28debbcd4ae7415e14288eceb831dfc",
+        "mapping": [
+          "W26",
+          "W27",
+          "W30"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "field-numbers",
+        "title": "The numbers sheet",
+        "characters": 1428,
+        "sha256": "562623b2bf2034b395d22a436b38c1784874d0f5003e0933a662319a04c39656",
+        "mapping": [
+          "W03",
+          "W05",
+          "W06",
+          "W07",
+          "W09",
+          "W10",
+          "W11",
+          "W13",
+          "W18",
+          "W29"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "phys-why-high-voltage",
+        "title": "Why the grid runs at high voltage",
+        "characters": 700,
+        "sha256": "763f7396bd35e4c6d8fa9244f38326ae83a65bdc86f71d3c0f9ac01c170ee517",
+        "mapping": [
+          "W32"
+        ],
+        "classification": "BACKGROUND_ELECTRICAL_EDUCATION",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "phys-three-phase",
+        "title": "Three-phase power",
+        "characters": 1053,
+        "sha256": "2d4f20e35b4a223d4c16bcbbf6fa5d588b0081983ec43eb9a5f84065c98c675f",
+        "mapping": [
+          "W32"
+        ],
+        "classification": "BACKGROUND_ELECTRICAL_EDUCATION",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "phys-kw-kva",
+        "title": "kW, kVA and power factor",
+        "characters": 615,
+        "sha256": "a7a9d01ddf7b35dfa0446276994f8766280685e193ad3c71d96674b8da101901",
+        "mapping": [
+          "W32"
+        ],
+        "classification": "BACKGROUND_ELECTRICAL_EDUCATION",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "phys-volt-drop",
+        "title": "Volt drop",
+        "characters": 608,
+        "sha256": "b64e0bd5648104004e74edb0998674eb41aabdb28d9ecb12e3273f8b8077324c",
+        "mapping": [
+          "W32"
+        ],
+        "classification": "BACKGROUND_ELECTRICAL_EDUCATION",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "phys-fault-current",
+        "title": "Short circuits and breaking capacity",
+        "characters": 976,
+        "sha256": "9c19fa90c37c7f7029b6f3dd9cffa3bf1eb1282d8cc43707487dd485faeae141",
+        "mapping": [
+          "W32",
+          "W28"
+        ],
+        "classification": "BACKGROUND_ELECTRICAL_EDUCATION",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "phys-selectivity",
+        "title": "Selectivity: the nearest breaker trips",
+        "characters": 845,
+        "sha256": "5a4e4b2e62d148b76bbcc12df9a4e2db4722ef216d5ecffcb76e197c07e718a2",
+        "mapping": [
+          "W32",
+          "W28"
+        ],
+        "classification": "BACKGROUND_ELECTRICAL_EDUCATION",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "phys-earthing",
+        "title": "Earthing systems: TN-C-S and TT",
+        "characters": 1214,
+        "sha256": "8a54bc2af20c2dad715be02a74d9c9f65df8efbb2d418a63b0cce36d9b9eebe2",
+        "mapping": [
+          "W32",
+          "W28"
+        ],
+        "classification": "BACKGROUND_ELECTRICAL_EDUCATION",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "phys-rcd",
+        "title": "RCDs: protection for people",
+        "characters": 899,
+        "sha256": "71eef19fc762b5de119211537873abd0e723b4a80aba6c0f0be23c9426e38499",
+        "mapping": [
+          "W32",
+          "W28"
+        ],
+        "classification": "BACKGROUND_ELECTRICAL_EDUCATION",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "phys-derating",
+        "title": "Derating: heat costs amps",
+        "characters": 774,
+        "sha256": "ca7a0aa6dc77a27fc35d37f1fb2f037f36ab26c04f788e620065f7871be3be81",
+        "mapping": [
+          "W32",
+          "W28"
+        ],
+        "classification": "BACKGROUND_ELECTRICAL_EDUCATION",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-plant_geo",
+        "title": "Geothermal power station",
+        "characters": 502,
+        "sha256": "45a3e34994d7016f6edf79fedc239ce5b12eee7eb0bb84e3b92399605b40326b",
+        "mapping": [
+          "W29",
+          "W32"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-plant_hydro",
+        "title": "Hydroelectric power station",
+        "characters": 485,
+        "sha256": "ec371fcd11738da2d9a597a59fc23fab07d91070228d5dd9a473dea99a5db1ed",
+        "mapping": [
+          "W29",
+          "W32"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-line_hv",
+        "title": "Transmission line 132 kV",
+        "characters": 452,
+        "sha256": "77ce664dcc856b46bd5ab5e90279223e383d4297960c0336e80a43bdf3c2f45b",
+        "mapping": [
+          "W29",
+          "W32"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-substation",
+        "title": "Grid substation 132/11 kV",
+        "characters": 493,
+        "sha256": "d530c3c420e1b601d2f1a8c71ff929661827185f638d1bed7268f04e46ec63bb",
+        "mapping": [
+          "W29",
+          "W32"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-line_mv",
+        "title": "RARIK 11 kV line",
+        "characters": 474,
+        "sha256": "4f012f3438c6edff01efdfc8713d894564e2382b40a2cab8aff326e549f3d60b",
+        "mapping": [
+          "W29",
+          "W32"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-farm_db",
+        "title": "Farm main board (Option F)",
+        "characters": 611,
+        "sha256": "336bda9345decfc6be1fdd9ef0c8a19eea3e596d83eacd450e96e668b2405ac4",
+        "mapping": [
+          "W33"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-gen_dsl",
+        "title": "Standby generator 200 kVA",
+        "characters": 648,
+        "sha256": "a11e70f7e716727c66a2447fe3581e703ba9d237ca29e869d16661b32300b049",
+        "mapping": [
+          "W33"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-bess",
+        "title": "External battery store",
+        "characters": 615,
+        "sha256": "8f205321e08352de4914c11c6eb1668144297dc33d7f96dd8759f6e9238703f1",
+        "mapping": [
+          "W33"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-ats",
+        "title": "Automatic transfer switch",
+        "characters": 644,
+        "sha256": "a1ebce4735ec5a0bd94d645ee36d19f710cc2eecf299ce591b1d6d885da0750e",
+        "mapping": [
+          "W33"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-rmu",
+        "title": "MV load-break switch + fuses (kiosk MV end)",
+        "characters": 471,
+        "sha256": "b4f7f55f93ff4780fe55090c36442f831dfdbb99aaf0de147613689ad3e6c808",
+        "mapping": [
+          "W29",
+          "W32"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-tx",
+        "title": "Transformer TX-01 (250 / 315 kVA)",
+        "characters": 1013,
+        "sha256": "85c478e6236416f9e75eaf85acc9b057e007667408affab0c88c632706bc974f",
+        "mapping": [
+          "W29",
+          "W32"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-lv_fs",
+        "title": "LV fuse-switch gG (NH2/NH3)",
+        "characters": 702,
+        "sha256": "c67eae801f76b5fd39a5674e5376cd08a2c753fb4fc5a6b8ab277669e3cb4deb",
+        "mapping": [
+          "W29",
+          "W32"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-cable_lv",
+        "title": "Supply cable 4 × 240 mm² Cu + 120 PE",
+        "characters": 553,
+        "sha256": "fd9b796610080e87724476d202ecf0c63b57d0723c1f8be51212061108c6c749",
+        "mapping": [
+          "W29",
+          "W32"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-earth",
+        "title": "Pod earth electrode",
+        "characters": 664,
+        "sha256": "f8634fbd4a65587e9d8184bf9acade16227292d75b90f995a8cbb860a60b0fee",
+        "mapping": [
+          "W28",
+          "W29"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-cable_al",
+        "title": "LV supply cables 2 × (4 × 1c 240 mm² Al) + PE",
+        "characters": 554,
+        "sha256": "5154570656a04f4400cc34ddb5980bf4852b567932770e58c865b8db9e815ed2",
+        "mapping": [
+          "W29",
+          "W32"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-mccb",
+        "title": "Moulded-case breaker (MCCB)",
+        "characters": 1143,
+        "sha256": "ab1adebe56669583e1a8e4981f8dc2d0c108e64b24008a5fa1337528347f2f1f",
+        "mapping": [
+          "W28",
+          "W29"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-meter",
+        "title": "Energy meter PM-01 (MID class B)",
+        "characters": 652,
+        "sha256": "bd58e3c529f1da6a418e3136c0044a6ee26c3a026588f3b5f058bab52b362b67",
+        "mapping": [
+          "W03"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-spd",
+        "title": "Surge protective device T1+2",
+        "characters": 405,
+        "sha256": "ce6b31589205298cdd76908fa2c80d7a3e3e3bd2c4be6acc32bb72398128edad",
+        "mapping": [
+          "W28",
+          "W29"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-busbar",
+        "title": "Copper busbar 315 A",
+        "characters": 833,
+        "sha256": "502f944e480b6693d57bc8559d7dc197e2560a790ac632cc949331425678cafa",
+        "mapping": [
+          "W29",
+          "W32"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-mcb4",
+        "title": "Miniature breaker, 4-pole",
+        "characters": 473,
+        "sha256": "f415cac07ad0a2f19d08b4b7d34a79f9c1fa91af57de7648373b52acbaf77e83",
+        "mapping": [
+          "W28",
+          "W29"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-mcb1",
+        "title": "Miniature breaker, 1P+N",
+        "characters": 559,
+        "sha256": "62808ee615b5d9fe4b4f13ed6adc869e6e4b8c4083a5c4af0b8d2b3e57075a21",
+        "mapping": [
+          "W28",
+          "W29"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-met",
+        "title": "Main earthing terminal (PE bar)",
+        "characters": 438,
+        "sha256": "b14f7692dc767ab4818bb7ef044820f6e32869bb1eefe0d82ced7104c9f74773",
+        "mapping": [
+          "W28",
+          "W29"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-cable_fdr",
+        "title": "Feeder cable 4 × 120 mm² Cu + 70 PE",
+        "characters": 507,
+        "sha256": "80021a67979991f012001f2ea1cff1a8cba1d5e12d55a291d4330fd3cf632867",
+        "mapping": [
+          "W29",
+          "W32"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-acb",
+        "title": "Air circuit breaker (ACB) 500 A",
+        "characters": 524,
+        "sha256": "b2fa6c5e55f3b733e5ec4cbbf34985772d373e627e79c3cdff662966a0a22e0c",
+        "mapping": [
+          "W28",
+          "W29"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-ups",
+        "title": "UPS-01 online UPS (LFP), 6 or 10 kVA",
+        "characters": 1108,
+        "sha256": "2113f68f396a76f210e278c9b273a52689fe7be354785feb444c14f4bca9193d",
+        "mapping": [
+          "W09",
+          "W10",
+          "W11"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-db_ups",
+        "title": "DB-UPS distribution (3 × 16 A)",
+        "characters": 422,
+        "sha256": "2e4d6b65342d6c1dd004b4da1532736b975171c64d575c52411d939ac5041dcb",
+        "mapping": [
+          "W09",
+          "W10",
+          "W11"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-db_f",
+        "title": "DB-F fans and power-room board",
+        "characters": 694,
+        "sha256": "9c5991c2fb211dfb90770fa2466253d8aace4336e64476da07c52024b4e6e00d",
+        "mapping": [
+          "W17",
+          "W18",
+          "W34"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-cb103",
+        "title": "CB-103 louvre-heater contactors",
+        "characters": 527,
+        "sha256": "08e8fea2b2094a61f5f157aa8b4381187a42b59b1936b99bf0e00ff6eaa33b1f",
+        "mapping": [
+          "W17",
+          "W18",
+          "W34"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-htr131",
+        "title": "Power-room heater HTR-131 1.5 kW",
+        "characters": 478,
+        "sha256": "4c088740b4d540ec486c2563a35563d3b9419b5f93832e6fa66d7564f01cc9b1",
+        "mapping": [
+          "W17",
+          "W18",
+          "W34"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-tf01",
+        "title": "Transfer fan TF-01",
+        "characters": 459,
+        "sha256": "26488b0ec4af73e5c0d95be6d769464434fd1162efa6c0f2caeded7bab7593e0",
+        "mapping": [
+          "W17",
+          "W18",
+          "W34"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-epo",
+        "title": "Emergency power-off EPO-01",
+        "characters": 712,
+        "sha256": "5de12b3f4f7906602d1f9dc081a46851ae54bcf18427ca50faa9889cd396363e",
+        "mapping": [
+          "W27"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-bms",
+        "title": "Controller BMS-01",
+        "characters": 963,
+        "sha256": "6119fb10deb09533143450bdb5df999c55df65ca5cfee8b242d524fbdebe5815",
+        "mapping": [
+          "W01",
+          "W02",
+          "W05",
+          "W06",
+          "W07",
+          "W08",
+          "W09",
+          "W10",
+          "W12",
+          "W16",
+          "W18"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-facp",
+        "title": "Fire panel FACP-01 (EN 54 + EN 12094)",
+        "characters": 1072,
+        "sha256": "d51a957b9dfa88fc1d69724c64202213e8f231a47dc536fa1968ad36017c1899",
+        "mapping": [
+          "W26",
+          "W27",
+          "W34"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-ig55",
+        "title": "IG-55 suppression FS-01 (2 × 80 L)",
+        "characters": 596,
+        "sha256": "0edca54a25f08ee4e655966a8f1684a31ee3add5df053df3ec7473470b9f6a34",
+        "mapping": [
+          "W26",
+          "W27",
+          "W34"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-asd",
+        "title": "ASD-01 aspirating smoke detector",
+        "characters": 540,
+        "sha256": "67d32ac7c53181d14e1ee5e5d93afb150277d2033cad6951861b1de29fc9e1b4",
+        "mapping": [
+          "W26",
+          "W27",
+          "W34"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-busway",
+        "title": "Track busway 250 A (Starline T5)",
+        "characters": 795,
+        "sha256": "d195a0a667d52c801f30875317f1ae7a7594ea94b67429c1adec1fe47f7d02d2",
+        "mapping": [
+          "W29",
+          "W32"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-tapoff",
+        "title": "Busway tap-off unit (2 × 32 A)",
+        "characters": 890,
+        "sha256": "cf20085f23710eab2d40d3c1e8d668dc73298ef0cd5942e012c4eacf15a95dd6",
+        "mapping": [
+          "W29",
+          "W32"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-pdu",
+        "title": "Rack PDUs, one feed (2 × 32 A three-phase)",
+        "characters": 1281,
+        "sha256": "728061d257062a9e0fdd80a3688cc86a5a4c4c294b7aa42a3fc37db45b91a8da",
+        "mapping": [
+          "W05",
+          "W07",
+          "W29"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-b200",
+        "title": "GPU server HGX B200 (SYS-A21GE-NBRT)",
+        "characters": 1097,
+        "sha256": "c40e58e2ca0540bbeba3f804565e09a6563204d7a974b28ac9b9060713fe53ff",
+        "mapping": [
+          "W05",
+          "W06",
+          "W07",
+          "W09",
+          "W29"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-sn5600",
+        "title": "Fabric switch SN5600",
+        "characters": 415,
+        "sha256": "aac5769e52dcad0abcd13e25bb3c0f04f0b6e76f01e8c6217a1148dcc841d8af",
+        "mapping": [
+          "W01",
+          "W02",
+          "W11"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-storage",
+        "title": "Storage server (SSG-641E)",
+        "characters": 427,
+        "sha256": "b9e05b3f83396ac80a28e2275c91c3d566408ee3c4082612168a43ca6270bc9b",
+        "mapping": [
+          "W01",
+          "W02",
+          "W11"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-mgmt_sw",
+        "title": "Management switch",
+        "characters": 437,
+        "sha256": "fcaf8b05b3dbfacc1565d0159211608fcae0ba5d9a73c49e9a9c130aae0d170e",
+        "mapping": [
+          "W01",
+          "W02",
+          "W11"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-router",
+        "title": "Edge router",
+        "characters": 393,
+        "sha256": "64272f52a99830ca20fbe8193e7d46f7ee8d1a0a10742ca9926305feee0a439f",
+        "mapping": [
+          "W01",
+          "W02",
+          "W11"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-r1pdu",
+        "title": "R1 network PDU 16 A (UPS-fed)",
+        "characters": 495,
+        "sha256": "5fe4dc7c3769db71338ffefa78b56f4f3edb2e075fbe62f8509b6aa3fde462bc",
+        "mapping": [
+          "W09",
+          "W10",
+          "W11"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-fibre",
+        "title": "Operator fibre (Ísland ljóstengt)",
+        "characters": 398,
+        "sha256": "b70ca5731125f83c0152463e1ab581e57722ca6c2ceca5c3d0a5af653bf6f66a",
+        "mapping": [
+          "W01",
+          "W02",
+          "W11"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-odf",
+        "title": "ODF-01 meet-me fibre frame",
+        "characters": 470,
+        "sha256": "67430699af5dbbc327745b9c72ea77936ba189fc910effcaec7ac1d7e99668f9",
+        "mapping": [
+          "W01",
+          "W02",
+          "W11"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-htr103",
+        "title": "Intake louvre LV-01 with HTR-103 heaters",
+        "characters": 694,
+        "sha256": "7f2b865e4682429e8fa54f43c400c372393657416e4a04b79e91881fa75e190d",
+        "mapping": [
+          "W17",
+          "W18",
+          "W34"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-md01",
+        "title": "Intake damper MD-01 (spring-closed)",
+        "characters": 483,
+        "sha256": "87b3962e6033056431ebde149ea214fc439fd40e8c3d536af7fec8584c7c0d25",
+        "mapping": [
+          "W06",
+          "W16",
+          "W17"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-md02",
+        "title": "Return damper MD-02 (spring-open)",
+        "characters": 674,
+        "sha256": "1a2a875c61a0256cac65869d590171b8e4023ab0454d65bbb1c7efeacfdc36fb",
+        "mapping": [
+          "W06",
+          "W16",
+          "W17"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-md04",
+        "title": "Exhaust assembly MD-04 + BDS-01 + LV-02",
+        "characters": 566,
+        "sha256": "c513df4d2555f6c298bffd5648da967e0ac90289462be1a6d29bc368bc2f96da",
+        "mapping": [
+          "W06",
+          "W16",
+          "W17"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-fan",
+        "title": "Supply fan EC Ø800 (W3G800)",
+        "characters": 827,
+        "sha256": "5c2cfd7037c3436d6e5512c25d128831ad19f74eeecc7ae62e5ad40a6a311c21",
+        "mapping": [
+          "W06",
+          "W16",
+          "W17"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-sensor",
+        "title": "BMS sensor (points list)",
+        "characters": 1132,
+        "sha256": "7b15fcbc4dfc0fbf0e5043ef4c62a30ac1553196f8e6ed4bf43e4fc08e159423",
+        "mapping": [
+          "W18"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-busway8",
+        "title": "Track busway 400 A (Starline T5), eight tap-offs",
+        "characters": 671,
+        "sha256": "f037b4feb27e087fd6d6b3b3bf127d569520a749f8405bc5660f3596d2e628f7",
+        "mapping": [
+          "W29",
+          "W32"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-b200l",
+        "title": "GPU server HGX B200, liquid-cooled (SYS-422GS-NBRT-LCC)",
+        "characters": 1100,
+        "sha256": "cb8f4691060a1824f5f621e64f11e5b3e3af8836188249979ea444fc1f902b73",
+        "mapping": [
+          "W08",
+          "W22",
+          "W23"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-cdm",
+        "title": "Rack manifolds (CDM) and DN25 drops",
+        "characters": 660,
+        "sha256": "d9064dfed7ea483f8cb97585535a0aabeea380d8bfa1908dd47d71ec126c5749",
+        "mapping": [
+          "W15",
+          "W19",
+          "W20",
+          "W22"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-irc",
+        "title": "In-row cooler (Vertiv Liebert CRV+ CR030, chilled glycol)",
+        "characters": 806,
+        "sha256": "7a5a5145da2dff6f8ee89130b3f2945aa6cba142b146f574b3a6e026a94f9829",
+        "mapping": [
+          "W14",
+          "W23"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-r1pdu3",
+        "title": "R1 PDU 32 A three-phase (busway-fed)",
+        "characters": 625,
+        "sha256": "1c31fdc7df03597f4e5304f0ee84e54d48c6d6457d196e5f1cf818320190536c",
+        "mapping": [
+          "W01",
+          "W02",
+          "W11"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-sse_t8264",
+        "title": "Fabric switch Supermicro SSE-T8264 (102.4 Tb/s)",
+        "characters": 514,
+        "sha256": "5a7fa9b4002097c4eb3caee0f9f4328d6fde3e490444cb016f41b8ba48064b65",
+        "mapping": [
+          "W01",
+          "W02",
+          "W11"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-asg_storage",
+        "title": "Storage server Supermicro ASG-2117S7-NE332R",
+        "characters": 483,
+        "sha256": "e6d976c6892ce3992c789cb6c23b22e7603bbfc193a3c593ae065c7a674a2f03",
+        "mapping": [
+          "W01",
+          "W02",
+          "W11"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-tcs_main",
+        "title": "TCS mains DN65 (45 °C supply / 57 °C return)",
+        "characters": 746,
+        "sha256": "ca203aaaaae99a4604aeea40f8f05194f3672051954936baa81fec0c85e655b4",
+        "mapping": [
+          "W15",
+          "W19",
+          "W20",
+          "W22"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-cdu_farm",
+        "title": "CDU-01 · Vertiv CoolChip CDU 600 (lead: heat to the farm)",
+        "characters": 999,
+        "sha256": "83c24ff207a9ba0d807aab08d0d40c8dbfebe69c604a3fee10ad86a1dfb69cf3",
+        "mapping": [
+          "W15",
+          "W19",
+          "W20",
+          "W22"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-cdu_gly",
+        "title": "CDU-02 · Vertiv CoolChip CDU 600 (lag: heat to the dry cooler)",
+        "characters": 668,
+        "sha256": "f77af1e95f61e6f564f4145a1bd342eafd7858db097910b4c6cc18177b38437c",
+        "mapping": [
+          "W15",
+          "W19",
+          "W20",
+          "W22"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-pcp01",
+        "title": "Water-room panel PCP-01 (leak detection, heat-meter gateway)",
+        "characters": 522,
+        "sha256": "c5e90355593da419cc0beaa7f211fbc1d9be02e81299a6d17dc4774073411628",
+        "mapping": [
+          "W04",
+          "W15"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-leak",
+        "title": "Leak-detection cable (behind the row)",
+        "characters": 595,
+        "sha256": "bec926c4473bd17aa8d905bfbd8f060e700d48c3fc9a0e8e8a47d9b64543f05d",
+        "mapping": [
+          "W04",
+          "W15"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-heatmeter",
+        "title": "Heat meter (Kamstrup MULTICAL 603, DN50, MID)",
+        "characters": 488,
+        "sha256": "c8d7f2be551ad33d632c4bda58d6f0d19b936712c9cc071de42949b7900ab391",
+        "mapping": [
+          "W04"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-gly_main",
+        "title": "Glycol mains DN65 (PG40)",
+        "characters": 525,
+        "sha256": "3b06a607b22f8fa1c9185a993f65b2ea640ad061f81ce47a9f3ef2be856b3c12",
+        "mapping": [
+          "W19",
+          "W21",
+          "W22"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-hm01",
+        "title": "Hydronic module HM-01 (twin pumps, mixing valve)",
+        "characters": 663,
+        "sha256": "455cb9da22af0f0748d73b8821c50af1ec2c57d096d586dc6e4ad399afa827a4",
+        "mapping": [
+          "W19",
+          "W21",
+          "W22"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-dc01",
+        "title": "Dry cooler DC-01 (≈ 245 kW, 4 × Ø800 EC fans)",
+        "characters": 884,
+        "sha256": "1a25e8a17a83261d98062ceabdfc51761aed90513c28d99c1209d1ea5295167a",
+        "mapping": [
+          "W19",
+          "W21",
+          "W22"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-farm_pipe",
+        "title": "Buried farm pipe (Uponor Ecoflex Thermo Twin 2 × 63)",
+        "characters": 553,
+        "sha256": "9524ec9722f04ee62de7815d5d337d8a3142159983d6f0dc902a57341a99e487",
+        "mapping": [
+          "W20"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-gh_water",
+        "title": "Water-heated greenhouse (Hveragerði)",
+        "characters": 1168,
+        "sha256": "5aa4d6d042c831b760ce3d2d2267cb75e56a070117f83413237d0d0af20ff3b2",
+        "mapping": [
+          "W20"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-bambahus",
+        "title": "Bambahús greenhouse (4–8 beds) off the XS exhaust",
+        "characters": 666,
+        "sha256": "20d562d5908f31ab060d7accad194307c5452f91c2dc36aed8bc8ef15f9aec07",
+        "mapping": [
+          "W24"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-batten",
+        "title": "LED batten 900 mm IP54",
+        "characters": 501,
+        "sha256": "543ebdba601a57857a5083c753e5b5233ba08401ccef02bd93144e9d71a98a99",
+        "mapping": [
+          "W34"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-emlum",
+        "title": "Emergency luminaire (1 h)",
+        "characters": 453,
+        "sha256": "49e934ca126251a571384777f531ef66db0aaf667923d6d7ee8c79fe44dc6628",
+        "mapping": [
+          "W34"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-socket",
+        "title": "Service socket 230 V (CEE 7/4)",
+        "characters": 757,
+        "sha256": "21ef24b89e31fb16660fb391c3cbc6c8059d2bf73b6e1ad885a685fa88f0029c",
+        "mapping": [
+          "W34"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-sd",
+        "title": "Point detector (optical, EN 54-7)",
+        "characters": 482,
+        "sha256": "f7d1c828cc9e6bbc2aad6413e70d3ce4ec9fc7683dcb0b7842f65ad9ecd6ade4",
+        "mapping": [
+          "W26",
+          "W27",
+          "W34"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-sounder",
+        "title": "Sounder-beacon (EN 54-3/-23)",
+        "characters": 450,
+        "sha256": "ea95c955b9268342183032a78a04a734b7a02cad24d667d66e24c24fbf259860",
+        "mapping": [
+          "W26",
+          "W27",
+          "W34"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-fbs",
+        "title": "Fire-brigade station (EPO-02, release, hold)",
+        "characters": 624,
+        "sha256": "fef1897d56416d8de73e8e34c1c93bfa8a5c22e663b54ffe4549dd7604f5056b",
+        "mapping": [
+          "W26",
+          "W27",
+          "W34"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-door",
+        "title": "Cargo-door contact DCT-01",
+        "characters": 458,
+        "sha256": "9d256a8640104119196ffc2424bb783731b958cee4f18781aa2f42df45459d2e",
+        "mapping": [
+          "W26",
+          "W27",
+          "W34"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-ids",
+        "title": "Intrusion panel IDS-01 (EN 50131 gr. 2)",
+        "characters": 550,
+        "sha256": "88533b963d21ed2bd53cd8c8e8fac6cf63565dbc8c9388f9cb3b6309fea638dc",
+        "mapping": [
+          "W34"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-pir",
+        "title": "PIR motion detector",
+        "characters": 359,
+        "sha256": "fc74918d36fa9717bc7032f87a9f355dd7371f069f124976d6663f3d7f151955",
+        "mapping": [
+          "W34"
+        ],
+        "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      },
+      {
+        "id": "part-fault",
+        "title": "Fault injector",
+        "characters": 1000,
+        "sha256": "779b4a74ed14d8a8b89420146f372a0c680445559260e818d8019dc214431da9",
+        "mapping": [
+          "W30",
+          "W31"
+        ],
+        "classification": "EDITOR_INSTRUCTION_OR_MODEL_BACKGROUND",
+        "readCurrent": true,
+        "limits": "Rendered English manual text. Editor click/drag/reset directions are not Nexus or physical operating authority."
+      }
+    ],
+    "comparison": "All121 ordered navigation IDs and119000 characters match earlier census. Earlier complete manual text was not retained locally; equal census/character count is NOT a complete bytewise-content comparison. Reviewed prior exact excerpts and current full text; no changed public cap/alarm/thermal threshold identified."
+  },
+  "blogs": {
+    "retrievedAt": "2026-12-08T00:06:25.979Z",
+    "count": 10,
+    "characters": 164578,
+    "rows": [
+      {
+        "url": "https://snowpod.eu/blog/applied-ai-in-a-vet-clinic/",
+        "title": "Applied AI in a vet clinic · Harvest",
+        "characters": 9395,
+        "sha256": "73fcdf3a1574dd215be490024d45d64630b9e3bdf83faaaabee46b856eac357a",
+        "matrix": "H009",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/blog/applied-ai-to-africas-mines/",
+        "title": "Applied AI to Africa's mines · Harvest",
+        "characters": 44569,
+        "sha256": "e9443e76581fdf8ea8e9734a842c2af2d626707bdd28ce1568774f12f72dd3fb",
+        "matrix": "H008",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/blog/applied-robotics/",
+        "title": "Applied Robotics to inpatient wards and nursing homes in Iceland · Harvest",
+        "characters": 6017,
+        "sha256": "914fc5814269e7d8d053195ed454f80062390dc22595af6722243156ef9c2d6a",
+        "matrix": "H007",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+        "title": "Lessons AI can learn from life on Earth · Harvest",
+        "characters": 11988,
+        "sha256": "1d974cfc04659e421073d64a9d85bdc347d262f683ca13473fa02ba6f7cb94ad",
+        "matrix": "H006",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/blog/icelandic-solarpunk/",
+        "title": "Icelandic Solarpunk · Harvest",
+        "characters": 8489,
+        "sha256": "cc5563576dbdf98f62709d1be3b59361dbcb259bd42b75dd4565709d2c75d2ab",
+        "matrix": "H005",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/blog/the-bambahus/",
+        "title": "The Bambahús · Harvest",
+        "characters": 9183,
+        "sha256": "9d78d5761ec6fdce83e1f1c5e6dc1551b1f0174b55f04f8d168f62ff76700497",
+        "matrix": "H004",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/blog/agriculture-intelligence-xs/",
+        "title": "Agriculture Intelligence XS · Harvest",
+        "characters": 1988,
+        "sha256": "fedb7ceafe61a5ab9712d9181e731ee1c78ac6182b3a6ca62f50c8dc877ec0a4",
+        "matrix": "H003",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/blog/agriculture-intelligence/",
+        "title": "Agriculture Intelligence · Harvest",
+        "characters": 3884,
+        "sha256": "0aa03f58cd6ed300d4664d5738568f022546c1fa5d1c6d75f3dd108b393cd9c8",
+        "matrix": "H002",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/blog/you-are-the-oil/",
+        "title": "You Are the Oil · Harvest",
+        "characters": 37789,
+        "sha256": "70843678c0bb2bfbc96ea778f44075e21adf8cb702353f2173c5271be370d1d5",
+        "matrix": "H001",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/blog/african-solarpunk/",
+        "title": "African Solarpunk · Harvest",
+        "characters": 31276,
+        "sha256": "ab67d2605f91ccfb1403648fe4078441032d7f0b761e0ada25966323c8fb51da",
+        "matrix": "H000",
+        "readCurrent": true
+      }
+    ],
+    "comparison": "Same ten article IDs/publication dates as retained census. Complete rendered current text reread including notes; earlier web-tool extracts had truncation differences, so no whole-body bytewise unchanged claim."
+  },
+  "company": {
+    "retrievedAt": "2026-12-08T00:07:21.243Z",
+    "pageViews": 31,
+    "uniqueUrls": 30,
+    "characters": 43549,
+    "rows": [
+      {
+        "url": "https://snowpod.eu/about/",
+        "view": null,
+        "title": "About · Snow",
+        "characters": 2470,
+        "sha256": "3c3f94b985d270b66538f16bc83d0e2c8aca0dfe890febc78381b844396b76aa",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/careers/",
+        "view": null,
+        "title": "Careers · Snow",
+        "characters": 4117,
+        "sha256": "26bc899ed399d46dfdfa937773c012bfd22fae49e38465c177f49b31b88244b6",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/contact/",
+        "view": null,
+        "title": "Contact · Snow",
+        "characters": 646,
+        "sha256": "f74030b8cb9d1276830fa73ebf407c9fdc99857c4a05d995da9160965b6704f9",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/specifications/",
+        "view": null,
+        "title": "Supplier sign-in · Snow",
+        "characters": 563,
+        "sha256": "de107f64ac939f51f3b055c59c56df747dee6a7a32e74be234c6b6456b181a8d",
+        "classification": "ACCESS_BLOCKER",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/team/",
+        "view": null,
+        "title": "Team · Snow",
+        "characters": 708,
+        "sha256": "5d38c0eb1918a68714ee76ecbcc49b0298ce491274a8fec7afd6ae4a0c3f5e07",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/about/tshimega-molefe/",
+        "view": null,
+        "title": "Tshimega Molefe · Snow",
+        "characters": 213,
+        "sha256": "1598b670189345d6c996fddbba614796f7af8fe026596645ba8bac8dc6fbc498",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/about/sara-romac/",
+        "view": null,
+        "title": "Sara Romac · Snow",
+        "characters": 827,
+        "sha256": "80eae537be4492825eea0258497b6df66e8928be91ac7c16f74157d1e8af4d1b",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/about/aditya-samant/",
+        "view": null,
+        "title": "Aditya Samant · Snow",
+        "characters": 413,
+        "sha256": "1a4d1bb88c42ea19695642260303a926696186314ab00b53697132019db49dc8",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/about/girish-nallan-chakravathy/",
+        "view": null,
+        "title": "Girish Nallan Chakravathy · Snow",
+        "characters": 919,
+        "sha256": "c890e5f0892e2b08715e8356ea17599137e4db544e5b7542af010974fe8f9611",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/about/simon-allen/",
+        "view": null,
+        "title": "Simon Allen · Snow",
+        "characters": 1337,
+        "sha256": "2f4a7ea220860b12ce995ddc72adebcaf98d0ae3f0cc396006b0a6c75c60b5cc",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/",
+        "view": null,
+        "title": "Snow · AI pods for farms",
+        "characters": 686,
+        "sha256": "8990c00f28e037001f4dcb54d3eb057165eeff01296edf05cfaed6764b55fd12",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://compute.snowpod.eu/",
+        "view": null,
+        "title": "Snow Compute · Dedicated B200 GPUs in Iceland",
+        "characters": 822,
+        "sha256": "4e20bf37f2be7b269632d12cb67f703cee5ad4459152fd3727f9165d63ecd15d",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://compute.snowpod.eu/",
+        "view": "How it works",
+        "title": "Snow Compute · Dedicated B200 GPUs in Iceland",
+        "characters": 1994,
+        "sha256": "abef40aa9f455cda3722c3330f029eec1b3fbb2988fed6cb70e041ef9f4a7a03",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/careers/role/?r=pod-site-lead",
+        "view": null,
+        "title": "Pod Site Lead · Careers · Snow",
+        "characters": 1541,
+        "sha256": "cbaf9a1eff86c9490e685e0c5d1f1f5e5bbfe1293555dc30044faf705053b1a3",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/careers/role/?r=data-centre-technician",
+        "view": null,
+        "title": "Data Centre Technician · Careers · Snow",
+        "characters": 1420,
+        "sha256": "1aaf73ed42b3712a09e012ab82d4c3e92076b2d2a5acfa942fe191c7a4397232",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/careers/role/?r=electrical-engineer",
+        "view": null,
+        "title": "Electrical Engineer · Careers · Snow",
+        "characters": 1436,
+        "sha256": "10e6d2e4b0c70c9f1ff752e3963b22a3babbffb365ac5f70ec9a9136f0467e2c",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/careers/role/?r=heat-and-water-engineer",
+        "view": null,
+        "title": "Heat and Water Engineer · Careers · Snow",
+        "characters": 1534,
+        "sha256": "9c5dfe1a55ef80b9de9ba7443e045b814d263857c503c7a46d227130570eeea4",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/careers/role/?r=controls-engineer",
+        "view": null,
+        "title": "Controls Engineer · Careers · Snow",
+        "characters": 1868,
+        "sha256": "f6068de536fcc6d84e6a82b9a4f35a319a5312e26e74daf6bcae02d5df464bed",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/careers/role/?r=gpu-platform-engineer",
+        "view": null,
+        "title": "GPU Platform Engineer · Careers · Snow",
+        "characters": 1338,
+        "sha256": "5908e175392b9f63838319648f5861afb945195fba13bbd580fe575d79e149ee",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/careers/role/?r=network-engineer",
+        "view": null,
+        "title": "Network Engineer · Careers · Snow",
+        "characters": 1316,
+        "sha256": "1e2dfa444fc30803ed7a98f1549cf5e56710da42e1f9568e4a38739c324af16d",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/careers/role/?r=machine-learning-engineer",
+        "view": null,
+        "title": "Machine Learning Engineer · Careers · Snow",
+        "characters": 1582,
+        "sha256": "340cffe0bbf10acc8a8e3d0b837d7a1c370a921e8998b243cd6d9628b036dab5",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/careers/role/?r=mining-engineer",
+        "view": null,
+        "title": "Mining Engineer, Applied AI · Careers · Snow",
+        "characters": 2356,
+        "sha256": "e1800ba8696f46f1465fe6f64527862c8c4d6a052d3552d776b226e6c723774d",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/careers/role/?r=fish-processing-engineer",
+        "view": null,
+        "title": "Fish Processing Engineer, Applied AI · Careers · Snow",
+        "characters": 1795,
+        "sha256": "e7a19106e860e324305bf8f8c8692847a88a4b2a2144bfe6ccc59a84a90edb01",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/careers/role/?r=clinical-lead",
+        "view": null,
+        "title": "Clinical Lead, Applied AI · Careers · Snow",
+        "characters": 1646,
+        "sha256": "f064ac5fb73b3688bbe0617168227282103da4b0d79aa81751265845fd8f2f28",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/careers/role/?r=robotics-engineer",
+        "view": null,
+        "title": "Robotics Engineer, Applied AI · Careers · Snow",
+        "characters": 1737,
+        "sha256": "fc6f456c8b4d215eb0e52c7c4202485ed2299023d459337f77b9a4e1fd56ba04",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/careers/role/?r=farm-partnerships-lead",
+        "view": null,
+        "title": "Farm Partnerships Lead · Careers · Snow",
+        "characters": 1321,
+        "sha256": "b70e9bcf0fe7473246e70f4a35594c0bd289ab26fa332d45c1eedb869f95128d",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/careers/role/?r=compute-sales-lead",
+        "view": null,
+        "title": "Compute Sales Lead · Careers · Snow",
+        "characters": 1271,
+        "sha256": "b5129117b897f323fd63927aa95a052283db28dc1f98215727f496d671f9c25e",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/careers/role/?r=industry-partnerships-lead",
+        "view": null,
+        "title": "Industry Partnerships Lead · Careers · Snow",
+        "characters": 1426,
+        "sha256": "f988344178e71b78e47f8074af48b57953c670b021155997b7378dd14bf0fd86",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/careers/role/?r=security-and-compliance-lead",
+        "view": null,
+        "title": "Security and Compliance Lead · Careers · Snow",
+        "characters": 1330,
+        "sha256": "2496f8ae072be9e313fc3b52995235652eab5d3b54e5ab6763e3f128968956cb",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/careers/role/?r=finance-and-procurement",
+        "view": null,
+        "title": "Finance and Procurement · Careers · Snow",
+        "characters": 1239,
+        "sha256": "b846d93218a88b700d8e43d44170bbc8ea5dfadffca0be266f3774e48b13f35e",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      },
+      {
+        "url": "https://snowpod.eu/careers/role/?r=people-coordinator",
+        "view": null,
+        "title": "People Coordinator · Careers · Snow",
+        "characters": 1678,
+        "sha256": "bc75b22311c5c6eb52a1ea209efae32e986d1a2eb9f8ffb05503fdd50acdc24e",
+        "classification": "CORPORATE_BACKGROUND_OR_OWNER_RESPONSIBILITY",
+        "readCurrent": true
+      }
+    ],
+    "newlyCovered": "Team page and eighteen role descriptions read as organization and responsibility statements, not authorization for physical controls, contracts, hiring, payments or clinical/mining operations."
+  },
+  "harvest": {
+    "url": "https://snowpod.eu/harvest/",
+    "retrievedAt": "2026-12-08T00:06:07.057Z",
+    "tours": 8,
+    "steps": 50,
+    "rows": [
+      {
+        "name": "The heat we throw away",
+        "steps": 6,
+        "sha256": "395f0a65a105493ce72df757785326105ba94fd4176fe62ae47ad49954c0d203",
+        "readCurrent": true
+      },
+      {
+        "name": "Where your $20 goes",
+        "steps": 8,
+        "sha256": "046626a077219389e1893488638930c26a10bd07b0eb794c3f44f36b49282522",
+        "readCurrent": true
+      },
+      {
+        "name": "Copper’s long way round",
+        "steps": 4,
+        "sha256": "976ac1d012b438195f898e42f52624bfaee249d8307e47c720373310dcd45b1e",
+        "readCurrent": true
+      },
+      {
+        "name": "When the Red Sea closes",
+        "steps": 4,
+        "sha256": "6950dd952cdc86d77d73aa8c9721f5680fc794550b038e158e6009209005fbc1",
+        "readCurrent": true
+      },
+      {
+        "name": "A chip’s journey",
+        "steps": 7,
+        "sha256": "e077c11a85de2718c773caa7549419eb77e9ea00359c90c42157a1bce349674e",
+        "readCurrent": true
+      },
+      {
+        "name": "The narrow places",
+        "steps": 8,
+        "sha256": "a3c5d6ef6c59cfad3a89c49f05e5f8a710610aff2bba5224f0a516c893ff3a36",
+        "readCurrent": true
+      },
+      {
+        "name": "Iceland: power, metal and data",
+        "steps": 7,
+        "sha256": "3d5a94001f516a6157386ed3cdacc120e6138296d0c32e844290f58e519ab6b4",
+        "readCurrent": true
+      },
+      {
+        "name": "Where Africa’s cloud comes ashore",
+        "steps": 6,
+        "sha256": "b47a530a75c4d3178277599ad8f96d62ddd9a8a56fdb33504272a4a4e65616bb",
+        "readCurrent": true
+      }
+    ],
+    "newAccess": "The heat tour now opened through its visible button. All six steps were captured and read; earlier review covered7/8 tours44 steps. Current total8/8 tours50 steps.",
+    "heatTourReconciliation": [
+      {
+        "step": 1,
+        "classification": "BACKGROUND",
+        "meaning": "Concentration of data centres in Northern Virginia; illustrative global context.",
+        "matrix": [
+          "A02",
+          "A06",
+          "H001"
+        ],
+        "implementationRequired": false,
+        "capturedTextSha256": "7d6c0817c7284a5e313e0031c3ee13a567e58da7c4b975744ed2baaac1076516"
+      },
+      {
+        "step": 2,
+        "classification": "BACKGROUND",
+        "meaning": "Subscription payments contribute to electricity costs; no tariff, billing algorithm or measurement contract is specified.",
+        "matrix": [
+          "H001",
+          "W25"
+        ],
+        "implementationRequired": false,
+        "capturedTextSha256": "925838e35aef89b4a1ddc96c19e55858b5f1871c1d0f871764770320c0909933"
+      },
+      {
+        "step": 3,
+        "classification": "ENERGY_ACCOUNTING_RATIONALE",
+        "meaning": "Input electricity becomes heat; rejected heat and delivered heat must remain separate. Does not specify 100% useful greenhouse capture.",
+        "matrix": [
+          "A01",
+          "W24",
+          "W25",
+          "H004"
+        ],
+        "implementationRequired": true,
+        "existingCode": [
+          "engine.js",
+          "runtime/snow-v6/reporting.js"
+        ],
+        "existingTests": [
+          "tests/integration-model.js",
+          "tests/snow-v62-reporting.js"
+        ],
+        "capturedTextSha256": "3ed2ef51241c925d1280b9fa96ac596a05dbdc9d8ca65ac15379c510e220bf35"
+      },
+      {
+        "step": 4,
+        "classification": "BACKGROUND",
+        "meaning": "Existing Nordic district-heating examples; does not establish a Snow pod connection or permit its controls.",
+        "matrix": [
+          "A01",
+          "A08",
+          "H004"
+        ],
+        "implementationRequired": false,
+        "capturedTextSha256": "65fe81f91f167d7dd51fc780dfcb45ae88fcbd712399a7a2757374779a53ac40"
+      },
+      {
+        "step": 5,
+        "classification": "PLANNING_RATIONALE",
+        "meaning": "Farm heat demand and compute heat production have different timing and magnitude; actual useful heat is bounded by demand and available heat.",
+        "matrix": [
+          "A01",
+          "A07",
+          "A08",
+          "H004"
+        ],
+        "implementationRequired": true,
+        "existingCode": [
+          "engine.js",
+          "model/scheduling.js"
+        ],
+        "existingTests": [
+          "tests/integration-model.js",
+          "tests/architecture-v4.js"
+        ],
+        "capturedTextSha256": "81a2648d8bd3072048588bd29376b8ad6f82b4ffb2cb21a1a51c7b414c9e1a8b"
+      },
+      {
+        "step": 6,
+        "classification": "CONCEPT_AND_OWNER_BOUNDARY",
+        "meaning": "Small farm pods share local infrastructure and useful heat. Water is a profile/site-specific physical interface, not an instruction to add a water loop to XS.",
+        "matrix": [
+          "A01",
+          "A04",
+          "A10",
+          "W20",
+          "W24",
+          "H004"
+        ],
+        "implementationRequired": true,
+        "existingCode": [
+          "engine.js",
+          "runtime/commissioning.js"
+        ],
+        "existingTests": [
+          "tests/integration-model.js",
+          "tests/commissioning-v5.js"
+        ],
+        "capturedTextSha256": "530e7920bdb6dabebea65a1057e441db274c3535f548558f5ffc3e6ff067003b"
+      }
+    ],
+    "newUncoveredImplementableBehavior": [],
+    "limits": "Tour text and visible landing/assumptions/legend controls captured; every individual map node, private graph state and arbitrary query result were not exhaustively enumerated. The page labels monetary amounts as examples."
+  },
+  "remainingAccessGaps": [
+    {
+      "url": "https://snowpod.eu/specifications/",
+      "observed": "Supplier sign-in; invited supplier access required. No authentication or contact attempted.",
+      "needed": "Authorized revision-labelled part specifications/as-built diagrams and permission to use their contents."
+    },
+    {
+      "source": "SNW-P001, SNW-P002, SNW-P002-GRH-001 and private CTL/ELE/MEC/FIR/GRH detail revisions",
+      "observed": "Public references do not provide the complete approved private specification set.",
+      "needed": "Exact owner-approved revisions, installed maps, calibrated sensors, clock/freshness policies, reset and recovery authority, physical witness evidence."
+    }
+  ],
+  "captureLimitations": [
+    "Not an exhaustive sitemap crawl, translation audit, or enumeration of every animated canvas/3D frame or every external bibliography source.",
+    "Web search successfully identified sources but some multi-page retrievals were truncated/empty; the browser text captures supplement those results and are the complete retained English text for the stated pages.",
+    "No claim that website marketing, scripted demos, jobs listings, normative-standard names or bibliography facts establish certification, physical conformance, authorization or measured performance.",
+    "Public source capture and semantic reconciliation are not runtime verification. Current software results are only the exact raw command results; prior accepted CI stays historical until the changed source is rerun."
+  ],
+  "artifacts": [
+    {
+      "file": "manual-articles.json",
+      "sha256": "20dede0945e391a46dbbf9583aa93e3d38681333820d7604f4861aa61b4eec28",
+      "bytes": 137514,
+      "visibility": "PRIVATE_SOURCE_CAPTURE_DO_NOT_PUBLISH_FULL_TEXT"
+    },
+    {
+      "file": "manual-census-comparison.json",
+      "sha256": "c5f0c36450a79d17e99fafa0f3c59a7136b2e8547210897eb8edcef0b42364a3",
+      "bytes": 24785,
+      "visibility": "PRIVATE_SOURCE_CAPTURE_DO_NOT_PUBLISH_FULL_TEXT"
+    },
+    {
+      "file": "blog-articles.json",
+      "sha256": "096e3f4a066934b058097fbc9a52a19918238c10e7d1b807ad7583e065fc5512",
+      "bytes": 296955,
+      "visibility": "PRIVATE_SOURCE_CAPTURE_DO_NOT_PUBLISH_FULL_TEXT"
+    },
+    {
+      "file": "company-pages.json",
+      "sha256": "9c1fe8b6eafebf579818e8c2576eecdde5fc65524ba0c6420a27a560efaa9fef",
+      "bytes": 88331,
+      "visibility": "PRIVATE_SOURCE_CAPTURE_DO_NOT_PUBLISH_FULL_TEXT"
+    },
+    {
+      "file": "harvest-tours.json",
+      "sha256": "691a13171b110f60891bbd3b31c923269484474382f86261ca72393366252e3e",
+      "bytes": 35522,
+      "visibility": "PRIVATE_SOURCE_CAPTURE_DO_NOT_PUBLISH_FULL_TEXT"
+    }
+  ]
+}

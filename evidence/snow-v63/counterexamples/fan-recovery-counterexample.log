@@ -1,0 +1,17 @@
+{
+  "counterexample": "EXPIRED_FEED_RECOVERY_REAUTHORIZES_LATER_FAN_ONLY_SHED",
+  "sourceSha256": "d89e9171cebc1e4c25bca23f5a150cc4c64a74e27750cf19f92cf8c3af4d6a3f",
+  "freshFanEpisode": {
+    "server1On": false,
+    "running": 8,
+    "recoveryRequired": true,
+    "basis": "LOCAL_RECOVERY_POLICY_REQUIRED"
+  },
+  "sameFanEpisodeAfterUnrelatedCompletedFeedRecovery": {
+    "server1On": true,
+    "running": 9,
+    "recoveryRequired": false,
+    "basis": null
+  },
+  "scope": "Simulated state transition; does not assert physical reenergization."
+}

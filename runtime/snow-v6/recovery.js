@@ -82,9 +82,21 @@ function acceptPage(prev,msg,pod,{profile,receivedAt=Date.now()}={}){
   let cursor=prev.cursor,latest=prev.latest, gaps=prev.gaps, saved=prev.saved, head=msg.head;
   let snapshotReceivedAt=prev.snapshotReceivedAt??null;
   let lastReceiptAt=prev.lastReceiptAt??prev.saved.at(-1)?.at??null;
+  let latestStateSequence=prev.latestStateSequence??prev.saved.findLast(r=>r.kind==='state')?.seq??null;
+  let latestProducedAtMs=prev.latestProducedAtMs??null,lastProducedAtMs=prev.lastProducedAtMs??null;
   const meters={...(prev.meters||{})};
   const configurations=structuredClone(prev.configurations||{});
+  // A meter can arrive before the first snapshot. Its validated configuration
+  // already binds the pod profile, including after a checkpoint restart.
+  let sourceProfile=profile??latest?.profile;
+  for(const known of Object.values(configurations)){
+    const capturedProfile=known.definition?.profile;
+    if(!['XS','P40'].includes(capturedProfile)||sourceProfile!==undefined&&capturedProfile!==sourceProfile)throw Error('SOURCE_PROFILE_CONFLICT');
+    sourceProfile=capturedProfile;
+  }
   function learnConfiguration(definition,activeAt){
+    if(sourceProfile!==undefined&&definition.profile!==sourceProfile)throw Error('SOURCE_PROFILE_CONFLICT');
+    sourceProfile=definition.profile;
     const version=definition.version,known=configurations[version];
     if(known&&(known.hash!==definition.hash||known.activeAt!==activeAt))throw Error('CONFIGURATION_HISTORY_CONFLICT');
     if(!known&&Object.keys(configurations).length>=256)throw Error('CONFIGURATION_HISTORY_LIMIT');
@@ -105,11 +117,17 @@ function acceptPage(prev,msg,pod,{profile,receivedAt=Date.now()}={}){
     if(row?.pod!==pod||!isSeq(row.seq)||!(row.seq>cursor&&row.seq<=head)||!isSeq(row.at)||
       !['state','meter'].includes(row.kind)||row.value===null||typeof row.value!=='object')throw Error('RECEIPT');
     if(lastReceiptAt!==null&&row.at<lastReceiptAt)throw Error('CLOCK_REGRESSION');
+    // This optional clock belongs to production of a fixture record, separately
+    // from the model timeline and meter capture time. Legacy absence is unknown.
+    if(row.producedAtMs!==undefined&&(!isSeq(row.producedAtMs)||row.producedAtMs>receivedAt||
+      lastProducedAtMs!==null&&row.producedAtMs<lastProducedAtMs))throw Error('PRODUCTION_CLOCK');
+    if(row.producedAtMs!==undefined)lastProducedAtMs=row.producedAtMs;
     let duplicate=false;
     if(row.kind==='state'){
       validation.snapshot(row.value,pod,row.at);
       if((profile&&row.value.profile!==profile)||(latest&&row.value.profile!==latest.profile)||
-        (latest&&row.value.configuration.version<latest.configuration.version))throw Error('SNAPSHOT_PROFILE_OR_CONFIG_ROLLBACK');
+        (latest&&row.value.configuration.version<latest.configuration.version)||
+        Object.keys(configurations).some(version=>Number(version)>row.value.configuration.version))throw Error('SNAPSHOT_PROFILE_OR_CONFIG_ROLLBACK');
       learnConfiguration(row.value.configuration,row.value.configurationActiveAt);
       for(const point of row.value.manualSensors?.readings??[]){
         if(!point.captureConfiguration)continue;
@@ -136,15 +154,26 @@ function acceptPage(prev,msg,pod,{profile,receivedAt=Date.now()}={}){
       }
     }
     gaps+=row.seq-cursor-1;
-    cursor=row.seq;lastReceiptAt=row.at;if(row.kind==='state'){latest=row.value;snapshotReceivedAt=receivedAt;}
+    cursor=row.seq;lastReceiptAt=row.at;if(row.kind==='state'){
+      latest=row.value;snapshotReceivedAt=receivedAt;latestStateSequence=row.seq;latestProducedAtMs=row.producedAtMs??null;
+    }
     if(!duplicate)saved=[...saved,row].slice(-RETAIN);
   }
-  return {stream:msg.stream,cursor,latest,gaps,saved,head,meters,configurations,snapshotReceivedAt,lastReceiptAt};
+  return {stream:msg.stream,cursor,latest,gaps,saved,head,meters,configurations,snapshotReceivedAt,lastReceiptAt,
+    latestStateSequence,latestProducedAtMs,lastProducedAtMs};
 }
-function projectionQuality(v,{connected,error,now=Date.now(),staleAfterMs=30000}={}){
+function projectionQuality(v,{connected,error,now=Date.now(),staleAfterMs=30000,frontier,requireFrontier=false}={}){
   if(error==='STREAM_REPLACED')return 'SOURCE_REPLACED';
   if(!connected)return 'STALE_OR_UNAVAILABLE';
   if(v.gaps)return 'HISTORY_GAP';
+  if(requireFrontier){
+    if(!frontier||![frontier.head,frontier.stateSequence,frontier.sentAtMs,frontier.receivedAtMs].every(isSeq))return 'STALE_OR_UNAVAILABLE';
+    const stateSequence=v.latestStateSequence??v.saved.findLast(r=>r.kind==='state')?.seq??null;
+    if(frontier.head!==v.cursor||frontier.stateSequence!==stateSequence)return 'CATCHING_UP';
+    if(!isSeq(v.latestProducedAtMs)||frontier.stateProducedAtMs!==v.latestProducedAtMs)return 'STALE_OR_UNAVAILABLE';
+    if(!isSeq(now)||now<frontier.sentAtMs||now<frontier.receivedAtMs||now<v.latestProducedAtMs)return 'CLOCK_UNCERTAIN';
+    if(now-v.latestProducedAtMs>staleAfterMs||now-frontier.receivedAtMs>staleAfterMs)return 'STALE_OBSERVATION';
+  }
   if(v.head>v.cursor)return 'CATCHING_UP';
   if(!v.latest||!isSeq(v.snapshotReceivedAt))return 'STALE_OR_UNAVAILABLE';
   if(now<v.snapshotReceivedAt)return 'CLOCK_UNCERTAIN';

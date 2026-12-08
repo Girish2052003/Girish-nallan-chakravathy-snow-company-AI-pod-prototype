@@ -149,8 +149,8 @@ function combine(kind,terms){
 }
 function compare(value,op,want){return op==='eq'?value===want:op==='gt'?value>want:op==='lt'?value<want:op==='gte'?value>=want:false;}
 function timerCondition(state,timer,now){
-  if(timer==='upsBattery'){
-    const r=reading(state,'ups_on_battery',now);
+  if(timer==='upsBattery'||timer==='pcpAvailable'){
+    const r=reading(state,timer==='pcpAvailable'?'pcp_available':'ups_on_battery',now);
     return r.known?{...result(r.value===true),validUntil:r.validUntil,observedAt:r.observedAt}:result(null,r.missing);
   }
   const a=reading(state,'supply_air_m3h',now),b=reading(state,'server_air_need_m3h',now);
@@ -158,7 +158,7 @@ function timerCondition(state,timer,now){
   return {...result(a.value<b.value),validUntil:Math.min(a.validUntil,b.validUntil),observedAt:Math.max(a.observedAt,b.observedAt)};
 }
 function refreshTimers(state,now){
-  for(const name of ['upsBattery','lowAir']){
+  for(const name of ['upsBattery','lowAir','pcpAvailable']){
     const c=timerCondition(state,name,now),old=state.timers[name];
     if(c.value!==true){delete state.timers[name];continue;}
     // Missing samples cannot establish continuity over a freshness gap.
@@ -234,9 +234,28 @@ function evaluate(state,now,profile){
   const unknown=details.filter(x=>x.status==='UNKNOWN'||x.missing.length).map(x=>({id:x.id,priority:x.priority,status:'UNKNOWN',
     partial:x.status!=='UNKNOWN',missing:x.missing,source:x.source}));
   const leak=profile==='P40'?reading(state,'leak_detected',now):null;
+  const pcp=leak?reading(state,'pcp_available',now):null;
+  // p40-06-leaks: the sensing cable terminates at PCP-01; when that panel is
+  // dead, a leak goes unseen. A fresh false leak status therefore cannot
+  // establish clearance without fresh, available PCP evidence. A reported
+  // positive remains active, with the lost dependency disclosed separately.
+  const pcpReady=pcp?.known&&pcp.value===true;
+  // The persisted timer starts again after any observed outage, unusable PCP
+  // sample, or freshness gap. Restoring PCP cannot resurrect a pre-outage
+  // negative leak sample. Older v1 states without this optional timer remain
+  // readable but conservatively require a leak capture at/after the latest
+  // available PCP capture; they do not prove earlier continuity.
+  const pcpTimer=state.timers.pcpAvailable;
+  const recoveredAt=pcpReady?(pcpTimer&&pcpTimer.validUntil>=now?pcpTimer.since:pcp.observedAt):null;
+  const leakCaptureCurrent=leak?.known&&pcpReady&&leak.observedAt>=recoveredAt;
+  const leakMissing=leak?[...new Set([...(leak.missing??[]),...(!pcpReady?['pcp_available']:[]),
+    ...(pcpReady&&!leakCaptureCurrent?['leak_detected']:[])])]:[];
   return {alarms,unknown,details,openObligations:[...OPEN_OBLIGATIONS],sourceRows:RULES.length,supplementalRows:SUPPLEMENTAL.length,
     freshnessPolicy:{maxAgeS:state.maxAgeS,provenance:'FIXTURE_POLICY_NOT_SNOW_REQUIREMENT'},
-    unclassified:leak?{id:'leak-detected',status:leak.known?(leak.value?'ACTIVE':'INACTIVE'):'UNKNOWN',priority:null,
-      source:{url:'https://power.snowpod.eu/',article:'part-pcp01'},basis:'REPORTED_LOCAL_STATUS',priorityOpen:true}:null};
+    unclassified:leak?{id:'leak-detected',status:leak.known&&leak.value?'ACTIVE':leakCaptureCurrent?'INACTIVE':'UNKNOWN',priority:null,
+      uncertain:!leakCaptureCurrent,missing:leakMissing,
+      dependency:{point:'pcp_available',status:pcpReady?'AVAILABLE':pcp.known?'UNAVAILABLE':'UNKNOWN',recoveredAt,
+        leakCaptureCurrent:!!leakCaptureCurrent},
+      source:{url:'https://power.snowpod.eu/',article:'part-pcp01',supportingArticles:['p40-06-leaks']},basis:'REPORTED_LOCAL_STATUS',priorityOpen:true}:null};
 }
 module.exports={initial,observe,evaluate,POINTS,RULES,SUPPLEMENTAL,OPEN_OBLIGATIONS,DEFAULT_MAX_AGE_S};
