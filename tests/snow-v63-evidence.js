@@ -17,13 +17,13 @@ function fixture(){
     return {...e,status:'PASSED',exitCode:0,signal:null,timedOut:false,spawnError:null,blockedReason:null,sha256:sha(raw)};
   });
   for(const test of BUNDLED)sourceHashes[test]=sha('synthetic source '+test);
-  const rows=Array.from({length:171},(_,i)=>({id:i<9?'T'+String(i+1).padStart(2,'0'):'SYNTHETIC-'+i,
+  const rows=Array.from({length:172},(_,i)=>({id:i<9?'T'+String(i+1).padStart(2,'0'):i===11?'W35':'SYNTHETIC-'+i,
     source:['SYNTHETIC_NOT_AN_ACTUAL_REQUIREMENT'],exactRequirement:'Synthetic guard input '+i,applicableProfile:'TEST ONLY',
     classification:i<9?'EXPLICIT_TIM_CHECK':'TEST_FIXTURE',implementation:['synthetic.js'],positiveTest:'Synthetic only',negativeTest:'Synthetic only',
-    tests:i>=167?[]:i===8?['tests/snow-v62-deployment.js']:i===9?['tests/snow-v62-viewer-browser.js']:i===10?[BUNDLED[0]]:['tests/all.js'],
+    tests:i>=168?[]:i===8?['tests/snow-v62-deployment.js']:i===9?['tests/snow-v62-viewer-browser.js']:i===10?[BUNDLED[0]]:i===11?['tests/snow-v63-intrusion.js']:['tests/all.js'],
     verificationLevel:i===8?'still open':'verified in simulation',verifiedScope:'SYNTHETIC GUARD TEST ONLY',remainingGap:'No actual acceptance',
     fieldAccepted:false,actualResult:structuredClone(PLACEHOLDER)}));
-  const base={schema:'SYNTHETIC_GUARD_INPUT',sourceRegister:'docs/sources.json',wordingPolicy:'Synthetic only',evidenceRule:'Synthetic only',counts:{totalRows:171},requirements:rows};
+  const base={schema:'SYNTHETIC_GUARD_INPUT',sourceRegister:'docs/sources.json',wordingPolicy:'Synthetic only',evidenceRule:'Synthetic only',counts:{totalRows:172},requirements:rows};
   sourceHashes['docs/snow-v62-requirements.json']=sha(pretty(base));
   const census=pretty({syntheticOnly:true});write(software,'source-census.json',census);sourceHashes[base.sourceRegister]=sha(census);
   const byTest=new Map(results.map(r=>[r.command.find(s=>s.startsWith('tests/')),r]));
@@ -60,13 +60,13 @@ function fixture(){
 }
 try{
   const f=fixture(),result=combine(f.options),out=JSON.parse(fs.readFileSync(path.join(f.options.outputDirectory,'source-to-test-matrix.json')));
-  assert.equal(result.rows,171);assert.equal(out.requirements.length,171);
+  assert.equal(result.rows,172);assert.equal(out.requirements.length,172);
   assert(out.requirements.every(r=>r.fieldAccepted===false));assert.equal(out.requirements.find(r=>r.id==='T09').verificationLevel,'verified in an isolated cluster');
-  for(let i=0;i<171;i++)for(const key of ['source','exactRequirement','applicableProfile','classification','implementation','positiveTest','negativeTest','tests'])assert.deepEqual(out.requirements[i][key],f.base.requirements[i][key]);
+  for(let i=0;i<172;i++)for(const key of ['source','exactRequirement','applicableProfile','classification','implementation','positiveTest','negativeTest','tests'])assert.deepEqual(out.requirements[i][key],f.base.requirements[i][key]);
   assert.equal(out.softwareVerification.rawManifest,'software/manifest.json');
   assert.deepEqual(fs.readFileSync(path.join(f.options.outputDirectory,out.softwareVerification.rawManifest)),fs.readFileSync(path.join(f.software,'manifest.json')));
   assert.deepEqual(fs.readFileSync(path.join(f.options.outputDirectory,'software/source-to-test-matrix.json')),fs.readFileSync(path.join(f.software,'source-to-test-matrix.json')));
-  console.log('PASS synthetic reporting fixture preserves all171 mappings and every fieldAccepted=false; this is not Snow acceptance');
+  console.log('PASS synthetic reporting fixture preserves all172 mappings and every fieldAccepted=false; this is not Snow acceptance');
   console.log('PASS embedded software-manifest pointer resolves; original software matrix is copied byte-for-byte');
   const cases=[
     ['failed command',f=>{f.manifest.counts={PASSED:EXPECTED.length-1,FAILED:1,BLOCKED:0};f.write(f.software,'manifest.json',f.manifest);}],
@@ -83,6 +83,7 @@ try{
     ['symlink output inside input',f=>{const alias=path.join(path.dirname(f.software),'input-alias');fs.symlinkSync(f.software,alias,'dir');f.options.outputDirectory=path.join(alias,'new-report');}],
     ['field accepted',f=>{f.base.requirements[0].fieldAccepted=true;f.write(f.software,'source-to-test-matrix.json',f.base);}],
     ['missing requirement',f=>{f.base.requirements.pop();f.write(f.software,'source-to-test-matrix.json',f.base);}],
+    ['missing independent IDS path check',f=>{f.base.requirements.find(r=>r.id==='W35').id='REMOVED-IDS';f.write(f.software,'source-to-test-matrix.json',f.base);}],
     ['wrong test mapping',f=>{f.base.requirements[0].actualResult.checks[0].test='tests/invented.js';f.write(f.software,'source-to-test-matrix.json',f.base);}],
     ['altered requirement wording',f=>{f.base.requirements[0].exactRequirement='tampered';f.write(f.software,'source-to-test-matrix.json',f.base);}]
   ];

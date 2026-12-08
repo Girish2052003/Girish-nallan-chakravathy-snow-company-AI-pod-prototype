@@ -14,7 +14,7 @@ const SUITES=[
   'snow-v62-identity','snow-v62-telemetry','snow-v62-alarms','snow-v62-power',
   'snow-v62-provenance','snow-v62-alarm-integration','snow-v62-workloads','snow-v62-sync',
   'snow-v62-meter-quantities','snow-v62-sensors','snow-v62-thermal','snow-v62-reporting','snow-v62-demo',
-  'snow-v62-viewer','snow-v62-deployment','snow-v63-contracts','snow-v63-freshness','snow-v63-evidence','snow-v62-traceability'
+  'snow-v62-viewer','snow-v62-deployment','snow-v63-contracts','snow-v63-freshness','snow-v63-intrusion','snow-v63-evidence','snow-v62-traceability'
 ];
 function command(file,args){const r=spawnSync(file,args,{cwd:ROOT,encoding:'utf8'});return r.error||r.status!==0?null:(r.stdout||r.stderr||'').trim();}
 function sha(file){return createHash('sha256').update(fs.readFileSync(file)).digest('hex');}

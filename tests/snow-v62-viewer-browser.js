@@ -67,6 +67,13 @@ async function main(){
         if(q.id==='T09')assert(text.includes('Isolated cluster: still open'));
       }
 
+      const intrusion=section('Independent intrusion reporting — W35');
+      await visible(intrusion.getByRole('heading'),'independent IDS reporting');
+      assert.equal(await intrusion.locator('tbody tr').count(),7);
+      await visible(intrusion.getByText('NOC_DIRECT 3; BMS_LOCAL 3',{exact:true}),'separate IDS acknowledgments');
+      assert((await intrusion.innerText()).includes('this does not establish physical carrier diversity'));
+      assert((await intrusion.innerText()).includes('No set, unset, reset or physical operation.'));
+
       const readings=section('Fourteen XS sensor tags').locator('tbody tr');
       assert.equal(await readings.count(),14);
       for(let i=0;i<sensors.readings.length;i++){

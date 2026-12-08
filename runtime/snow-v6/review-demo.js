@@ -23,6 +23,7 @@ const {fixtureSnapshot}=require('../hazards');
 const {NOMINAL,ALARM_CASES}=require('./review-demo-fixtures');
 const {TAGS}=require('./manual-sensors');
 const {alarmHeader,createAlarmReporter,fromMeterReceipt,powerWindow,pue}=require('./reporting');
+const {runIntrusionDemo}=require('./intrusion-demo');
 
 const VERIFIED='VERIFIED_IN_SIMULATION';
 const MANUAL='https://power.snowpod.eu/';
@@ -477,6 +478,11 @@ async function runDemo({progress=()=>{}}={}){
       facility,incomplete,pue:pueResult,reporterRestoreDeduplicated:true,
       inputReceipt:{pod:powerReceipt.pod,seq:powerReceipt.seq,sampleId:powerReceipt.value.sampleId},
       operatorUiAndFieldSamplingVerified:false});
+
+    progress('Verify independent IDS reporting to the NOC and BMS');
+    const intrusion=await runIntrusionDemo();
+    pass('intrusion','W35: independent IDS-to-NOC and IDS-to-BMS delivery, with local hold and durable replay',intrusion);
+    report.scope.assumptions.push('The IDS subsection is a separate bounded XS-01 reporting exercise with its own fixture clock and recipients; its captured times are not merged into the plant timeline.');
 
     const requirements=[
       ['T01','WAN failover and NOC visibility',['wan'],source('path-10-bms'),

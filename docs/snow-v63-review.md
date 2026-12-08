@@ -41,9 +41,13 @@ These are behavior changes supported by retained counterexamples and regression 
 
 The workload bridge also receives a regression for the related expired-observation/clock-rollback authorization case. A durable coordinator clock fence preserves the existing source-owner reservation and exact duplicate acknowledgment rules; it adds no owner-release permission. Its final implementation and raw results are included in `snow-v62-workloads` and the acceptance archive.
 
+## Independent IDS reporting added during final reconciliation
+
+The final source review separated one additional applicable clause from `part-ids`: IDS-01 reports directly to the NOC over its own path and separately to BMS-01. The earlier intrusion predicate did not implement that delivery relationship. [W35 and its executable contract](snow-v63-intrusion-contract.md) add two independently acknowledged, read-only signed fixture routes, durable retry/restart, explicit capture freshness and negative authentication/path tests. W34 retains physical equipment authority. No panel set/unset or real alert is implemented. The final matrix now has 172 rows; the earlier 171-row candidate and its green checks are historical evidence.
+
 ## Fresh source census and complete mapping
 
-The [source-review inventory](snow-v63-source-review.json) records capture times, article IDs, classifications and hashes. The [171-row normative mapping](snow-v62-requirements.json) retains source → exact normalized requirement → profile → implementation → positive/negative check → resolved result → remaining gap.
+The [source-review inventory](snow-v63-source-review.json) records capture times, article IDs, classifications and hashes. The [172-row normative mapping](snow-v62-requirements.json) retains source → exact normalized requirement → profile → implementation → positive/negative check → resolved result → remaining gap.
 
 | Source | Current review |
 |---|---|
@@ -58,7 +62,7 @@ Equal manual article counts and character totals are not a complete old/new byte
 
 The six Heat-tour steps map to existing accounting, useful/rejected heat, demand, infrastructure and owner-boundary requirements. They introduce no new actuator authority or numeric protection threshold. The newly read team and career material assigns responsibilities rather than proving commissioned systems. The mine hot-water hygiene note remains a local physical owner responsibility, not a Nexus heater command or P40 cap.
 
-The mapping still contains9 Tim checks,54 additional public items,43 alarm predicates,36 preserved V5 rows,12 earlier user clauses,7 email scope/background items and10 current user constraints. The source review does not pretend that editor instructions, marketing claims, clinical/mining illustrations or physical protections are executable Nexus requirements.
+The mapping contains 9 Tim checks, 55 additional public items,43 alarm predicates,36 preserved V5 rows,12 earlier user clauses,7 email scope/background items and10 current user constraints. The source review does not pretend that editor instructions, marketing claims, clinical/mining illustrations or physical protections are executable Nexus requirements.
 
 ## What “formally verified” means here
 
@@ -69,6 +73,7 @@ The review provides explicit contracts, independently computed oracles, bounded 
 | New power/intake contracts |2,738 cases: three candidate servers, seven PDU mappings, six priority permutations plus equal priorities, two profiles, two fault kinds, cap availability, four qualities, current/age/intake boundaries, bounded prior/future feed episodes and nine grid histories |
 | Actual-code negative controls | Four mutations must fail: reversed priority, unrelated recovery, missing intake stop and missing energized stability |
 | Signed freshness contracts |48 real loopback HTTP/SQLite scenarios: four capture ages ×three update counts ×ACK loss/no loss ×restart/no restart;26 rejected requests; three actual-code mutations; global read-clock and legacy checkpoint cases |
+| IDS independent reporting | 64 actual-code histories and 256 accepted deliveries across two recipients, two captures, all 16 delivery schedules, both profiles and restart/no restart; three runtime mutation controls. Independent adversarial review adds 108 assertions, including 28 rejected reports and nine rejected acknowledgments. |
 | Existing exploration | Preserved V6 plant/job, alarm quality, grid capacity, ownership and2,800 fallback transition checks retain their original bounds |
 | Actual ownership | Honest local workers, signed scoped fixture requests, durable single authority, current revision stop proof; no grant to a destination while a previous possible owner remains |
 | Clock and capture | Fixture clocks share an epoch; recorded source and receiver time cannot regress without an explicit uncertain/denied result. Production time means creation of a simulated record, not calibrated hardware capture or attestation. |

@@ -27,10 +27,11 @@ The HTML is a self-contained, read-only historical report. It has no remote cont
 ```sh
 node --no-warnings tests/snow-v63-contracts.js
 node --no-warnings tests/snow-v63-freshness.js
+node --no-warnings tests/snow-v63-intrusion.js
 node --no-warnings tests/snow-v62-workloads.js
 ```
 
-The first exercises2,738 actual transition cases and four actual-code negative mutations. The second runs48 signed HTTP/SQLite scenarios, malformed/conflicting/replay/clock cases and three mutated freshness checks. The third retains actual CPU ownership and observation-authorization regressions. Temporary fixture state is removed by each runner. Read the logged bounds; none of these commands is a physical test.
+The first exercises 2,738 actual transition cases and four actual-code negative mutations. The second runs 48 signed HTTP/SQLite scenarios, malformed/conflicting/replay/clock cases and three mutated freshness checks. The IDS suite checks independently acknowledged direct-NOC and local-BMS observation paths under isolated delivery, authentication, clock and restart faults. The workload suite retains actual CPU ownership and observation-authorization regressions. Temporary fixture state is removed by each runner. Read the logged bounds; none of these commands is a physical test.
 
 ## Run every preserved and current check from a clean checkout
 
@@ -44,7 +45,7 @@ node scripts/verify-snow-v62.js /absolute/private/new-snow-v63-evidence
 node scripts/render-snow-v62-evidence.js /absolute/private/new-snow-v63-evidence/manifest.json /absolute/private/new-snow-v63-evidence
 ```
 
-The verifier's historical filename is preserved. Its current census is **41 Node entrypoints plus two shell-syntax checks and three browser commands:46 commands**. `tests/all.js` includes18 original suites; those are not another18 top-level commands. Exact commands, stdout/stderr, exit status, duration, source hashes and checkout cleanliness are recorded.
+The verifier's historical filename is preserved. Its current census is **42 Node entrypoints plus two shell-syntax checks and three browser commands: 47 commands**. `tests/all.js` includes 18 original suites; those are not another 18 top-level commands. Exact commands, stdout/stderr, exit status, duration, source hashes and checkout cleanliness are recorded.
 
 Exit0 means every requested command passed. Exit1 means a failed command or source drift. Exit2 means browser execution/dependencies were blocked without a behavioral failure. A blocked browser is not a pass. Browser runners require installed Chromium/Playwright dependencies; repository CI supplies the pinned environment.
 
@@ -83,6 +84,6 @@ After downloading the successful software and cluster artifacts from the same ru
 node scripts/snow-v63-combine-acceptance.js /absolute/private/actual-artifacts.json
 ```
 
-The output parent must exist and the output directory must be new. The helper requires all46 completed command records, valid raw-log headers/hashes, clean identical software/cluster source inventories, the complete cluster readbacks and the unchanged171-row mapping. It refuses failed/missing/blocked evidence, changed wording, mismatched trees and field-acceptance promotion. It cannot authenticate an arbitrary file download: acquire artifacts through the authorized GitHub service and record their run/IDs first.
+The output parent must exist and the output directory must be new. The helper requires all 47 completed command records, valid raw-log headers/hashes, clean identical software/cluster source inventories, the complete cluster readbacks and the unchanged 172-row mapping. It refuses failed/missing/blocked evidence, changed wording, mismatched trees and field-acceptance promotion. It cannot authenticate an arbitrary file download: acquire artifacts through the authorized GitHub service and record their run/IDs first.
 
 The resolved Markdown/CSV/JSON matrix starts with all nine outcomes and preserves the exact remaining gaps. Only T09 receives the narrowly defined isolated-cluster result. All field acceptance flags stay false.

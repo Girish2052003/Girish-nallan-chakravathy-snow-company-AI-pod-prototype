@@ -81,11 +81,12 @@ function validate(options){
     'PASS second P40 CPU execution after exclusive source release; pinned ownership remains at XS',
     'PASS replaced edge preserves telemetry origin/ash; new CPU boot remains fenced from old ownership'])
     requireThat(runLog.split('\n').includes(marker),'CLUSTER_CHECKPOINT_MISSING');
-  requireThat(base.requirements?.length===171&&base.counts.totalRows===171&&new Set(base.requirements.map(r=>r.id)).size===171,'COMPLETE_171_ROW_MATRIX_REQUIRED');
+  requireThat(base.requirements?.length===172&&base.counts.totalRows===172&&new Set(base.requirements.map(r=>r.id)).size===172,'COMPLETE_172_ROW_MATRIX_REQUIRED');
   requireThat(base.verification.commit===m.commit&&base.verification.tree===m.tree&&base.verification.cleanCheckout===true&&
     base.verification.completedAt===m.completedAt&&base.verification.sourceMappingSha256===m.sourceHashes['docs/snow-v62-requirements.json'],'BASE_MATRIX_PROVENANCE');
   assert.deepEqual(base.verification.counts,m.counts,'BASE_MATRIX_COUNTS');
   for(let n=1;n<=9;n++)requireThat(base.requirements.some(r=>r.id==='T'+String(n).padStart(2,'0')),'TIM_CHECK_MISSING');
+  requireThat(base.requirements.some(r=>r.id==='W35'&&r.tests.includes('tests/snow-v63-intrusion.js')),'IDS_INDEPENDENT_PATH_CHECK_MISSING');
   for(const row of base.requirements){
     for(const k of COLUMNS)requireThat(Object.hasOwn(row,k),'ROW_FIELD_MISSING: '+row.id+'/'+k);
     requireThat(row.fieldAccepted===false&&Array.isArray(row.tests)&&Array.isArray(row.actualResult.checks)&&
@@ -161,7 +162,7 @@ function combine(options){
     'The cluster job tested the same commit, tree and complete source hash inventory. '+scope,'',
     '[Software manifest](software/manifest.json) · [Cluster manifest](cluster/ci-result.json) · [Cluster acceptance log](cluster/acceptance/run.log)',
     '[GitHub run]('+v.links.run+') · [Software job]('+v.links.softwareJob+') · [Cluster job]('+v.links.clusterJob+') · [Software artifact]('+v.links.softwareArtifact+') · [Cluster artifact]('+v.links.clusterArtifact+') · [Tested commit]('+v.links.testedCommit+')',
-    '',matrix.verification.browserScope,'','Every fieldAccepted value remains false. Requirement, profile, source, implementation and positive/negative check wording is preserved from the tested 171-row mapping. Four background/correspondence rows have no executable proof implied.','', '## Complete requirement rows','');
+    '',matrix.verification.browserScope,'','Every fieldAccepted value remains false. Requirement, profile, source, implementation and positive/negative check wording is preserved from the tested 172-row mapping. Four background/correspondence rows have no executable proof implied.','', '## Complete requirement rows','');
   for(const r of matrix.requirements){
     lines.push('### '+r.id+' — '+r.applicableProfile,'',r.exactRequirement,'',
       '- Source: '+JSON.stringify(r.source),'- Classification: '+r.classification,
@@ -172,7 +173,7 @@ function combine(options){
       '- Verified scope: '+r.verifiedScope,'- Remaining gap: '+r.remainingGap,'- Field accepted: **false**.','');
   }
   fs.writeFileSync(path.join(out,'source-to-test-matrix.md'),lines.join('\n')+'\n');
-  const result={schema:'snow-v62-combined-acceptance-1',rows:171,counts:v.m.counts,commit:v.m.commit,tree:v.m.tree,
+  const result={schema:'snow-v62-combined-acceptance-1',rows:172,counts:v.m.counts,commit:v.m.commit,tree:v.m.tree,
     clusterStatus:'PASSED',fieldAccepted:false,links:v.links,files:Object.fromEntries(['source-to-test-matrix.json','source-to-test-matrix.csv','source-to-test-matrix.md'].map(n=>[n,sha(file(out,n))]))};
   fs.writeFileSync(path.join(out,'combination.json'),pretty(result));return result;
 }

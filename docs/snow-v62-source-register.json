@@ -1600,7 +1600,8 @@
         "retrieval": "LIVE_RENDERED_MANUAL",
         "read": true,
         "requirementIds": [
-          "W34"
+          "W34",
+          "W35"
         ],
         "classification": "MAPPED_REQUIREMENT",
         "currentRenderedTextSha256": "88533b963d21ed2bd53cd8c8e8fac6cf63565dbc8c9388f9cb3b6309fea638dc",
@@ -2084,6 +2085,14 @@
       "classification": "BACKGROUND_OR_WORKLOAD_CONSTRAINT",
       "requirement": "Five local clinic workflows use overnight model delivery and recurrent local training on XS. Other customers may use spare hours only with explicit entitlement. Illustrative performance is not clinical validation.",
       "remainingGap": "Domain validation, customer approval, lawful datasets and delivery evidence; public examples remain illustrative."
+    },
+    {
+      "id": "W35",
+      "source": "https://power.snowpod.eu/ (part-ids)",
+      "profile": "BOTH",
+      "classification": "INDEPENDENT_READ_ONLY_REPORTING",
+      "requirement": "IDS-01 reports observed intrusion alarms to the control room over its own path and separately to BMS-01. A failure, acknowledgment or recovery of either reporting path must not be treated as delivery on the other. Nexus observes these reports; it must not set, unset, clear or operate the physical panel.",
+      "remainingGap": "Approved installed IDS-01 model/interface, independent NOC route and BMS link, device power/network dependencies, keystore/identity, alarm policies and actual witnessed end-to-end delivery. Remote set/unset and physical actuation are not implemented or authorized."
     }
   ],
   "blogCensus": [

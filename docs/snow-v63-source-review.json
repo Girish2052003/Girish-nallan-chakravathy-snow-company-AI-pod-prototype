@@ -1613,7 +1613,8 @@
         "characters": 550,
         "sha256": "88533b963d21ed2bd53cd8c8e8fac6cf63565dbc8c9388f9cb3b6309fea638dc",
         "mapping": [
-          "W34"
+          "W34",
+          "W35"
         ],
         "classification": "PUBLIC_EDUCATIONAL_MODEL_AND_PHYSICAL_INTERFACE",
         "readCurrent": true,
@@ -2233,5 +2234,11 @@
       "bytes": 35522,
       "visibility": "PRIVATE_SOURCE_CAPTURE_DO_NOT_PUBLISH_FULL_TEXT"
     }
-  ]
+  ],
+  "completionReview": {
+    "dateHelsinki": "2026-12-08",
+    "finding": "The separate IDS-01 own-path NOC reporting clause is now explicit W35; W34 retains local physical equipment authority.",
+    "sourceTextChanged": false,
+    "evidence": "New independently reviewed isolated reporting fixture; actual field routing remains open."
+  }
 }

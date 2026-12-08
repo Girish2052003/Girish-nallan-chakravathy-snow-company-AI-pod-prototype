@@ -5,13 +5,13 @@
   "evidenceRule": "Resolve actualResult with scripts/render-snow-v62-evidence.js and the clean-run manifest. Do not equate source inventory or a mock with field acceptance.",
   "counts": {
     "timChecks": 9,
-    "additionalPublicItems": 54,
+    "additionalPublicItems": 55,
     "alarmPredicates": 43,
     "preservedV5": 36,
     "legacyUserClauses": 12,
     "emailScopeItems": 7,
     "currentUserConstraints": 10,
-    "totalRows": 171
+    "totalRows": 172
   },
   "requirements": [
     {
@@ -1589,6 +1589,42 @@
       "verificationLevel": "still open",
       "verifiedScope": "Local synthetic plant and loopback processes only",
       "remainingGap": "Installed inventory, circuit ownership, local authority and witnessed equipment acceptance remain open.",
+      "fieldAccepted": false,
+      "actualResult": {
+        "status": "RESOLVE_FROM_RAW_VERIFICATION_MANIFEST",
+        "rule": "A named test passes only if its current recorded command exits zero. Structural mapping is not behavioral proof."
+      }
+    },
+    {
+      "id": "W35",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "part-ids"
+          ],
+          "locator": "IDS-01 independent control-room alarm path and BMS-01 reporting"
+        },
+        "Current user instruction: no production connections, physical writes, real alerts or remote safety resets."
+      ],
+      "exactRequirement": "IDS-01 reports observed intrusion alarms to the control room over its own path and separately to BMS-01. A failure, acknowledgment or recovery of either reporting path must not be treated as delivery on the other. Nexus observes these reports; it must not set, unset, clear or operate the physical panel.",
+      "applicableProfile": "BOTH",
+      "classification": "INDEPENDENT_READ_ONLY_REPORTING",
+      "implementation": [
+        "runtime/snow-v6/intrusion-reporting.js",
+        "runtime/snow-v6/intrusion-demo.js",
+        "runtime/snow-v6/review-demo.js",
+        "docs/snow-v63-intrusion-contract.md"
+      ],
+      "positiveTest": "Actual isolated signed local deliveries reach NOC_DIRECT while BMS_LOCAL is unavailable and reach BMS_LOCAL while NOC_DIRECT is unavailable; both retain immutable capture identity through durable retry, lost acknowledgment and restart.",
+      "negativeTest": "Reject forged, cross-target, reordered, conflicting and unauthorized writes; delayed delivery cannot make stale or missing input all-clear; one recipient acknowledgment cannot consume the other recipient backlog. Finite backpressure and receiver-clock regression remain explicit.",
+      "tests": [
+        "tests/snow-v63-intrusion.js",
+        "tests/snow-v62-demo.js"
+      ],
+      "verificationLevel": "verified in simulation",
+      "verifiedScope": "Read-only synthetic IDS observations, real isolated loopback signed deliveries and SQLite persistence. The independent listeners model two logical routes; they do not prove separate physical carriers or real intrusion detection.",
+      "remainingGap": "Approved installed IDS-01 model/interface, independent NOC route and BMS link, device power/network dependencies, keystore/identity, alarm policies and actual witnessed end-to-end delivery. Remote set/unset and physical actuation are not implemented or authorized.",
       "fieldAccepted": false,
       "actualResult": {
         "status": "RESOLVE_FROM_RAW_VERIFICATION_MANIFEST",

@@ -140,7 +140,18 @@ function validateReport(r){
   }
   for(const i of meters.intervals)requireThat(object(i)&&text(i.id)&&text(i.pod)&&text(i.unit)&&time(i.from)&&time(i.to)&&
     i.to>i.from&&number(i.delta)&&i.delta>=0&&digest(i.fromConfig)&&digest(i.toConfig)&&text(i.allocation),'METER_INTERVAL');
-  return {checks,sensor,reporting,meters};
+  // Preserve old V6.2 report compatibility; a newly supplied IDS subsection
+  // must satisfy its own simulation-only evidence contract before rendering.
+  const intrusion=checks.get('intrusion')?.evidence??null;
+  if(intrusion){
+    requireThat(intrusion.schema==='snow.ids-demo/1'&&intrusion.mode==='SIMULATION_ONLY'&&
+      ['independentPathDuringBmsLoss','bmsDuringNocLoss','bmsPredicateAndHold','bothLostQueued',
+        'restartDeduplicated','queuedClearNotCurrent','captureAgeChecked','clockRollbackChecked','noActuation']
+        .every(k=>intrusion[k]===true)&&time(intrusion.captures)&&intrusion.captures===3&&
+      object(intrusion.finalCursors)&&intrusion.finalCursors.NOC_DIRECT===intrusion.captures&&
+      intrusion.finalCursors.BMS_LOCAL===intrusion.captures&&text(intrusion.scope)&&text(intrusion.remaining),'IDS_SCOPE');
+  }
+  return {checks,sensor,reporting,meters,intrusion};
 }
 function priority(n,cleared=false){
   const p=cleared?{number:null,shape:'circle',colour:'grey',text:'Cleared'}:PRIORITIES[n];
@@ -188,7 +199,7 @@ function windowPanel(w,title,id){
 }
 function renderReport(report){
   const encoded=JSON.stringify(report);requireThat(Buffer.byteLength(encoded??'')<=MAX_BYTES,'SIZE');
-  const {checks,sensor,reporting,meters}=validateReport(report);
+  const {checks,sensor,reporting,meters,intrusion}=validateReport(report);
   const sha=createHash('sha256').update(encoded).digest('hex');
   const events=['raised','cleared','information'].flatMap(k=>reporting[k].events).sort((a,b)=>a.at-b.at);
   const configs=new Map();
@@ -204,6 +215,16 @@ function renderReport(report){
 <section><h2>Alarm state and lifecycle</h2><p>Priority uses a number, shape and text. Alarm clearance does not clear a protective latch. The three historical examples and later supplied state are explicitly separate snapshots.</p><div class="columns">${alarmPanel(reporting.raised.header,'Raised example')}${alarmPanel(reporting.cleared.header,'Cleared example')}${alarmPanel(reporting.information.header,'Information example')}${alarmPanel(reporting.unknownHeader,'Latest supplied alarm view')}</div>
 ${table(['Fixture time','Transition','Alarm','Priority','Evidence basis'],events.map(e=>[
   seconds(e.at),escape(e.kind),escape(e.id),e.kind==='CLEARED'?priority(null,true):priority(e.priorityAfter??e.priorityBefore),escape(e.basis)]))}</section>
+${intrusion?`<section><h2>Independent intrusion reporting — W35</h2><p>The IDS subsection has its own fixture clock. Two separate local recipients record delivery independently; this does not establish physical carrier diversity.</p>
+${table(['Executed condition','Observed result'],[
+  ['BMS reporting path unavailable','Direct NOC reporting still received the intrusion alarm.'],
+  ['Direct NOC path unavailable','BMS still received the observation and derived P1; the local workload hold remained latched after a clear observation.'],
+  ['Both reporting paths unavailable','Captures stayed queued for each recipient; restart preserved separate delivery positions.'],
+  ['Older clear capture delivered before a newer alarm','Backlog remained unknown until the newer capture arrived.'],
+  ['Stale capture or receiver clock rollback','The view remained unknown; a recent delivery did not create an all-clear.'],
+  ['Final acknowledged positions',escape('NOC_DIRECT '+intrusion.finalCursors.NOC_DIRECT+'; BMS_LOCAL '+intrusion.finalCursors.BMS_LOCAL)],
+  ['Panel controls','No set, unset, reset or physical operation.']])}
+${paragraph(intrusion.scope)}<p class="muted">${escape(intrusion.remaining)}</p></section>`:''}
 <section><h2>Fourteen XS sensor tags</h2><p>This table preserves the earlier captured sensor frame. Capture and reception times are simulated seconds. Later stale-check results below are not substituted for the historical values.</p>
 <div class="notice"><strong>Later stale check: ${sensor.staleUnknownTags.length} unknown tags.</strong> ${escape(sensor.staleUnknownTags.join(', '))}. This sensor-check section does not supply a separate stale-check timestamp. Simultaneous P1 observations: ${escape(sensor.simultaneousP1.join(', '))}; fresh nominal readings do not clear the protective latch.</div>
 ${table(['Tag and role','Captured value','Capture / snapshot quality','Captured / received','Age in captured view','Capture configuration'],sensor.readings.map(s=>[
