@@ -1,0 +1,12 @@
+{
+  "reviewer": "/root/runtime_independent_review",
+  "started_utc": "2026-12-08T01:55:17.511818+00:00",
+  "base_head": "7c36b5f991ab2b36b3ca4cb78ff79399bcc14d5b",
+  "node": "v24.22.3",
+  "source_files": {
+    "runtime/server.js": "cf92481c0754bddd32bd88cfaef44780ae38cc08fbde1b334461c45aa5a80be9",
+    "tests/browser.js": "7808d13fa8d4c469cf8e3c75235b2c5e8ba478921792721545084fd45c9cfd17",
+    "tests/edge-process.test.js": "fcff980c2aa8338ea04f25c5e8c0058629058576e95eba795286921ec2bb979a"
+  },
+  "scope": "Independent code review and focused local HTTP/process tests; no browser execution or physical acceptance."
+}

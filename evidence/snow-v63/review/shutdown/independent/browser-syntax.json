@@ -1,0 +1,11 @@
+{
+  "command": [
+    "node",
+    "--check",
+    "tests/browser.js"
+  ],
+  "exit": 0,
+  "seconds": 0.102,
+  "log": "browser-syntax.log",
+  "sha256": "66b697011c4c8eeb1a88b6f035fb4e520e3aa1e517ace8ac807b106ff51fdb59"
+}

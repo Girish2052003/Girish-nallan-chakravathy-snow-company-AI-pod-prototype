@@ -1,0 +1,24 @@
+COMMAND: node --no-warnings --test tests/service.test.js
+STARTED_UTC: 2026-12-08T01:55:17.869069+00:00
+✔ unknown startup, authenticated profile frames and distinct observed/received timestamps (79.760552ms)
+✔ identity, cross-site, version, shape, unit, finite/type, quality and skew rejection have no side effects (51.738694ms)
+✔ retry convergence, concurrent duplicates, gap reporting, boot fencing and readback scope (42.311413ms)
+✔ critical point failure, repair, reset and simulated review enforce independent holds (38.371782ms)
+✔ age is tied to observation; a replayed or old delayed packet cannot restore work (30.437948ms)
+✔ restart replays journal, keeps audit, rotates secrets and requires current session evidence (43.583253ms)
+✔ loopback operator boundary, command allowlist and exclusive central storage (31.884997ms)
+✔ authenticated adverse values and greenhouse observations influence scheduling without advancing time (113.722463ms)
+✔ replacement boot cannot inherit possible outstanding work from earlier process (56.085597ms)
+✔ reported sink, backup and regulator states gate heat credit independently of pod protection (28.792276ms)
+✔ fresh zero and negative required coolant-flow and fan-speed readings trigger a protective hold (21.132122ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 711.877457
+
+EXIT_CODE: 0
+ELAPSED_SECONDS: 0.822

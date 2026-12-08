@@ -1,0 +1,16 @@
+COMMAND: node --no-warnings --test --test-name-pattern=graceful central shutdown tests/edge-process.test.js
+STARTED_UTC: 2026-12-08T01:53:17.143503+00:00
+▶ graceful central shutdown drains admitted requests and rejects keep-alive retries
+  ✔ GET (74.165032ms)
+  ✔ POST (24.970779ms)
+✔ graceful central shutdown drains admitted requests and rejects keep-alive retries (100.445312ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 339.495784
+EXIT_CODE: 0
+ELAPSED_SECONDS: 0.463

@@ -1,0 +1,407 @@
+{
+  "schema": "snow-v63-failed-acceptance-disclosure-review/1",
+  "reviewDate": "2026-12-08",
+  "reviewer": "/root/email_and_handoff_review",
+  "overallAcceptance": "FAILED",
+  "acceptedRelease": false,
+  "mergedPromotion": false,
+  "reviewDecision": "RAW_FAILED_ARTIFACT_HAS_NO_DISCLOSURE_BLOCKER_WITHIN_REVIEWED_SCOPE",
+  "newRuntimeTestsExecutedByReviewer": false,
+  "github": {
+    "runId": 47964488331,
+    "softwareArtifactId": 16125351698,
+    "publishedPrHead": "7c36b5f991ab2b36b3ca4cb78ff79399bcc14d5b",
+    "actualTestedSyntheticMergeCommit": "fe26531ecdc87804d07e567addbe34902c08899b",
+    "tree": "fe499db6eee9772b6922232aa56361bb2fc0238a",
+    "runUrl": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/47964488331"
+  },
+  "software": {
+    "counts": {
+      "PASSED": 46,
+      "FAILED": 1,
+      "BLOCKED": 0
+    },
+    "commands": 47,
+    "sourceUnchanged": true,
+    "cleanCheckout": true,
+    "failedCommand": {
+      "command": [
+        "/opt/hostedtoolcache/node/24.22.3/x64/bin/node",
+        "tests/browser.js"
+      ],
+      "exitCode": null,
+      "signal": "SIGKILL",
+      "status": "FAILED",
+      "elapsedSeconds": 180.009,
+      "log": "browser.log",
+      "sha256": "be7f7f9d4b725a2f4f58b1f2c376177c2f62b85aa27cd43f9df119cdb72483ac",
+      "timedOut": true,
+      "spawnError": null,
+      "blockedReason": null
+    },
+    "browserPassLinesBeforeTimeout": [
+      "PASS \u2014 standalone file, scenarios, latched recovery, self-checks and mobile layout",
+      "PASS \u2014 every ground and aviation record is available, including late entries and single-product systems",
+      "PASS \u2014 operator and farm-cabinet warnings, gateway delivery, durable acknowledgement and independent protection",
+      "PASS \u2014 distributed HTTP dashboard, five gateways, device registry, exercise advisories, local sensor fault and two-stage recovery"
+    ],
+    "finalServiceLossPassRecorded": false,
+    "diagnosisBoundary": "The trace ends after the distributed dashboard pass and before the final service-loss pass. In the frozen source the next operation is await demo.close(), followed by service-loss assertions. The precise hang cause is not established by this artifact review; implementation owner is diagnosing it."
+  },
+  "clusterComponent": {
+    "status": "PASSED",
+    "level": "verified in an isolated cluster",
+    "artifactId": 16125091497,
+    "archiveSha256": "c24bba499508e1fb59b630d7fe14639eb819712d8bca08f260ec605e31fae95a",
+    "independentReviewSha256": "041e6aaeb014053d3bbd83a1685e08f39b2f024249d50ac8e34edcc54f50f808",
+    "scope": "Successful one-node fixture component only; it does not override failed complete acceptance."
+  },
+  "matchedSourceEvidence": {
+    "sameActualTestedCommit": true,
+    "sameTree": true,
+    "sourceInventoryFiles": 989,
+    "sourceHashDifferences": [],
+    "missingPaths": [],
+    "extraPaths": [],
+    "priorIndependentExactGitBlobCheck": "Cluster review checked all 989 source hashes against f45cf51; this software inventory is exactly equal and matches the same published tree.",
+    "rawSoftwareLogHashesChecked": 47,
+    "rawLogHashMismatches": [],
+    "manifestSha256": "becb222cf7e7935e65aea58ec33f8b3622b81f652e27f520d255ca473a144f55"
+  },
+  "archive": {
+    "sha256": "c42f3b5032f018c39ed77be17aefe68d05880ec20048b141563d3591104873e9",
+    "bytes": 243233,
+    "members": 60,
+    "crcVerified": true,
+    "allExtractedMembersMatch": true,
+    "utf8Members": 60,
+    "parsedJsonFiles": 4,
+    "nestedArchives": 0,
+    "encryptedMembers": 0,
+    "inventory": [
+      {
+        "path": "driver.log",
+        "bytes": 1610,
+        "sha256": "3036d053fcdeb703d53334037a9005df266f8357fee1487fadbe0482d25f6850"
+      },
+      {
+        "path": "node-version.txt",
+        "bytes": 9,
+        "sha256": "4409d3bfa08b82f385bd424eeda65fc63b756129f0e89e82df77f1fecafccc14"
+      },
+      {
+        "path": "browser-install.log",
+        "bytes": 18845,
+        "sha256": "ba892127bd63cfbbfcb3e28fa176bd8e68ee0c534a130487c89ccce7a6e130cf"
+      },
+      {
+        "path": "npm-dependencies.json",
+        "bytes": 469,
+        "sha256": "4c48e4eed528874622c279f857de3a765ed604fff82dada7327816e4a879149f"
+      },
+      {
+        "path": "python-dependencies.txt",
+        "bytes": 74,
+        "sha256": "9f5f9758585d8fb2b9abb454becebd63a4b2519d4911287d1fc4d02e31a90bad"
+      },
+      {
+        "path": "python-version.txt",
+        "bytes": 15,
+        "sha256": "9d0ae83e540febd225949f3df4aba97c7a9f79fcf745d6c835780f52a57b50cf"
+      },
+      {
+        "path": "verification/all.log",
+        "bytes": 15056,
+        "sha256": "73b1d7f0ffbee38a702acc82544d8e95aa5ecc3a131e3d92ed9fcb1d0e99897b"
+      },
+      {
+        "path": "verification/architecture-coverage-v4.log",
+        "bytes": 435,
+        "sha256": "2f4bc3d952b7aa4cbb43ce92039022f9a4fbc7770314d28055fbbe6f73d6af25"
+      },
+      {
+        "path": "verification/architecture-coverage-v5.log",
+        "bytes": 440,
+        "sha256": "3cccd67fa953d1c292777df23e745feedb5618341efe7203ecfdca31d0e0ab75"
+      },
+      {
+        "path": "verification/architecture-v4.log",
+        "bytes": 1665,
+        "sha256": "50a225006175aaaf26cef02c809f44321d11bea23ff51ca383ed625289e1d9ae"
+      },
+      {
+        "path": "verification/browser.log",
+        "bytes": 928,
+        "sha256": "be7f7f9d4b725a2f4f58b1f2c376177c2f62b85aa27cd43f9df119cdb72483ac"
+      },
+      {
+        "path": "verification/catalog-v5.log",
+        "bytes": 14534,
+        "sha256": "ecba6d65bc399fdde770253cba0af795ec855045c7750bae2b617c24e561db3e"
+      },
+      {
+        "path": "verification/commissioning-v5.log",
+        "bytes": 643,
+        "sha256": "ba558e38c1b5b7906625cb92f44c7192b40c950e5a3ea0b4505182e683b797a2"
+      },
+      {
+        "path": "verification/cluster-script-syntax.log",
+        "bytes": 238,
+        "sha256": "da99261acf786dabc5dd1ab0e8f0479aaea95959a3e1eb9044b785bc5b2852b4"
+      },
+      {
+        "path": "verification/compute-provider-v5.log",
+        "bytes": 522,
+        "sha256": "2a9d942e4d3ca00095cf55148006519a149ccaeb77e3c822fcc16377d206865c"
+      },
+      {
+        "path": "verification/energy-fleet-backup-v5.log",
+        "bytes": 775,
+        "sha256": "6cc666eef5114553b23c0cd9590dfa8e9168d827725336a53515472bd408d3e5"
+      },
+      {
+        "path": "verification/device-bench-v5.log",
+        "bytes": 430,
+        "sha256": "8e95f48ea23ab1998766452f4ebbec78bb97a599e4f3079eda999541975ebdd3"
+      },
+      {
+        "path": "verification/fleet-ha-v5.log",
+        "bytes": 835,
+        "sha256": "df65ecff93bc32fc09355c435e7ed9aeeda1ce4a1ac07d353e7fd2af31aae386"
+      },
+      {
+        "path": "verification/fleet-load-v5.log",
+        "bytes": 505,
+        "sha256": "3bc6728032719955e01159879addef11cd0e1aca8e2c7d513de1b8f81c24ddbd"
+      },
+      {
+        "path": "verification/governance-v5.log",
+        "bytes": 600,
+        "sha256": "49630bcd14647c319cefcfbd0ae7aee0b88db59c44b39759321f4699952ca7fc"
+      },
+      {
+        "path": "verification/investor-browser.log",
+        "bytes": 614,
+        "sha256": "f5ab5a5f01075a11080918ed99f046017745dcd69b7b91cd5468533d6d52ffdb"
+      },
+      {
+        "path": "verification/investor-fleet.log",
+        "bytes": 4329,
+        "sha256": "9571eaa9e7c9c5c98cc8099d3b99ce56acea461f218f10ffe6c954282e98a464"
+      },
+      {
+        "path": "verification/investor-launcher.log",
+        "bytes": 557,
+        "sha256": "65f4324d5367968f3317d97e6612450933428d83a42bc3ed19ca48d190f7b1a7"
+      },
+      {
+        "path": "verification/investor.log",
+        "bytes": 1186,
+        "sha256": "7df781188966cac725bc49a260b1416f94aa95ca398ee61486fa423add4fdedc"
+      },
+      {
+        "path": "verification/manifest.json",
+        "bytes": 155155,
+        "sha256": "becb222cf7e7935e65aea58ec33f8b3622b81f652e27f520d255ca473a144f55"
+      },
+      {
+        "path": "verification/manual-article-census.csv",
+        "bytes": 14045,
+        "sha256": "f4597d739d3479268698948d9252fbecaabd2c75404eb0676cf9643d4dcf43c1"
+      },
+      {
+        "path": "verification/regional-tls-v5.log",
+        "bytes": 496,
+        "sha256": "21f7f5b4a328998c29fd00a04b841ce8c70d2ea2bb7b678b16a9089a212bafe0"
+      },
+      {
+        "path": "verification/snow-v6-placement.log",
+        "bytes": 363,
+        "sha256": "1730602b8292a95ff73d2cadcc64fe349adb40238197ac8876d0745d126a4325"
+      },
+      {
+        "path": "verification/snow-v6.log",
+        "bytes": 446,
+        "sha256": "7c1597de931aa15aee297066f026263422a0257f19238afce59695c0e532ca9b"
+      },
+      {
+        "path": "verification/snow-v61-advisories.log",
+        "bytes": 416,
+        "sha256": "2b334f417f208f03e8d95f84a77f5c799c71f57a89b56a8f3192fcce208b2b85"
+      },
+      {
+        "path": "verification/snow-v61-meters.log",
+        "bytes": 417,
+        "sha256": "3696a911f6b8e38d78e9c317d04a83f3a643ffabfc3bada264313cd5763b0e98"
+      },
+      {
+        "path": "verification/snow-v61-recovery.log",
+        "bytes": 540,
+        "sha256": "ae0657762e255fc53459158b8e70d8357c7c827a280635f0d5782f0de423941e"
+      },
+      {
+        "path": "verification/snow-v62-alarm-integration.log",
+        "bytes": 912,
+        "sha256": "91eff19b7f59846fc762356efb5781387435a9f0d61be83539db2c143af52901"
+      },
+      {
+        "path": "verification/snow-v62-alarms.log",
+        "bytes": 5815,
+        "sha256": "aec386ac06dafc2b66d508f362c2935eb4b3fcd4e5c24f33ea265d2d6649b4f7"
+      },
+      {
+        "path": "verification/snow-v62-demo.log",
+        "bytes": 1104,
+        "sha256": "d950dee97e2b9bc7ce86797dba08558573eb22ad6c86b96a516f74895dee3724"
+      },
+      {
+        "path": "verification/snow-v62-deployment.log",
+        "bytes": 1726,
+        "sha256": "77e9ad76eabba3642e974851cea10bf5912e4feed270943ba7025adef6349191"
+      },
+      {
+        "path": "verification/snow-v62-identity.log",
+        "bytes": 1932,
+        "sha256": "5a8ca0a000ebe4fe2dc6aa22c65fae2382d87965a4d5b1838f7d77c5b1dca47f"
+      },
+      {
+        "path": "verification/snow-v62-power.log",
+        "bytes": 969,
+        "sha256": "ebc7a3a748eb56000fc6ada3499bf6812f41e23ab82fd1f7683ff97f70a0d7e0"
+      },
+      {
+        "path": "verification/snow-v62-provenance.log",
+        "bytes": 899,
+        "sha256": "a8ff87d11ace2c50349a1dcee840a5536b5d35864232152c5028886f54f9cad4"
+      },
+      {
+        "path": "verification/snow-v62-meter-quantities.log",
+        "bytes": 576,
+        "sha256": "9cd9b5bd8024e5b99c97899ba2c36e5a18e1a72784c48ec01c290f59596725d0"
+      },
+      {
+        "path": "verification/snow-v62-reporting.log",
+        "bytes": 3054,
+        "sha256": "9f6296c67a9c28a723d79e5ed94cf1bb45910ef287b16d42996770c689f727d6"
+      },
+      {
+        "path": "verification/snow-v62-sensors.log",
+        "bytes": 1287,
+        "sha256": "8324d7472d5b5d3d491e2a9f5b3fd3ad807526175928472e27268e68e5b77067"
+      },
+      {
+        "path": "verification/snow-v62-sync.log",
+        "bytes": 1428,
+        "sha256": "2748075fab0661e5b2dbcefd6be8539e89af84cf19a309b149245a62d51b4721"
+      },
+      {
+        "path": "verification/snow-v62-telemetry.log",
+        "bytes": 1985,
+        "sha256": "acbe7fa89e1a769afc1a23e06eacc33e24a8f1862c3f30dba610d2e5072e118f"
+      },
+      {
+        "path": "verification/snow-v62-thermal.log",
+        "bytes": 1275,
+        "sha256": "d00361ce433a2a65573540ade5d8b46e471f3c2b4180ddb1dce6f1429517b5a6"
+      },
+      {
+        "path": "verification/snow-v62-traceability.log",
+        "bytes": 465,
+        "sha256": "fa9d10b14f13fb8860c5069e1995182c25201008b5355c4bf396ddfe580ee067"
+      },
+      {
+        "path": "verification/snow-v62-viewer.log",
+        "bytes": 648,
+        "sha256": "567971b7357d95e2e0ba3a452e349e52cda31fa60395c5bd6ddad04a3d22c646"
+      },
+      {
+        "path": "verification/snow-v62-workloads.log",
+        "bytes": 1591,
+        "sha256": "3225bdafef763afeb859d4adf8d1703d55161d47a7310fcb43ecf90267ce6808"
+      },
+      {
+        "path": "verification/snow-v63-contracts.log",
+        "bytes": 1476,
+        "sha256": "020ab56a498120ba61d770699817ceb1cc433bcbd63d47f3422b8a7cb9861fb3"
+      },
+      {
+        "path": "verification/snow-v63-evidence.log",
+        "bytes": 1189,
+        "sha256": "41522d83abcaf28bf2e9af35173b5fb4338e200c56a6fb41a5032abdbb225447"
+      },
+      {
+        "path": "verification/snow-v63-freshness.log",
+        "bytes": 1862,
+        "sha256": "d6a7d5c55013c9daec13a9021c69d5e46dd61203e4b039415bd8c27ef24d1569"
+      },
+      {
+        "path": "verification/source-census.json",
+        "bytes": 108947,
+        "sha256": "6d0d354d0267dd76060671a70e4b650f920635276ae103820162605fe218401e"
+      },
+      {
+        "path": "verification/snow-v63-intrusion.log",
+        "bytes": 2156,
+        "sha256": "88640a5fd0693a24112a0ee0452a4f941e2369e55026b0384ef5c92e4c7239be"
+      },
+      {
+        "path": "verification/source-to-test-matrix.csv",
+        "bytes": 401721,
+        "sha256": "e7aa7e7373960813980306f3c0dad2ac02212d0de31233807aa28990083a8c75"
+      },
+      {
+        "path": "verification/source-to-test-matrix.json",
+        "bytes": 545707,
+        "sha256": "303a9ed79f078f69c7ebec7c881223c3353f929f10bd82732675b69e36efe558"
+      },
+      {
+        "path": "verification/source-to-test-matrix.md",
+        "bytes": 227905,
+        "sha256": "d0c696b960582cb44d14b971c2858cc76e8aebfc72e3c6d64cdd55e3b54a8ea3"
+      },
+      {
+        "path": "verification/v62-cluster-script-syntax.log",
+        "bytes": 238,
+        "sha256": "e5de11c5463937bd8cc77affb6947831857a54cb019950b57787e058a84d4d19"
+      },
+      {
+        "path": "verification/verification-summary.md",
+        "bytes": 11017,
+        "sha256": "c6f48f5a1b9ccec7ecc667f90d938d751d7278d82670e3a9b6f8f7b8900e1b1f"
+      },
+      {
+        "path": "verification/viewer-browser.log",
+        "bytes": 1091,
+        "sha256": "00b29dea99af25e9a7fd06f187d3855f558cd1a079d8bf44bf8ee8f93c378ddb"
+      },
+      {
+        "path": "verification/workset-compute.log",
+        "bytes": 609,
+        "sha256": "048e41dc6948e26db5fac62a912d4ba905a106d03a4caf1f93143be8d3dff75f"
+      }
+    ]
+  },
+  "disclosure": {
+    "findings": [],
+    "privateMailBodiesCompared": 25,
+    "normalized160CharacterSpansCompared": 988,
+    "manualArticlesCompared": 121,
+    "privateReferenceHashesAndLocatorsCompared": true,
+    "kubernetesSecretObjects": 0,
+    "nonemptyDataBinaryDataStringDataMaps": 0,
+    "credentialPrivateKeySignedUrlDatabaseOrPrivateCorpusMatches": 0,
+    "privateMaterialCopiedIntoReport": false,
+    "scope": "Every archive member was read; recognizable credential/PEM/JWT/auth/URL/cookie/kubeconfig/mail/database signatures, structured JSON and retained private references were checked. Raw runtime state volumes and credential stores are absent."
+  },
+  "preservationInstructions": [
+    "Retain the exact failed archive and logs; do not delete the timed-out browser result or replace it with a later pass.",
+    "Label this run FAILED overall with a separately successful cluster component. Passing IDS, viewer-browser and 44 other commands cannot substitute for the missing original browser completion.",
+    "A later candidate needs a new clean complete 47-command software/browser pass and matching real cluster evidence. Check actual tested commit, tree and source inventories before combining them."
+  ],
+  "limits": [
+    "Disclosure matching is bounded to the exact archive bytes and known formats/references; unknown encoded secrets cannot be universally excluded.",
+    "This review does not rerun any test, diagnose the browser lifetime bug, edit code or grant a merge/deployment/hardware approval.",
+    "The successful cluster report remains valid within its stated scope but is not a complete release-acceptance result.",
+    "All hardware/production acceptance remains open; this failure record must never be promoted to an accepted release."
+  ]
+}

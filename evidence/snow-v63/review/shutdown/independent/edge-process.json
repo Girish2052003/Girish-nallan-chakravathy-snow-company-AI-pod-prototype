@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "--no-warnings",
+    "--test",
+    "tests/edge-process.test.js"
+  ],
+  "exit": 0,
+  "seconds": 1.501,
+  "log": "edge-process.log",
+  "sha256": "26ec7a1a3a0137768234f0c912b3813e44304f336dea754840a7283a43ec49af"
+}

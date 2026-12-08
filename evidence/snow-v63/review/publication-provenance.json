@@ -1,0 +1,30 @@
+{
+  "schema": "snow-v63-publication-provenance-1",
+  "repository": "Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype",
+  "pullRequest": 6,
+  "branch": "review/snow-v63-spec-code-20261208",
+  "base": "3770229ebc91ed514095cd38aa009cd6dfff0056",
+  "reviewedLocalHead": "f45cf51bb7a2588a8807cfcc80d727509dfc670d",
+  "publishedHead": "7c36b5f991ab2b36b3ca4cb78ff79399bcc14d5b",
+  "tree": "fe499db6eee9772b6922232aa56361bb2fc0238a",
+  "entries": [
+    {
+      "localCommit": "e1e7fa19f17ef5e4f9cae370f42faa258a2e0653",
+      "publishedCommit": "624b3728b299c4ef2aa2b593ebe9a7ab980497a0",
+      "tree": "b098ea7f4eeb7212ae04580346d186e7bcc3f0a6"
+    },
+    {
+      "localCommit": "f45cf51bb7a2588a8807cfcc80d727509dfc670d",
+      "publishedCommit": "7c36b5f991ab2b36b3ca4cb78ff79399bcc14d5b",
+      "tree": "fe499db6eee9772b6922232aa56361bb2fc0238a"
+    }
+  ],
+  "method": "Connected GitHub Git data API; native Git publication lacked local credentials. Each returned tree was required to equal its independently reviewed local tree before the branch moved.",
+  "branchUpdate": {
+    "expectedHead": "3770229ebc91ed514095cd38aa009cd6dfff0056",
+    "force": false,
+    "success": true
+  },
+  "authorization": "Current user instruction authorizes repository publication and merge without another confirmation; no production deployment or field action.",
+  "scope": "Commit identity differs; complete Git trees and both binary artifact blob hashes match. Independent local reviews and demo remain valid only within their stated exact-source and fixture bounds."
+}

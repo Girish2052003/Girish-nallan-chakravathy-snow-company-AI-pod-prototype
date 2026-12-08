@@ -1,0 +1,2 @@
+COMMAND: node --check tests/browser.js
+EXIT_CODE: 0
