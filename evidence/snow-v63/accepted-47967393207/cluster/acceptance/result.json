@@ -1,0 +1,11 @@
+{
+  "scope": "ISOLATED_CLUSTER_FIXTURE",
+  "context": "kind-snow-v62-ci",
+  "startedAt": "2026-12-08T02:02:42Z",
+  "completedAt": "2026-12-08T02:03:36.212Z",
+  "exitCode": 0,
+  "status": "PASSED",
+  "hardware": "NOT_ATTEMPTED",
+  "production": "NOT_AUTHORIZED",
+  "secretFilesCopied": false
+}

@@ -1,0 +1,490 @@
+{
+  "schema": "snow-v63-independent-cluster-review/1",
+  "reviewDate": "2026-12-08",
+  "reviewer": "/root/email_and_handoff_review",
+  "result": "PASS_WITH_EXPLICIT_ISOLATED_FIXTURE_SCOPE",
+  "level": "verified in an isolated cluster",
+  "fieldAccepted": false,
+  "newRuntimeTestsExecutedByReviewer": false,
+  "github": {
+    "runId": 47964488331,
+    "jobId": 147134867992,
+    "artifactId": 16125091497,
+    "runUrl": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/47964488331",
+    "publishedPrHead": "7c36b5f991ab2b36b3ca4cb78ff79399bcc14d5b",
+    "actualTestedSyntheticMergeCommit": "fe26531ecdc87804d07e567addbe34902c08899b",
+    "tree": "fe499db6eee9772b6922232aa56361bb2fc0238a",
+    "reviewedLocalCandidate": "f45cf51bb7a2588a8807cfcc80d727509dfc670d"
+  },
+  "provenance": {
+    "sourceManifestSha256": "f74b799376d228bffa7dc5d45288234a7697b8434840bea563f6bdff480e2d5c",
+    "cleanCheckout": true,
+    "sourceUnchanged": true,
+    "completeSourceInventoryFiles": 989,
+    "sourceHashMismatches": [],
+    "sourceInventoryMissingOrExtraPaths": [],
+    "comparison": "Each of 989 artifact source SHA-256 entries matched its exact Git blob at reviewed f45cf51; published 7c36b5f has the same tree. The tested synthetic merge SHA is retained rather than conflated with the PR head.",
+    "copiedAcceptanceScriptMatchesSource": true,
+    "fixtureManifestMatchesSource": true,
+    "fixtureImageId": "sha256:90da42b37a7157b57a4e07c5bf9cf27d5cd2e7fe5cd6439a940a2d184a91f3a1",
+    "fixtureImageRevisionLabel": "fe26531ecdc87804d07e567addbe34902c08899b",
+    "baseImageRepoDigests": [
+      "node@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530"
+    ],
+    "kindNodeImageRepoDigests": [
+      "kindest/node@sha256:07b2536e30b803ed61d1677a79df6115f798ce64c80f9e22f6ed45afd09323c0"
+    ]
+  },
+  "archive": {
+    "sha256": "c24bba499508e1fb59b630d7fe14639eb819712d8bca08f260ec605e31fae95a",
+    "bytes": 224024,
+    "members": 42,
+    "crcVerified": true,
+    "allExtractedMembersMatchArchive": true,
+    "ciMemberHashesChecked": 41,
+    "ciMemberHashesMatch": true,
+    "allPayloadsUtf8": true,
+    "nestedArchives": 0,
+    "inventory": [
+      {
+        "path": "acceptance/after-noc.json",
+        "bytes": 31643,
+        "sha256": "80aec12c3b7a3298345b416319f54d1ca37c319f96dc0352d2e826b0f64067ec"
+      },
+      {
+        "path": "acceptance/before-noc.json",
+        "bytes": 31644,
+        "sha256": "c7a515e2233cf58733c92e936414afd3b4fd19aca2dcc8909e7a9557e1112cf7"
+      },
+      {
+        "path": "acceptance/check-cluster.sh",
+        "bytes": 8802,
+        "sha256": "6fed34402bc8bfdcfe1a557cd6e6eb9b7c80a9db46740dc88860971b3829dd72"
+      },
+      {
+        "path": "acceptance/check-cluster.sha256",
+        "bytes": 65,
+        "sha256": "99fa83791415acf0e1848e3665181609c10a4c27efa51a3bce4e3f57ac1a6a3b"
+      },
+      {
+        "path": "acceptance/commands.log",
+        "bytes": 7252,
+        "sha256": "3c6f44c325d24d2a164b998dc49b4e51e7a602ea9e67ae67071a64d67057b650"
+      },
+      {
+        "path": "acceptance/cut-xs.json",
+        "bytes": 12102,
+        "sha256": "4501c816463df2e00021ab37f237187f2012a76461f8a00bc8dc91b5c7551c8a"
+      },
+      {
+        "path": "acceptance/destination.json",
+        "bytes": 21660,
+        "sha256": "01addc0b7fa8f5862bb5885b3327d3c23020617e905cd2e9157af35885bb8441"
+      },
+      {
+        "path": "acceptance/final-resources.json",
+        "bytes": 78741,
+        "sha256": "9eb0e145430e77530b8fbd024cdc0ed6bc5c83c2f266dd5297c582ed51bbedf9"
+      },
+      {
+        "path": "acceptance/final-resources.txt",
+        "bytes": 1872,
+        "sha256": "b5bfeeb0883df11b881abc23fe8e0837b534b4c4637e3a3f16001c847a7f4ba3"
+      },
+      {
+        "path": "acceptance/fixture-manifest.json",
+        "bytes": 16595,
+        "sha256": "3a725e095b89cfc211cddd9ecee088d1165bfc273419edb7b77ee3602668cc9a"
+      },
+      {
+        "path": "acceptance/kubectl-client-version.json",
+        "bytes": 339,
+        "sha256": "14d3de1ee64164223c4820c86cf59a6dd1bd1f2d07b124dfdcf935279a505853"
+      },
+      {
+        "path": "acceptance/kubectl-server-version.json",
+        "bytes": 767,
+        "sha256": "20f4ee5f5d43117fd639a6b1708bfbf6d2da84e5d2636826b44a875b0ec384a4"
+      },
+      {
+        "path": "acceptance/local-ash.json",
+        "bytes": 12312,
+        "sha256": "f8b1e2f9220ff6dfe5e08331f233550913c7f211c1caf654b64c5ec10eba1347"
+      },
+      {
+        "path": "acceptance/moved.json",
+        "bytes": 163019,
+        "sha256": "691f54f6e291e4ae215c021a58e3ddc6cd2e1e53bb15b7977baa991cfc163894"
+      },
+      {
+        "path": "acceptance/new-xs.json",
+        "bytes": 9311,
+        "sha256": "1a4c9965692bc724d255083c8f45159d5428505a608962bc6ce180d1599b06b5"
+      },
+      {
+        "path": "acceptance/noc-runtime-versions.json",
+        "bytes": 495,
+        "sha256": "eb0612894e74de84c98cd2c6eb2ac57b78d5f5056b59ce379fb43d48ce410771"
+      },
+      {
+        "path": "acceptance/noc.json",
+        "bytes": 27154,
+        "sha256": "7da6c6017c4eaeada4ed6b0b321b2700eae17ac1738feb40297adac11094c451"
+      },
+      {
+        "path": "acceptance/old-xs.json",
+        "bytes": 24150,
+        "sha256": "31da451504afcc11a4eebac6d51d17a6f77509760ddfe58548ac27c6e63d2f88"
+      },
+      {
+        "path": "acceptance/operator-node-version.txt",
+        "bytes": 9,
+        "sha256": "4409d3bfa08b82f385bd424eeda65fc63b756129f0e89e82df77f1fecafccc14"
+      },
+      {
+        "path": "acceptance/restored-noc.json",
+        "bytes": 53254,
+        "sha256": "65152cbc8a562b75a15a2dc311fc80ec2720aa082d71bcd9f366c916d8f949ea"
+      },
+      {
+        "path": "acceptance/restored-xs.json",
+        "bytes": 15594,
+        "sha256": "192da4389e4f33478ca27ea2d0cd4315374edb5ea2b63d5fa2ff88721ec307b0"
+      },
+      {
+        "path": "acceptance/result.json",
+        "bytes": 293,
+        "sha256": "c3b3b8a59d71edc662e7dc8e220a203c13a9458a1ff609cda346b936dcce526b"
+      },
+      {
+        "path": "acceptance/run.log",
+        "bytes": 3693,
+        "sha256": "2ebd1757b834aa93fefe510998822004a758296ca868a1c4f29e56a63bac10f7"
+      },
+      {
+        "path": "acceptance/second-site.json",
+        "bytes": 107800,
+        "sha256": "a87f6361cf4ee91999e8144348b0f6dfbac3ed7c7266e4e9af9babbad9e9ec23"
+      },
+      {
+        "path": "acceptance/xs.json",
+        "bytes": 11332,
+        "sha256": "59ea23be7862b3060b4890e96f81ed4b344ed5cc3171bb4cdeb5d3ce64823e55"
+      },
+      {
+        "path": "base-image.json",
+        "bytes": 2887,
+        "sha256": "1a7fb657e8aafc68a73053401eb6440b9bbdab23d5b5b0e4015b81f7407063db"
+      },
+      {
+        "path": "calico.yaml",
+        "bytes": 732147,
+        "sha256": "3368e62807b949438842e31f46c9b6df741731b4c755d0a622dd062b2cb20495"
+      },
+      {
+        "path": "ci-result.json",
+        "bytes": 4727,
+        "sha256": "c20d8860515614dd8e88ad802625938719534230958c77531d826e8dd1115231"
+      },
+      {
+        "path": "cluster-resources.json",
+        "bytes": 203490,
+        "sha256": "db21e4c65765a66e514f84419736896d3690f8c489fbf71bfbac5492b31b3271"
+      },
+      {
+        "path": "cluster-resources.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "downloads.sha256",
+        "bytes": 452,
+        "sha256": "8f08c9574791eb0c6391d1fef525fb8a90a12c91a88a399e7ea0791772202ec8"
+      },
+      {
+        "path": "fixture-diagnostics.json",
+        "bytes": 130718,
+        "sha256": "00d6b8d1f1781ea209e86f959c38871848b8170de805bf8f81d56c4b0b4da76e"
+      },
+      {
+        "path": "fixture-diagnostics.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "fixture-image.json",
+        "bytes": 3412,
+        "sha256": "0025109cac0dfb6fdd7af56a05381d22961d2bb4f8cc05d8aeac6f4b8f2436ea"
+      },
+      {
+        "path": "kind-node-image.json",
+        "bytes": 2350,
+        "sha256": "dbaf98e5362d03e6ce8a96c47a6946a83f5760f5e6ea2a5dae93c6a5256eeaf7"
+      },
+      {
+        "path": "kind.yaml",
+        "bytes": 180,
+        "sha256": "692535fbf60a8dc679ba67b78afba9221ceac1e3ae1ff633a555fe1ba3e62b03"
+      },
+      {
+        "path": "setup-commands.log",
+        "bytes": 3582,
+        "sha256": "b7ae219309ae76abef57dbb42bdf97a4c6a0d1705189334e04db437b13653e1f"
+      },
+      {
+        "path": "setup.log",
+        "bytes": 12756,
+        "sha256": "6a412e2b61baa4c63ac3a16e3e34745fd838030f0fb46cb4f1eb5661b58694a8"
+      },
+      {
+        "path": "snow-v62-noc-0.log",
+        "bytes": 72,
+        "sha256": "a3fab121dd5f3ae6aeea0ca1c749d03efeafb54d7db20d91ae336260fc52931d"
+      },
+      {
+        "path": "snow-v62-p40-0.log",
+        "bytes": 73,
+        "sha256": "a23b57f9ec9df34accad61d006c64740c28640132f2bd8b46047f06e99762075"
+      },
+      {
+        "path": "snow-v62-xs-0.log",
+        "bytes": 73,
+        "sha256": "a23b57f9ec9df34accad61d006c64740c28640132f2bd8b46047f06e99762075"
+      },
+      {
+        "path": "source.json",
+        "bytes": 133033,
+        "sha256": "f74b799376d228bffa7dc5d45288234a7697b8434840bea563f6bdff480e2d5c"
+      }
+    ]
+  },
+  "recordedCommandExecution": {
+    "setupCommands": 29,
+    "setupNonzeroExits": 0,
+    "acceptanceKubectlCommands": 51,
+    "acceptanceKubectlNonzeroExits": 0,
+    "setupErrorLines": 0,
+    "negativeBehaviors": "Network timeouts and OBSERVATION_REJECTED_409 are expected retained readback values, not discarded failing acceptance commands."
+  },
+  "checks": [
+    {
+      "id": "CL01",
+      "description": "Actual one-XS/one-NOC reporting and CPU fixture execution",
+      "result": "PASS_RECORDED_EVIDENCE_CHECK",
+      "evidence": [
+        "acceptance/xs.json",
+        "acceptance/noc.json"
+      ],
+      "actual": {
+        "completedCpuJobs": 2,
+        "initialNocXsCursor": 5,
+        "p40InitialCursor": 0
+      }
+    },
+    {
+      "id": "CL02",
+      "description": "Actual Kubernetes traffic cut stops leased CPU execution while local reporting continues",
+      "result": "PASS_RECORDED_EVIDENCE_CHECK",
+      "evidence": [
+        "acceptance/commands.log",
+        "acceptance/cut-xs.json"
+      ],
+      "actual": {
+        "plantTransportFlag": "FIBRE",
+        "queued": 1,
+        "lastWorkloadError": "The operation was aborted due to timeout",
+        "activeLease": null,
+        "cpuRunning": false
+      }
+    },
+    {
+      "id": "CL03",
+      "description": "Local ash observation persists while the network is cut",
+      "result": "PASS_RECORDED_EVIDENCE_CHECK",
+      "evidence": [
+        "acceptance/local-ash.json"
+      ],
+      "actual": {
+        "localAsh": true,
+        "queueLength": 2,
+        "localModelTick": 6
+      }
+    },
+    {
+      "id": "CL04",
+      "description": "Disconnected NOC keeps stale data visibly stale",
+      "result": "PASS_RECORDED_EVIDENCE_CHECK",
+      "evidence": [
+        "acceptance/before-noc.json"
+      ],
+      "actual": {
+        "quality": "STALE_OBSERVATION",
+        "retainedLastKnownAsh": false,
+        "retainedCursor": 6
+      }
+    },
+    {
+      "id": "CL05",
+      "description": "Replaced NOC retains exact persisted source projection and workload reservations during outage",
+      "result": "PASS_RECORDED_EVIDENCE_CHECK",
+      "evidence": [
+        "acceptance/before-noc.json",
+        "acceptance/after-noc.json"
+      ],
+      "actual": {
+        "changedProcessBoot": true,
+        "equalFields": {
+          "origin": true,
+          "cursor": true,
+          "head": true,
+          "saved": true,
+          "snapshot": true,
+          "snapshotReceivedAt": true
+        },
+        "sameReservations": true,
+        "qualityAfterRestart": "STALE_OBSERVATION"
+      }
+    },
+    {
+      "id": "CL06",
+      "description": "Reconnect drains durable backlog without changing the earlier stored observations",
+      "result": "PASS_RECORDED_EVIDENCE_CHECK",
+      "evidence": [
+        "acceptance/restored-noc.json",
+        "acceptance/restored-xs.json"
+      ],
+      "actual": {
+        "cursorBefore": 6,
+        "cursorRestored": 11,
+        "preservedSavedPrefix": true,
+        "restoredLocalAsh": true,
+        "remainingXsQueue": 0,
+        "actualCpuLeaseJobs": [
+          "J-KUBE-MOVE",
+          "J-KUBE-PIN"
+        ]
+      }
+    },
+    {
+      "id": "CL07",
+      "description": "Second P40 joins only after initial XS/NOC and retains its separate profile",
+      "result": "PASS_RECORDED_EVIDENCE_CHECK",
+      "evidence": [
+        "acceptance/second-site.json",
+        "acceptance/commands.log"
+      ],
+      "actual": {
+        "profile": "P40",
+        "modeledServerCount": 21,
+        "thermalEvidenceQuality": "UNKNOWN"
+      }
+    },
+    {
+      "id": "CL08",
+      "description": "Portable work granted only after recorded source stop/readback; pinned work stays at XS",
+      "result": "PASS_RECORDED_EVIDENCE_CHECK",
+      "evidence": [
+        "acceptance/moved.json",
+        "acceptance/old-xs.json",
+        "acceptance/destination.json"
+      ],
+      "actual": {
+        "desiredMoveSeq": 47,
+        "destinationEmptyOfferSeqsBeforeRelease": [
+          49
+        ],
+        "sourceReleaseSeq": 53,
+        "destinationGrantSeq": 55,
+        "sourceCpuStoppedAtReadback": true,
+        "reservations": {
+          "P40-02": [
+            "J-KUBE-MOVE"
+          ],
+          "XS-01": [
+            "J-KUBE-PIN"
+          ]
+        },
+        "portableResultDigestMatches": true,
+        "destinationMultiplyAccumulates": 32768
+      }
+    },
+    {
+      "id": "CL09",
+      "description": "Replacement XS retains reporting origin and ash while a new CPU boot is denied old ownership",
+      "result": "PASS_RECORDED_EVIDENCE_CHECK",
+      "evidence": [
+        "acceptance/old-xs.json",
+        "acceptance/new-xs.json"
+      ],
+      "actual": {
+        "reportingOriginPreserved": true,
+        "processBootChanged": true,
+        "ashPreserved": true,
+        "lastWorkloadError": "OBSERVATION_REJECTED_409",
+        "newBootCompletedCpuJobs": 0,
+        "activeLease": null,
+        "telemetryAcknowledged": true
+      }
+    },
+    {
+      "id": "CL10",
+      "description": "Actual one-node kind runtime, enforcing-CNI pods, three bound PVCs and three workload pods",
+      "result": "PASS_RECORDED_EVIDENCE_CHECK",
+      "evidence": [
+        "cluster-resources.json",
+        "acceptance/final-resources.json",
+        "kind.yaml"
+      ],
+      "actual": {
+        "nodes": 1,
+        "workloadPods": 3,
+        "boundPvc": 3,
+        "networkPolicies": 3,
+        "calicoPodsRunning": 2
+      }
+    },
+    {
+      "id": "CL11",
+      "description": "Both orchestration layers report success without hardware/production promotion",
+      "result": "PASS_RECORDED_EVIDENCE_CHECK",
+      "evidence": [
+        "ci-result.json",
+        "acceptance/result.json"
+      ],
+      "actual": {
+        "ciExitCode": 0,
+        "acceptanceExitCode": 0,
+        "sourceUnchanged": true,
+        "hardware": "NOT_ATTEMPTED",
+        "production": "NOT_AUTHORIZED"
+      }
+    }
+  ],
+  "findings": [],
+  "disclosure": {
+    "result": "NO_DISCLOSURE_BLOCKER_FOUND_IN_42_REVIEWED_PAYLOADS",
+    "filesRead": 42,
+    "jsonFilesParsed": 26,
+    "privateMailBodiesCompared": 25,
+    "normalized160CharacterMailSpansCompared": 988,
+    "publicManualArticlesCompared": 121,
+    "privateMatches": 0,
+    "credentialOrSignedUrlFindings": 0,
+    "sqliteOrOpaqueBinaryFindings": 0,
+    "kubernetesSecretObjects": 0,
+    "nonemptyJsonDataBinaryDataStringDataMaps": 0,
+    "secretNameReferenceCount": 18,
+    "calicoEmailCandidate": "Previously classified public upstream lore.kernel.org message citation; exact Calico file digest remains 3368e62807b949438842e31f46c9b6df741731b4c755d0a622dd062b2cb20495.",
+    "scope": "Credential/provider-token/PEM/JWT/auth/URL/cookie/mail/database patterns plus structured JSON and retained private-reference comparisons; no private inputs or credential values copied."
+  },
+  "limits": [
+    "One disposable kind control-plane node on one GitHub-hosted runner, with local-path PVCs. Pod replacement is exercised; independent host/site failure, HA quorum, storage loss and regional disaster recovery are not.",
+    "Actual Kubernetes/CNI traffic interruption, TLS fixture transport, SQLite persistence and synthetic CPU worker execution are evidenced. Fibre/4G carriers, GPU jobs, electrical hardware, UPS timing, Redfish application/readback and physical ash controls remain simulation or untested field obligations.",
+    "The trace proves the observed portable transfer followed source release and preserved pinned work. It is not a proof covering every interleaving or arbitrary failure.",
+    "New CPU boots deliberately remain fenced after old-owner loss. Automated safe old-owner recovery is still open; a telemetry reconnect does not grant ownership release.",
+    "The cluster does not execute W35 independent IDS delivery. That implementation requires its focused 47-command software acceptance; matching source inclusion alone is not a cluster behavior pass.",
+    "This review reads immutable downloaded evidence and checks its recorded predicates and provenance; the reviewer did not create or rerun a cluster. GitHub artifact digest was supplied by the integrator and independently rehashed here.",
+    "Full 47-command software/browser acceptance is a separate artifact and was still pending when this cluster-only report was frozen. Combining evidence must verify identical tested commit/tree and source inventories.",
+    "Disclosure checks cannot guarantee detection of every unknown encoded secret. The findings apply only to the exact archive/member hashes listed here; synthetic status JSON and disposable topology metadata are intentionally retained."
+  ]
+}

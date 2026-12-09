@@ -1,0 +1,14 @@
+{"scope":"ACTUAL_LOCAL_SERVICE_TEST_INTERLEAVING","jobStateBeforeApproval":"RUNNING","approvalStatus":409,"approvalError":"INVENTORY_BUSY"}
+AssertionError [ERR_ASSERTION]: old fixture approval expectation
+
+409 !== 200
+
+    at /workspace/scratch/e846d02d3ab4/research/v63/email-telemetry/governance-release-race-witness.js:27:15
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 409,
+  expected: 200,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

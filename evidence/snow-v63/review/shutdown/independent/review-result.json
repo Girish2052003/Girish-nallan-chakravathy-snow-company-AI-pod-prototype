@@ -1,0 +1,109 @@
+{
+  "reviewer": "/root/runtime_independent_review",
+  "started_utc": "2026-12-08T01:55:17.511818+00:00",
+  "base_head": "7c36b5f991ab2b36b3ca4cb78ff79399bcc14d5b",
+  "node": "v24.22.3",
+  "source_files": {
+    "runtime/server.js": "cf92481c0754bddd32bd88cfaef44780ae38cc08fbde1b334461c45aa5a80be9",
+    "tests/browser.js": "7808d13fa8d4c469cf8e3c75235b2c5e8ba478921792721545084fd45c9cfd17",
+    "tests/edge-process.test.js": "fcff980c2aa8338ea04f25c5e8c0058629058576e95eba795286921ec2bb979a"
+  },
+  "scope": "Independent code review and focused local HTTP/process tests; no browser execution or physical acceptance.",
+  "completed_utc": "2026-12-08T01:56:41.716724+00:00",
+  "result": "PASS_WITH_STATED_SCOPE",
+  "source_unchanged_during_review": true,
+  "results": [
+    {
+      "command": [
+        "node",
+        "--no-warnings",
+        "--test",
+        "tests/service.test.js"
+      ],
+      "exit": 0,
+      "seconds": 0.822,
+      "log": "service.log",
+      "sha256": "1743493f3bed65beb9888ce4b20d64d361ca4333b429db142f2bc01fcfe612ac"
+    },
+    {
+      "command": [
+        "node",
+        "--no-warnings",
+        "--test",
+        "tests/edge-process.test.js"
+      ],
+      "exit": 0,
+      "seconds": 1.501,
+      "log": "edge-process.log",
+      "sha256": "26ec7a1a3a0137768234f0c912b3813e44304f336dea754840a7283a43ec49af"
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tests/browser.js"
+      ],
+      "exit": 0,
+      "seconds": 0.102,
+      "log": "browser-syntax.log",
+      "sha256": "66b697011c4c8eeb1a88b6f035fb4e520e3aa1e517ace8ac807b106ff51fdb59"
+    }
+  ],
+  "findings": [],
+  "observed_defect": "On an already-active HTTP connection, the old server admitted new normal GET/POST requests after graceful close began. Continued keep-alive traffic could prevent server/database closure. The authored pre-fix real-socket regression fails on200 !=503 for both methods; its raw failure was independently reviewed.",
+  "patch_review": [
+    "The only runtime delta against the review base is a seven-line closing guard in runtime/server.js; it returns503 plus Connection: close before route/auth/body/state handling for requests arriving after closing begins.",
+    "Already-admitted requests keep ordinary authorization and handling; no forced connection destruction, state close, ownership release, physical command or remote reset is added.",
+    "The regression uses a real100 Continue handshake to fix admission order, a single kept-alive socket, and real GET/POST follow-up requests. It verifies admitted200, follow-up503, connection-close header, same socket, actual close, refused new connections, released state lock and unchanged persisted model step after reopening.",
+    "Browser cleanup retains the original demo.close completion promise; repeated demo.close returns early and cannot serve as completion evidence. The actual last-snapshot/disabled-control UI assertions remain, errors are collected then propagated, the owned browser closes before final awaiting of the original service completion.",
+    "No mock browser-offline mode, route substitution, force exit, success-code override or extended verifier timeout was introduced.",
+    "SHUT-I1 through SHUT-I4 and R13 map to the actual code/test contract. All172 IDs and exactRequirement wording are unchanged; only R13 mapping/testing fields changed."
+  ],
+  "invariants_checked": [
+    "Normal OPEN Host/origin/operator allowlist and gateway credential boundaries",
+    "Stale observation/duplicate/boot fences and durable restart behavior",
+    "Previous possible owner retained until authenticated applied stop evidence",
+    "Independent local protective holds and heat-credit gates",
+    "Admitted request drains while post-closing GET/POST has no model mutation",
+    "SQLite ownership and exclusive state lock released only after actual service completion"
+  ],
+  "runtime_delta_paths": [
+    "runtime/server.js"
+  ],
+  "v5_preservation_disclosure": "The final candidate changes the V5 HTTP server shutdown lifecycle. Do not describe all V5 runtime bytes as unchanged. Dispatch/worker/model/ownership/protection logic and state formats remain unchanged by this patch. Earlier f45cf51 inventory describes that earlier commit and remains historical evidence.",
+  "traceability": {
+    "requirement": "R13",
+    "contract": "docs/snow-v63-shutdown-contract.md",
+    "ids_and_exact_wording_unchanged": true,
+    "matrix_rows": 172,
+    "changed_rows": [
+      "R13"
+    ],
+    "top_level_command_count": 47,
+    "reviewed_document_sha256": {
+      "docs/snow-v63-shutdown-contract.md": "e5d473e2900843b25632d074211c47955626ed76b925e69dd58a251a1e21333e",
+      "docs/snow-v62-requirements.json": "ccd47f18154ca1a65121b2c22aef86a7abbbbb6926bbe8b6b605922fdaf758d7"
+    }
+  },
+  "source_sha256": {
+    "runtime/server.js": "cf92481c0754bddd32bd88cfaef44780ae38cc08fbde1b334461c45aa5a80be9",
+    "tests/browser.js": "7808d13fa8d4c469cf8e3c75235b2c5e8ba478921792721545084fd45c9cfd17",
+    "tests/edge-process.test.js": "fcff980c2aa8338ea04f25c5e8c0058629058576e95eba795286921ec2bb979a"
+  },
+  "bounds": {
+    "node": "v24.22.3",
+    "new_histories": 2,
+    "client": "One loopback HTTP keep-alive client, one initially admitted POST, then one GET or POST on its same socket",
+    "test_timeout_ms": 8000,
+    "scope": "Fixture deadline only; no production shutdown SLA or global time bound for arbitrary already-running callbacks/nonfinishing admitted request bodies."
+  },
+  "browser_status": "NOT_EXECUTED_BY_THIS_REVIEWER: local Chromium unavailable; actual browser result and complete47-command/matched-cluster acceptance require fresh CI.",
+  "prior_ci": "Run47964488331 remains failed despite46 other software commands and the separate cluster component passing. A concrete sufficient close defect consistent with its wait location was reproduced; no original CI socket trace establishes the exact race timing.",
+  "author_evidence_reviewed": [
+    "../browser-lifecycle-review/lifecycle-freeze.json",
+    "../browser-lifecycle-review/lifecycle.patch",
+    "../browser-lifecycle-review/regression-before.log",
+    "../browser-lifecycle-review/regression-after.log"
+  ],
+  "hardware_status": "No hardware, physical writes, production deployment, real alert or remote reset attempted."
+}

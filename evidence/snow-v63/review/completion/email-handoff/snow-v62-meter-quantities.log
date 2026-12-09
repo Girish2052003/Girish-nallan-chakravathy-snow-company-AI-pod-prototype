@@ -1,0 +1,8 @@
+COMMAND: node --no-warnings tests/snow-v62-meter-quantities.js
+START: 2026-12-08T01:16:10.333891+00:00
+EXIT: 0
+STDOUT:
+PASS W03/W04: 16 electrical and heat channels retain exact capture configuration through late delivery, duplicate retries, edge restart and NOC validation
+PASS invalid units, channels, nonfinite/range/quality and XS heat-meter applicability denied; canonical fixture units are not a vendor read map
+
+STDERR:

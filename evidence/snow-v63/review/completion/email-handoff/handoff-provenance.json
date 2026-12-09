@@ -1,0 +1,25 @@
+{
+  "recoveredCommit": "f42695b05ad6845d91f983a27757e9fd4fd80488",
+  "sourceArchiveSha256": "544e33627cbbd3d05b51207fbdc1b1c11a76e47295042bf17c21ce3743e5d4fa",
+  "recoveredTree": "4a7e42d822a9a72dacc29761ac4b8a06e08d1008",
+  "archiveFiles": 166,
+  "matchingFilesAtRecovery": 166,
+  "missingAtRecovery": [],
+  "differentAtRecovery": [],
+  "currentCommit": "3770229ebc91ed514095cd38aa009cd6dfff0056",
+  "missingOriginalFilesAtCurrent": [],
+  "intentionallyModifiedOriginalFilesAtCurrent": [
+    "PLAN.md",
+    "README.md",
+    "deploy/snow-v61/check-cluster.sh",
+    "docs/progress.md",
+    "runtime/snow-v6/alarms.js",
+    "runtime/snow-v6/bench.js",
+    "runtime/snow-v6/identity.js",
+    "runtime/snow-v6/model.js",
+    "runtime/snow-v6/recovery.js",
+    "tests/edge-process.test.js",
+    "tests/governance-v5.js"
+  ],
+  "fieldGatesPreservedByteExact": true
+}

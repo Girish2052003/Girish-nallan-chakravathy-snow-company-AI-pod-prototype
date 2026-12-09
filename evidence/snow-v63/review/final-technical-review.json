@@ -1,0 +1,530 @@
+{
+  "schema": "snow-v63-final-technical-review-1",
+  "reviewer": "/root/runtime_independent_review",
+  "created_utc": "2026-12-08T01:36:43.877550+00:00",
+  "commit": "f45cf51bb7a2588a8807cfcc80d727509dfc670d",
+  "tree": "fe499db6eee9772b6922232aa56361bb2fc0238a",
+  "scope": "Independent runtime, finite-verification and claim-boundary review; read-only final inventory, no remote actions or new code edits.",
+  "result": "NO_NEW_MATERIAL_IMPLEMENTATION_FINDING_WITHIN_REVIEWED_SCOPE",
+  "current_acceptance": {
+    "status": "PENDING_FRESH_COMPLETE_RECORDS_AT_REVIEW_TIME",
+    "required_software_commands": 47,
+    "node_entrypoints": 42,
+    "shell_syntax_commands": 2,
+    "browser_commands": 3,
+    "separate_cluster_execution_required": true,
+    "hardware": "not attempted",
+    "note": "Parent owns fresh CI and publication; no historical green result is transferred to changed integration code."
+  },
+  "historical_pre_ids_acceptance": {
+    "run_id": 47954322738,
+    "tested_commit": "2cb3e1c47eb3b58b80780d2b7bd1d683dd9b535e",
+    "tested_tree": "af9723e8c3441902d03a698a2b2697d3c506ce8c",
+    "pr_head": "3770229ebc91ed514095cd38aa009cd6dfff0056",
+    "clean_checkout": true,
+    "software_passed": 46,
+    "software_failed": 0,
+    "cluster_scope": "Separately retained real one-node isolated fixture records, historical source only.",
+    "qualification": "PR head and tested merge ref share the recorded tree. This run predates W35/new intrusion integration and does not satisfy current 47-command acceptance."
+  },
+  "matrix_counts": {
+    "timChecks": 9,
+    "additionalPublicItems": 55,
+    "alarmPredicates": 43,
+    "preservedV5": 36,
+    "legacyUserClauses": 12,
+    "emailScopeItems": 7,
+    "currentUserConstraints": 10,
+    "totalRows": 172
+  },
+  "unique_requirement_ids": 172,
+  "field_accepted_rows": 0,
+  "tim_checks": [
+    {
+      "id": "T01",
+      "status": "verified in simulation",
+      "behavior": "Modeled fibre→4G→fibre and total WAN loss; local safety/model continues; NOC shows last-known/unknown/backlog. Real signed loopback HTTP and SQLite retry/restart retain immutable pages and original ACKs; separately signed current frontier and durable receiver clock prevent delayed arrival, replay or rollback from refreshing old observations.",
+      "negative_checks": "Lost ACK/replay/new source/clock rollback/history gaps remain denied or visibly uncertain; no stale-authority dispatch.",
+      "implementation": [
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/push-sync.js",
+        "runtime/snow-v6/recovery.js",
+        "runtime/snow-v6/fixture-network.js",
+        "runtime/snow-v6/deployment-process.js"
+      ],
+      "test_sources": [
+        "tests/snow-v62-sync.js",
+        "tests/snow-v62-provenance.js",
+        "tests/snow-v62-demo.js",
+        "tests/snow-v62-deployment.js",
+        "tests/snow-v62-workloads.js",
+        "tests/snow-v63-freshness.js"
+      ],
+      "remaining_gap": "Authorized router/VPN/carrier setup, management/customer VLAN policy, surveyed routes, actual session failover, measured bandwidth and long-loss retention. Separate physical hosts still require approved clock synchronization/skew/quality and device capture-time guarantees; the shared fixture-clock assumption is not hardware attestation.",
+      "field_accepted": false,
+      "acceptance_qualification": "Focused runtime tests and retained pre-IDS acceptance support the described scope; the complete 47-command and separate cluster acceptance must be resolved from matched fresh records for this candidate."
+    },
+    {
+      "id": "T02",
+      "status": "verified in simulation",
+      "behavior": "Real local Modbus TCP FC04 Float32, SNMPv2c UDP GET and Redfish HTTP health fixture reads. Framing, transaction/device correlation, age and quality checks preserve stale/missing/invalid states; reject wrong unit/identity, malformed or conflicting input. Installed SNMPv3/device TLS and register/MIB/resource compatibility are not established.",
+      "negative_checks": "Timeout, bad framing/correlation, wrong unit/device, future time, duplicate conflict and rollback are denied.",
+      "implementation": [
+        "runtime/snow-v6/bench.js",
+        "runtime/snow-v6/telemetry.js"
+      ],
+      "test_sources": [
+        "tests/snow-v62-telemetry.js",
+        "tests/snow-v62-demo.js"
+      ],
+      "remaining_gap": "Approved PM-01/PDU maps, MIB/OIDs, supported Redfish resources, SNMPv3 and TLS identities, calibrated read-only hardware comparison.",
+      "field_accepted": false,
+      "acceptance_qualification": "Focused runtime tests and retained pre-IDS acceptance support the described scope; the complete 47-command and separate cluster acceptance must be resolved from matched fresh records for this candidate."
+    },
+    {
+      "id": "T03",
+      "status": "verified in simulation",
+      "behavior": "Signed pod approval and per-device enrollment/issuance/rotation/revocation with durable scope, role, version and expiry. XS has separate router, switch and 9 BMC keys; P40 has router, switch and 21 BMC keys. Restored pending proof/permit fields must agree; expired/reused/replayed/revoked/old or substituted identities are denied.",
+      "negative_checks": "Wrong pod/role/key, old or revoked key, reused/expired permit, clock rollback and malformed restored bindings are denied.",
+      "implementation": [
+        "runtime/snow-v6/identity.js"
+      ],
+      "test_sources": [
+        "tests/snow-v62-identity.js",
+        "tests/snow-v62-demo.js"
+      ],
+      "remaining_gap": "Owner-approved production CA/device keystore/attestation and provisioning access, operational rotation/revocation, broker/VPN integration and independent security acceptance.",
+      "field_accepted": false,
+      "acceptance_qualification": "Focused runtime tests and retained pre-IDS acceptance support the described scope; the complete 47-command and separate cluster acceptance must be resolved from matched fresh records for this candidate."
+    },
+    {
+      "id": "T04",
+      "status": "verified in simulation",
+      "behavior": "Observation-derived predicates cover 42 public alarm groups plus the supplemental IRC condition, grouped members, P1/P2/P3, timing/dwell, unknown quality, lifecycle and signed reporting. Injected alarms remain distinct. Blocked intake at 150 Pa stays P2 and stops modeled compute with a persistent hold; partial unknown fire data cannot de-escalate known severity; PCP blindness cannot clear a leak.",
+      "negative_checks": "Wrong profile, stale/missing/invalid members, contradictory IRC/fire evidence and remote clearing of local holds are denied or held.",
+      "implementation": [
+        "runtime/snow-v6/alarm-observations.js",
+        "runtime/snow-v6/alarm-source-catalog.json",
+        "runtime/snow-v6/alarms.js",
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/reporting.js"
+      ],
+      "test_sources": [
+        "tests/snow-v62-alarms.js",
+        "tests/snow-v62-alarm-integration.js",
+        "tests/snow-v62-reporting.js",
+        "tests/snow-v62-demo.js",
+        "tests/snow-v63-contracts.js"
+      ],
+      "remaining_gap": "Approved CTL-601 revision, exact installed point membership/polarity, commissioned timers/clear semantics, alarm routing and witnessed physical detection/readback.",
+      "field_accepted": false,
+      "acceptance_qualification": "Focused runtime tests and retained pre-IDS acceptance support the described scope; the complete 47-command and separate cluster acceptance must be resolved from matched fresh records for this candidate."
+    },
+    {
+      "id": "T05",
+      "status": "verified in simulation",
+      "behavior": "Grid loss stops modeled compute; modeled management/network UPS milestones include 480 s shutdown and BMS 4 h timeline. Stable return requires 120 s before one-server-per30s restart, subject to local holds. Real local CPU destination execution requires current authenticated prior-owner stop acknowledgment; desired moves, lost ACKs, expired leases, new boots and stale stop flags do not release reservations. Pinned, tenant and locality restrictions remain enforced.",
+      "negative_checks": "No destination grant while an old possible owner remains; pinned/cross-tenant/locality moves and new-boot implicit release are denied.",
+      "implementation": [
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/workload-bridge.js",
+        "runtime/snow-v6/push-sync.js"
+      ],
+      "test_sources": [
+        "tests/snow-v62-power.js",
+        "tests/snow-v62-workloads.js",
+        "tests/snow-v62-alarm-integration.js",
+        "tests/snow-v62-demo.js",
+        "tests/snow-v6.js",
+        "tests/snow-v62-deployment.js",
+        "tests/snow-v63-contracts.js"
+      ],
+      "remaining_gap": "Authorized UPS/end-of-life load rig, approved BMC/PLC startup sequence and local reset authority, actual GPU scheduler stop/checkpoint/readback, process-isolated field deployment. Actual NOC-leased CPU work stops conservatively during authority/transport loss; persistent local reporting/model operation is separate. A cold edge boot cannot recover an outstanding old reservation without authenticated previous-owner release or separately approved fencing.",
+      "field_accepted": false,
+      "acceptance_qualification": "Focused runtime tests and retained pre-IDS acceptance support the described scope; the complete 47-command and separate cluster acceptance must be resolved from matched fresh records for this candidate."
+    },
+    {
+      "id": "T06",
+      "status": "verified in simulation",
+      "behavior": "XS models 11.7 kW one-feed and 12.2 kW fan caps, requests/readbacks and workload throttling. Failure uses explicitly mapped fresh PDU current strictly above 25.6 A, shedding every 10 s with rank 1 first, then ascending valid ordinal and deterministic ID tie-break. Only feed-caused shedding recovers after 300 uninterrupted energized seconds with both feeds restored; consumed or unrelated episodes cannot release fan-only sheds. P40 one-feed exception remains distinct.",
+      "negative_checks": "25.6A exactly does not trigger strict overcurrent; stale current, invalid priority, unrelated feed recovery and darkness-as-stability are denied.",
+      "implementation": [
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/workload-bridge.js"
+      ],
+      "test_sources": [
+        "tests/snow-v62-power.js",
+        "tests/snow-v62-workloads.js",
+        "tests/snow-v62-demo.js",
+        "tests/snow-v63-contracts.js"
+      ],
+      "remaining_gap": "Authorized measured Redfish write/readback and mapping, instrumented <=10second result, mapped PDU currents/priorities; fan-only shed recovery needs approved local policy. Simulation timing is not hardware timing.",
+      "field_accepted": false,
+      "acceptance_qualification": "Focused runtime tests and retained pre-IDS acceptance support the described scope; the complete 47-command and separate cluster acceptance must be resolved from matched fresh records for this candidate."
+    },
+    {
+      "id": "T07",
+      "status": "verified in simulation",
+      "behavior": "PM-01 electrical and P40 HM-FARM/PCP-01 thermal readings retain 16 normalized channels, cumulative counters/epochs and complete immutable configuration definition/hash/version/active interval. Late valid capture survives current-state advancement; duplicate/conflict and restart behavior are checked. Meter-first ingestion binds profile; present state cannot regress below a newer already-known configuration.",
+      "negative_checks": "Conflicting duplicates, wrong units/profile/hash, same-version redefinition, retrospective configuration and present-state rollback are rejected.",
+      "implementation": [
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/meter-schema.js",
+        "runtime/snow-v6/validation.js",
+        "runtime/snow-v6/recovery.js"
+      ],
+      "test_sources": [
+        "tests/snow-v62-provenance.js",
+        "tests/snow-v62-meter-quantities.js",
+        "tests/snow-v62-demo.js",
+        "tests/snow-v61-meters.js"
+      ],
+      "remaining_gap": "Approved installed identity/map, phase reference, CT/scaling/units, capture clocks, calibration, signed configuration source and authorized meter comparison; no guessed allocation across a config boundary.",
+      "field_accepted": false,
+      "acceptance_qualification": "Focused runtime tests and retained pre-IDS acceptance support the described scope; the complete 47-command and separate cluster acceptance must be resolved from matched fresh records for this candidate."
+    },
+    {
+      "id": "T08",
+      "status": "verified in simulation",
+      "behavior": "AT-101/local ash protection continues during WAN loss; external VALS/VONA fixtures and road/power/fibre shared dependencies remain separate advisory evidence. Missing, stale or contradictory external information never becomes all-clear, resets local protection or writes dampers. Old transport success cannot refresh original capture evidence.",
+      "negative_checks": "Missing/stale/contradictory advisories cannot clear local ash or infer healthy local observation.",
+      "implementation": [
+        "runtime/snow-v6/advisories.js",
+        "runtime/snow-v6/manual-sensors.js",
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/push-sync.js",
+        "runtime/hazards.js",
+        "model/exposure.js"
+      ],
+      "test_sources": [
+        "tests/snow-v62-sync.js",
+        "tests/snow-v62-provenance.js",
+        "tests/snow-v62-sensors.js",
+        "tests/snow-v62-demo.js",
+        "tests/snow-v61-advisories.js",
+        "tests/hazards.test.js",
+        "tests/exposure.js",
+        "tests/snow-v63-freshness.js"
+      ],
+      "remaining_gap": "Approved PM10 entry/clear thresholds, dwell/hysteresis/recirculation limits, actual AT-101/damper readback, site topology/geometry, official feed policy and local incident authority.",
+      "field_accepted": false,
+      "acceptance_qualification": "Focused runtime tests and retained pre-IDS acceptance support the described scope; the complete 47-command and separate cluster acceptance must be resolved from matched fresh records for this candidate."
+    },
+    {
+      "id": "T09",
+      "status": "still open for current-candidate isolated-cluster acceptance; local process portions verified in simulation",
+      "behavior": "One XS and one NOC process first, then P40; pinned TLS 1.3, separate signed reporting/workload processes, SQLite queues/projections/reservations, actual CPU receipts, offline local state/outbox and durable reconnect. Fixed deployment source uses separate persistent StatefulSets and deny-by-default networking. NOC-leased CPU work stops conservatively during lost authority. A cold replacement cannot release an unresolved old reservation. Actual new-candidate cluster execution remains a separate gate.",
+      "negative_checks": "Wrong TLS/source pins, nonfixture targets, reset routes, pinned moves and implicit owner release are denied; local processes are not counted as cluster execution.",
+      "implementation": [
+        "runtime/snow-v6/push-sync.js",
+        "runtime/snow-v6/recovery.js",
+        "runtime/snow-v6/workload-bridge.js",
+        "runtime/snow-v6/deployment-config.js",
+        "runtime/snow-v6/fixture-network.js",
+        "runtime/snow-v6/deployment-process.js",
+        "deploy/snow-v62/fixture.json",
+        "deploy/snow-v62/check-cluster.sh",
+        "deploy/snow-v62/Dockerfile",
+        "deploy/snow-v62/README.md",
+        "deploy/snow-v61/fixture.yaml",
+        "deploy/snow-v61/check-cluster.sh"
+      ],
+      "test_sources": [
+        "tests/snow-v62-sync.js",
+        "tests/snow-v62-demo.js",
+        "tests/snow-v61-recovery.js",
+        "tests/snow-v6-placement.js",
+        "tests/snow-v62-deployment.js",
+        "tests/snow-v62-workloads.js",
+        "tests/snow-v63-freshness.js"
+      ],
+      "remaining_gap": "The recorded one-node isolated fixture has built and executed the image, CNI cut/recovery, both Pod replacements, durable projection and exclusive CPU transfer. See evidence/snow-v62/github-acceptance/47937458882/cluster-independent-review.md for exact tested source and limits. Production/multi-host placement and previous-owner recovery remain open: a cold edge preserves unresolved old ownership and requires authenticated previous-owner release or a separately approved fencing protocol. Actual GPU/tenant checkpoint and hardware acceptance remain separate. Separate physical hosts still require approved clock synchronization/skew/quality and device capture-time guarantees; the shared fixture-clock assumption is not hardware attestation.",
+      "field_accepted": false,
+      "acceptance_qualification": "Focused runtime tests and retained pre-IDS acceptance support the described scope; the complete 47-command and separate cluster acceptance must be resolved from matched fresh records for this candidate."
+    }
+  ],
+  "formal_bounds": [
+    {
+      "name": "V6.3 actual power/intake contracts",
+      "cases": 2738,
+      "bound": "Three candidate servers; seven PDU mappings; six priority permutations plus equal priorities; two profiles; two fault kinds; two cap states; four qualities; current/age/intake boundaries; bounded prior/future feed episodes and nine grid histories.",
+      "negative_controls": "Four mutations of actual runtime expressions fail: reversed priority, unrelated recovery, missing intake stop, missing energized stability.",
+      "evidence": "runtime-independent-review/snow-v63-contracts.log",
+      "scope": "Actual model.step under finite synthetic observations; no physical timing or unbounded proof."
+    },
+    {
+      "name": "V6.3 signed reporting freshness",
+      "cases": 48,
+      "bound": "Four capture ages 0/30000/30001/90000 ms × three update counts 0/1/10 × ACK loss/no loss × restart/no restart; 26 rejected requests and additional clock/legacy cases.",
+      "negative_controls": "Three actual runtime mutations fail: ignore frontier, receipt-age-only and forgotten read clock.",
+      "evidence": "runtime-independent-review/snow-v63-freshness.log",
+      "scope": "Real loopback HTTP/SQLite and cryptography, shared nonregressing fixture epoch, trusted source, finite history."
+    },
+    {
+      "name": "IDS independent recipient paths",
+      "histories": 64,
+      "accepted_deliveries": 256,
+      "bound": "Two profiles × restart/no restart × 16 delivery schedules for two captures/two recipients; maximum 256 captures, 128 unacknowledged per route, 32 cached delivery receipts, 16 KiB body and 1 s timeout.",
+      "negative_controls": "Three actual runtime mutations fail; independent 108 assertions include 28 rejected signed reports and 9 malicious ACK variants.",
+      "evidence": [
+        "ids-independent-review/authored-suite.log",
+        "ids-independent-review/independent-probes-final.log"
+      ],
+      "scope": "Separate loopback HTTP listeners and SQLite states, logical path isolation; no physical IDS/carrier diversity/real notification claim."
+    },
+    {
+      "name": "Preserved V6 plant/ownership bounded exploration",
+      "plant_transitions": 32208,
+      "ownership_transitions": 1865,
+      "bound": "Plant: 11 actions, depth ≤ 4, 160 s steps, both profiles. Ownership: 8 actions, depth ≤ 4, 160 s steps, two jobs; invalid edges skipped.",
+      "evidence": "accepted-v63-47954322738/software/snow-v6.log",
+      "scope": "Historical matching implementation; finite synthetic transitions, not runtime refinement proof."
+    },
+    {
+      "name": "Existing fallback power exploration",
+      "transitions": 2800,
+      "bound": "Seven actions, depth 4, 10 s steps, one job and one synthetic PDU.",
+      "evidence": "accepted-v63-47954322738/software/snow-v62-power.log",
+      "scope": "Synthetic policy transitions; no hardware timing claim."
+    },
+    {
+      "name": "Alarm quality exploration",
+      "transitions": 780,
+      "bound": "Five quality/value inputs at depth 4 for one inlet point; 780=5+25+125+625.",
+      "evidence": [
+        "tests/snow-v62-alarms.js",
+        "accepted-v63-47954322738/software/snow-v62-alarms.log"
+      ],
+      "scope": "Finite point-quality histories, not proof of installed physical alarm membership."
+    },
+    {
+      "name": "Grid capacity exploration",
+      "configurations": 81,
+      "traces": 2187,
+      "transitions": 6561,
+      "bound": "81 capacity configurations × 27 three-step traces; 1 kW allocation unit, fixed paths, serial writer and no failures.",
+      "evidence": "accepted-v63-47954322738/software/all.log",
+      "scope": "Declared scheduling model only."
+    },
+    {
+      "name": "Abstract ownership exploration",
+      "states": 56,
+      "transitions": 536,
+      "bound": "One job, two honest gateways, one durable authority, atomic transitions, arbitrary message loss; reachable-state search.",
+      "negative_controls": "Early-release mutation violates exclusive applied ownership.",
+      "evidence": [
+        "verification/ownership.js",
+        "accepted-v63-47954322738/software/all.log"
+      ],
+      "scope": "Abstract safety model; neither liveness nor a complete runtime/hardware refinement proof."
+    }
+  ],
+  "v5_preservation": {
+    "baseline": "45df256c1427130ce4446b53dde4bcd06ab8cf06",
+    "byte_identical_files_sha256": {
+      "docs/architecture-status-v5.json": "4a5f1182823d4beae6ed4a69649c85a5e20d3f68a76212efcfab5ef1c57231e4",
+      "runtime/dispatch.js": "e3b52ebf37593637f2b1f3bf9ee9ce691516cb8204e5867b8403747eac0c8bfe",
+      "runtime/worker.js": "48cf1ec6274ee03a39b7022316f70127f8fd5e8fe842d60faf3b23cea0be2e73",
+      "runtime/workset-compute.js": "5ef76ee4cde057f05497a322113a023418d7e1543691524f240c0e086a7405f3",
+      "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b"
+    },
+    "matrix_rows": 36,
+    "field_accepted": 0,
+    "delta_scope": "Original V5 runtime/model/engine/UI paths unchanged; reviewed changes reside in runtime/snow-v6.",
+    "test_change": "governance-v5 test scheduling fixed by using existing consent hold, approving new contract before creating its metering job, and preserving INVENTORY_BUSY authorization guard.",
+    "qualification": "Hash continuity plus retained and scheduled regression coverage; no fresh47-command completion claim in this review."
+  },
+  "new_additional_requirement": {
+    "id": "W35",
+    "source": "Snow Power part-ids",
+    "requirement": "IDS-01 has its own NOC alarm route and separately reports to BMS-01.",
+    "outcome": "verified in simulation",
+    "details": "Distinct pinned identities, per-recipient cursors and durable ACK/retry state, immutable capture freshness, restart and separate path outages; BMS receiver observation feeds actual existing model predicate, producing P1/THROTTLED/local latch that later clear cannot reset.",
+    "boundary": "W34 retains physical protection; real IDS protocol, production identity, carriers and actual operations delivery remain FG05/FG15."
+  },
+  "open_gates": [
+    {
+      "id": "FG01",
+      "name": "FG01 source baseline",
+      "artifact_or_access": "Authorized latest P-002/P-001, CTL-601, ELE-301/302, FIR-401, MEC-101/102/103, GRH-001; revision/supersession map and installed BOM",
+      "closing_test": "Reconcile every public-model row, source conflict, as-built tag and control owner against signed revisions",
+      "accepting_owner": "Snow design owner and qualified discipline engineers",
+      "status": "still open",
+      "qualification": "Physical/private-source/operational acceptance not completed by simulation."
+    },
+    {
+      "id": "FG02",
+      "name": "FG02 WAN and segmentation",
+      "artifact_or_access": "Isolated router/NOC test path, approved outbound VPN, firewall/customer-VLAN/management design, carrier policy and surveyed fibre dependencies",
+      "closing_test": "Witness fibre→4G→fibre, both links lost, restart/reconnect, actual traffic/latency/bandwidth, tenant-to-management isolation",
+      "accepting_owner": "Network/security owner and carriers",
+      "status": "still open",
+      "qualification": "Physical/private-source/operational acceptance not completed by simulation."
+    },
+    {
+      "id": "FG03",
+      "name": "FG03 device telemetry",
+      "artifact_or_access": "PM-01/PDU/PLC register maps, SNMP MIB/OIDs, supported Redfish resources, units/scales/CT polarity, firmware and authorized read identities",
+      "closing_test": "Compare reference readings; exercise wrong units/identity, missing/stale/invalid values and readback after restart; no physical writes",
+      "accepting_owner": "Equipment and controls owners",
+      "status": "still open",
+      "qualification": "Physical/private-source/operational acceptance not completed by simulation."
+    },
+    {
+      "id": "FG04",
+      "name": "FG04 device identity",
+      "artifact_or_access": "Production CA/provisioning design, router/switch/every-BMC keystore/attestation support, operational revocation/rotation and audit custody",
+      "closing_test": "Enroll each actual device; rotate/revoke during outage/reconnect; reject old/replayed credentials across restart in the real transport",
+      "accepting_owner": "Security and device owners",
+      "status": "still open",
+      "qualification": "Physical/private-source/operational acceptance not completed by simulation."
+    },
+    {
+      "id": "FG05",
+      "name": "FG05 alarm definitions",
+      "artifact_or_access": "Approved CTL-601 export, all grouped subalarms/member inventory, polarity, timing, freshness, clear/latch/escalation and routing definitions; installed IDS-01 independent NOC route and separate BMS-01 link",
+      "closing_test": "Replay each approved event from an isolated rig; verify priority, observation derivation, missing data and delivered/acknowledged alarm evidence, including independent IDS delivery with either path down and separate recipient receipts",
+      "accepting_owner": "Controls/safety and operations owners",
+      "status": "still open",
+      "qualification": "Physical/private-source/operational acceptance not completed by simulation."
+    },
+    {
+      "id": "FG06",
+      "name": "FG06 ash/local protections",
+      "artifact_or_access": "AT-101 approved map/calibration and PM10 entry/clear thresholds, dwell/hysteresis, MD-01/02 readbacks and validated recirculation duration",
+      "closing_test": "Witness local behavior under controlled safe conditions; stale regional data cannot clear it; qualified local recovery only",
+      "accepting_owner": "Mechanical/controls/safety owners",
+      "status": "still open",
+      "qualification": "Physical/private-source/operational acceptance not completed by simulation."
+    },
+    {
+      "id": "FG07",
+      "name": "FG07 UPS and startup",
+      "artifact_or_access": "Approved XS/P40 backed-load schedules, battery health/end-of-life load rig, BMS/FACP independent supply data and staged-start authority",
+      "closing_test": "Measure compute loss, UPS management, 120/480 s events, BMS 4 h autonomy, 10 minute UPS design condition and 120 s + 30 s restart",
+      "accepting_owner": "Electrical/controls owners",
+      "status": "still open",
+      "qualification": "Physical/private-source/operational acceptance not completed by simulation."
+    },
+    {
+      "id": "FG08",
+      "name": "FG08 cap and fallback",
+      "artifact_or_access": "Authorized isolated servers, approved Redfish action/readback and PDU→server map, priority policy, management-loss behavior and fan-only shed recovery",
+      "closing_test": "Measure per-server 11.7/12.2 kW request/application/readback elapsed time, strict 25.6 A fallback/10 s ordering and five minutes with both feeds restored; fan-only recovery has no source-defined timer and requires approved local policy; retain failures",
+      "accepting_owner": "Compute/electrical/controls owners",
+      "status": "still open",
+      "qualification": "Physical/private-source/operational acceptance not completed by simulation."
+    },
+    {
+      "id": "FG09",
+      "name": "FG09 meter/configuration",
+      "artifact_or_access": "Installed PM-01 and HM-FARM/PCP-01 identity, calibration, capture clock and cross-host synchronization/skew/quality policy, phase reference, CT/scaling/flow units and signed immutable configurations",
+      "closing_test": "Cross-check electrical and delivered heat counters/flow/temperatures, late samples, duplicate/conflict, reset epochs and restart against independent references",
+      "accepting_owner": "Metering/thermal/commercial owners",
+      "status": "still open",
+      "qualification": "Physical/private-source/operational acceptance not completed by simulation."
+    },
+    {
+      "id": "FG10",
+      "name": "FG10 workloads",
+      "artifact_or_access": "Disposable authorized GPU scheduler/worker environment, tenant consent/locality, checkpoint format/integrity and authenticated actual stop proof",
+      "closing_test": "Interrupt a real consented job; retain possible owner until current source stop is verified; start eligible destination only afterward; pinned job never moves",
+      "accepting_owner": "Compute platform and tenant owners",
+      "status": "still open",
+      "qualification": "Physical/private-source/operational acceptance not completed by simulation."
+    },
+    {
+      "id": "FG11",
+      "name": "FG11 thermal/farm",
+      "artifact_or_access": "Approved piping/air drawings, two-CDU/group-control logic, dry-cooler curves/ambient envelope, farm pump/backup authority, XS gap/extractor/capture evidence",
+      "closing_test": "Calibrated heat balance/no-demand rejection, independent backup, pump/cooling failures and actual OEM/local protection; never synthesize unpublished room cap steps",
+      "accepting_owner": "Thermal/mechanical engineer and farmer",
+      "status": "still open",
+      "qualification": "Physical/private-source/operational acceptance not completed by simulation."
+    },
+    {
+      "id": "FG12",
+      "name": "FG12 hazards",
+      "artifact_or_access": "Authorized site/road/power/fibre geometry, valid official product contracts and operations policy, named local responsibility",
+      "closing_test": "Replay scoped valid/expired/contradictory advisories and shared dependencies; local control remains independent; separately authorized notification drills",
+      "accepting_owner": "Iceland operations/site/hazard owners",
+      "status": "still open",
+      "qualification": "Physical/private-source/operational acceptance not completed by simulation."
+    },
+    {
+      "id": "FG13",
+      "name": "FG13 Kubernetes — fixture verified; remaining production/recovery gate",
+      "artifact_or_access": "Production cluster, identity, CNI, storage and placement design; a separate authorized multi-host test environment; approved previous-owner recovery/fencing policy",
+      "closing_test": "The one-node fixture passed the checks linked above. Remaining tests must witness host loss, multi-host persistence/failover and authorized recovery of a cold worker's prior-owner reservation under the approved policy. Continuing local state/outbox must remain distinct from conservatively stopped NOC-leased CPU work; retain exact versions and logs",
+      "accepting_owner": "Infrastructure/reliability owner",
+      "status": "still open",
+      "qualification": "One-node fixture/browser portions have historical accepted evidence; current executable must be rerun and remaining production/operator scope stays open."
+    },
+    {
+      "id": "FG14",
+      "name": "FG14 browser smoke verified; operator/accessibility open",
+      "artifact_or_access": "Representative operators, an agreed usability protocol and an accessibility review with assistive-technology coverage",
+      "closing_test": "The three browser entrypoints passed on the accepted source, including report widths of 390 px and 1440 px. Remaining work is witnessed operator task acceptance and accessibility evaluation; rerun the smoke checks for later executable revisions",
+      "accepting_owner": "QA, accessibility and operator reviewers",
+      "status": "still open",
+      "qualification": "One-node fixture/browser portions have historical accepted evidence; current executable must be rerun and remaining production/operator scope stays open."
+    },
+    {
+      "id": "FG15",
+      "name": "FG15 production security/reliability",
+      "artifact_or_access": "Independent IAM/tenant isolation, encrypted transport/storage/backups, key recovery, replica/quorum design, resource sizing and operational threat review",
+      "closing_test": "Independent security tests, long-loss retention, backup/restore, multi-host failover and staffing drills under agreed scope",
+      "accepting_owner": "Security/privacy/reliability owners",
+      "status": "still open",
+      "qualification": "Physical/private-source/operational acceptance not completed by simulation."
+    },
+    {
+      "id": "FG16",
+      "name": "FG16 sector/commercial use",
+      "artifact_or_access": "Lawful licensed domain datasets, trained domain models, independent evaluations, clinical/industrial approval where applicable, actual entitlements/contracts and meter settlement boundaries",
+      "closing_test": "Site/tenant-scoped lifecycle and domain acceptance, delivery/rollback, measured usage and human approval; no fabricated product accuracy or financial claims",
+      "accepting_owner": "Domain/data/commercial owners",
+      "status": "still open",
+      "qualification": "Physical/private-source/operational acceptance not completed by simulation."
+    },
+    {
+      "id": "FG17",
+      "name": "FG17 additional sources and native format",
+      "artifact_or_access": "Team pages and all8 Harvest tours/50 steps are now read and reconciled. Additional undiscovered/translated material and approved native Snow Power export/schema remain unavailable or outside the inventoried corpus.",
+      "closing_test": "Reconcile any newly supplied applicable source; validate authorized native format against approved examples before claiming interoperability",
+      "accepting_owner": "Source/design owner",
+      "status": "still open",
+      "qualification": "Physical/private-source/operational acceptance not completed by simulation."
+    }
+  ],
+  "independently_reviewed_current_source_sha256": {
+    "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+    "runtime/snow-v6/workload-bridge.js": "a857c5a52fd738fc1f7c33530f155f3b4d1145f190211e23c08c4e5003f667fb",
+    "runtime/snow-v6/push-sync.js": "2072983d9867b311d9c420f100864104ab5dd7240636ea681811da2098753119",
+    "runtime/snow-v6/recovery.js": "9b7e742c6ff436b009ba4846322679693c2c365a8b4a87db996ff1b5ffe0a2aa",
+    "runtime/snow-v6/validation.js": "64e69231e16ea73317d7321ace56c6aad627d5543a0630bb2505f15df519f905",
+    "runtime/snow-v6/alarms.js": "b5bba78481f31bba7d0875418c5f8ea469e7dd61ad3b6416f2de25a8a12b686e",
+    "verification/snow-v63-contracts.js": "362d0eef477f0cfce4286b40567165a50576dd0529935d1a13251967c599a3a6",
+    "tests/snow-v63-contracts.js": "19aae9f7f2ed90321af257aea53743e5a3db846c174f5835c0bbea7ecc929fe0",
+    "tests/snow-v63-freshness.js": "36c8f408874eb6b9f6d8db2fb4785058900f30d2304b31b69adde32a0b48a797",
+    "tests/snow-v62-workloads.js": "add79c3e5cfce9c07306c968dff1799a913fce7d44bff081810bd24c63954811",
+    "runtime/snow-v6/intrusion-reporting.js": "ca0a9ccd67019c0e0d11f7be1a05512b64639157b9ee17ae48efcc531f859da6",
+    "runtime/snow-v6/intrusion-demo.js": "75ec39f36367d51ccc8300b4a4fa1d672c4b20f7a3290ce675cfd7de44ce4c58",
+    "tests/snow-v63-intrusion.js": "36b632af48d6f2668055849f500aafa5ea98b642355f2c84e91eff9dc484c032"
+  },
+  "claim_review": {
+    "docs_snow_v63_review": "Consistent with source/test scope; no new material overclaim found.",
+    "totals": "172 unique rows and47 configured commands are current;171/46 and43 references inspected are explicitly historical.",
+    "normative_matrix": "actualResult is deliberately RESOLVE_FROM_RAW_VERIFICATION_MANIFEST; source-to-test mapping alone is not a recorded behavioral pass.",
+    "t09_historical_locator": "Normative T09 retains an earlier one-node run47937458882 locator, not current acceptance. Final report should link fresh exact-source combined evidence once available.",
+    "formal_language": "Bounded actual-code exploration, executable contracts and mutation controls are supported; unbounded machine-checked proof of all JavaScript/SQLite/network/hardware executions is not.",
+    "source_corpus": "Inventory establishes reviewed rendered English sources; no claim to all translations/recursive site states/private specifications. FG01/FG17 remain open.",
+    "hardware": "Zero field acceptance, no production deployment/physical write/real alert/remote reset claim."
+  },
+  "findings": [],
+  "evidence_directories": [
+    "/workspace/scratch/ebd431242791/runtime-independent-review",
+    "/workspace/scratch/ebd431242791/ids-independent-review",
+    "/workspace/scratch/ebd431242791/accepted-v63-47954322738"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "counterexample": "NOC_CLOCK_READ_ROLLBACK_RESURRECTS_FRESHNESS",
+  "sourceSha256": "511ebaffaec1734fc859e38486a44d1cbe98d6d387141be814f7d7d79f15e2f8",
+  "captureClockMs": 1000,
+  "laterReadClockMs": 100000,
+  "laterQuality": "STALE_OBSERVATION",
+  "reversedReadClockMs": 2000,
+  "reversedQuality": "FIXTURE",
+  "snapshotReceivedAt": 1000,
+  "scope": "Read-side fixture reporting freshness only; no hardware or ownership claim."
+}

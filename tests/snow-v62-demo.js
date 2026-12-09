@@ -33,7 +33,7 @@ async function main(){
   assert.equal(result('identity').devices.length,11);
   assert(result('identity').devices.every(d=>d.version===2&&d.oldKeyRejected&&d.currentKeyAccepted));
   assert.equal(result('identity').revokedAfterRestart,11);
-  assert.deepEqual(result('cap').shed.map(s=>[s.at,s.server]),[[17,1],[27,2]]);
+  assert.deepEqual(result('cap').shed.map(s=>[s.at,s.server]),[[17,3],[27,2]]);
   assert(result('cap').perServerCapEvidence.every(c=>c.measuredHardwareMilliseconds===null));
   assert.equal(result('p40').deviceKeys,23);assert.equal(result('p40').oneFeedCaps,0);
   const ownership=result('ownership');
@@ -72,7 +72,13 @@ async function main(){
   assert.equal(reporting.incomplete.energyKWh,null);assert(reporting.incomplete.gaps.length>0);
   assert.equal(reporting.pue.value,null);assert.equal(reporting.pue.reason,'MISSING_IT_NETWORK_BOUNDARY');
   assert.notEqual(reporting.unknownHeader.status,'Normal');
-  assert.equal(r.checks.length,13);
+  const intrusion=result('intrusion');
+  assert.equal(intrusion.schema,'snow.ids-demo/1');assert.equal(intrusion.mode,'SIMULATION_ONLY');
+  for(const name of ['independentPathDuringBmsLoss','bmsDuringNocLoss','bmsPredicateAndHold',
+    'bothLostQueued','restartDeduplicated','queuedClearNotCurrent','captureAgeChecked','clockRollbackChecked','noActuation'])
+    assert.equal(intrusion[name],true,'W35 '+name);
+  assert.deepEqual(intrusion.finalCursors,{NOC_DIRECT:3,BMS_LOCAL:3});
+  assert.equal(r.checks.length,14);
   assert.deepEqual(r.requirements.map(x=>x.id),Array.from({length:9},(_,i)=>'T0'+(i+1)));
   assert(r.requirements.every(q=>q.remaining.length&&q.hardware==='STILL_OPEN'));
   assert.equal(r.requirements[8].cluster,'STILL_OPEN');assert.equal(r.clusterExecuted,false);
@@ -85,6 +91,7 @@ async function main(){
   console.log('PASS T01–T09 executable simulation evidence: signed durable reporting, three protocol qualities, device keys, 42+1 alarms, CPU ownership, power/caps, capture provenance and advisory separation');
   console.log('PASS source CPU termination precedes accepted stop readback and destination CPU execution; temporary state and runtime keys removed');
   console.log('PASS fourteen raw sensor tags, priority symbols and alarm transitions, time-weighted PM-01 energy with explicit gaps and unavailable PUE');
+  console.log('PASS W35 independent IDS paths, separate signed receipts, durable replay, BMS-derived P1 and retained local hold; no physical panel control');
   console.log('STILL OPEN: isolated Kubernetes execution, production transport/IAM, approved device/specification maps and authorized hardware measurements');
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

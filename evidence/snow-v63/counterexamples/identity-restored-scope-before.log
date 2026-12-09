@@ -1,0 +1,3 @@
+{"restored":true,"unapprovedWriteScopeAuthenticated":true}
+FAIL signed enrollment accepted scopes absent from its original proof
+Scope: local parseable-state corruption handling, not an assertion of protection against arbitrary administrator database rewriting. No device write exists or was issued.

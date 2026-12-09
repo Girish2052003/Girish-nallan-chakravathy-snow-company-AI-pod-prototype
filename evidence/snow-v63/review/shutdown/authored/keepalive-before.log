@@ -1,0 +1,6 @@
+COMMAND: node --no-warnings /workspace/scratch/ebd431242791/browser-lifecycle-review/keepalive-witness.js
+STARTED_UTC: 2026-12-08T01:52:17.278742+00:00
+REPRODUCED: graceful fleet close remains pending with the existing HTTP client polling after close starts.
+PASS: releasing the owned client lets the unchanged fleet runtime finish graceful shutdown.
+EXIT_CODE: 0
+ELAPSED_SECONDS: 1.461

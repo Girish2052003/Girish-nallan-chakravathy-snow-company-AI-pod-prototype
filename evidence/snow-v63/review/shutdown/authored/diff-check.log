@@ -1,0 +1,2 @@
+COMMAND: git diff --check -- runtime/server.js tests/browser.js tests/edge-process.test.js
+EXIT_CODE: 0

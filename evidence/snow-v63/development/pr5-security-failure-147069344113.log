@@ -1,0 +1,243 @@
+﻿2026-12-07T23:32:53.1229036Z Current runner version: '2.338.2'
+2026-12-07T23:32:53.1249217Z ##[group]Runner Image Provisioner
+2026-12-07T23:32:53.1250058Z Hosted Compute Agent
+2026-12-07T23:32:53.1250542Z Version: 20261111.635
+2026-12-07T23:32:53.1251137Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-07T23:32:53.1251756Z Build Date: 2026-11-11T01:49:01Z
+2026-12-07T23:32:53.1252302Z Worker ID: {e90761cc-b1ff-4dec-b1ce-8b13607140fd}
+2026-12-07T23:32:53.1253179Z Region: westus2
+2026-12-07T23:32:53.1253635Z Cloud: Azure
+2026-12-07T23:32:53.1254102Z ##[endgroup]
+2026-12-07T23:32:53.1255500Z ##[group]Operating System
+2026-12-07T23:32:53.1256009Z Ubuntu
+2026-12-07T23:32:53.1256525Z 26.04.1
+2026-12-07T23:32:53.1256946Z LTS
+2026-12-07T23:32:53.1257427Z ##[endgroup]
+2026-12-07T23:32:53.1257885Z ##[group]Runner Image
+2026-12-07T23:32:53.1258372Z Image: ubuntu-26.04
+2026-12-07T23:32:53.1258895Z Version: 20261129.15.1
+2026-12-07T23:32:53.1259942Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-07T23:32:53.1261177Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-07T23:32:53.1261961Z ##[endgroup]
+2026-12-07T23:32:53.1263013Z ##[group]GITHUB_TOKEN Permissions
+2026-12-07T23:32:53.1264546Z Contents: read
+2026-12-07T23:32:53.1265096Z Metadata: read
+2026-12-07T23:32:53.1265547Z ##[endgroup]
+2026-12-07T23:32:53.1267171Z Secret source: Actions
+2026-12-07T23:32:53.1268036Z Cache mode: write
+2026-12-07T23:32:53.1268576Z Prepare workflow directory
+2026-12-07T23:32:53.1525521Z Prepare all required actions
+2026-12-07T23:32:53.1579505Z Getting action download info
+2026-12-07T23:32:53.4581380Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-07T23:32:53.5307121Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-07T23:32:53.7218911Z Complete job name: Specialist · security
+2026-12-07T23:32:53.7921129Z ##[group]Run actions/checkout@v4
+2026-12-07T23:32:53.7921791Z with:
+2026-12-07T23:32:53.7922158Z   persist-credentials: false
+2026-12-07T23:32:53.7922938Z   repository: Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype
+2026-12-07T23:32:53.7926165Z   token: ***
+2026-12-07T23:32:53.7926521Z   ssh-strict: true
+2026-12-07T23:32:53.7926878Z   ssh-user: git
+2026-12-07T23:32:53.7927224Z   clean: true
+2026-12-07T23:32:53.7927587Z   sparse-checkout-cone-mode: true
+2026-12-07T23:32:53.7927999Z   fetch-depth: 1
+2026-12-07T23:32:53.7928335Z   fetch-tags: false
+2026-12-07T23:32:53.7928685Z   show-progress: true
+2026-12-07T23:32:53.7929047Z   lfs: false
+2026-12-07T23:32:53.7929384Z   submodules: false
+2026-12-07T23:32:53.7929736Z   set-safe-directory: true
+2026-12-07T23:32:53.7930133Z   allow-unsafe-pr-checkout: false
+2026-12-07T23:32:53.7930690Z ##[endgroup]
+2026-12-07T23:32:54.0289706Z Syncing repository: Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype
+2026-12-07T23:32:54.0291815Z ##[group]Getting Git version info
+2026-12-07T23:32:54.0293649Z Working directory is '/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype'
+2026-12-07T23:32:54.0295175Z [command]/usr/bin/git version
+2026-12-07T23:32:54.0312746Z git version 2.56.1
+2026-12-07T23:32:54.0328917Z ##[endgroup]
+2026-12-07T23:32:54.0340416Z Temporarily overriding HOME='/home/runner/work/_temp/2f63e648-db2b-4b7e-8bb0-0fcfa4c2b816' before making global git config changes
+2026-12-07T23:32:54.0344602Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T23:32:54.0346797Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype
+2026-12-07T23:32:54.0407748Z Deleting the contents of '/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype'
+2026-12-07T23:32:54.0411172Z ##[group]Initializing the repository
+2026-12-07T23:32:54.0415903Z [command]/usr/bin/git init /home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype
+2026-12-07T23:32:54.0525759Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-07T23:32:54.0526663Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-07T23:32:54.0527776Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-07T23:32:54.0528401Z hint: call:
+2026-12-07T23:32:54.0528774Z hint:
+2026-12-07T23:32:54.0529236Z hint: 	git config --global init.defaultBranch <name>
+2026-12-07T23:32:54.0529781Z hint:
+2026-12-07T23:32:54.0530282Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-07T23:32:54.0531287Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-07T23:32:54.0531906Z hint:
+2026-12-07T23:32:54.0532295Z hint: 	git branch -m <name>
+2026-12-07T23:32:54.0533003Z hint:
+2026-12-07T23:32:54.0533578Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-07T23:32:54.0538347Z Initialized empty Git repository in /home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/.git/
+2026-12-07T23:32:54.0547487Z [command]/usr/bin/git remote add origin https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype
+2026-12-07T23:32:54.0605073Z ##[endgroup]
+2026-12-07T23:32:54.0606183Z ##[group]Disabling automatic garbage collection
+2026-12-07T23:32:54.0608065Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-07T23:32:54.0645263Z ##[endgroup]
+2026-12-07T23:32:54.0646183Z ##[group]Setting up auth
+2026-12-07T23:32:54.0650040Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T23:32:54.0687830Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T23:32:54.1130868Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T23:32:54.1164131Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T23:32:54.1395999Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T23:32:54.1424593Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T23:32:54.1658657Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-07T23:32:54.1695281Z ##[endgroup]
+2026-12-07T23:32:54.1696098Z ##[group]Fetching the repository
+2026-12-07T23:32:54.1702278Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +018dbabe0bf918dab0a7856d5e9071fd5a245599:refs/remotes/pull/5/merge
+2026-12-07T23:32:54.9377732Z From https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype
+2026-12-07T23:32:54.9379895Z  * [new ref]         018dbabe0bf918dab0a7856d5e9071fd5a245599 -> pull/5/merge
+2026-12-07T23:32:54.9383327Z ##[endgroup]
+2026-12-07T23:32:54.9384556Z ##[group]Determining the checkout info
+2026-12-07T23:32:54.9385746Z ##[endgroup]
+2026-12-07T23:32:54.9394561Z [command]/usr/bin/git sparse-checkout disable
+2026-12-07T23:32:54.9438860Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-07T23:32:54.9464035Z ##[group]Checking out the ref
+2026-12-07T23:32:54.9465926Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/5/merge
+2026-12-07T23:32:55.0008306Z Note: switching to 'refs/remotes/pull/5/merge'.
+2026-12-07T23:32:55.0009347Z 
+2026-12-07T23:32:55.0009918Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-07T23:32:55.0011296Z changes and commit them, and you can discard any commits you make in this
+2026-12-07T23:32:55.0012663Z state without impacting any branches by switching back to a branch.
+2026-12-07T23:32:55.0013856Z 
+2026-12-07T23:32:55.0014610Z If you want to create a new branch to retain commits you create, you may
+2026-12-07T23:32:55.0016286Z do so (now or later) by using -c with the switch command. Example:
+2026-12-07T23:32:55.0017096Z 
+2026-12-07T23:32:55.0017419Z   git switch -c <new-branch-name>
+2026-12-07T23:32:55.0017938Z 
+2026-12-07T23:32:55.0018306Z Or undo this operation with:
+2026-12-07T23:32:55.0019074Z 
+2026-12-07T23:32:55.0019598Z   git switch -
+2026-12-07T23:32:55.0020226Z 
+2026-12-07T23:32:55.0021056Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-07T23:32:55.0022093Z 
+2026-12-07T23:32:55.0023579Z HEAD is now at 018dbab Merge afc43ca37cf14e0c4d238ef478a52890aa37f21c into 7021425cc08297d6edfc8d6bbfbd1e42615bee49
+2026-12-07T23:32:55.0027674Z ##[endgroup]
+2026-12-07T23:32:55.0065333Z [command]/usr/bin/git log -1 --format=%H
+2026-12-07T23:32:55.0087106Z 018dbabe0bf918dab0a7856d5e9071fd5a245599
+2026-12-07T23:32:55.0095607Z ##[group]Removing auth
+2026-12-07T23:32:55.0098080Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T23:32:55.0125695Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T23:32:55.0363444Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T23:32:55.0383866Z http.https://github.com/.extraheader
+2026-12-07T23:32:55.0390042Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-07T23:32:55.0418403Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T23:32:55.0653674Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T23:32:55.0681503Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T23:32:55.0911796Z ##[endgroup]
+2026-12-07T23:32:55.1292003Z ##[group]Run actions/setup-node@v4
+2026-12-07T23:32:55.1293140Z with:
+2026-12-07T23:32:55.1293852Z   node-version: 22
+2026-12-07T23:32:55.1294628Z   always-auth: false
+2026-12-07T23:32:55.1295431Z   check-latest: false
+2026-12-07T23:32:55.1302992Z   token: ***
+2026-12-07T23:32:55.1303718Z ##[endgroup]
+2026-12-07T23:32:55.2502701Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-07T23:32:55.2505884Z (node:2273) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-07T23:32:55.2509057Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-07T23:32:55.2511880Z ##[group]Environment details
+2026-12-07T23:32:55.6053416Z node: v22.23.5
+2026-12-07T23:32:55.6054212Z npm: 10.9.9
+2026-12-07T23:32:55.6055384Z yarn: 1.22.22
+2026-12-07T23:32:55.6056243Z ##[endgroup]
+2026-12-07T23:32:55.6202090Z ##[group]Run node agents/run-checks.js "security"
+2026-12-07T23:32:55.6202513Z [36;1mnode agents/run-checks.js "security"[0m
+2026-12-07T23:32:55.6244620Z shell: /usr/bin/bash -e {0}
+2026-12-07T23:32:55.6244916Z ##[endgroup]
+2026-12-07T23:32:55.6966252Z (node:2313) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-07T23:32:55.6967095Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-07T23:32:55.8362695Z TAP version 13
+2026-12-07T23:32:56.2084181Z # Subtest: Mutual TLS binds one issued certificate and bearer to one gateway; the central boot fence remains active
+2026-12-07T23:32:56.2285867Z ok 1 - Mutual TLS binds one issued certificate and bearer to one gateway; the central boot fence remains active
+2026-12-07T23:32:56.2374596Z   ---
+2026-12-07T23:32:56.2393853Z   duration_ms: 389.957582
+2026-12-07T23:32:56.2473716Z   type: 'test'
+2026-12-07T23:32:56.2496789Z   ...
+2026-12-07T23:32:56.5581547Z Gateway XS-01 started; telemetry acknowledged.
+2026-12-07T23:32:56.5694538Z Gateway L-03 started; telemetry acknowledged.
+2026-12-07T23:32:56.5776473Z Gateway L-02 started; telemetry acknowledged.
+2026-12-07T23:32:56.5814042Z Gateway XS-04 started; telemetry acknowledged.
+2026-12-07T23:32:56.6076910Z Gateway L-05 started; telemetry acknowledged.
+2026-12-07T23:32:57.1237798Z # Subtest: The --mtls demo carries five real gateway processes through telemetry, dispatch and readback
+2026-12-07T23:32:57.1244201Z ok 2 - The --mtls demo carries five real gateway processes through telemetry, dispatch and readback
+2026-12-07T23:32:57.1244912Z   ---
+2026-12-07T23:32:57.1245299Z   duration_ms: 1034.678411
+2026-12-07T23:32:57.1245761Z   type: 'test'
+2026-12-07T23:32:57.1253794Z   ...
+2026-12-07T23:32:57.1254348Z 1..2
+2026-12-07T23:32:57.1254927Z # tests 2
+2026-12-07T23:32:57.1255624Z # suites 0
+2026-12-07T23:32:57.1256073Z # pass 2
+2026-12-07T23:32:57.1256526Z # fail 0
+2026-12-07T23:32:57.1257042Z # cancelled 0
+2026-12-07T23:32:57.1257569Z # skipped 0
+2026-12-07T23:32:57.1258035Z # todo 0
+2026-12-07T23:32:57.1258535Z # duration_ms 1429.534518
+2026-12-07T23:32:57.1646253Z PASS All 12 original request clauses resolve to the 20 requirements. Each requirement names owners, evidence scopes, files and open field obligations; links and 134 profile bindings verified.
+2026-12-07T23:32:57.2385108Z (node:2420) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+2026-12-07T23:32:57.2386981Z (Use `node --trace-warnings ...` to show where the warning was created)
+2026-12-07T23:32:57.9476367Z PASS scoped partner approval, viewer denial, revocation blocks new reservations and active entitlement
+2026-12-07T23:32:58.4014677Z AssertionError [ERR_ASSERTION]: {"error":"INVENTORY_BUSY"}
+2026-12-07T23:32:58.4015077Z 
+2026-12-07T23:32:58.4015194Z 409 !== 200
+2026-12-07T23:32:58.4015336Z 
+2026-12-07T23:32:58.4016330Z     at api (/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/tests/governance-v5.js:8:370)
+2026-12-07T23:32:58.4017564Z     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+2026-12-07T23:32:58.4018926Z     at async run (/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/tests/governance-v5.js:23:93) {
+2026-12-07T23:32:58.4019999Z   generatedMessage: false,
+2026-12-07T23:32:58.4020312Z   code: 'ERR_ASSERTION',
+2026-12-07T23:32:58.4020580Z   actual: 409,
+2026-12-07T23:32:58.4020809Z   expected: 200,
+2026-12-07T23:32:58.4021104Z   operator: 'strictEqual',
+2026-12-07T23:32:58.4021441Z   diff: 'simple'
+2026-12-07T23:32:58.4021619Z }
+2026-12-07T23:32:58.4119743Z {
+2026-12-07T23:32:58.4120035Z   "role": "security",
+2026-12-07T23:32:58.4120406Z   "agentDefinition": "snow_security",
+2026-12-07T23:32:58.4120897Z   "revision": "018dbabe0bf918dab0a7856d5e9071fd5a245599",
+2026-12-07T23:32:58.4121406Z   "kind": "deterministic-checks-not-LLM",
+2026-12-07T23:32:58.4122215Z   "records": [
+2026-12-07T23:32:58.4122481Z     {
+2026-12-07T23:32:58.4122975Z       "command": "node tests/mtls.js",
+2026-12-07T23:32:58.4123331Z       "passed": true,
+2026-12-07T23:32:58.4123611Z       "exitCode": 0,
+2026-12-07T23:32:58.4123900Z       "signal": null,
+2026-12-07T23:32:58.4124174Z       "error": null
+2026-12-07T23:32:58.4124423Z     },
+2026-12-07T23:32:58.4124682Z     {
+2026-12-07T23:32:58.4125001Z       "command": "node tests/traceability.js",
+2026-12-07T23:32:58.4125394Z       "passed": true,
+2026-12-07T23:32:58.4125687Z       "exitCode": 0,
+2026-12-07T23:32:58.4126015Z       "signal": null,
+2026-12-07T23:32:58.4126588Z       "error": null
+2026-12-07T23:32:58.4126824Z     },
+2026-12-07T23:32:58.4127034Z     {
+2026-12-07T23:32:58.4127358Z       "command": "node tests/governance-v5.js",
+2026-12-07T23:32:58.4127708Z       "passed": false,
+2026-12-07T23:32:58.4127996Z       "exitCode": 1,
+2026-12-07T23:32:58.4128262Z       "signal": null,
+2026-12-07T23:32:58.4128504Z       "error": null
+2026-12-07T23:32:58.4128760Z     }
+2026-12-07T23:32:58.4128991Z   ],
+2026-12-07T23:32:58.4129231Z   "passed": false
+2026-12-07T23:32:58.4129499Z }
+2026-12-07T23:32:58.4175367Z ##[error]Process completed with exit code 1.
+2026-12-07T23:32:58.4668954Z Post job cleanup.
+2026-12-07T23:32:58.5405391Z [command]/usr/bin/git version
+2026-12-07T23:32:58.5445185Z git version 2.56.1
+2026-12-07T23:32:58.5479546Z Temporarily overriding HOME='/home/runner/work/_temp/99c39e0a-6ce5-47c3-830a-a238d2c9d760' before making global git config changes
+2026-12-07T23:32:58.5480386Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-07T23:32:58.5485068Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype
+2026-12-07T23:32:58.5526144Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-07T23:32:58.5561390Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-07T23:32:58.5881138Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-07T23:32:58.5921783Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-07T23:32:58.6208250Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-07T23:32:58.6242644Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-07T23:32:58.6618759Z Cleaning up orphan processes
+2026-12-07T23:32:58.7067544Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

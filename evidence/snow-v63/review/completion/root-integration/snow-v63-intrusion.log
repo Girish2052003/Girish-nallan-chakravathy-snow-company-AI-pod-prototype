@@ -1,0 +1,11 @@
+PASS {"independentPathDuringBmsLoss":true,"restartQueued":true,"staleNotClear":true,"clockRollbackDenied":true}
+PASS IDS-I2 recipient binding
+PASS IDS-I3/4/5 ACK loss, capture age, backlog, missing evidence and restart clock fences
+PASS IDS-I2/5/7 strict authentication, schema, conflict and report-only transport
+PASS IDS-I6 bounded backpressure, no unacknowledged overwrite and episode limit
+PASS bounded actual implementation {"traces":64,"deliveries":256,"bounds":"two captures, two independent routes, all16 delivery/no-delivery schedules, restart/no restart, XS/P40; signed real loopback HTTP and SQLite"}
+PASS actual-code negative control rejected: shared ACK cursor
+PASS actual-code negative control rejected: receipt-age freshness
+PASS actual-code negative control rejected: missing destination guard
+PASS integrated IDS demo {"schema":"snow.ids-demo/1","mode":"SIMULATION_ONLY","source":{"url":"https://power.snowpod.eu/","article":"part-ids"},"independentPathDuringBmsLoss":true,"bmsDuringNocLoss":true,"bmsPredicateAndHold":true,"bothLostQueued":true,"restartDeduplicated":true,"queuedClearNotCurrent":true,"captureAgeChecked":true,"clockRollbackChecked":true,"noActuation":true,"captures":3,"finalCursors":{"NOC_DIRECT":3,"BMS_LOCAL":3},"limits":{"captures":256,"unacknowledgedPerRoute":128,"receipts":32,"bodyBytes":16384,"timeoutMs":1000},"scope":"One generated IDS source, two independently stopped loopback HTTP recipients and persistent SQLite files; existing simulated BMS P1/local hold; no physical write or real alert.","remaining":"Installed IDS protocol, production identities, approved routing/acknowledgment policy, independently surveyed carriers and actual alarm delivery require authorized field acceptance."}
+LIMIT: bounded fixture verification, not unbounded formal refinement, actual IDS hardware, physical carrier diversity or operational alarm delivery

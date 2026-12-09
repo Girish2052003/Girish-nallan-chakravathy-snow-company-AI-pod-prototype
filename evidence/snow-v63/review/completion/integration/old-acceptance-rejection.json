@@ -1,0 +1,6 @@
+{
+  "claim": "Updated combiner refuses real pre-IDS46-command artifact;47commands required",
+  "observedRejection": "ALL_REQUIRED_COMMANDS_MUST_PASS\n+ actual - expected\n\n  {\n    BLOCKED: 0,\n    FAILED: 0,\n+   PASSED: 46\n-   PASSED: 47\n  }\n",
+  "expectedCommands": 47,
+  "scope": "reporting guard only; no new product or cluster acceptance"
+}

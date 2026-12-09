@@ -1,0 +1,29 @@
+COMMAND: node --no-warnings --test tests/edge-process.test.js
+STARTED_UTC: 2026-12-08T01:55:17.868918+00:00
+Gateway L-02 started; telemetry acknowledged.
+Gateway L-05 started; telemetry acknowledged.
+Gateway XS-01 started; telemetry acknowledged.
+Gateway XS-04 started; telemetry acknowledged.
+Gateway L-03 started; telemetry acknowledged.
+✔ five child gateways deliver measured bench data, keep local authority offline and reconcile (499.92225ms)
+Gateway XS-01 started; telemetry acknowledged.
+Gateway L-05 started; telemetry acknowledged.
+Gateway XS-04 started; telemetry acknowledged.
+Gateway L-02 started; telemetry acknowledged.
+Gateway L-03 started; telemetry acknowledged.
+✔ five gateways reconcile through mutual TLS (710.839421ms)
+▶ graceful central shutdown drains admitted requests and rejects keep-alive retries
+  ✔ GET (18.917634ms)
+  ✔ POST (14.368363ms)
+✔ graceful central shutdown drains admitted requests and rejects keep-alive retries (34.229882ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1392.143423
+
+EXIT_CODE: 0
+ELAPSED_SECONDS: 1.501

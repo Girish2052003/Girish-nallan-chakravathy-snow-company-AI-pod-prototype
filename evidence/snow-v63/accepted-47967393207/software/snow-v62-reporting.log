@@ -1,0 +1,33 @@
+{"command":["/opt/hostedtoolcache/node/24.22.3/x64/bin/node","tests/snow-v62-reporting.js"],"cwd":"/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype","startedAt":"2026-12-08T02:03:46.002Z"}
+✔ W25 header and every priority carry the manual text and shape from the same alarm list (1.712739ms)
+✔ unknown or unclassified evidence and retained local holds cannot display Normal (0.5412ms)
+✔ observed model timeline records UPS raised, 120-second escalation and recovery without double counting (7.66753ms)
+✔ same-priority fire stage escalation is visible and does not synthesize detector states (0.39867ms)
+✔ missing evidence never clears an alarm and JSON restart retains the unresolved condition (0.432093ms)
+✔ partial unknown fire feedback cannot lower a retained stage across duplicates or JSON restart (0.546206ms)
+✔ explicit unknown fire clauses retain uncertainty even when the optional aggregate is omitted (0.421731ms)
+✔ independent fresh worsening survives partial unknowns without falsely restoring complete evidence (0.367526ms)
+✔ stale snapshots cannot lower saved alarm severity; restored fresh evidence remains explicit (0.219346ms)
+✔ same snapshot retry is idempotent and clock, identity, sequence and same-time conflicts reject atomically (0.488831ms)
+✔ invalid priority, duplicate IDs and malformed snapshot metadata never render a normal header (0.846241ms)
+✔ window means are time weighted: irregular samples yield 19 kW, not the 55 kW sample average (0.832662ms)
+✔ constant power integrates to energy in hours, and a measured zero is complete usable data (0.265177ms)
+✔ late arrivals and exact retries preserve capture time and cannot extend validity (0.202372ms)
+✔ stale intervals are explicit gaps, with partial energy separate from a complete-window statistic (0.122651ms)
+✔ missing, invalid, suspect, NaN and infinite power break coverage instead of becoming zero or bridging a gap (0.350957ms)
+✔ configuration transitions terminate the old hold and need a new-version capture (0.299754ms)
+✔ unknown configuration time, conflicting sample IDs and conflicting same-capture values stay unresolved (0.172439ms)
+✔ power reports reject cross-device, cross-pod, wrong-unit, future, unbounded and nonfinite arithmetic inputs (0.285445ms)
+✔ actual model meter receipts feed reporting with their exact capture configuration (1.586801ms)
+✔ thermal power retains thermal energy units and cannot become the electrical PUE denominator (0.235321ms)
+✔ PUE uses separate matching facility and IT+network energy windows, and missing denominator stays unavailable (0.21032ms)
+✔ PUE rejects overlap, mismatched time/configuration, gaps and inconsistent electrical boundaries (0.272801ms)
+✔ bounded independent one-second oracle checks 81 power/quality sequences across a configuration transition (2.503393ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27.209768

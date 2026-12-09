@@ -18,10 +18,18 @@ async function run(){
   await api('operator','partners/revoke',{id:partner.id});await api('compute-eea:owner','contracts',payload,403);
   const j=await api('compute-eea:owner','jobs',{profile:'compute-benchmark',site:'FI-FIXTURE',synthetic:true,deadlineSeconds:120});await sleep(350);
   assert.equal((await api('compute-eea:owner','overview')).jobs.find(x=>x.id===j.id).state,'QUEUED');
+  // Hold this entitlement-denial probe before removing its contract. Otherwise
+  // the scheduler can correctly start it in the gap before the metering
+  // contract is approved, making this fixture race the INVENTORY_BUSY guard.
+  await api('compute-eea:owner','consent',{grant:false});
+  assert.equal((await api('compute-eea:owner','overview')).jobs.find(x=>x.id===j.id).state,'HELD');
   await api('compute-eea:contract','contracts/release',{id:c.id});
+  await api('compute-eea:owner','consent',{grant:true});
   console.log('PASS scoped partner approval, viewer denial, revocation blocks new reservations and active entitlement');
   const met=await api('compute-eea:owner','contracts',{site:'FI-FIXTURE',kind:'ON_DEMAND'});await api('compute-eea:contract','contracts/approve',{id:met.id,reference:'DEMO-METER',rate:1000,budget:50000});
-  await wait(async()=>{const jv=(await api('compute-eea:owner','overview')).jobs.find(x=>x.id===j.id);return jv.state==='CANDIDATE';});
+  const meteredJob=await api('compute-eea:owner','jobs',{profile:'compute-benchmark',site:'FI-FIXTURE',synthetic:true,deadlineSeconds:120});
+  await wait(async()=>{const jv=(await api('compute-eea:owner','overview')).jobs.find(x=>x.id===meteredJob.id);return jv.state==='CANDIDATE';});
+  assert.equal((await api('compute-eea:owner','overview')).jobs.find(x=>x.id===j.id).state,'HELD');
   const statement=await api('compute-eea:owner','usage-statement');assert.equal(statement.envelope.body.actualPayment,false);assert.equal(statement.envelope.body.total,1000);assert.ok(evidence.verify(statement,statement.envelope.signerFingerprint));
   const tampered=structuredClone(statement);tampered.envelope.body.total++;assert.equal(evidence.verify(tampered,statement.envelope.signerFingerprint),false);
   const other=await api('vet-fr:owner','usage-statement');assert.equal(other.envelope.body.total,0);assert.equal(other.envelope.body.usage.length,0);

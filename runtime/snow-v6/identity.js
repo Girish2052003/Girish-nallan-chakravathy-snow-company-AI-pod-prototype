@@ -29,6 +29,59 @@ function proof(payload,key,signature){
   if(typeof payload!=='string'||payload.length>4096||!Buffer.isBuffer(signature)||signature.length!==64)return false;
   try{return verify(null,Buffer.from(payload),publicKey(key),signature);}catch{return false;}
 }
+// Restoring a parseable record is not enough: pending records must still agree
+// with the payload that a device was asked to sign. This validates local data
+// consistency; it is not protection against an administrator rewriting all state.
+function validatePendingState(state){
+  const map=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+  const scopes=(role,v)=>Object.hasOwn(ROLES,role)&&Array.isArray(v)&&v.length>0&&
+    new Set(v).size===v.length&&v.every(s=>ROLES[role].includes(s));
+  const same=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((v,i)=>v===b[i]);
+  const tick=v=>Number.isSafeInteger(v)&&v>=0;
+  if(!map(state)||!map(state.pods)||!map(state.devices)||!map(state.permits)||!map(state.challenges)||
+    Object.keys(state.pods).length>64||Object.keys(state.permits).length>1024||Object.keys(state.challenges).length>2048)throw Error('IDENTITY_STATE');
+  for(const [pod,profile] of Object.entries(state.pods))
+    if(!idOk(pod)||!['XS','P40'].includes(profile))throw Error('IDENTITY_STATE');
+  const pending=new Set();
+  for(const [hash,p] of Object.entries(state.permits)){
+    if(!/^[a-f0-9]{64}$/.test(hash)||!map(p)||!idOk(p.pod)||!idOk(p.id)||!Object.hasOwn(state.pods,p.pod)||
+      !scopes(p.role,p.scopes)||!tick(p.exp)||p.exp===0||state.devices[p.pod+'/'+p.id]||pending.has(p.pod+'/'+p.id))throw Error('IDENTITY_STATE');
+    pending.add(p.pod+'/'+p.id);
+  }
+  for(const [identity,c] of Object.entries(state.challenges)){
+    if(!map(c)||c.schema!==SCHEMA||!idOk(c.pod)||!idOk(c.id)||!Object.hasOwn(state.pods,c.pod)||
+      !Object.hasOwn(ROLES,c.role)||!tick(c.issuedAt)||c.issuedAt>state.lastClock||!tick(c.exp)||c.exp<=c.issuedAt||
+      c.exp-c.issuedAt>30000||typeof c.nonce!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(c.nonce)||
+      typeof c.payload!=='string'||c.payload.length>4096)throw Error('IDENTITY_STATE');
+    const {payload,...fields}=c;
+    if(JSON.stringify(fields)!==payload)throw Error('IDENTITY_STATE');
+    if(c.purpose==='enroll'){
+      const p=state.permits[c.tokenHash];
+      if(identity!=='enroll/'+c.pod+'/'+c.id||!p||p.pod!==c.pod||p.id!==c.id||p.role!==c.role||
+        !same(p.scopes,c.scopes)||c.exp>p.exp||state.devices[c.pod+'/'+c.id]||
+        publicRecord(publicKey(c.key)).fingerprint!==c.fingerprint)throw Error('IDENTITY_STATE');
+    }else{
+      const d=state.devices[identity];
+      if(identity!==c.pod+'/'+c.id||!d||d.revoked||c.role!==d.role||c.version!==d.version||
+        c.issuedAt<d.issuedAt||c.exp>d.expiresAt||!['authenticate','rotate','revoke'].includes(c.purpose))throw Error('IDENTITY_STATE');
+      if(c.purpose==='authenticate'&&!d.scopes.includes(c.scope))throw Error('IDENTITY_STATE');
+      if(c.purpose==='rotate'&&publicRecord(publicKey(c.nextKey)).fingerprint!==c.nextFingerprint)throw Error('IDENTITY_STATE');
+    }
+  }
+  return true;
+}
+function restorePendingState(saved){
+  const state=structuredClone(saved);
+  if(!state||!state.permits||!state.challenges)throw Error('IDENTITY_STATE');
+  // Older versions left the old challenge behind when replacing its permit.
+  // That orphan can never complete. Discarding it reduces pending authority and
+  // preserves the valid replacement permit; it does not repair or widen scope.
+  for(const [identity,c] of Object.entries(state.challenges))
+    if(c?.purpose==='enroll'&&identity==='enroll/'+c.pod+'/'+c.id&&
+      typeof c.tokenHash==='string'&&/^[a-f0-9]{64}$/.test(c.tokenHash)&&!Object.hasOwn(state.permits,c.tokenHash))
+      delete state.challenges[identity];
+  validatePendingState(state);return state;
+}
 function controller(clock=Date.now,options={}){
   if(typeof clock==='object'&&clock!==null){options=clock;clock=options.clock??Date.now;}
   const {stateFile}=options,strict=stateFile!==undefined||options.requireSignedEnrollment===true;
@@ -51,6 +104,7 @@ function controller(clock=Date.now,options={}){
         if(extra.length||!idOk(pod)||!idOk(id)||!Object.hasOwn(state.pods,pod)||!Object.hasOwn(ROLES,d.role)||!Array.isArray(d.history)||d.history.length>64||!d.history.includes(d.fingerprint)||!Array.isArray(d.scopes)||!d.scopes.length||d.scopes.some(s=>!ROLES[d.role].includes(s))||!Number.isSafeInteger(d.version)||d.version<1||!Number.isSafeInteger(d.expiresAt)||!Number.isSafeInteger(d.issuedAt)||d.expiresAt<=d.issuedAt||typeof d.revoked!=='boolean'||publicRecord(publicKey(d.key)).fingerprint!==d.fingerprint)throw Error('IDENTITY_STATE');
         for(const fp of d.history){if(seen.has(fp))throw Error('IDENTITY_STATE');seen.add(fp);}
       }
+      state=restorePendingState(state);
     }catch(e){db.close();throw e;}
   }
   function persist(){if(db)db.prepare('INSERT INTO device_identity(id,body) VALUES(1,?) ON CONFLICT(id) DO UPDATE SET body=excluded.body').run(JSON.stringify(state));}
@@ -116,6 +170,7 @@ function controller(clock=Date.now,options={}){
       for(const [id,c] of Object.entries(state.challenges))if(at>=c.exp)delete state.challenges[id];
       if(Object.keys(state.permits).length>=1024||Object.keys(state.devices).length>=1024)throw Error('DEVICE_LIMIT');
       for(const [t,p] of Object.entries(state.permits))if(p.pod===pod&&p.id===id)delete state.permits[t];
+      delete state.challenges['enroll/'+pod+'/'+id];
       const token=nonce();state.permits[digest(token)]={pod,id,role,scopes:allowed,exp:at+permitTtlMs};return token;
     });},
     enroll(token,pod,id,role,key){return change(at=>{
@@ -166,4 +221,4 @@ function controller(clock=Date.now,options={}){
     close(){if(!closed){db?.close();closed=true;}}
   };
 }
-module.exports={controller,ROLES};
+module.exports={controller,ROLES,validatePendingState,restorePendingState};

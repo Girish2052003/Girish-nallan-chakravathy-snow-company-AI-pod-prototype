@@ -23,6 +23,7 @@ const {fixtureSnapshot}=require('../hazards');
 const {NOMINAL,ALARM_CASES}=require('./review-demo-fixtures');
 const {TAGS}=require('./manual-sensors');
 const {alarmHeader,createAlarmReporter,fromMeterReceipt,powerWindow,pue}=require('./reporting');
+const {runIntrusionDemo}=require('./intrusion-demo');
 
 const VERIFIED='VERIFIED_IN_SIMULATION';
 const MANUAL='https://power.snowpod.eu/';
@@ -257,7 +258,7 @@ async function runDemo({progress=()=>{}}={}){
     assert.equal(xs.worker.snapshot().worker.execution.activeLease,null);await xs.worker.sync();
     await at(xs,16,'clock');assert.equal(state(xs).powerEvents.length,0);
     await at(xs,17,'clock');await at(xs,27,'clock');
-    assert.deepEqual(state(xs).powerEvents.map(x=>[x.at,x.server]),[[17,1],[27,2]]);
+    assert.deepEqual(state(xs).powerEvents.map(x=>[x.at,x.server]),[[17,3],[27,2]]);
     await at(xs,28,'pdu-observation',{id:'OVERLOAD-FIXTURE',servers:[1,2,3],currentA:24,quality:'SIMULATED',observedAt:28});
     await at(xs,37,'clock');assert.equal(state(xs).powerEvents.length,2);
     const shed=state(xs).powerEvents;
@@ -477,6 +478,11 @@ async function runDemo({progress=()=>{}}={}){
       facility,incomplete,pue:pueResult,reporterRestoreDeduplicated:true,
       inputReceipt:{pod:powerReceipt.pod,seq:powerReceipt.seq,sampleId:powerReceipt.value.sampleId},
       operatorUiAndFieldSamplingVerified:false});
+
+    progress('Verify independent IDS reporting to the NOC and BMS');
+    const intrusion=await runIntrusionDemo();
+    pass('intrusion','W35: independent IDS-to-NOC and IDS-to-BMS delivery, with local hold and durable replay',intrusion);
+    report.scope.assumptions.push('The IDS subsection is a separate bounded XS-01 reporting exercise with its own fixture clock and recipients; its captured times are not merged into the plant timeline.');
 
     const requirements=[
       ['T01','WAN failover and NOC visibility',['wan'],source('path-10-bms'),

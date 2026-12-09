@@ -1,0 +1,1451 @@
+{
+  "schema": "snow.publication-disclosure-review/1",
+  "reviewDate": "2026-12-08",
+  "reviewer": "/root/email_and_handoff_review",
+  "decision": "NO_DISCLOSURE_BLOCKER_FOUND_WITHIN_EXACT_REVIEWED_SCOPE",
+  "base": "3770229ebc91ed514095cd38aa009cd6dfff0056",
+  "head": "f45cf51bb7a2588a8807cfcc80d727509dfc670d",
+  "tree": "fe499db6eee9772b6922232aa56361bb2fc0238a",
+  "commits": [
+    "f45cf51bb7a2588a8807cfcc80d727509dfc670d",
+    "e1e7fa19f17ef5e4f9cae370f42faa258a2e0653"
+  ],
+  "workingTreeCleanAtCompletion": true,
+  "scope": {
+    "definition": "All final Git blobs changed by base..head, all recursively read archive payloads in those blobs, both new commit metadata records, and six separately identified generated demo files. No push or code edits performed.",
+    "changedGitFiles": 68,
+    "addedGitFiles": 50,
+    "modifiedGitFiles": 18,
+    "completionReviewFiles": 42,
+    "zipContainers": 2,
+    "zipMembers": 101,
+    "nestedArchives": 0,
+    "encryptedArchiveMembers": 0,
+    "crcFailures": 0,
+    "committedInspectedObjects": 169,
+    "committedUtf8TextPayloads": 167,
+    "supplementalDemoFiles": 6,
+    "totalInspectedFileObjects": 175,
+    "totalBytesIncludingArchiveContainersAndUncompressedMembers": 5095055,
+    "opaqueNonTextPayloadsApartFromZipContainers": 0
+  },
+  "findings": [],
+  "positiveEvidence": [
+    "All 101 ZIP members were read in memory and CRC checked. No archive member was executed or extracted, and there are no encrypted or nested opaque payloads.",
+    "All 167 committed non-container payloads and all six supplemental demo files decoded as UTF-8. Each inspected object has an exact path, byte count and SHA-256 below.",
+    "No private mail body, private message identifier, known correspondence address, private meeting link, matched private phone, full retained private-reference file, or complete retained Snow manual article/corpus was found.",
+    "No PEM private-key material, recognizable provider access token, JWT, authorization token, password/client-secret/API-key value, URL-embedded password, signed download query, cookie, kubeconfig credential or SQLite database magic was found by the recorded checks.",
+    "The copied correspondence review contains redacted technical requirements and provenance counts/hashes, not original messages, meeting details, attachments or mailbox locators. The private sibling directory was not copied.",
+    "Cluster artifacts contain disposable fixture readbacks and Kubernetes resource metadata, not Secret objects, credential values, kubeconfig or copied state volumes. The only observed tenant label is fixture-tenant.",
+    "GitHub archive_download_url entries are ordinary public repository API endpoint locators. They have no embedded authentication or signed download query.",
+    "The source inventories contain source locators, requirement summaries and content hashes. They do not contain the retained raw Snow source corpus.",
+    "The supplemental demo identifies SIMULATION_ONLY, has fourteen checks, and retains false physical-write, external-alert and production-connection indicators. It introduces no private material found by this review."
+  ],
+  "classifiedNonSensitiveCandidates": [
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/calico.yaml",
+      "type": "email-shaped upstream message identifier",
+      "classification": "Public upstream lore.kernel.org mailing-list citation inside the retained Calico manifest; not an account or message from private Snow correspondence. Exact URL structure checked locally."
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip",
+      "type": "Kubernetes Secret references and service-account projection declarations",
+      "classification": "Names and mount/projection configuration only; no Secret objects, data/stringData/binaryData values, mounted credential bytes or private keys."
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip",
+      "type": "fixture topology, IPs, image digests, process IDs and synthetic readbacks",
+      "classification": "Generated isolated kind test metadata, with fixture-tenant labels; not measured Snow hardware, customer data or production topology."
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/github-receipt.json",
+      "type": "download API locators",
+      "classification": "Unsigned GitHub API URLs without authentication values or temporary storage download tokens."
+    },
+    {
+      "path": "evidence/snow-v63/review/completion",
+      "type": "absolute scratch paths in reproducibility records",
+      "classification": "Transient test/report file locators only; no private file contents are copied through those locators."
+    }
+  ],
+  "privateReferenceComparisons": {
+    "privateFilesComparedByWholeFileSha256": 2,
+    "plaintextMailBodies": 25,
+    "normalized160CharacterMailSpans": 988,
+    "mailAddressCandidates": 3,
+    "mailIdentifiers": 25,
+    "phoneCandidates": 2,
+    "privateMeetingLinks": 2,
+    "completePublicManualArticlesCompared": 121,
+    "matches": 0,
+    "privateReferenceContentIncludedInReport": false
+  },
+  "archiveIntegrity": {
+    "githubReceiptChecks": [
+      {
+        "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip",
+        "sha256": "b5d291d546936867ef6b1121d024e0a466764e4eb24f5b4c9171f4c7d5386890",
+        "githubMetadataDigestMatches": true,
+        "githubMetadataSizeMatches": true
+      },
+      {
+        "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip",
+        "sha256": "121b844e53940cc47e3abd8ddfd6ca238b4c985fe47d54b99c7277a10fd7aa94",
+        "githubMetadataDigestMatches": true,
+        "githubMetadataSizeMatches": true
+      }
+    ],
+    "clusterManifestMemberHashesChecked": 41,
+    "clusterManifestMemberHashesMatch": true,
+    "softwareRawLogHashesChecked": 46,
+    "softwareRawLogHashesMatch": true,
+    "historicalRun": "47954322738",
+    "historicalScope": "46-command pre-IDS acceptance at tree af9723e8c3441902d03a698a2b2697d3c506ce8c; not final acceptance of f45cf51 or W35."
+  },
+  "clusterStructure": {
+    "kubernetesSecretObjects": 0,
+    "nonemptyJsonDataBinaryDataStringDataMaps": 0,
+    "secretNameReferences": 18,
+    "tenantLabels": [
+      "fixture-tenant"
+    ],
+    "credentialLikeNamesDisposition": "Only references, field/configuration names and SHA-256 source inventory keys, not live credential payloads."
+  },
+  "supplementalDemo": {
+    "scope": "Separate candidate files outside Git; publication decision covers these exact hashes only.",
+    "commit": "f45cf51bb7a2588a8807cfcc80d727509dfc670d",
+    "tree": "fe499db6eee9772b6922232aa56361bb2fc0238a",
+    "commandsRecorded": 2,
+    "commandExitCodes": [
+      0,
+      0
+    ],
+    "manifestReferencedFilesChecked": 5,
+    "manifestHashesMatch": true,
+    "mode": "SIMULATION_ONLY",
+    "checkCount": 14,
+    "physicalWrites": 0,
+    "externalAlerts": 0,
+    "productionConnections": 0,
+    "clusterExecuted": false,
+    "inventory": [
+      {
+        "path": "supplemental-current-demo/demo.json",
+        "scope": "supplemental-demo",
+        "bytes": 136639,
+        "sha256": "4c1a3f3d2a4b09aa6654ec5352f9014eeddd1fb3e719103eb30bb7787ecbb583",
+        "type": "utf8-text",
+        "jsonParsed": true
+      },
+      {
+        "path": "supplemental-current-demo/demo.html",
+        "scope": "supplemental-demo",
+        "bytes": 38648,
+        "sha256": "62c391af7737fd56e9e5c38fc5d59099468a3cfe4c19194e456be4dc94f443c7",
+        "type": "utf8-text"
+      },
+      {
+        "path": "supplemental-current-demo/demo.log",
+        "scope": "supplemental-demo",
+        "bytes": 701,
+        "sha256": "3c6b1ac920f1766c2afa8c2eb575c108824192ac9a2d3121ffec6750d0f3af14",
+        "type": "utf8-text"
+      },
+      {
+        "path": "supplemental-current-demo/viewer.log",
+        "scope": "supplemental-demo",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "type": "utf8-text"
+      },
+      {
+        "path": "supplemental-current-demo/viewer-output.log",
+        "scope": "supplemental-demo",
+        "bytes": 98,
+        "sha256": "273ef2e27a357c6f1829bcfa19f27d4e8f7acc0739e64d1bc70d8b71a940aa8e",
+        "type": "utf8-text"
+      },
+      {
+        "path": "supplemental-current-demo/reproduction.json",
+        "scope": "supplemental-demo",
+        "bytes": 1177,
+        "sha256": "d9b8630766542daa73f0e6fbd351f99ff034d142078cc228bca7269b5456b820",
+        "type": "utf8-text",
+        "jsonParsed": true
+      }
+    ]
+  },
+  "methods": [
+    "Git blob enumeration at exact base and head",
+    "SHA-256 of every changed Git file and each recursively read ZIP member",
+    "ZIP CRC verification by full member reads; no member execution or extraction",
+    "UTF-8 decode and JSON parse where applicable",
+    "Credential, PEM, mail-header, signed URL and runtime-database signature scans",
+    "Structured JSON sensitive-field and Kubernetes Secret-object checks",
+    "Exact private reference file hash and 160-character normalized email span comparisons",
+    "Complete public manual article/corpus comparison",
+    "Separate six-file demo candidate review",
+    "Private address, message identifier, meeting-link and phone comparisons without echoing reference values",
+    "Manual classification of high-risk archive structures, copied review summaries, API locators and public upstream email-shaped citation",
+    "Archive-member digest checks against included historical CI manifests and receipt metadata",
+    "Current supplemental demo digest verification and schema/scope inspection"
+  ],
+  "limitations": [
+    "This is a bounded disclosure review, not a mathematical proof of absence of every possible secret or a replacement for operational authorization.",
+    "Pattern and reference matching may miss an unknown secret format, deliberately encoded material or private information absent from the retained reference set. The absence of opaque binary payloads and manual structural examination reduce, but do not eliminate, that limit.",
+    "The exact new two-commit delta is covered. Unchanged earlier repository history was not re-audited in this task.",
+    "Raw synthetic status JSON is intentionally retained as acceptance evidence. It is not a copied SQLite database, credential store or production-state snapshot.",
+    "The historical archive digest checks use the included GitHub receipt metadata; this child did not independently repeat a GitHub download during the disclosure review.",
+    "No new software, browser, cluster or hardware test was executed for this disclosure review. Historical acceptance and supplemental recorded exit codes do not establish current final acceptance.",
+    "Any additional file, commit or modified byte is outside this frozen review and requires a separate delta check. This report grants no production connection, physical action, real alert or remote reset authority."
+  ],
+  "inspectionScriptSha256": "c4beec5a2425a444a3344812931d7a652760ddffac059955834a17b09e425590",
+  "rawScanSha256": "15fb6143fa8b1c74eb383663ae0103a97c2e8a24f56ce3b01b5b19031761988d",
+  "commitMetadata": [
+    {
+      "commit": "f45cf51bb7a2588a8807cfcc80d727509dfc670d",
+      "metadataSha256": "70d2b2bc85d602fa732c894e45cdea705b386bbad9c4cf290569937d61204427",
+      "bytes": 316,
+      "privateReferenceMatch": false
+    },
+    {
+      "commit": "e1e7fa19f17ef5e4f9cae370f42faa258a2e0653",
+      "metadataSha256": "8a7c74a292e773497ae0f3cc33d8c7c80935d057eca0bf28afb39dff291caeef",
+      "bytes": 316,
+      "privateReferenceMatch": false
+    }
+  ],
+  "inventory": [
+    {
+      "path": "README.md",
+      "scope": "committed-delta",
+      "bytes": 13272,
+      "sha256": "aa606fbbc41e18214e2ea90441f5d88c9d69dcb11815ec3c02b45342f6c0f378",
+      "type": "utf8-text"
+    },
+    {
+      "path": "docs/progress.md",
+      "scope": "committed-delta",
+      "bytes": 19565,
+      "sha256": "7742661bb1f75f05b4e9f0e4863c41e478637625c60348ae90b38526139bb836",
+      "type": "utf8-text"
+    },
+    {
+      "path": "docs/snow-v62-field-gates.md",
+      "scope": "committed-delta",
+      "bytes": 8914,
+      "sha256": "ea8e6636c8ccaba53012aff2725b3e4965b9819a86f6b45187cf379479772063",
+      "type": "utf8-text"
+    },
+    {
+      "path": "docs/snow-v62-requirements.json",
+      "scope": "committed-delta",
+      "bytes": 290184,
+      "sha256": "2ee339f8daefb375dec98cdaa0aba783b4bf948e04a297fd274e5d2c38f72c5f",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "docs/snow-v62-source-register.json",
+      "scope": "committed-delta",
+      "bytes": 108947,
+      "sha256": "6d0d354d0267dd76060671a70e4b650f920635276ae103820162605fe218401e",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "docs/snow-v63-intrusion-contract.md",
+      "scope": "committed-delta",
+      "bytes": 7637,
+      "sha256": "9bd4d26445773a2e6f54bc2207344f8b7ae3c6e697a947b1572aae8a206832f4",
+      "type": "utf8-text"
+    },
+    {
+      "path": "docs/snow-v63-review.md",
+      "scope": "committed-delta",
+      "bytes": 14592,
+      "sha256": "a3bf30dfe8e22455a766f3219c1c874ab1a853d4dae7cf0226e245997c222274",
+      "type": "utf8-text"
+    },
+    {
+      "path": "docs/snow-v63-runbook.md",
+      "scope": "committed-delta",
+      "bytes": 6156,
+      "sha256": "6bc3c6c9b6e6d7ed9358147b2b906cbf0f859f62e3708799d165865b1783b55d",
+      "type": "utf8-text"
+    },
+    {
+      "path": "docs/snow-v63-source-review.json",
+      "scope": "committed-delta",
+      "bytes": 88129,
+      "sha256": "ed40a838fb90c986533d7c12ecb4e976ca880ff1cea8f18ca7903cef43f5722d",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/README.md",
+      "scope": "committed-delta",
+      "bytes": 3240,
+      "sha256": "e422b7e5d5139f226b351b3d0a30b1e03916d328850fe82e92e2d47c72b29ed2",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/README.md",
+      "scope": "committed-delta",
+      "bytes": 1332,
+      "sha256": "666b75b96b974a892ddfbb1e7e5dfe55a67b908484e343e397a6576db2b18db9",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip",
+      "scope": "committed-delta",
+      "bytes": 225299,
+      "sha256": "121b844e53940cc47e3abd8ddfd6ca238b4c985fe47d54b99c7277a10fd7aa94",
+      "type": "zip"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/after-noc.json",
+      "scope": "committed-delta",
+      "bytes": 47223,
+      "sha256": "eef59393f5df35e75159c65ad96fac917a3bcca3c507ab3fd32ccf9b64c4df06",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/check-cluster.sh",
+      "scope": "committed-delta",
+      "bytes": 8802,
+      "sha256": "6fed34402bc8bfdcfe1a557cd6e6eb9b7c80a9db46740dc88860971b3829dd72",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/before-noc.json",
+      "scope": "committed-delta",
+      "bytes": 47224,
+      "sha256": "4b4851c189e7e89595179d394d3375d23e7cad759470790d72dd538d06ecaf5a",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/check-cluster.sha256",
+      "scope": "committed-delta",
+      "bytes": 65,
+      "sha256": "99fa83791415acf0e1848e3665181609c10a4c27efa51a3bce4e3f57ac1a6a3b",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/commands.log",
+      "scope": "committed-delta",
+      "bytes": 6796,
+      "sha256": "a6fa0af4775b944a9b08fa8539625c4be773628526bd3053c978ac54a02b5833",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/destination.json",
+      "scope": "committed-delta",
+      "bytes": 23146,
+      "sha256": "9dc82ad29ba8f24889fa468d4c79b9b2b7c106707f682c4932e666f7ff53d5dd",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/cut-xs.json",
+      "scope": "committed-delta",
+      "bytes": 11106,
+      "sha256": "adfc6984d137864ed54d9bade73ddbd9a92da96a2a77be13117d899ea39791bc",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/final-resources.json",
+      "scope": "committed-delta",
+      "bytes": 78741,
+      "sha256": "29ac5e205af42ac9302ce6752c3d064ebaeeb786c7e4752fc102dc3edc4c953c",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/final-resources.txt",
+      "scope": "committed-delta",
+      "bytes": 1872,
+      "sha256": "2a09fee6b5e9171660fc5cdbc841208aaa679a54788890eaf1d3904231d257a6",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/fixture-manifest.json",
+      "scope": "committed-delta",
+      "bytes": 16595,
+      "sha256": "3a725e095b89cfc211cddd9ecee088d1165bfc273419edb7b77ee3602668cc9a",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/kubectl-client-version.json",
+      "scope": "committed-delta",
+      "bytes": 339,
+      "sha256": "14d3de1ee64164223c4820c86cf59a6dd1bd1f2d07b124dfdcf935279a505853",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/kubectl-server-version.json",
+      "scope": "committed-delta",
+      "bytes": 767,
+      "sha256": "20f4ee5f5d43117fd639a6b1708bfbf6d2da84e5d2636826b44a875b0ec384a4",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/local-ash.json",
+      "scope": "committed-delta",
+      "bytes": 11318,
+      "sha256": "691c3ba7b3e9619e69145904382467deca4a0e09a0dac9f4a6d228adc615358d",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/moved.json",
+      "scope": "committed-delta",
+      "bytes": 233745,
+      "sha256": "68f873b43e3a580669e7dcf3058c62aaa30b2b3400475a1e037203561f3e5512",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/new-xs.json",
+      "scope": "committed-delta",
+      "bytes": 9312,
+      "sha256": "8aae6cd12916a30a7852fe615eb88e8f16126dd609476fff172ac081edc66812",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/noc-runtime-versions.json",
+      "scope": "committed-delta",
+      "bytes": 495,
+      "sha256": "eb0612894e74de84c98cd2c6eb2ac57b78d5f5056b59ce379fb43d48ce410771",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/noc.json",
+      "scope": "committed-delta",
+      "bytes": 47214,
+      "sha256": "d5bfe71856c6ba48cf6c320282eed9195d9c4160ab6d9eac219e5905dd6e19cf",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/old-xs.json",
+      "scope": "committed-delta",
+      "bytes": 28159,
+      "sha256": "99495712c3ae6e94ab53f58f0deafb9bae213907d4075c90ad3a15594fdc2c4d",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/operator-node-version.txt",
+      "scope": "committed-delta",
+      "bytes": 9,
+      "sha256": "4409d3bfa08b82f385bd424eeda65fc63b756129f0e89e82df77f1fecafccc14",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/restored-noc.json",
+      "scope": "committed-delta",
+      "bytes": 68844,
+      "sha256": "a2010f46a948232401cc907645b04d99f2fc4eda832e81f8efc47e9bda23831b",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/restored-xs.json",
+      "scope": "committed-delta",
+      "bytes": 13598,
+      "sha256": "3a406c20b7cd23e5403e914a69b2599b1158fa0f45253392118d12265a97c986",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/result.json",
+      "scope": "committed-delta",
+      "bytes": 293,
+      "sha256": "429011512760b8c4592341afb6d9fa0924be4f9f23492ee25710b8bde1a9b19a",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/run.log",
+      "scope": "committed-delta",
+      "bytes": 3693,
+      "sha256": "2e8984341db680ab5f2ef43fd67b8b18a12901b23a2acb34c1ad1aaced142679",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/second-site.json",
+      "scope": "committed-delta",
+      "bytes": 183082,
+      "sha256": "92eedc771a1e807498f5ed6548bf45c030775c2612a1d253e20ba2c4dac437ee",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/acceptance/xs.json",
+      "scope": "committed-delta",
+      "bytes": 11337,
+      "sha256": "b7e3225e55101cc61562d40f34b0eb1da56b702fdecb13c3799e580978167a3c",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/calico.yaml",
+      "scope": "committed-delta",
+      "bytes": 732147,
+      "sha256": "3368e62807b949438842e31f46c9b6df741731b4c755d0a622dd062b2cb20495",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/base-image.json",
+      "scope": "committed-delta",
+      "bytes": 2887,
+      "sha256": "a8345fc246ee2b80d715de17a703ed4a92475b5cc077317a9761f2d5724a79e9",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/ci-result.json",
+      "scope": "committed-delta",
+      "bytes": 4727,
+      "sha256": "cea3b86f9350c9e0a570fd3bc9a034cf6ec4315b2bd76aa9a7873b10813c66b2",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/cluster-resources.json",
+      "scope": "committed-delta",
+      "bytes": 203590,
+      "sha256": "d151190ca7d95ad1d015aad8f44415353c70bd387c823cc8d1f6ca832020a87f",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/cluster-resources.stderr",
+      "scope": "committed-delta",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/downloads.sha256",
+      "scope": "committed-delta",
+      "bytes": 452,
+      "sha256": "8f08c9574791eb0c6391d1fef525fb8a90a12c91a88a399e7ea0791772202ec8",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/fixture-diagnostics.json",
+      "scope": "committed-delta",
+      "bytes": 130718,
+      "sha256": "808b2b2aa660f006e8659cf6fa6dfd7edaee5511d172c5ba8cd9c3e7d61cdd2f",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/fixture-diagnostics.stderr",
+      "scope": "committed-delta",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/fixture-image.json",
+      "scope": "committed-delta",
+      "bytes": 3412,
+      "sha256": "2f062d62949720447986ab61a32d69404fc1945fff9bb204494f432073ac7477",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/kind-node-image.json",
+      "scope": "committed-delta",
+      "bytes": 2350,
+      "sha256": "71bf4db5ff0c7b50ba3ebd6ecde28f69e849c178d76469fe511ded151367ddc2",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/kind.yaml",
+      "scope": "committed-delta",
+      "bytes": 180,
+      "sha256": "692535fbf60a8dc679ba67b78afba9221ceac1e3ae1ff633a555fe1ba3e62b03",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/setup-commands.log",
+      "scope": "committed-delta",
+      "bytes": 3582,
+      "sha256": "a3030863a831e9ad79a679ae96d405fa3835b527162745ed76779364260f1c00",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/setup.log",
+      "scope": "committed-delta",
+      "bytes": 12658,
+      "sha256": "2fdc1f186a07477c658ab631d72b97f448d1d882eb78b9874b21c24ac601cf0b",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/snow-v62-noc-0.log",
+      "scope": "committed-delta",
+      "bytes": 72,
+      "sha256": "a3fab121dd5f3ae6aeea0ca1c749d03efeafb54d7db20d91ae336260fc52931d",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/snow-v62-p40-0.log",
+      "scope": "committed-delta",
+      "bytes": 73,
+      "sha256": "a23b57f9ec9df34accad61d006c64740c28640132f2bd8b46047f06e99762075",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/snow-v62-xs-0.log",
+      "scope": "committed-delta",
+      "bytes": 73,
+      "sha256": "a23b57f9ec9df34accad61d006c64740c28640132f2bd8b46047f06e99762075",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/cluster-artifact.zip!/source.json",
+      "scope": "committed-delta",
+      "bytes": 125987,
+      "sha256": "ab06eaace04aebb7e101ebd840a8b4dba770ac7706c306aa7884d47890886c63",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/github-receipt.json",
+      "scope": "committed-delta",
+      "bytes": 6900,
+      "sha256": "85b76ba756acb7bd5c642b033261483a009665c30e3a316c169774682d8a7cbf",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip",
+      "scope": "committed-delta",
+      "bytes": 236917,
+      "sha256": "b5d291d546936867ef6b1121d024e0a466764e4eb24f5b4c9171f4c7d5386890",
+      "type": "zip"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/browser-install.log",
+      "scope": "committed-delta",
+      "bytes": 19100,
+      "sha256": "ff54daa9d6b360f662bb35d366eb5c15dbafdb2d75b597e324050ba1a75d3831",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/driver.log",
+      "scope": "committed-delta",
+      "bytes": 1575,
+      "sha256": "693d0b591b0062f02174921b1877b1581e4bf262553b57f9f728d44754a58b96",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/node-version.txt",
+      "scope": "committed-delta",
+      "bytes": 9,
+      "sha256": "4409d3bfa08b82f385bd424eeda65fc63b756129f0e89e82df77f1fecafccc14",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/npm-dependencies.json",
+      "scope": "committed-delta",
+      "bytes": 469,
+      "sha256": "4c48e4eed528874622c279f857de3a765ed604fff82dada7327816e4a879149f",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/python-dependencies.txt",
+      "scope": "committed-delta",
+      "bytes": 74,
+      "sha256": "9f5f9758585d8fb2b9abb454becebd63a4b2519d4911287d1fc4d02e31a90bad",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/python-version.txt",
+      "scope": "committed-delta",
+      "bytes": 15,
+      "sha256": "9d0ae83e540febd225949f3df4aba97c7a9f79fcf745d6c835780f52a57b50cf",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/all.log",
+      "scope": "committed-delta",
+      "bytes": 15042,
+      "sha256": "456b4088dd00cd26c22c2fbdc0128c363fa69fb6e2ec6bf5fc7fd07428b22283",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/architecture-coverage-v4.log",
+      "scope": "committed-delta",
+      "bytes": 435,
+      "sha256": "93779ed8c0fc991e7229fe4b634d1d8fa2dc3643255665f47d4d7934f30e4ad7",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/architecture-coverage-v5.log",
+      "scope": "committed-delta",
+      "bytes": 440,
+      "sha256": "ecc48d0a6b7af571f8c4ef1b633cc88d413b2c4b9e37a656d7cab925b6d3f05e",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/architecture-v4.log",
+      "scope": "committed-delta",
+      "bytes": 1665,
+      "sha256": "363610c125ade393046c5409c54c187b7a0e04e5b8b6d6484015a455b06a90a7",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/browser.log",
+      "scope": "committed-delta",
+      "bytes": 996,
+      "sha256": "937dcd88c4136e9fbd7e5b56540467d851bed6fbec277e0b626e6ecc74e48605",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/catalog-v5.log",
+      "scope": "committed-delta",
+      "bytes": 14518,
+      "sha256": "f58097dcb59f6bcc5420fde212467c85e442c439aa7bf9fa2d463bbd492f3602",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/commissioning-v5.log",
+      "scope": "committed-delta",
+      "bytes": 643,
+      "sha256": "70cce98db7dda74b6a54424cc1e7e429ae014ec3d27cc7b5ab4cfce83b668cd8",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/cluster-script-syntax.log",
+      "scope": "committed-delta",
+      "bytes": 238,
+      "sha256": "d76010c5d7700ce319b823b55771639c7fbd4d709186f444a7424f9e837e1e6a",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/device-bench-v5.log",
+      "scope": "committed-delta",
+      "bytes": 430,
+      "sha256": "f5cec8544e3c000826d03feccb2d9fee137fd1928849ad919ab9356748c1a8a5",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/compute-provider-v5.log",
+      "scope": "committed-delta",
+      "bytes": 522,
+      "sha256": "bd6884847d0332111ac6411c16d6f002e17e616048edbc85157c26476f0ed72a",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/energy-fleet-backup-v5.log",
+      "scope": "committed-delta",
+      "bytes": 775,
+      "sha256": "6dd6e3838013ca34d1399e8571203e2f5af626c35784b15a11e2b09854e7760c",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/fleet-ha-v5.log",
+      "scope": "committed-delta",
+      "bytes": 835,
+      "sha256": "08ab96057dbb42782e60a317a4c9d4c257abced28e6bb57fa70b0a8d5ea3abab",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/fleet-load-v5.log",
+      "scope": "committed-delta",
+      "bytes": 504,
+      "sha256": "225b1ea09bab7de3b26c2b0f7699e41df99c85a53458d6b700d59dac7791eab7",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/governance-v5.log",
+      "scope": "committed-delta",
+      "bytes": 600,
+      "sha256": "ee6ad3953675f339243d4f19953561a798067b354417a14171a9656c83bf84f3",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/investor-browser.log",
+      "scope": "committed-delta",
+      "bytes": 614,
+      "sha256": "bf8d14bb0e147a9613bea58d0883e2a35acdfd7dac0abacd577b721efbb23f58",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/investor-fleet.log",
+      "scope": "committed-delta",
+      "bytes": 4334,
+      "sha256": "d2bc634a54d3178bb8467ab30279e2ce1e19d95249a97e18d24bff37758e9bd0",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/investor-launcher.log",
+      "scope": "committed-delta",
+      "bytes": 557,
+      "sha256": "d9b73f76140572e50f2a37b1825bec9e50d5f565aa9bc12a3102143094af8ad1",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/investor.log",
+      "scope": "committed-delta",
+      "bytes": 1186,
+      "sha256": "2eef240a2219742fbda8000f815b921ace04faf4153d57fb7f7688bd6c0bcc6b",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/manifest.json",
+      "scope": "committed-delta",
+      "bytes": 147659,
+      "sha256": "fc90e993edd622ac57bf9f165f865baf7225598a62f127be55d866d99aee60b1",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/regional-tls-v5.log",
+      "scope": "committed-delta",
+      "bytes": 496,
+      "sha256": "c6687efa1fd3043cd22f3a1672607cb857a273806e3f7ba1a7577269d63cb744",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/manual-article-census.csv",
+      "scope": "committed-delta",
+      "bytes": 14037,
+      "sha256": "4c5c838391f28d21f4b461430ae5cc8b39741a89f3d757c9a2853f4d4343d0df",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v6-placement.log",
+      "scope": "committed-delta",
+      "bytes": 363,
+      "sha256": "606e5f4c2d2a34727c99326b076ad722c5a2678e9a739f0533a04445f81c74a9",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v6.log",
+      "scope": "committed-delta",
+      "bytes": 446,
+      "sha256": "280cee62017c780fe2aa5cefde451dc6956514335b859e43a1e5d89e1fc3b393",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v61-advisories.log",
+      "scope": "committed-delta",
+      "bytes": 416,
+      "sha256": "75e6d527c503826ce030e6203343eec4975feb2ea25087d365a60896263431a0",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v61-meters.log",
+      "scope": "committed-delta",
+      "bytes": 417,
+      "sha256": "ec0b10180d81158d223c04bdc6b4203173835365df4e0cb8fd85abf9d3ef4303",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v61-recovery.log",
+      "scope": "committed-delta",
+      "bytes": 540,
+      "sha256": "97606d992315e27fdbf8e6fa4c77340f26e704e3b7702f2e6d6c232c75456287",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v62-alarm-integration.log",
+      "scope": "committed-delta",
+      "bytes": 912,
+      "sha256": "f5d1221f586aa258d509f97115a6b073f61b107425ac7466fc42a8a62d9d7e2c",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v62-alarms.log",
+      "scope": "committed-delta",
+      "bytes": 5805,
+      "sha256": "8a92f3bc7a95641f5fd8ff7ab43afcf5f760e4365a9dfc14c79d7d49de1d2bb9",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v62-demo.log",
+      "scope": "committed-delta",
+      "bytes": 964,
+      "sha256": "8b34aae4b693455eb9fad9c8257b535a88966b0ab78bf2826d267b9107804d33",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v62-identity.log",
+      "scope": "committed-delta",
+      "bytes": 1932,
+      "sha256": "5f2d22b40752f855ea7faa54b3e9880148263b22ea2811daa5a1a938713fa219",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v62-deployment.log",
+      "scope": "committed-delta",
+      "bytes": 1726,
+      "sha256": "d0c3b58dd9b3e912eefdb42bc29948f1da73151f6be861a1a6cf678550917f93",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v62-power.log",
+      "scope": "committed-delta",
+      "bytes": 969,
+      "sha256": "a2617c3e7c12989f2e85694a45c8cb61d86819dff6bd69104a1f4b9a4c644909",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v62-meter-quantities.log",
+      "scope": "committed-delta",
+      "bytes": 576,
+      "sha256": "032eb7e24f3e70b896ad034c0fa98d89fe28e3bd7d1456d7a8c041966d148724",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v62-provenance.log",
+      "scope": "committed-delta",
+      "bytes": 899,
+      "sha256": "ddb1ca9b1c23851a94ce346f01a32ec49051829cbe69f5191894dafed4f6199f",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v62-reporting.log",
+      "scope": "committed-delta",
+      "bytes": 3059,
+      "sha256": "4345b9680dd7b19a2320786520e47368ce93576435eeee7351b756b8be8a121e",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v62-sensors.log",
+      "scope": "committed-delta",
+      "bytes": 1287,
+      "sha256": "92b16c2b7d2833a1acbcfa269e43d522eacab1bbdc94ff82398b0e059e6c8b74",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v62-sync.log",
+      "scope": "committed-delta",
+      "bytes": 1428,
+      "sha256": "24c2d7c86f2a681f26c00bb5eec9be7a47a8567494bef7c568e49294d02cf344",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v62-telemetry.log",
+      "scope": "committed-delta",
+      "bytes": 1985,
+      "sha256": "6c74f08b81cd708fc6cbc4ceddcc3985764d0c201316fcb397e4f06752d00a47",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v62-thermal.log",
+      "scope": "committed-delta",
+      "bytes": 1275,
+      "sha256": "9916c4d4ca9400c3acbb195e260aeb7c432b4192c0ace4f79606ff93e3646b9d",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v62-traceability.log",
+      "scope": "committed-delta",
+      "bytes": 465,
+      "sha256": "e6440e4eb53be41a002e1545228a266342f993d53eb1cf22eaa7f99f4e25704c",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v62-viewer.log",
+      "scope": "committed-delta",
+      "bytes": 648,
+      "sha256": "87b9c2fbfd9f740e2e2ae3e20031513c1389bdae3ed7b50fcd5840cc9e768e18",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v62-workloads.log",
+      "scope": "committed-delta",
+      "bytes": 1591,
+      "sha256": "60a22e1d00b970f114ac8bf73cb0916d61ebb7595ea772b874ac12d34d4e607a",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v63-contracts.log",
+      "scope": "committed-delta",
+      "bytes": 1476,
+      "sha256": "99cf72708b5e0d3b847b9082402620b51be9d468c7294fafa809ab0a23933d93",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v63-evidence.log",
+      "scope": "committed-delta",
+      "bytes": 1140,
+      "sha256": "6f8edf0dcb04654093674cecd75d551f23bb79e34881eec06751e2fe839f330e",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/snow-v63-freshness.log",
+      "scope": "committed-delta",
+      "bytes": 1862,
+      "sha256": "1c61a579ceed476a66328312e943a52b274ed3af6221ab10cc74321dd852c353",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/source-census.json",
+      "scope": "committed-delta",
+      "bytes": 108140,
+      "sha256": "1cd41a8e59608e0de2c256af3f6cff87a6988f75774069e55c9b9a9edbfea46d",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/source-to-test-matrix.csv",
+      "scope": "committed-delta",
+      "bytes": 398732,
+      "sha256": "a61866c9f77a28da95866698fc0f121ec2a26b30d68b2e33e1746696bdcfb499",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/source-to-test-matrix.json",
+      "scope": "committed-delta",
+      "bytes": 541909,
+      "sha256": "84b819c87a81a9059fc179af56ce1b530fd33e6d71e2406ef01ac8cbd85d1af1",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/source-to-test-matrix.md",
+      "scope": "committed-delta",
+      "bytes": 225828,
+      "sha256": "1afd3b95e64c121f04f69003ec773d005a8f9b0255d63bee4cc0e9d5af65041b",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/v62-cluster-script-syntax.log",
+      "scope": "committed-delta",
+      "bytes": 238,
+      "sha256": "dd3ee1734a48c6dc1f6d9fa64a401485df0181522ea987734d48ee79d79f9914",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/verification-summary.md",
+      "scope": "committed-delta",
+      "bytes": 10866,
+      "sha256": "4374e9f046d4cd818690c6c76c942fe8eb5dfc03be3cd6487981c059088850a1",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/viewer-browser.log",
+      "scope": "committed-delta",
+      "bytes": 1091,
+      "sha256": "da5dd7f49b61354dd733def201724c587fe85d8324e708c7f29df320ae31b7cc",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/pre-ids-47954322738/software-artifact.zip!/verification/workset-compute.log",
+      "scope": "committed-delta",
+      "bytes": 609,
+      "sha256": "2a49776b308d842a704bd6af568c8db618519119d0984c60b65102ceac1fa52c",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/email-handoff/REVIEW.md",
+      "scope": "committed-delta",
+      "bytes": 5572,
+      "sha256": "4607e5f2c5f1362924ce91fe3d256b9f3382cd4064ab8e2038a954fc1769ea6d",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/email-handoff/focused-review.json",
+      "scope": "committed-delta",
+      "bytes": 2685,
+      "sha256": "2d6f4886c81b1ff330c536bce8db7e1897e0b44f6775f6d5590d89217a0eba4d",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/email-handoff/handoff-provenance.json",
+      "scope": "committed-delta",
+      "bytes": 861,
+      "sha256": "e1aff38d969fb369d29e018876efb9001512b0deca2e41858181a50c31f63935",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/email-handoff/snow-v62-identity.log",
+      "scope": "committed-delta",
+      "bytes": 1783,
+      "sha256": "de893e1451004281dd73cb74b346d5e50e959ba26de06e76d354d361b0db4800",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/email-handoff/snow-v62-meter-quantities.log",
+      "scope": "committed-delta",
+      "bytes": 427,
+      "sha256": "876d70f88e0efe49981ec69b5ba8689c2ebe463ad817ff1c710c57cd5776d1d7",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/email-handoff/snow-v62-provenance.log",
+      "scope": "committed-delta",
+      "bytes": 750,
+      "sha256": "1ba848fceefd303ec89afba66cc225f0692a64fbd1ad03a827f295ecfe1cd6b4",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/email-handoff/snow-v62-telemetry.log",
+      "scope": "committed-delta",
+      "bytes": 1836,
+      "sha256": "4f564ebdd60d248ff8dd188af86efe8ade81cd90ed4aea862ade10c4172d1fca",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/freeze.json",
+      "scope": "committed-delta",
+      "bytes": 1625,
+      "sha256": "2971dceda6e7997f2d1e180dadf3832794444c153b9a8423c1209962fdf73f5a",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/ids-author/README.md",
+      "scope": "committed-delta",
+      "bytes": 565,
+      "sha256": "20a9141a2a583f19302ea18716f0c834352af126e3ceb51d6e04b931bf3068bc",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/ids-author/independent-review.json",
+      "scope": "committed-delta",
+      "bytes": 5379,
+      "sha256": "63ca0709bd1ca32746a9c58abe611d3898ae6212884beac31554f1d88f19d466",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/ids-author/intrusion-before.log",
+      "scope": "committed-delta",
+      "bytes": 1074,
+      "sha256": "56437d20759cc347f74fcfdf11beeff34ae242532a4b99b6cbd0eda1a6311b77",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/ids-author/intrusion-final-authored.log",
+      "scope": "committed-delta",
+      "bytes": 2072,
+      "sha256": "fc93153cc4e4c690d7ab2a962159476aebe86adbd48453a61a1f1cf92d64fbc2",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/ids-author/intrusion-first-expanded.log",
+      "scope": "committed-delta",
+      "bytes": 1588,
+      "sha256": "d99ddbfcb540b2be920c4744a5bbd15aa39cac993583c1ba87c8f624a209fe1b",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/ids-author/intrusion-freeze.json",
+      "scope": "committed-delta",
+      "bytes": 1171,
+      "sha256": "5095ff5ae41cddd711a79152f511f2ebdb368034e6684e2359900d2b9b55add2",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/ids-independent/REVIEW.md",
+      "scope": "committed-delta",
+      "bytes": 4968,
+      "sha256": "faa1a87b5dd183f57bdc8ef40dcb09b36d3803140c96ee6696596e2658e81451",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/ids-independent/authored-suite.log",
+      "scope": "committed-delta",
+      "bytes": 1935,
+      "sha256": "2678cf522f872013bd6dd9da3e014411607973f305bb84787df0770f144dc97e",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/ids-independent/final-review.json",
+      "scope": "committed-delta",
+      "bytes": 2467,
+      "sha256": "78dfae2036349f34cace8e26d12c8f86ba9189011ba1a49f6549eb6eba7b2718",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/ids-independent/independent-probes-final.log",
+      "scope": "committed-delta",
+      "bytes": 534,
+      "sha256": "6a059b18189a47e64bb8fdd3a43de159b5634eb052e2cf4a6abeee1bda3f3307",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/ids-independent/probes-first.log",
+      "scope": "committed-delta",
+      "bytes": 405,
+      "sha256": "4bb087c800ac20e0a2518848158153e71226c48820942f87169215b5d9daf3c4",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/ids-independent/probes.js",
+      "scope": "committed-delta",
+      "bytes": 8790,
+      "sha256": "c2a6590e4f9b25cb055cc3fe3b8899f6b8bb04dd495347e74d2bc98b2fd85a2f",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/integration/evidence-guards.log",
+      "scope": "committed-delta",
+      "bytes": 1109,
+      "sha256": "2ca49167594072abd955db0e1548c826b753a255600f2ffc9b63abcc5b8e27b1",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/integration/mapping-comparison.json",
+      "scope": "committed-delta",
+      "bytes": 202,
+      "sha256": "563a283c48031b0918e4236c3d1f843ed6f2d3a09d19ada3ade55a71d3ba39e8",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/integration/old-acceptance-rejection.json",
+      "scope": "committed-delta",
+      "bytes": 351,
+      "sha256": "5acb7e5ac1e3c991810327bf7f293a0805c4e48a26dd1f4fc7b0632a14d10918",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/integration/root-integration-review.json",
+      "scope": "committed-delta",
+      "bytes": 2901,
+      "sha256": "ddb0245da6eb0e4bd789d934e7cbab232da7a1fdfb11b09045b4b767e7382afa",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/root-integration/snow-v62-demo.log",
+      "scope": "committed-delta",
+      "bytes": 839,
+      "sha256": "39f66074574e43b1ffa8f2be3098a6ab4c857b3e027d8e0aebae76d4cfa772ea",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/root-integration/snow-v62-traceability.log",
+      "scope": "committed-delta",
+      "bytes": 192,
+      "sha256": "7247d30ac53cbed9cb5950d171ae8ba85ca77caacc21f8232120f2ca1d6cbba3",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/root-integration/snow-v62-viewer.log",
+      "scope": "committed-delta",
+      "bytes": 381,
+      "sha256": "b6a09902cca618410db71076a056791e41ec4e9672ad382c27125ae8e23eb09b",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/root-integration/snow-v63-evidence.log",
+      "scope": "committed-delta",
+      "bytes": 920,
+      "sha256": "f851784cce73e71ee8e3a546e223f1260fa14a089d75e46a91df6d63fe645c62",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/root-integration/snow-v63-intrusion.log",
+      "scope": "committed-delta",
+      "bytes": 1886,
+      "sha256": "55f4144853fe606058fbca0eb2d7c275b4c0c29db5aa00446be2ec8422385949",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/runtime/REVIEW.md",
+      "scope": "committed-delta",
+      "bytes": 4116,
+      "sha256": "81ece2973ccb2491b5db8d6c225f74092e89b626143926b6b43f92d40d994fe4",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/runtime/focused-results.json",
+      "scope": "committed-delta",
+      "bytes": 2369,
+      "sha256": "9a03c175c6b31343a6b7e9f119bce49edb8e2c94c110b19625aefc0417d09196",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/runtime/review-input.json",
+      "scope": "committed-delta",
+      "bytes": 1684,
+      "sha256": "0ad21aa80ec1cd70ed5d4d919994ec4a96a02ed87f543d5460cb1caad942a394",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/runtime/review-result.json",
+      "scope": "committed-delta",
+      "bytes": 5957,
+      "sha256": "54ab00eb10d896ec505bbf6d01e64f4da4332169b423e2ea530078a82aebda9f",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/runtime/snow-v62-workloads.log",
+      "scope": "committed-delta",
+      "bytes": 1370,
+      "sha256": "0fe11348295469b1a8f121e752667bd8b066db376ce10aeb183fcf3806e27d58",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/runtime/snow-v63-contracts.log",
+      "scope": "committed-delta",
+      "bytes": 1255,
+      "sha256": "4e3eb42930d5fc019c65354800574276ea4951d79ccb5945a490d1e263d4020c",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/runtime/snow-v63-freshness.log",
+      "scope": "committed-delta",
+      "bytes": 1641,
+      "sha256": "5c7a9aa928ba259aadd69a09a383e297fe1bb0991d73313a61877ab33dfe6d3c",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/viewer-integration/commands.json",
+      "scope": "committed-delta",
+      "bytes": 645,
+      "sha256": "0123c65c8708790737c5e41c7a41404b05837aa794010d0e88fde3084a77fd22",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/viewer-integration/ids-viewer-guards.js",
+      "scope": "committed-delta",
+      "bytes": 2610,
+      "sha256": "b82c1472d654345dd656312bb2f54141cee4f2a30cbf9b5adfe18710deae1544",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/viewer-integration/ids-viewer-guards.log",
+      "scope": "committed-delta",
+      "bytes": 593,
+      "sha256": "933c5823d021954f3d119fcc88d6cb5903460b768abfbfe04bb4bb2f3bdc9039",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/viewer-integration/review.json",
+      "scope": "committed-delta",
+      "bytes": 3642,
+      "sha256": "f05a8a57106188ae164b56358095a7940488be113d54eb0d3a8bb729c506f0d8",
+      "type": "utf8-text",
+      "jsonParsed": true
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/viewer-integration/snow-v62-demo.log",
+      "scope": "committed-delta",
+      "bytes": 1024,
+      "sha256": "677ce1b08b1ccb5c21b5db9b449c16df2c79d2f155768dba1855d34ae77293fa",
+      "type": "utf8-text"
+    },
+    {
+      "path": "evidence/snow-v63/review/completion/viewer-integration/snow-v62-viewer.log",
+      "scope": "committed-delta",
+      "bytes": 568,
+      "sha256": "2f078168848d41686e02cf0943b70e2c67109cd8b4094a906511232cb193b430",
+      "type": "utf8-text"
+    },
+    {
+      "path": "runtime/snow-v6/intrusion-demo.js",
+      "scope": "committed-delta",
+      "bytes": 6075,
+      "sha256": "75ec39f36367d51ccc8300b4a4fa1d672c4b20f7a3290ce675cfd7de44ce4c58",
+      "type": "utf8-text"
+    },
+    {
+      "path": "runtime/snow-v6/intrusion-reporting.js",
+      "scope": "committed-delta",
+      "bytes": 22099,
+      "sha256": "ca0a9ccd67019c0e0d11f7be1a05512b64639157b9ee17ae48efcc531f859da6",
+      "type": "utf8-text"
+    },
+    {
+      "path": "runtime/snow-v6/report-viewer.js",
+      "scope": "committed-delta",
+      "bytes": 29641,
+      "sha256": "2b72fd317afe6400d606ebeb813da8fcdd99d5480fb05f5f11f367667f0a5ca6",
+      "type": "utf8-text"
+    },
+    {
+      "path": "runtime/snow-v6/review-demo.js",
+      "scope": "committed-delta",
+      "bytes": 38312,
+      "sha256": "4cfab82c68ac9d4cdd76b290c5172f9e9feb0f59f908c7ddef0f249aeae1b213",
+      "type": "utf8-text"
+    },
+    {
+      "path": "scripts/snow-v63-combine-acceptance.js",
+      "scope": "committed-delta",
+      "bytes": 18258,
+      "sha256": "b6bca876e16f808a263c59002e1442ea0dee1a568106a1802c8fd78589bc99bc",
+      "type": "utf8-text"
+    },
+    {
+      "path": "scripts/verify-snow-v62.js",
+      "scope": "committed-delta",
+      "bytes": 6529,
+      "sha256": "3ed1ad6ad3e2b6a89bc3a0a766c38b1c58e6fd2f29541f042e6e2bbbb488fac7",
+      "type": "utf8-text"
+    },
+    {
+      "path": "tests/snow-v62-demo.js",
+      "scope": "committed-delta",
+      "bytes": 7178,
+      "sha256": "03db75259943c3b60355443013f61ace080853f54389b86b0ce8272275910da8",
+      "type": "utf8-text"
+    },
+    {
+      "path": "tests/snow-v62-traceability.js",
+      "scope": "committed-delta",
+      "bytes": 3210,
+      "sha256": "c127298242712d2dc00e38700c16dc40d5343a1e4fbe4e1d97c013cd825e231a",
+      "type": "utf8-text"
+    },
+    {
+      "path": "tests/snow-v62-viewer-browser.js",
+      "scope": "committed-delta",
+      "bytes": 11744,
+      "sha256": "f0f247c935379d417adfc5a8caa6dece0431146908424c0dbe78b8abfdbe97a2",
+      "type": "utf8-text"
+    },
+    {
+      "path": "tests/snow-v62-viewer.js",
+      "scope": "committed-delta",
+      "bytes": 8738,
+      "sha256": "205e20df97a12aa6854763628fa0a4236da4f1a05fe409d0daa478c9284f2a0d",
+      "type": "utf8-text"
+    },
+    {
+      "path": "tests/snow-v63-evidence.js",
+      "scope": "committed-delta",
+      "bytes": 10052,
+      "sha256": "480c6cd0d161f35bf6edd7058bd356dd16815b5beb745c9bef52e8a4426a1155",
+      "type": "utf8-text"
+    },
+    {
+      "path": "tests/snow-v63-intrusion.js",
+      "scope": "committed-delta",
+      "bytes": 18085,
+      "sha256": "36b632af48d6f2668055849f500aafa5ea98b642355f2c84e91eff9dc484c032",
+      "type": "utf8-text"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+[
+  {
+    "at": 0,
+    "kind": "feeds",
+    "fields": {
+      "count": 1
+    },
+    "gridAvailable": true,
+    "intactFeeds": 1,
+    "running": 9,
+    "firstCapW": 11700,
+    "bothAt": null,
+    "feedLostAt": 0
+  },
+  {
+    "at": 1,
+    "kind": "feeds",
+    "fields": {
+      "count": 2
+    },
+    "gridAvailable": true,
+    "intactFeeds": 2,
+    "running": 9,
+    "firstCapW": 11700,
+    "bothAt": 1,
+    "feedLostAt": 0
+  },
+  {
+    "at": 2,
+    "kind": "grid",
+    "fields": {
+      "up": false
+    },
+    "gridAvailable": false,
+    "intactFeeds": 2,
+    "running": 0,
+    "firstCapW": null,
+    "bothAt": 1,
+    "feedLostAt": 0
+  },
+  {
+    "at": 301,
+    "kind": "clock",
+    "fields": {},
+    "gridAvailable": false,
+    "intactFeeds": 2,
+    "running": 0,
+    "firstCapW": null,
+    "bothAt": null,
+    "feedLostAt": null
+  },
+  {
+    "at": 302,
+    "kind": "grid",
+    "fields": {
+      "up": true
+    },
+    "gridAvailable": true,
+    "intactFeeds": 2,
+    "running": 0,
+    "firstCapW": null,
+    "bothAt": null,
+    "feedLostAt": null
+  },
+  {
+    "at": 422,
+    "kind": "clock",
+    "fields": {},
+    "gridAvailable": true,
+    "intactFeeds": 2,
+    "running": 1,
+    "firstCapW": null,
+    "bothAt": null,
+    "feedLostAt": null
+  }
+]

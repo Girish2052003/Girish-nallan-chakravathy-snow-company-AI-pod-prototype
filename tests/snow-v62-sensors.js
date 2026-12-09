@@ -51,8 +51,16 @@ function thresholds(){
     assert(evaluate({[tag]:9.999}).alarms.some(a=>a.id==='inlet-cold'&&a.triggeredTags.includes(tag)));
   }
   v=evaluate({'AT-101':1e6,'MT-101':100,'PDT-102':150});
-  assert.deepEqual(active(v),['blocked-intake']);assert.equal(v.holdsWork,false);
-  console.log('PASS W18 exact >32, <10, >30 and >=150 boundaries; simultaneous hot/cold racks retained; P2 alone degrades without a work hold; no ash/storm threshold invented');
+  assert.deepEqual(active(v),['blocked-intake']);assert.equal(v.alarms[0].priority,2);
+  assert.equal(v.holdsWork,true);assert.equal(v.status,'HOLD');
+  for(const dp of [0,149,149.999]){
+    const clear=evaluate({'PDT-102':dp});assert.equal(clear.holdsWork,false);assert(!active(clear).includes('blocked-intake'));
+  }
+  for(const dp of [150,150.001,300]){
+    const blocked=evaluate({'PDT-102':dp});assert.equal(blocked.holdsWork,true);
+    assert.deepEqual(active(blocked),['blocked-intake']);assert.equal(blocked.alarms[0].priority,2);
+  }
+  console.log('PASS W18 exact >32, <10, >30 and >=150 boundaries; simultaneous hot/cold racks retained; D33 blocked intake holds local work while remaining P2; no ash/storm threshold invented');
 }
 function quality(){
   for(const tag of EXPECTED){

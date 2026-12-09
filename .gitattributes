@@ -1,0 +1,3 @@
+# Preserve this downloaded GitHub job log byte-for-byte, including timestamped
+# blank lines. Source-code whitespace checks are unchanged.
+evidence/snow-v63/development/pr5-security-failure-147069344113.log -whitespace

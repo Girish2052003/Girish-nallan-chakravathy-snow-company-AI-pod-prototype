@@ -1,0 +1,65 @@
+[
+    {
+        "Id": "sha256:194068f84949f79dca8527c1e0578d9cd90f0bcd82a359bdb0d2d5bfe9d61185",
+        "RepoTags": [],
+        "RepoDigests": [
+            "kindest/node@sha256:07b2536e30b803ed61d1677a79df6115f798ce64c80f9e22f6ed45afd09323c0"
+        ],
+        "Parent": "",
+        "Comment": "",
+        "Created": "2026-08-26T15:41:41.158618834-05:00",
+        "DockerVersion": "",
+        "Author": "",
+        "Config": {
+            "Hostname": "",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": false,
+            "AttachStderr": false,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "container=docker",
+                "HTTP_PROXY=",
+                "HTTPS_PROXY=",
+                "NO_PROXY="
+            ],
+            "Cmd": null,
+            "Image": "",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": [
+                "/usr/local/bin/entrypoint",
+                "/sbin/init"
+            ],
+            "OnBuild": null,
+            "Labels": null,
+            "StopSignal": "SIGRTMIN+3"
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 899475701,
+        "GraphDriver": {
+            "Data": {
+                "LowerDir": "/var/lib/docker/overlay2/1d059317652d6596b60b00ae081f1fa80ba3715b2939533e8c7e54c82900aa91/diff",
+                "MergedDir": "/var/lib/docker/overlay2/605b0fb7f213844db2427f359f2425c424968ae76f8da6fc98fb4393df5c69b8/merged",
+                "UpperDir": "/var/lib/docker/overlay2/605b0fb7f213844db2427f359f2425c424968ae76f8da6fc98fb4393df5c69b8/diff",
+                "WorkDir": "/var/lib/docker/overlay2/605b0fb7f213844db2427f359f2425c424968ae76f8da6fc98fb4393df5c69b8/work"
+            },
+            "Name": "overlay2"
+        },
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:3bad97b3839d8db1c9774f6254920644439a7fe536d760b3c359b8daf771c669",
+                "sha256:aca25ac1c471c3f979f0945b3a7365e8ce57eef3df10dcbf2900edd6a6482019"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "0001-01-01T00:00:00Z"
+        }
+    }
+]

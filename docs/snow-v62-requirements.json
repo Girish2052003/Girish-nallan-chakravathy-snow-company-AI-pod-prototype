@@ -5,13 +5,13 @@
   "evidenceRule": "Resolve actualResult with scripts/render-snow-v62-evidence.js and the clean-run manifest. Do not equate source inventory or a mock with field acceptance.",
   "counts": {
     "timChecks": 9,
-    "additionalPublicItems": 54,
+    "additionalPublicItems": 55,
     "alarmPredicates": 43,
     "preservedV5": 36,
     "legacyUserClauses": 12,
     "emailScopeItems": 7,
     "currentUserConstraints": 10,
-    "totalRows": 171
+    "totalRows": 172
   },
   "requirements": [
     {
@@ -34,17 +34,19 @@
         "runtime/snow-v6/fixture-network.js",
         "runtime/snow-v6/deployment-process.js"
       ],
-      "positiveTest": "Fibre to 4G to fibre; offline local ash; ordered signed durable reconciliation after independent process termination/restart.; isolated process package also verifies pinned TLS reporting and disk projection preservation while the edge transport is cut Initial observation failure before NOC startup and an accepted observation with lost acknowledgment retain exact pending bytes/sequence; after retry, a current observation precedes dispatch. Actual process acceptance starts XS before NOC.",
-      "negativeTest": "Wrong keys, source replacement, rollback, lost ACK, replay, history gaps and stale observations are rejected or visibly uncertain. Duplicate acknowledgment cannot refresh stale authority, changed-payload replay and new-boot owner replacement remain denied, and a safety change during the second publication blocks dispatch with a maximum of two observation sends per cycle.",
+      "positiveTest": "Fibre to 4G to fibre; offline local ash; ordered signed durable reconciliation after independent process termination/restart.; isolated process package also verifies pinned TLS reporting and disk projection preservation while the edge transport is cut Initial observation failure before NOC startup and an accepted observation with lost acknowledgment retain exact pending bytes/sequence; after retry, a current observation precedes dispatch. Actual process acceptance starts XS before NOC. A separately signed current frontier binds immutable queued-page receipts to source production time, current head and durable delivery sequence; complete current capture is required for usable fixture freshness.",
+      "negativeTest": "Wrong keys, source replacement, rollback, lost ACK, replay, history gaps and stale observations are rejected or visibly uncertain. Duplicate acknowledgment cannot refresh stale authority, changed-payload replay and new-boot owner replacement remain denied, and a safety change during the second publication blocks dispatch with a maximum of two observation sends per cycle. Delayed first delivery, multi-page catch-up, lost ACK, replay and restart cannot refresh old observations. Clock rollback remains uncertain through NOC restart and across pods; legacy captures without production time remain unknown.",
       "tests": [
         "tests/snow-v62-sync.js",
         "tests/snow-v62-provenance.js",
         "tests/snow-v62-demo.js",
-        "tests/snow-v62-deployment.js"
+        "tests/snow-v62-deployment.js",
+        "tests/snow-v62-workloads.js",
+        "tests/snow-v63-freshness.js"
       ],
       "verificationLevel": "verified in simulation",
       "verifiedScope": "Local synthetic plant and loopback processes only",
-      "remainingGap": "Authorized router/VPN/carrier setup, management/customer VLAN policy, surveyed routes, actual session failover, measured bandwidth and long-loss retention.",
+      "remainingGap": "Authorized router/VPN/carrier setup, management/customer VLAN policy, surveyed routes, actual session failover, measured bandwidth and long-loss retention. Separate physical hosts still require approved clock synchronization/skew/quality and device capture-time guarantees; the shared fixture-clock assumption is not hardware attestation.",
       "fieldAccepted": false,
       "actualResult": {
         "status": "RESOLVE_FROM_RAW_VERIFICATION_MANIFEST",
@@ -99,8 +101,8 @@
       "implementation": [
         "runtime/snow-v6/identity.js"
       ],
-      "positiveTest": "Durable signed enrollment; separate XS 9 and P40 21 BMC plus router/switch inventories; signed rotation/revocation and fresh-process restart.",
-      "negativeTest": "Used/expired permits, wrong role/pod/key, replay, unsigned durable mode, rotation substitution, old/revoked key, clock rollback and 1024-device race denied.",
+      "positiveTest": "Durable signed enrollment; separate XS 9 and P40 21 BMC plus router/switch inventories; signed rotation/revocation and fresh-process restart. Restored pending state preserves exact approved permit/proof bindings; a legacy orphaned superseded challenge is discarded without widening or losing its valid replacement permit.",
+      "negativeTest": "Used/expired permits, wrong role/pod/key, replay, unsigned durable mode, rotation substitution, old/revoked key, clock rollback and 1024-device race denied. Eight detached inconsistent persisted-record copies are rejected before use. This consistency guard does not claim integrity against arbitrary administrator rewriting.",
       "tests": [
         "tests/snow-v62-identity.js",
         "tests/snow-v62-demo.js"
@@ -134,13 +136,14 @@
         "runtime/snow-v6/model.js",
         "runtime/snow-v6/reporting.js"
       ],
-      "positiveTest": "All 42 source rows plus supplemental IRC condition, grouped clauses, boundaries, UPS escalation, low-air dwell, signed delivery and alarm lifecycle.",
-      "negativeTest": "Wrong profile, stale/missing/invalid evidence, conflicting/late captures, all-IRC contradictory counts, ASD fire versus negative summary, and severe-latch clearing denied or held.",
+      "positiveTest": "All 42 source rows plus supplemental IRC condition, grouped clauses, boundaries, UPS escalation, low-air dwell, signed delivery and alarm lifecycle. Blocked intake at150Pa retains P2 while stopping modeled servers and holding work. Fire stages retain prior severity with explicit uncertainty until usable complete evidence supports recovery.",
+      "negativeTest": "Wrong profile, stale/missing/invalid evidence, conflicting/late captures, all-IRC contradictory counts, ASD fire versus negative summary, and severe-latch clearing denied or held. Partial UNKNOWN fire clauses cannot de-escalate even when the optional aggregate unknown list is omitted; clear intake readings cannot reset a confirmed local protective latch.",
       "tests": [
         "tests/snow-v62-alarms.js",
         "tests/snow-v62-alarm-integration.js",
         "tests/snow-v62-reporting.js",
-        "tests/snow-v62-demo.js"
+        "tests/snow-v62-demo.js",
+        "tests/snow-v63-contracts.js"
       ],
       "verificationLevel": "verified in simulation",
       "verifiedScope": "Local synthetic plant and loopback processes only",
@@ -169,15 +172,16 @@
         "runtime/snow-v6/workload-bridge.js",
         "runtime/snow-v6/push-sync.js"
       ],
-      "positiveTest": "Compute stops in model; network/battery milestones and staged restart; actual local CPU stop acknowledgment precedes destination execution; coordinator restart retains reservations.; deployed process entrypoints retain possible owners across NOC/edge SIGKILL and deny new-boot implicit release Initial observation failure before NOC startup and an accepted observation with lost acknowledgment retain exact pending bytes/sequence; after retry, a current observation precedes dispatch. Actual process acceptance starts XS before NOC.",
-      "negativeTest": "No transfer from desired move, stale/wrong-revision or forged stop flag; pinned/cross-tenant/locality moves denied; renewed grid loss resets wait; missing IRC holds stagger. Duplicate acknowledgment cannot refresh stale authority, changed-payload replay and new-boot owner replacement remain denied, and a safety change during the second publication blocks dispatch with a maximum of two observation sends per cycle.",
+      "positiveTest": "Compute stops in model; network/battery milestones and staged restart; actual local CPU stop acknowledgment precedes destination execution; coordinator restart retains reservations.; deployed process entrypoints retain possible owners across NOC/edge SIGKILL and deny new-boot implicit release Initial observation failure before NOC startup and an accepted observation with lost acknowledgment retain exact pending bytes/sequence; after retry, a current observation precedes dispatch. Actual process acceptance starts XS before NOC. Both-feeds recovery requires300 uninterrupted energized seconds; grid loss interrupts the interval and a return while unpowered cannot start it.",
+      "negativeTest": "No transfer from desired move, stale/wrong-revision or forged stop flag; pinned/cross-tenant/locality moves denied; renewed grid loss resets wait; missing IRC holds stagger. Duplicate acknowledgment cannot refresh stale authority, changed-payload replay and new-boot owner replacement remain denied, and a safety change during the second publication blocks dispatch with a maximum of two observation sends per cycle. History-sensitive cases prevent counting a grid outage as stable feed operation, or reusing consumed recovery authority; legacy sheds with unknown cause stay held.",
       "tests": [
         "tests/snow-v62-power.js",
         "tests/snow-v62-workloads.js",
         "tests/snow-v62-alarm-integration.js",
         "tests/snow-v62-demo.js",
         "tests/snow-v6.js",
-        "tests/snow-v62-deployment.js"
+        "tests/snow-v62-deployment.js",
+        "tests/snow-v63-contracts.js"
       ],
       "verificationLevel": "verified in simulation",
       "verifiedScope": "Local synthetic plant and loopback processes only",
@@ -198,19 +202,20 @@
           "locator": "See corresponding W rows and source census"
         }
       ],
-      "exactRequirement": "Respond to XS one-feed 11.7 kW/server cap within10 seconds, fan 12.2 kW cap, cap failure/fallback and recovery; preserve P40 one-feed exception.",
+      "exactRequirement": "Respond to XS one-feed 11.7 kW/server cap within10 seconds, fan 12.2 kW cap, cap failure/fallback and recovery; preserve P40 one-feed exception. Configured shed priority1 is first; lower valid ordinal ranks are shed first. Equal ranks use ascending server ID as an explicit fixture tie policy; the accepted1..1000 bound is a fixture limit.",
       "applicableProfile": "XS then P40",
       "classification": "EXPLICIT_TIM_CHECK",
       "implementation": [
         "runtime/snow-v6/model.js",
         "runtime/snow-v6/workload-bridge.js"
       ],
-      "positiveTest": "Simulated per-server request/readback, workload throttling, explicit overloaded-PDU lowest-priority shedding every10 seconds and 5 minute stable feed restoration.",
-      "negativeTest": "Strict25.6 A boundary, stale/missing current, unavailable cap path, one-to-zero-to-two feed sequence and P40 one-feed negative case.",
+      "positiveTest": "Simulated per-server request/readback, workload throttling, explicit overloaded-PDU lowest-priority shedding every10 seconds and 5 minute stable feed restoration. Shed events record their recovery cause; only feed-related sheds can use feed restoration. Both-feeds recovery requires300 uninterrupted energized seconds; grid loss interrupts the interval and a return while unpowered cannot start it.",
+      "negativeTest": "Strict25.6 A boundary, stale/missing current, unavailable cap path, one-to-zero-to-two feed sequence and P40 one-feed negative case. Completed old feed episodes and later unrelated feed episodes cannot release fan-only sheds; rank0 and invalid ranks are rejected. History-sensitive cases prevent counting a grid outage as stable feed operation, or reusing consumed recovery authority; legacy sheds with unknown cause stay held.",
       "tests": [
         "tests/snow-v62-power.js",
         "tests/snow-v62-workloads.js",
-        "tests/snow-v62-demo.js"
+        "tests/snow-v62-demo.js",
+        "tests/snow-v63-contracts.js"
       ],
       "verificationLevel": "verified in simulation",
       "verifiedScope": "Local synthetic plant and loopback processes only",
@@ -240,8 +245,8 @@
         "runtime/snow-v6/validation.js",
         "runtime/snow-v6/recovery.js"
       ],
-      "positiveTest": "Cumulative electrical/thermal energy and16 normalized measurement channels retain full captured definition/hash/version, counter epoch and active interval through restart.",
-      "negativeTest": "Conflicting duplicate, wrong unit/channel/profile/hash, impossible snapshot, changed same-version definition, retrospective activation conflict and clock regression after de-duplication denied.",
+      "positiveTest": "Cumulative electrical/thermal energy and16 normalized measurement channels retain full captured definition/hash/version, counter epoch and active interval through restart. Meter-first configuration receipts bind the source profile durably, and older legitimately captured meter samples remain admissible after current state advances.",
+      "negativeTest": "Conflicting duplicate, wrong unit/channel/profile/hash, impossible snapshot, changed same-version definition, retrospective activation conflict and clock regression after de-duplication denied. A meter-first profile switch and present-state configuration rollback below an already accepted meter configuration are rejected after SQLite checkpoint reopen.",
       "tests": [
         "tests/snow-v62-provenance.js",
         "tests/snow-v62-meter-quantities.js",
@@ -287,7 +292,8 @@
         "tests/snow-v62-demo.js",
         "tests/snow-v61-advisories.js",
         "tests/hazards.test.js",
-        "tests/exposure.js"
+        "tests/exposure.js",
+        "tests/snow-v63-freshness.js"
       ],
       "verificationLevel": "verified in simulation",
       "verifiedScope": "Local synthetic plant and loopback processes only",
@@ -325,18 +331,20 @@
         "deploy/snow-v61/fixture.yaml",
         "deploy/snow-v61/check-cluster.sh"
       ],
-      "positiveTest": "One XS and one NOC OS process first, then P40: pinned TLS 1.3, signed durable reporting, real CPU stop/readback/reassignment, cap failure, transport cut and exact NOC disk preservation through SIGKILL; edge restart retains source identity and cannot release an older possible job owner. Deployment source pins separate durable StatefulSets, default-deny policies and no edge network ingress. Initial observation failure before NOC startup and an accepted observation with lost acknowledgment retain exact pending bytes/sequence; after retry, a current observation precedes dispatch. Actual process acceptance starts XS before NOC.",
-      "negativeTest": "Wrong TLS identity/source binding, wrong NOC pin, remote reset route, nonfixture target, pinned move and new-boot implicit release are denied. CNI/storage/image/restart acceptance requires the actual disposable cluster; local processes and manifest inspection cannot mark it passed. Duplicate acknowledgment cannot refresh stale authority, changed-payload replay and new-boot owner replacement remain denied, and a safety change during the second publication blocks dispatch with a maximum of two observation sends per cycle.",
+      "positiveTest": "One XS and one NOC OS process first, then P40: pinned TLS 1.3, signed durable reporting, real CPU stop/readback/reassignment, cap failure, transport cut and exact NOC disk preservation through SIGKILL; edge restart retains source identity and cannot release an older possible job owner. Deployment source pins separate durable StatefulSets, default-deny policies and no edge network ingress. Initial observation failure before NOC startup and an accepted observation with lost acknowledgment retain exact pending bytes/sequence; after retry, a current observation precedes dispatch. Actual process acceptance starts XS before NOC. A separately signed current frontier binds immutable queued-page receipts to source production time, current head and durable delivery sequence; complete current capture is required for usable fixture freshness.",
+      "negativeTest": "Wrong TLS identity/source binding, wrong NOC pin, remote reset route, nonfixture target, pinned move and new-boot implicit release are denied. CNI/storage/image/restart acceptance requires the actual disposable cluster; local processes and manifest inspection cannot mark it passed. Duplicate acknowledgment cannot refresh stale authority, changed-payload replay and new-boot owner replacement remain denied, and a safety change during the second publication blocks dispatch with a maximum of two observation sends per cycle. Delayed first delivery, multi-page catch-up, lost ACK, replay and restart cannot refresh old observations. Clock rollback remains uncertain through NOC restart and across pods; legacy captures without production time remain unknown.",
       "tests": [
         "tests/snow-v62-sync.js",
         "tests/snow-v62-demo.js",
         "tests/snow-v61-recovery.js",
         "tests/snow-v6-placement.js",
-        "tests/snow-v62-deployment.js"
+        "tests/snow-v62-deployment.js",
+        "tests/snow-v62-workloads.js",
+        "tests/snow-v63-freshness.js"
       ],
       "verificationLevel": "still open",
       "verifiedScope": "Local OS processes, pinned TLS, signed HTTP, SQLite and CPU threads, plus separately retained one-node kind/Calico/PVC evidence in GitHub run47937458882. The local-software result resolver does not itself execute a cluster. Plant/time remain simulated; local modeled state/outbox continue offline while NOC-leased CPU work stops conservatively.",
-      "remainingGap": "The recorded one-node isolated fixture has built and executed the image, CNI cut/recovery, both Pod replacements, durable projection and exclusive CPU transfer. See evidence/snow-v62/github-acceptance/47937458882/cluster-independent-review.md for exact tested source and limits. Production/multi-host placement and previous-owner recovery remain open: a cold edge preserves unresolved old ownership and requires authenticated previous-owner release or a separately approved fencing protocol. Actual GPU/tenant checkpoint and hardware acceptance remain separate.",
+      "remainingGap": "The recorded one-node isolated fixture has built and executed the image, CNI cut/recovery, both Pod replacements, durable projection and exclusive CPU transfer. See evidence/snow-v62/github-acceptance/47937458882/cluster-independent-review.md for exact tested source and limits. Production/multi-host placement and previous-owner recovery remain open: a cold edge preserves unresolved old ownership and requires authenticated previous-owner release or a separately approved fencing protocol. Actual GPU/tenant checkpoint and hardware acceptance remain separate. Separate physical hosts still require approved clock synchronization/skew/quality and device capture-time guarantees; the shared fixture-clock assumption is not hardware attestation.",
       "fieldAccepted": false,
       "actualResult": {
         "status": "RESOLVE_FROM_RAW_VERIFICATION_MANIFEST",
@@ -362,15 +370,16 @@
         "runtime/snow-v6/push-sync.js",
         "runtime/snow-v6/recovery.js"
       ],
-      "positiveTest": "WAN transitions and last-known NOC projection",
-      "negativeTest": "Complete loss, replay and fresh HTTP with old state",
+      "positiveTest": "WAN transitions and last-known NOC projection A separately signed current frontier binds immutable queued-page receipts to source production time, current head and durable delivery sequence; complete current capture is required for usable fixture freshness.",
+      "negativeTest": "Complete loss, replay and fresh HTTP with old state Delayed first delivery, multi-page catch-up, lost ACK, replay and restart cannot refresh old observations. Clock rollback remains uncertain through NOC restart and across pods; legacy captures without production time remain unknown.",
       "tests": [
         "tests/snow-v62-sync.js",
-        "tests/snow-v62-provenance.js"
+        "tests/snow-v62-provenance.js",
+        "tests/snow-v63-freshness.js"
       ],
       "verificationLevel": "verified in simulation",
       "verifiedScope": "Local synthetic plant and loopback processes only",
-      "remainingGap": "Authorized router/VPN/carrier setup, management/customer VLAN policy, surveyed routes, actual session failover, measured bandwidth and long-loss retention.",
+      "remainingGap": "Authorized router/VPN/carrier setup, management/customer VLAN policy, surveyed routes, actual session failover, measured bandwidth and long-loss retention. Separate physical hosts still require approved clock synchronization/skew/quality and device capture-time guarantees; the shared fixture-clock assumption is not hardware attestation.",
       "fieldAccepted": false,
       "actualResult": {
         "status": "RESOLVE_FROM_RAW_VERIFICATION_MANIFEST",
@@ -430,8 +439,8 @@
         "runtime/snow-v6/validation.js",
         "runtime/snow-v6/recovery.js"
       ],
-      "positiveTest": "All electrical quantity/channel fixtures preserve capture configuration",
-      "negativeTest": "Wrong units/channels, impossible values, conflicting duplicates",
+      "positiveTest": "All electrical quantity/channel fixtures preserve capture configuration Meter-first configuration receipts bind the source profile durably, and older legitimately captured meter samples remain admissible after current state advances.",
+      "negativeTest": "Wrong units/channels, impossible values, conflicting duplicates A meter-first profile switch and present-state configuration rollback below an already accepted meter configuration are rejected after SQLite checkpoint reopen.",
       "tests": [
         "tests/snow-v62-meter-quantities.js",
         "tests/snow-v62-provenance.js"
@@ -465,8 +474,8 @@
         "runtime/snow-v6/validation.js",
         "runtime/snow-v6/recovery.js"
       ],
-      "positiveTest": "P40 thermal power/energy/flow/supply/return fixtures",
-      "negativeTest": "HM-FARM on XS denied; bad flow/temperature/units rejected",
+      "positiveTest": "P40 thermal power/energy/flow/supply/return fixtures Meter-first configuration receipts bind the source profile durably, and older legitimately captured meter samples remain admissible after current state advances.",
+      "negativeTest": "HM-FARM on XS denied; bad flow/temperature/units rejected A meter-first profile switch and present-state configuration rollback below an already accepted meter configuration are rejected after SQLite checkpoint reopen.",
       "tests": [
         "tests/snow-v62-meter-quantities.js",
         "tests/snow-v62-provenance.js"
@@ -497,10 +506,11 @@
         "runtime/snow-v6/model.js",
         "runtime/snow-v6/workload-bridge.js"
       ],
-      "positiveTest": "XS feed cap and 5 minute lift",
-      "negativeTest": "Repeated feed loss resets restoration; one-to-zero-to-two retained",
+      "positiveTest": "XS feed cap and 5 minute lift Both-feeds recovery requires300 uninterrupted energized seconds; grid loss interrupts the interval and a return while unpowered cannot start it.",
+      "negativeTest": "Repeated feed loss resets restoration; one-to-zero-to-two retained History-sensitive cases prevent counting a grid outage as stable feed operation, or reusing consumed recovery authority; legacy sheds with unknown cause stay held.",
       "tests": [
-        "tests/snow-v62-power.js"
+        "tests/snow-v62-power.js",
+        "tests/snow-v63-contracts.js"
       ],
       "verificationLevel": "verified in simulation",
       "verifiedScope": "Local synthetic plant and loopback processes only",
@@ -531,7 +541,8 @@
       "positiveTest": "Fan loss requests12.2 kW simulation",
       "negativeTest": "Fan-only shed recovery stays blocked pending local policy",
       "tests": [
-        "tests/snow-v62-power.js"
+        "tests/snow-v62-power.js",
+        "tests/snow-v63-contracts.js"
       ],
       "verificationLevel": "verified in simulation",
       "verifiedScope": "Local synthetic plant and loopback processes only",
@@ -550,19 +561,28 @@
           "manualArticles": [
             "path-06-busways"
           ]
+        },
+        {
+          "url": "https://power.snowpod.eu/",
+          "locator": "part-b200 Settings: numeric shed-priority ordering"
+        },
+        {
+          "url": "https://power.snowpod.eu/",
+          "locator": "part-b200l Settings: numeric shed-priority ordering"
         }
       ],
-      "exactRequirement": "If capping is disabled or unreachable, shed the lowest-priority server on a PDU above 25.6 A, one server every 10 seconds. Actual mapped current is required.",
+      "exactRequirement": "If capping is disabled or unreachable, shed the lowest-priority server on a PDU above 25.6 A, one server every 10 seconds. Actual mapped current is required. Configured shed priority1 is first; lower valid ordinal ranks are shed first. Equal ranks use ascending server ID as an explicit fixture tie policy; the accepted1..1000 bound is a fixture limit.",
       "applicableProfile": "XS",
       "classification": "ENGINEERING",
       "implementation": [
         "runtime/snow-v6/model.js",
         "runtime/snow-v6/workload-bridge.js"
       ],
-      "positiveTest": "Lowest-priority mapped server shed every10 s when PDU>25.6 A",
-      "negativeTest": "At25.6 A, missing/stale current and absent map do not invent a shed input",
+      "positiveTest": "Lowest-priority mapped server shed every10 s when PDU>25.6 A Shed events record their recovery cause; only feed-related sheds can use feed restoration.",
+      "negativeTest": "At25.6 A, missing/stale current and absent map do not invent a shed input Completed old feed episodes and later unrelated feed episodes cannot release fan-only sheds; rank0 and invalid ranks are rejected.",
       "tests": [
-        "tests/snow-v62-power.js"
+        "tests/snow-v62-power.js",
+        "tests/snow-v63-contracts.js"
       ],
       "verificationLevel": "verified in simulation",
       "verifiedScope": "Local synthetic plant and loopback processes only",
@@ -763,11 +783,13 @@
         "runtime/snow-v6/model.js",
         "runtime/snow-v6/reporting.js"
       ],
-      "positiveTest": "Every 42 row and subordinate clause has source predicate",
-      "negativeTest": "All quality classes, conflicts and profile mismatches",
+      "positiveTest": "Every 42 row and subordinate clause has source predicate Blocked intake at150Pa retains P2 while stopping modeled servers and holding work. Fire stages retain prior severity with explicit uncertainty until usable complete evidence supports recovery.",
+      "negativeTest": "All quality classes, conflicts and profile mismatches Partial UNKNOWN fire clauses cannot de-escalate even when the optional aggregate unknown list is omitted; clear intake readings cannot reset a confirmed local protective latch.",
       "tests": [
         "tests/snow-v62-alarms.js",
-        "tests/snow-v62-alarm-integration.js"
+        "tests/snow-v62-alarm-integration.js",
+        "tests/snow-v63-contracts.js",
+        "tests/snow-v62-reporting.js"
       ],
       "verificationLevel": "verified in simulation",
       "verifiedScope": "Local synthetic plant and loopback processes only",
@@ -825,7 +847,7 @@
           ]
         }
       ],
-      "exactRequirement": "Observe leak detection and NOC reporting. The public source specifies neither leak alarm priority nor remote reset or valve authority.",
+      "exactRequirement": "Observe leak detection and NOC reporting. The public source specifies neither leak alarm priority nor remote reset or valve authority. A negative leak indication is usable only with a fresh available PCP dependency and a negative capture at or after its latest recovery; a blind interval cannot establish all-clear.",
       "applicableProfile": "P40",
       "classification": "PHYSICAL_OBSERVE_ONLY",
       "implementation": [
@@ -835,10 +857,11 @@
         "runtime/snow-v6/model.js",
         "runtime/snow-v6/reporting.js"
       ],
-      "positiveTest": "Reported P40 leak is visible unclassified and latches local work hold",
-      "negativeTest": "Missing leak holds without inventing CTL priority or remote reset",
+      "positiveTest": "Reported P40 leak is visible unclassified and latches local work hold Recovery watermark persists through JSON reconstruction and healthy heartbeats; a fresh post-recovery negative can clear uncertainty. Positive leak evidence remains protective and priority remains unassigned.",
+      "negativeTest": "Missing leak holds without inventing CTL priority or remote reset Missing, stale, invalid, conflicting or unavailable PCP evidence produces unknown leak visibility; restoring PCP alone cannot revive an earlier leak-clear reading.",
       "tests": [
-        "tests/snow-v62-alarm-integration.js"
+        "tests/snow-v62-alarm-integration.js",
+        "tests/snow-v62-alarms.js"
       ],
       "verificationLevel": "still open",
       "verifiedScope": "Local synthetic plant and loopback processes only",
@@ -945,11 +968,12 @@
         "runtime/snow-v6/validation.js",
         "runtime/snow-v6/recovery.js"
       ],
-      "positiveTest": "All 14 named XS sensors with per-rack and capture-configured evidence",
+      "positiveTest": "All 14 named XS sensors with per-rack and capture-configured evidence PDT-102 exactly150Pa stops the modeled servers independently of its P2 alarm class; unknown pressure holds work without fabricating a confirmed physical stop.",
       "negativeTest": "Simultaneous hot/cold, missingtag, badunit, stale, late/replayed/conflicting frames",
       "tests": [
         "tests/snow-v62-sensors.js",
-        "tests/snow-v62-alarm-integration.js"
+        "tests/snow-v62-alarm-integration.js",
+        "tests/snow-v63-contracts.js"
       ],
       "verificationLevel": "verified in simulation",
       "verifiedScope": "Local synthetic plant and loopback processes only",
@@ -1007,6 +1031,11 @@
             "part-gh_water",
             "part-farm_pipe"
           ]
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step6",
+          "classification": "CONCEPT_AND_OWNER_BOUNDARY"
         }
       ],
       "exactRequirement": "The farmer owns the farm-water circulator; the pod never pumps farm water. Backup and supplementary heat remain farm-owned. Heat demand cannot override safe cooling.",
@@ -1016,14 +1045,16 @@
         "engine.js",
         "runtime/edge.js",
         "runtime/devices.js",
-        "docs/snow-v62-source-register.json"
+        "docs/snow-v62-source-register.json",
+        "runtime/commissioning.js"
       ],
       "positiveTest": "Separate farm pump/backup/heat-demand fixtures",
       "negativeTest": "Unavailable farm pump removes heat credit; no farmer control authority",
       "tests": [
         "tests/integration-model.js",
         "tests/edge.test.js",
-        "tests/service.test.js"
+        "tests/service.test.js",
+        "tests/commissioning-v5.js"
       ],
       "verificationLevel": "still open",
       "verifiedScope": "Local synthetic plant and loopback processes only",
@@ -1145,6 +1176,16 @@
             "heat-bambahus",
             "part-bambahus"
           ]
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step3",
+          "classification": "ENERGY_ACCOUNTING_RATIONALE"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step6",
+          "classification": "CONCEPT_AND_OWNER_BOUNDARY"
         }
       ],
       "exactRequirement": "The XS greenhouse has a 900 mm gap, never encloses the pod exhaust and uses independently powered EF-01. No water heat exchanger or thermal store is assumed.",
@@ -1154,14 +1195,18 @@
         "engine.js",
         "runtime/edge.js",
         "runtime/devices.js",
-        "docs/snow-v62-source-register.json"
+        "docs/snow-v62-source-register.json",
+        "runtime/snow-v6/reporting.js",
+        "runtime/commissioning.js"
       ],
       "positiveTest": "XS air heat has separate extractor and no water tank binding",
       "negativeTest": "No default water buffer/exchanger or full exhaust capture",
       "tests": [
         "tests/integration-model.js",
         "tests/points.test.js",
-        "tests/service.test.js"
+        "tests/service.test.js",
+        "tests/snow-v62-reporting.js",
+        "tests/commissioning-v5.js"
       ],
       "verificationLevel": "still open",
       "verifiedScope": "Local synthetic plant and loopback processes only",
@@ -1181,6 +1226,16 @@
             "start-console",
             "start-trend"
           ]
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step2",
+          "classification": "BACKGROUND"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step3",
+          "classification": "ENERGY_ACCOUNTING_RATIONALE"
         }
       ],
       "exactRequirement": "Alarm priorities have text and symbols. The header must not look healthy during active P1/P2. Record raised, escalated and cleared events; use time-weighted averages, energy integration and explicit PUE boundaries.",
@@ -1192,15 +1247,17 @@
         "runtime/snow-v6/alarms.js",
         "runtime/snow-v6/model.js",
         "runtime/snow-v6/reporting.js",
-        "runtime/snow-v6/report-viewer.js"
+        "runtime/snow-v6/report-viewer.js",
+        "engine.js"
       ],
-      "positiveTest": "P1/P2/P3 text+symbol header and lifecycle; time-weighted accounting and explicit PUE inputs; render an escaped self-contained report from actual demo output with all sensor captures, priority/lifecycle, full capture configuration and window-end accounting Actual generated-report Chromium smoke checks desktop/mobile body width, all sensor and requirement labels, priority text/symbols and missing accounting boundaries, with no scripts, external requests or operational controls.",
-      "negativeTest": "Unknown observations, gaps, changed config and absent IT/network boundary never yield false-normal or invented PUE; reject malformed or contradictory report fields and escape untrusted text without scripts, external assets or controls",
+      "positiveTest": "P1/P2/P3 text+symbol header and lifecycle; time-weighted accounting and explicit PUE inputs; render an escaped self-contained report from actual demo output with all sensor captures, priority/lifecycle, full capture configuration and window-end accounting Actual generated-report Chromium smoke checks desktop/mobile body width, all sensor and requirement labels, priority text/symbols and missing accounting boundaries, with no scripts, external requests or operational controls. Fire stages retain prior severity with explicit uncertainty until usable complete evidence supports recovery.",
+      "negativeTest": "Unknown observations, gaps, changed config and absent IT/network boundary never yield false-normal or invented PUE; reject malformed or contradictory report fields and escape untrusted text without scripts, external assets or controls Partial UNKNOWN fire clauses cannot de-escalate even when the optional aggregate unknown list is omitted.",
       "tests": [
         "tests/snow-v62-reporting.js",
         "tests/snow-v62-demo.js",
         "tests/snow-v62-viewer.js",
-        "tests/snow-v62-viewer-browser.js"
+        "tests/snow-v62-viewer-browser.js",
+        "tests/integration-model.js"
       ],
       "verificationLevel": "verified in simulation",
       "verifiedScope": "Local synthetic plant and loopback processes only",
@@ -1539,11 +1596,67 @@
       }
     },
     {
+      "id": "W35",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "part-ids"
+          ],
+          "locator": "IDS-01 independent control-room alarm path and BMS-01 reporting"
+        },
+        "Current user instruction: no production connections, physical writes, real alerts or remote safety resets."
+      ],
+      "exactRequirement": "IDS-01 reports observed intrusion alarms to the control room over its own path and separately to BMS-01. A failure, acknowledgment or recovery of either reporting path must not be treated as delivery on the other. Nexus observes these reports; it must not set, unset, clear or operate the physical panel.",
+      "applicableProfile": "BOTH",
+      "classification": "INDEPENDENT_READ_ONLY_REPORTING",
+      "implementation": [
+        "runtime/snow-v6/intrusion-reporting.js",
+        "runtime/snow-v6/intrusion-demo.js",
+        "runtime/snow-v6/review-demo.js",
+        "docs/snow-v63-intrusion-contract.md"
+      ],
+      "positiveTest": "Actual isolated signed local deliveries reach NOC_DIRECT while BMS_LOCAL is unavailable and reach BMS_LOCAL while NOC_DIRECT is unavailable; both retain immutable capture identity through durable retry, lost acknowledgment and restart.",
+      "negativeTest": "Reject forged, cross-target, reordered, conflicting and unauthorized writes; delayed delivery cannot make stale or missing input all-clear; one recipient acknowledgment cannot consume the other recipient backlog. Finite backpressure and receiver-clock regression remain explicit.",
+      "tests": [
+        "tests/snow-v63-intrusion.js",
+        "tests/snow-v62-demo.js"
+      ],
+      "verificationLevel": "verified in simulation",
+      "verifiedScope": "Read-only synthetic IDS observations, real isolated loopback signed deliveries and SQLite persistence. The independent listeners model two logical routes; they do not prove separate physical carriers or real intrusion detection.",
+      "remainingGap": "Approved installed IDS-01 model/interface, independent NOC route and BMS link, device power/network dependencies, keystore/identity, alarm policies and actual witnessed end-to-end delivery. Remote set/unset and physical actuation are not implemented or authorized.",
+      "fieldAccepted": false,
+      "actualResult": {
+        "status": "RESOLVE_FROM_RAW_VERIFICATION_MANIFEST",
+        "rule": "A named test passes only if its current recorded command exits zero. Structural mapping is not behavioral proof."
+      }
+    },
+    {
       "id": "A01",
       "source": [
         {
           "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
           "section": "1–2"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step3",
+          "classification": "ENERGY_ACCOUNTING_RATIONALE"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step4",
+          "classification": "BACKGROUND"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step5",
+          "classification": "PLANNING_RATIONALE"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step6",
+          "classification": "CONCEPT_AND_OWNER_BOUNDARY"
         }
       ],
       "exactRequirement": "Use separate cooling and rejection limits for each profile; verify safe heat removal when the farm accepts no heat.",
@@ -1554,13 +1667,17 @@
         "model/scheduling.js",
         "model/network.js",
         "model/exposure.js",
-        "runtime/commissioning.js"
+        "runtime/commissioning.js",
+        "runtime/snow-v6/reporting.js"
       ],
       "positiveTest": "Distinct air/liquid heat and no-demand rejection",
       "negativeTest": "Unavailable cooling and farm transfer cannot produce useful-heat credit",
       "tests": [
         "tests/integration-model.js",
-        "tests/service.test.js"
+        "tests/service.test.js",
+        "tests/snow-v62-reporting.js",
+        "tests/architecture-v4.js",
+        "tests/commissioning-v5.js"
       ],
       "verificationLevel": "verified in simulation",
       "verifiedScope": "Local synthetic plant and loopback processes only",
@@ -1577,6 +1694,11 @@
         {
           "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
           "section": "3"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step1",
+          "classification": "BACKGROUND"
         }
       ],
       "exactRequirement": "Shared substation failure can remove multiple pods. Disclose remaining capacity and unmet commitments.",
@@ -1643,6 +1765,11 @@
         {
           "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
           "section": "5"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step6",
+          "classification": "CONCEPT_AND_OWNER_BOUNDARY"
         }
       ],
       "exactRequirement": "Admission checks residual capacity at every power ancestor, including existing reservations and non-pod load.",
@@ -1658,7 +1785,9 @@
       "positiveTest": "Atomic reservation across every ancestor",
       "negativeTest": "Capacity/reserve/external-load overcommit rejected",
       "tests": [
-        "tests/scheduling.js"
+        "tests/scheduling.js",
+        "tests/integration-model.js",
+        "tests/commissioning-v5.js"
       ],
       "verificationLevel": "verified in simulation",
       "verifiedScope": "Local synthetic plant and loopback processes only",
@@ -1708,6 +1837,11 @@
         {
           "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
           "section": "7"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step1",
+          "classification": "BACKGROUND"
         }
       ],
       "exactRequirement": "Independent-load scaling assumptions do not establish resilience to correlated weather, power or network failures.",
@@ -1741,6 +1875,11 @@
         {
           "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
           "section": "8"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step5",
+          "classification": "PLANNING_RATIONALE"
         }
       ],
       "exactRequirement": "Placement considers local time, heat demand, temperature, forecasts and deadlines while preserving ownership and locality restrictions.",
@@ -1774,6 +1913,16 @@
         {
           "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
           "section": "9"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step4",
+          "classification": "BACKGROUND"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step5",
+          "classification": "PLANNING_RATIONALE"
         }
       ],
       "exactRequirement": "Model only finite, physically compatible storage and independent backup. The 10 cubic metre, 25 K, approximately 290 kWh water example is not an XS water-storage capability.",
@@ -1790,7 +1939,8 @@
       "negativeTest": "No energy from empty store; no XS water-store assumption",
       "tests": [
         "tests/run.js",
-        "tests/integration-model.js"
+        "tests/integration-model.js",
+        "tests/architecture-v4.js"
       ],
       "verificationLevel": "verified in simulation",
       "verifiedScope": "Local synthetic plant and loopback processes only",
@@ -1842,6 +1992,11 @@
         {
           "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
           "section": "11–12"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step6",
+          "classification": "CONCEPT_AND_OWNER_BOUNDARY"
         }
       ],
       "exactRequirement": "Site onboarding records seasonal useful heat, electrical headroom, fibre and backup. A 10,000-pod illustration is not a measured scale result.",
@@ -1858,7 +2013,8 @@
       "negativeTest": "Screening cannot approve a site or claim measured10000-pod operations",
       "tests": [
         "tests/investor.js",
-        "tests/commissioning-v5.js"
+        "tests/commissioning-v5.js",
+        "tests/integration-model.js"
       ],
       "verificationLevel": "verified in simulation",
       "verifiedScope": "Local synthetic plant and loopback processes only",
@@ -1901,7 +2057,17 @@
     {
       "id": "H001",
       "source": [
-        "https://snowpod.eu/blog/you-are-the-oil/"
+        "https://snowpod.eu/blog/you-are-the-oil/",
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step1",
+          "classification": "BACKGROUND"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step2",
+          "classification": "BACKGROUND"
+        }
       ],
       "exactRequirement": "Data ownership, permission, license provenance and aggregate transparency are relevant background. AI-economy opinions, prices, model rankings and legal claims do not create Nexus protection thresholds.",
       "applicableProfile": "SOURCE_SPECIFIC",
@@ -1990,7 +2156,27 @@
     {
       "id": "H004",
       "source": [
-        "https://snowpod.eu/blog/the-bambahus/"
+        "https://snowpod.eu/blog/the-bambahus/",
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step3",
+          "classification": "ENERGY_ACCOUNTING_RATIONALE"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step4",
+          "classification": "BACKGROUND"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step5",
+          "classification": "PLANNING_RATIONALE"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step6",
+          "classification": "CONCEPT_AND_OWNER_BOUNDARY"
+        }
       ],
       "exactRequirement": "XS air heat crosses a 900 mm gap with partial capture and seasonal demand. Independent fan power and local farmer outage notification are described; no measured delivery SLA is supplied.",
       "applicableProfile": "SOURCE_SPECIFIC",
@@ -2000,14 +2186,19 @@
         "runtime/investor.js",
         "runtime/domain-data.js",
         "runtime/commissioning.js",
-        "engine.js"
+        "engine.js",
+        "runtime/snow-v6/reporting.js",
+        "model/scheduling.js"
       ],
       "positiveTest": "Partial XS capture, separate fan/backup and synthetic cabinet receipt",
       "negativeTest": "No physical heat/alert SLA claimed",
       "tests": [
         "tests/integration-model.js",
         "tests/warnings.test.js",
-        "tests/service.test.js"
+        "tests/service.test.js",
+        "tests/snow-v62-reporting.js",
+        "tests/architecture-v4.js",
+        "tests/commissioning-v5.js"
       ],
       "verificationLevel": "verified in simulation",
       "verifiedScope": "Local synthetic plant and loopback processes only",
@@ -2131,7 +2322,7 @@
       ],
       "verificationLevel": "verified in simulation",
       "verifiedScope": "Local synthetic plant and loopback processes only",
-      "remainingGap": "Domain validation, customer approval, lawful datasets and delivery evidence; public examples remain illustrative. Related retained requirements: C11",
+      "remainingGap": "Domain validation, customer approval, lawful datasets and delivery evidence; public examples remain illustrative. Related retained requirements: C11 Mine article note63 describes locally owned water-heater hygiene/temperature protection; it is a physical mine hot-water boundary, not a Nexus heater command or generic P40 cap. Qualified design and commissioning remain required.",
       "fieldAccepted": false,
       "actualResult": {
         "status": "RESOLVE_FROM_RAW_VERIFICATION_MANIFEST",
@@ -3982,10 +4173,12 @@
       "implementation": [
         "runtime/edge.js",
         "runtime/demo.js",
-        "engine.js"
+        "engine.js",
+        "runtime/server.js",
+        "docs/snow-v63-shutdown-contract.md"
       ],
-      "positiveTest": "Existing controlled-recovery assertions retained. The gateway process test waits at most3seconds for same-boot central telemetry at or after the acknowledged local sequence before checking the unchanged heat/trip assertions.",
-      "negativeTest": "Original strict negative-path assertions are preserved and rerun. Missing, stale, wrong-boot, old-sequence or wrong-value observation cannot satisfy the bounded delivery wait; field acceptance remains false.",
+      "positiveTest": "Existing controlled-recovery assertions retained. The gateway process test waits at most3seconds for same-boot central telemetry at or after the acknowledged local sequence before checking the unchanged heat/trip assertions. The real HTTP shutdown regression completes an admitted request, rejects a subsequent GET or POST on the same connection with503 and Connection:close, awaits actual socket/service closure, verifies listener refusal and lock release, and reopens the unchanged persisted state.",
+      "negativeTest": "Original strict negative-path assertions are preserved and rerun. Missing, stale, wrong-boot, old-sequence or wrong-value observation cannot satisfy the bounded delivery wait; field acceptance remains false. A retained keep-alive socket must not admit new observations or commands after shutdown begins; partial browser PASS messages cannot establish suite completion. Browser cleanup retains and awaits the original demo-close promise.",
       "tests": [
         "tests/edge-process.test.js",
         "tests/investor-launcher.js",
@@ -5293,7 +5486,8 @@
       "applicableProfile": "Project process",
       "classification": "CURRENT_USER_CONSTRAINT",
       "implementation": [
-        "docs/snow-v62-source-register.json"
+        "docs/snow-v62-source-register.json",
+        "docs/snow-v63-source-review.json"
       ],
       "positiveTest": "5 threads / 25 messages, 121 manual articles, 10 Harvest articles, 166 baseline files; explicit access and scope limits.",
       "negativeTest": "Traceability test checks document integrity only; the manifest/tool audit and delivered artifacts supply process evidence.",
@@ -5363,9 +5557,10 @@
       "id": "CUR05",
       "source": [
         "Current user instruction",
-        "User publication authorization, 8 December 2026"
+        "User publication authorization, 8 December 2026",
+        "Current user instruction: push and merge directly without waiting for another approval, reaffirmed8December2026"
       ],
-      "exactRequirement": "Do not contact Tim, push, merge or deploy externally without approval.",
+      "exactRequirement": "The current user explicitly authorizes publication and merge to main without another confirmation. Do not contact Tim, connect production, physically actuate equipment, issue real alerts, remotely reset protection, or deploy externally beyond that repository authorization.",
       "applicableProfile": "Project process",
       "classification": "CURRENT_USER_CONSTRAINT",
       "implementation": [
@@ -5394,16 +5589,21 @@
       "applicableProfile": "Project process",
       "classification": "CURRENT_USER_CONSTRAINT",
       "implementation": [
-        "docs/snow-v62.md"
+        "docs/snow-v62.md",
+        "verification/snow-v63-contracts.js",
+        "runtime/snow-v6/push-sync.js",
+        "runtime/snow-v6/recovery.js"
       ],
-      "positiveTest": "Bounded plant, ownership, power and quality transitions plus actual local process tests.",
+      "positiveTest": "Bounded plant, ownership, power and quality transitions plus actual local process tests. Actual transition contracts enumerate2738 bounded cases and reject four in-memory mutations of the real model code. Signed HTTP/SQLite freshness scenarios independently check source age and frontier completeness, plus mutated freshness predicates.",
       "negativeTest": "Traceability test checks document integrity only; the manifest/tool audit and delivered artifacts supply process evidence.",
       "tests": [
-        "tests/snow-v62-traceability.js"
+        "tests/snow-v62-traceability.js",
+        "tests/snow-v63-freshness.js",
+        "tests/snow-v63-contracts.js"
       ],
       "verificationLevel": "documented and traced",
       "verifiedScope": "Process evidence, not a physical or cluster test.",
-      "remainingGap": "Production/hardware/cluster gates remain as recorded; GitHub publication/merge and isolated repository CI are now user-authorized; production/physical operations and contact with Tim remain excluded.",
+      "remainingGap": "Production/hardware/cluster gates remain as recorded; GitHub publication/merge and isolated repository CI are now user-authorized; production/physical operations and contact with Tim remain excluded. The finite ownership abstraction and bounded implementation checks are not a complete unbounded formal refinement proof; all domains, timing and trust assumptions are stated in the executable verifier and follow-up report.",
       "fieldAccepted": false,
       "actualResult": {
         "status": "RESOLVE_FROM_RAW_VERIFICATION_MANIFEST",
@@ -5419,12 +5619,14 @@
       "applicableProfile": "Project process",
       "classification": "CURRENT_USER_CONSTRAINT",
       "implementation": [
-        "scripts/verify-snow-v62.js"
+        "scripts/verify-snow-v62.js",
+        "scripts/snow-v63-combine-acceptance.js"
       ],
       "positiveTest": "Manifest with exact command/exit/duration/commit/hash and retained prior failures; blocked checks distinguished.",
       "negativeTest": "Traceability test checks document integrity only; the manifest/tool audit and delivered artifacts supply process evidence.",
       "tests": [
-        "tests/snow-v62-traceability.js"
+        "tests/snow-v62-traceability.js",
+        "tests/snow-v63-evidence.js"
       ],
       "verificationLevel": "documented and traced",
       "verifiedScope": "Process evidence, not a physical or cluster test.",
@@ -5444,12 +5646,14 @@
       "applicableProfile": "Project process",
       "classification": "CURRENT_USER_CONSTRAINT",
       "implementation": [
-        "docs/snow-v62.md"
+        "docs/snow-v62.md",
+        "scripts/snow-v63-combine-acceptance.js"
       ],
       "positiveTest": "Source archive, combined/incremental patches and evidence bundle accompany the final report.",
       "negativeTest": "Traceability test checks document integrity only; the manifest/tool audit and delivered artifacts supply process evidence.",
       "tests": [
-        "tests/snow-v62-traceability.js"
+        "tests/snow-v62-traceability.js",
+        "tests/snow-v63-evidence.js"
       ],
       "verificationLevel": "documented and traced",
       "verifiedScope": "Process evidence, not a physical or cluster test.",

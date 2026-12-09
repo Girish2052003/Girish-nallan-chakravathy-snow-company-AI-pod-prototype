@@ -4,12 +4,12 @@ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),http
 const {generateKeyPairSync,sign,randomUUID,createHash}=require('node:crypto');
 const {fork}=require('node:child_process');
 const {once}=require('node:events');
-const {startNoc,openEdge,PUSH_SCHEMA,MAX_BODY,MAX_QUEUE}=require('../runtime/snow-v6/push-sync');
+const {startNoc,openEdge,PUSH_SCHEMA,FRONTIER_SCHEMA,FRONTIER_HEADER,MAX_BODY,MAX_QUEUE}=require('../runtime/snow-v6/push-sync');
 const {SCHEMA}=require('../runtime/snow-v6/recovery');
 const keys=()=>generateKeyPairSync('ed25519'),pem=k=>k.export({format:'pem',type:'spki'});
 const digest=x=>createHash('sha256').update(x).digest('hex');
 function signed(body,key){const payload=JSON.stringify(body);return {payload,signature:sign(null,Buffer.from(payload),key).toString('base64')};}
-async function post(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:typeof body==='string'?body:JSON.stringify(body),signal:AbortSignal.timeout(2000)});return {status:r.status,body:await r.json()};}
+async function post(url,body,frontier){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',...(frontier?{[FRONTIER_HEADER]:frontier}:{})},body:typeof body==='string'?body:JSON.stringify(body),signal:AbortSignal.timeout(2000)});return {status:r.status,body:await r.json()};}
 async function drain(edge){let last;for(let i=0;i<64;i++){last=await edge.sync();if(!last.remaining)return last;}throw Error('DRAIN_BOUND');}
 const program=path.resolve(__dirname,'../runtime/snow-v6/push-sync.js');
 async function child(role,env){
@@ -77,7 +77,7 @@ async function main(){
     const nocFile=path.join(dir,'noc.sqlite'),edgeFile=path.join(dir,'xs.sqlite');
     const nopts={filename:nocFile,privateKey:nk.privateKey,clock:()=>now};
     noc=await startNoc(nopts);
-    const eopts={filename:edgeFile,pod:'XS-01',profile:'XS',privateKey:ek.privateKey,nocPublicKey:nk.publicKey,nocUrl:noc.url};
+    const eopts={filename:edgeFile,pod:'XS-01',profile:'XS',privateKey:ek.privateKey,nocPublicKey:nk.publicKey,nocUrl:noc.url,clock:()=>now};
     edge=openEdge(eopts);
     assert.equal(noc.snapshot('XS-01'),null);
     noc.addSource({pod:'XS-01',profile:'XS',origin:edge.origin,publicKey:ek.publicKey});
@@ -111,24 +111,29 @@ async function main(){
     assert.equal(after.quality,'STALE_OBSERVATION');assert.deepEqual(after.saved.map(r=>r.seq),[1,2,3,4,5,6]);
     assert.equal(edge.snapshot().queued,0);
     console.log('PASS T01/T09 total WAN loss keeps local ash control, NOC last-known state; both restarts preserve origin/outbox; lost ACK retry cannot duplicate or refresh history');
+    const messageTime=now;
     const make=overrides=>({schema:PUSH_SCHEMA,kind:'SOURCE_PAGE',pod:'XS-01',profile:'XS',origin:edge.origin,bootId:edge.bootId,from:6,requestId:randomUUID(),
       path:'FIBRE',trafficClass:'FULL_FIXTURE_TELEMETRY',page:{schema:SCHEMA,mode:'SIMULATION_ONLY',stream:edge.origin,head:7,pod:'XS-01',
-        events:[{pod:'XS-01',seq:7,at:5,kind:'state',value:edge.snapshot().local}]},...overrides});
+        events:[{pod:'XS-01',seq:7,at:5,kind:'state',value:edge.snapshot().local,producedAtMs:messageTime}]},...overrides});
     const pristine=noc.snapshot('XS-01');
+    const submit=packet=>post(noc.url,packet,Buffer.from(JSON.stringify(signed({schema:FRONTIER_SCHEMA,kind:'SOURCE_FRONTIER',
+      pod:'XS-01',profile:'XS',origin:edge.origin,pageHash:digest(packet.payload),
+      deliverySequence:pristine.freshness.deliverySequence+1,sentAtMs:messageTime,head:7,stateSequence:7,
+      stateProducedAtMs:messageTime,path:'FIBRE',trafficClass:'FULL_FIXTURE_TELEMETRY'},ek.privateKey))).toString('base64'));
     const tamper=signed(make(),ek.privateKey);tamper.payload+=' ';
-    assert.equal((await post(noc.url,tamper)).status,409);
-    assert.equal((await post(noc.url,signed(make(),foreign.privateKey))).status,409);
-    assert.equal((await post(noc.url,signed(make({pod:'OTHER'}),ek.privateKey))).status,409);
-    assert.equal((await post(noc.url,signed(make({origin:randomUUID()}),ek.privateKey))).status,409);
-    assert.equal((await post(noc.url,signed(make({from:0}),ek.privateKey))).status,409);
+    assert.equal((await submit(tamper)).status,409);
+    assert.equal((await submit(signed(make(),foreign.privateKey))).status,409);
+    assert.equal((await submit(signed(make({pod:'OTHER'}),ek.privateKey))).status,409);
+    assert.equal((await submit(signed(make({origin:randomUUID()}),ek.privateKey))).status,409);
+    assert.equal((await submit(signed(make({from:0}),ek.privateKey))).status,409);
     const rollback=make();rollback.page={...rollback.page,head:0,events:[]};
-    assert.equal((await post(noc.url,signed(rollback,ek.privateKey))).status,409);
+    assert.equal((await submit(signed(rollback,ek.privateKey))).status,409);
     const malformed=make();malformed.page.events[0].value={};
-    assert.equal((await post(noc.url,signed(malformed,ek.privateKey))).status,409);
+    assert.equal((await submit(signed(malformed,ek.privateKey))).status,409);
     const oldSchema=make();oldSchema.page.schema='snow-fixture-sync-1';
-    assert.equal((await post(noc.url,signed(oldSchema,ek.privateKey))).status,409);
+    assert.equal((await submit(signed(oldSchema,ek.privateKey))).status,409);
     const savedNow=now;now=pristine.snapshotReceivedAt-1;
-    assert.equal((await post(noc.url,signed(make(),ek.privateKey))).body.error,'CLOCK');now=savedNow;
+    assert.equal((await submit(signed(make(),ek.privateKey))).body.error,'CLOCK');now=savedNow;
     assert.equal((await post(noc.url,'x'.repeat(MAX_BODY+1))).status,413);
     assert.deepEqual(noc.snapshot('XS-01'),pristine);
     assert.equal((await fetch(noc.url)).status,404);
@@ -141,7 +146,7 @@ async function main(){
       replacement.apply({at:0,kind:'clock'});await assert.rejects(()=>replacement.sync(),/NOC_REJECTED:SOURCE_IDENTITY/);
       assert.equal(replacement.snapshot().cursor,0);assert.deepEqual(noc.snapshot('XS-01'),pristine);
     }finally{replacement.close();}
-    large=openEdge({filename:path.join(dir,'p40.sqlite'),pod:'P40-01',profile:'P40',privateKey:lk.privateKey,nocPublicKey:nk.publicKey,nocUrl:noc.url});
+    large=openEdge({filename:path.join(dir,'p40.sqlite'),pod:'P40-01',profile:'P40',privateKey:lk.privateKey,nocPublicKey:nk.publicKey,nocUrl:noc.url,clock:()=>now});
     noc.addSource({pod:'P40-01',profile:'P40',origin:large.origin,publicKey:lk.publicKey});
     large.apply({at:0,kind:'clock'});await large.sync();
     assert.equal(noc.snapshot('P40-01').cursor,1);assert.equal(noc.snapshot('P40-01').snapshot.running,21);
@@ -152,9 +157,12 @@ async function main(){
     spoof=http.createServer(async(req,res)=>{
       const chunks=[];for await(const c of req)chunks.push(c);
       const packet=JSON.parse(Buffer.concat(chunks).toString()),m=JSON.parse(packet.payload);
+      const fp=JSON.parse(Buffer.from(req.headers[FRONTIER_HEADER],'base64').toString()),f=JSON.parse(fp.payload);
       const receipt=signed({schema:PUSH_SCHEMA,kind:'NOC_RECEIPT',pod:m.pod,origin:m.origin,requestId:m.requestId,
         requestHash:digest(packet.payload),from:m.from,cursor:m.page.events.at(-1).seq+(spoofMode==='wrong-cursor'?1:0),head:m.page.head,receivedAt:now},spoofMode==='wrong-key'?foreign.privateKey:nk.privateKey);
-      res.setHeader('Content-Type','application/json');res.end(JSON.stringify(receipt));
+      const response=signed({schema:FRONTIER_SCHEMA,kind:'FRONTIER_RECEIPT',pod:m.pod,origin:m.origin,
+        deliverySequence:f.deliverySequence,frontierHash:digest(fp.payload),pageHash:digest(packet.payload),receivedAt:now,pageReceipt:receipt},spoofMode==='wrong-key'?foreign.privateKey:nk.privateKey);
+      res.setHeader('Content-Type','application/json');res.end(JSON.stringify(response));
     });
     await new Promise(resolve=>spoof.listen(0,'127.0.0.1',resolve));
     spoofEdge=openEdge({...eopts,filename:path.join(dir,'ack.sqlite'),pod:'ACK-XS',nocUrl:'http://127.0.0.1:'+spoof.address().port+'/report'});

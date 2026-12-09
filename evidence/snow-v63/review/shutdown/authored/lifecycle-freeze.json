@@ -1,0 +1,30 @@
+{
+  "schema": "snow.server-lifecycle-review/1",
+  "createdAtUtc": "2026-12-08T01:54:19.430391+00:00",
+  "baseHead": "7c36b5f991ab2b36b3ca4cb78ff79399bcc14d5b",
+  "node": "v24.22.3",
+  "files": {
+    "runtime/server.js": "cf92481c0754bddd32bd88cfaef44780ae38cc08fbde1b334461c45aa5a80be9",
+    "tests/browser.js": "7808d13fa8d4c469cf8e3c75235b2c5e8ba478921792721545084fd45c9cfd17",
+    "tests/edge-process.test.js": "fcff980c2aa8338ea04f25c5e8c0058629058576e95eba795286921ec2bb979a"
+  },
+  "logs": {
+    "keepalive-before.log": "d253a4924051ef2c1209a994c310fe9fff7a0bde2309e458644fd18fe0393dc1",
+    "regression-before.log": "397e1b75070e5a0bce7af4d22f517380780f8cf4b85be8195cdcc6c8a8bdab75",
+    "regression-after.log": "3ad88d8e352a05f700b4790ad689c1730a4f85bf749568a968a64242fc622ea4",
+    "all-after.log": "34270f73a1980e0d64f948a1b95fba90ccf6a01a52506a280913db3797a08525",
+    "browser-local-dependency.log": "9b05c26ba0eefdd7b8cbd6edb3e741dc12671fc5986eba5e16d8ebd44be9ab14",
+    "browser-syntax.log": "bb4cf4baf4f26c3cd364f5d79be16436962cd54c0b1f4dfc3c1e97f3e19ebf68",
+    "diff-check.log": "30a8a54502b831af096f32e7b67b5d5986d58f645e14059fef46ace20d2ec39a"
+  },
+  "results": {
+    "before": "Real GET/POST after graceful close returned 200 instead of 503; deterministic new regression exited 1.",
+    "after": "Real GET/POST same-socket cases pass: original admitted request 200; subsequent 503 and Connection: close; socket closed; listener ECONNREFUSED; lock removed; persisted step unchanged after reopen.",
+    "originalSuites": "tests/all.js: 18/18 passed, exit 0.",
+    "browserSyntaxExit": 0,
+    "diffCheckExit": 0,
+    "localBrowser": "BLOCKED: bundled Chromium executable absent; actual browser acceptance requires the CI rerun",
+    "originalCI": "47964488331: fourth browser PASS, then 180-second timeout at demo.close before fifth service-loss assertion."
+  },
+  "limits": "Reproduces a real sufficient graceful-close defect consistent with the CI wait location. No original CI socket trace establishes exact race timing. Fixed Node24.22.3 loopback simulation behavior; not a universal bound for existing admitted callbacks. Browser result must be established separately in CI."
+}

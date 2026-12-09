@@ -1,0 +1,4 @@
+PASS T07 electrical/thermal cumulative energy; exact full configuration; late order, duplicate/conflict, restart, reset epochs and no guessed cross-version energy split
+PASS T01/T07/T08 impossible snapshot and meter rejection; NOC durable de-duplication; catchup/gap/age/clock uncertainty never presents fresh local ash
+PASS T07 first meter binds pod profile across NOC restart; meter-learned configuration prevents current snapshot rollback; legitimately late old-configuration readings remain accepted
+PASS reachable loopback edge with no new observation ages stale; successful HTTP polling does not refresh plant observation

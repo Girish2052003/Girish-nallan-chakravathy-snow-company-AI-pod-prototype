@@ -1,0 +1,7 @@
+{"command":["/opt/hostedtoolcache/node/24.22.3/x64/bin/node","tests/snow-v62-thermal.js"],"cwd":"/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype","startedAt":"2026-12-08T02:03:45.721Z"}
+PASS W22 TCS >50/9kW and >53/7kW educational boundaries; >55 throttle and 60 shutdown reference ranges; exact room boundaries retain unpublished numeric cap
+PASS W22 missing/stale/invalid/nonfinite/unit/time evidence yields UNKNOWN with null undecidable predicates; known severe ranges remain visible alongside unknown inputs
+PASS W22 capture-time aging, duplicate receipt cannot refresh, existing normalized points integrate, P40 one-feed exception preserved and no input mutation or control authority
+PASS W22 real model -> snapshot -> strict validation -> NOC path preserves original captures and read-only educational reference; forged caps/authority/input/room magnitude and XS substitution denied
+PASS W22 recomputed high/unknown thermal reference cannot hide LOCAL work or remove the corresponding observed P1, conservative hold or severe latch
+VERIFIED IN SIMULATION: read-only educational thermal ranges; no physical cap, OEM protection operation, Redfish timing or approved field threshold claim.

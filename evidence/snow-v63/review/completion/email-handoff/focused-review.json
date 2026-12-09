@@ -1,0 +1,68 @@
+{
+  "commit": "3770229ebc91ed514095cd38aa009cd6dfff0056",
+  "tree": "af9723e8c3441902d03a698a2b2697d3c506ce8c",
+  "node": "v24.22.3",
+  "level": "verified in simulation",
+  "commands": [
+    {
+      "command": [
+        "node",
+        "--no-warnings",
+        "tests/snow-v62-identity.js"
+      ],
+      "startedAtUtc": "2026-12-08T01:16:10.332873+00:00",
+      "durationSeconds": 3.432,
+      "exitCode": 0,
+      "log": "snow-v62-identity.log",
+      "sha256": "de893e1451004281dd73cb74b346d5e50e959ba26de06e76d354d361b0db4800"
+    },
+    {
+      "command": [
+        "node",
+        "--no-warnings",
+        "tests/snow-v62-telemetry.js"
+      ],
+      "startedAtUtc": "2026-12-08T01:16:10.333258+00:00",
+      "durationSeconds": 0.576,
+      "exitCode": 0,
+      "log": "snow-v62-telemetry.log",
+      "sha256": "4f564ebdd60d248ff8dd188af86efe8ade81cd90ed4aea862ade10c4172d1fca"
+    },
+    {
+      "command": [
+        "node",
+        "--no-warnings",
+        "tests/snow-v62-provenance.js"
+      ],
+      "startedAtUtc": "2026-12-08T01:16:10.333506+00:00",
+      "durationSeconds": 0.294,
+      "exitCode": 0,
+      "log": "snow-v62-provenance.log",
+      "sha256": "1ba848fceefd303ec89afba66cc225f0692a64fbd1ad03a827f295ecfe1cd6b4"
+    },
+    {
+      "command": [
+        "node",
+        "--no-warnings",
+        "tests/snow-v62-meter-quantities.js"
+      ],
+      "startedAtUtc": "2026-12-08T01:16:10.333891+00:00",
+      "durationSeconds": 0.288,
+      "exitCode": 0,
+      "log": "snow-v62-meter-quantities.log",
+      "sha256": "876d70f88e0efe49981ec69b5ba8689c2ebe463ad817ff1c710c57cd5776d1d7"
+    }
+  ],
+  "reviewedHashes": {
+    "runtime/snow-v6/identity.js": "274fda89edacc732601fa3f5d8174af65bc7efd4bda7672c03a399cb5c122e58",
+    "runtime/snow-v6/telemetry.js": "3a7825c8aefe19cb322cc78fa3bdeb213f7d6c79be49f133551f397987e7b5e7",
+    "runtime/snow-v6/bench.js": "2c94388586857778f688c607ee4cfb1fde5a1706bc3ee6159144ef62b69b8c95",
+    "runtime/snow-v6/meter-schema.js": "68936a8f96bb6d06e702b72e79e6ed8c411911cb0c10380e9b7ac141b94c4210",
+    "runtime/snow-v6/recovery.js": "9b7e742c6ff436b009ba4846322679693c2c365a8b4a87db996ff1b5ffe0a2aa",
+    "runtime/snow-v6/validation.js": "64e69231e16ea73317d7321ace56c6aad627d5543a0630bb2505f15df519f905",
+    "tests/snow-v62-identity.js": "8203cd172a97126ab7b3d730716a918ad86f5f9790a347e0b51ed5f52c5c9878",
+    "tests/snow-v62-telemetry.js": "afce2ba9ddb22eb8369a3c87fa23c2eb489f157dd02c17e2d053622eb15d4f60",
+    "tests/snow-v62-provenance.js": "66cd0b163ddfe3fb0898723c5ed6534a9207874b89707d90f3c3bad83ec4ec44",
+    "tests/snow-v62-meter-quantities.js": "36bbd2c85ece99fabab03aea893d7c8e5696c2d621ee2517302049f6782211f5"
+  }
+}

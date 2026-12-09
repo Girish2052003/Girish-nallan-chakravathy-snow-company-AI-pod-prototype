@@ -44,6 +44,9 @@ async function main(){
   assert(html.includes('CROSSES_CONFIGURATION_NO_SPLIT_ESTIMATED'));
   assert(html.includes('MISSING_IT_NETWORK_BOUNDARY'));
   assert(html.includes('kWhth'));assert(html.includes('PCP-01_FIXTURE'));
+  assert(html.includes('Independent intrusion reporting — W35'));
+  assert(html.includes('NOC_DIRECT 3; BMS_LOCAL 3'));
+  assert(html.includes('this does not establish physical carrier diversity'));
   assert(!html.includes('nowKW'));assert(!html.includes('PRIVATE KEY'));
   assert.equal(renderReport(report),html,'renderer must not invent wall-clock timestamps or random data');
 
@@ -81,6 +84,11 @@ async function main(){
   deny(r=>r.checks.find(c=>c.id==='reporting').evidence.pue.value=1.1,/VIEWER_PUE_SCOPE/);
   deny(r=>r.checks.find(c=>c.id==='meters').evidence.rows[0].unit='kWhth',/VIEWER_METER/);
   deny(r=>r.scope.assumptions=['x'.repeat(MAX_BYTES+1)],/VIEWER_SIZE/);
+  deny(r=>r.checks.find(c=>c.id==='intrusion').evidence.noActuation=false,/VIEWER_IDS_SCOPE/);
+  deny(r=>r.checks.find(c=>c.id==='intrusion').evidence.bmsDuringNocLoss=false,/VIEWER_IDS_SCOPE/);
+  deny(r=>r.checks.find(c=>c.id==='intrusion').evidence.finalCursors.BMS_LOCAL=2,/VIEWER_IDS_SCOPE/);
+  const previous=structuredClone(report);previous.checks=previous.checks.filter(c=>c.id!=='intrusion');
+  assert(!renderReport(previous).includes('Independent intrusion reporting — W35'),'older V6.2 reports remain supported without invented IDS evidence');
   const ageBoundary=structuredClone(report),boundaryReading=ageBoundary.checks.find(c=>c.id==='manual-sensors').evidence.readings[0];
   boundaryReading.ageS=60;assert(renderReport(ageBoundary).includes('60 s'));
   boundaryReading.ageS=61;boundaryReading.quality='STALE';boundaryReading.known=false;

@@ -1,0 +1,18 @@
+COMMAND: node tests/browser.js
+STARTED_UTC: 2026-12-08T01:54:18.910174+00:00
+browserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     npx playwright install                                 ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝
+    at run (/workspace/scratch/ebd431242791/snow-nexus/tests/browser.js:13:34)
+    at Object.<anonymous> (/workspace/scratch/ebd431242791/snow-nexus/tests/browser.js:190:1) {
+  log: [],
+  name: 'Error'
+}
+EXIT_CODE: 1
+ELAPSED_SECONDS: 0.445

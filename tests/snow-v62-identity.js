@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
 const {generateKeyPairSync,sign}=require('node:crypto');
 const {spawnSync}=require('node:child_process');
-const {controller}=require('../runtime/snow-v6/identity');
+const {controller,validatePendingState,restorePendingState}=require('../runtime/snow-v6/identity');
 const key=()=>generateKeyPairSync('ed25519'),sig=(p,k)=>sign(null,Buffer.from(p),k.privateKey);
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'snow-v62-identity-')),stateFile=path.join(dir,'identity.sqlite');
 let at=1000,c;const clock=()=>at;
@@ -77,10 +77,41 @@ try{
   assert(!c.authenticate('XS-01','bmc-1',pending,pendingSig));
   assert.throws(()=>join('L-01','router-2','router',enrolled.router),/KEY_REUSE/);
   console.log('PASS T03 signed self-revocation and local administrator revocation persist; revoked challenges and historical key reuse denied');
-  const pendingKey=key(),token=c.issue('L-01','bmc-2','bmc');
+  const pendingKey=key(),token=c.issue('L-01','bmc-2','bmc',['identity:prove']);
   c.close();open();
   const ep=c.beginEnrollment(token,'L-01','bmc-2','bmc',pendingKey.publicKey);
-  c.close();open();c.completeEnrollment('L-01','bmc-2',ep,sig(ep,pendingKey));
+  c.close();
+  // Read a legitimate checkpoint, then test the restore validator on detached
+  // in-memory copies only. No inconsistent copy is installed or authenticated.
+  const {DatabaseSync}=require('node:sqlite');
+  const checkpointDb=new DatabaseSync(stateFile,{readOnly:true});
+  let pendingState;
+  try{pendingState=JSON.parse(checkpointDb.prepare('SELECT body FROM device_identity WHERE id=1').get().body);}
+  finally{checkpointDb.close();}
+  assert(validatePendingState(pendingState));
+  const challengeId='enroll/L-01/bmc-2',tokenHash=pendingState.challenges[challengeId].tokenHash;
+  const corruptions=[
+    s=>s.permits[tokenHash].scopes.push('telemetry:compute'),
+    s=>{s.permits[tokenHash].pod='XS-01';},
+    s=>{s.permits[tokenHash].id='another-device';},
+    s=>{s.permits[tokenHash].role='router';},
+    s=>{s.permits[tokenHash].exp=s.challenges[challengeId].exp-1;},
+    s=>{s.challenges[challengeId].payload+=' ';},
+    s=>{s.challenges[challengeId].scopes=['identity:prove','telemetry:health'];},
+    s=>{s.pods['L-01']='UNRECOGNIZED';}
+  ];
+  for(const corrupt of corruptions){const detached=structuredClone(pendingState);corrupt(detached);assert.throws(()=>validatePendingState(detached),/IDENTITY_STATE/);}
+  assert(validatePendingState(pendingState));
+  const legacyPending=structuredClone(pendingState),orphan=legacyPending.challenges[challengeId];
+  orphan.tokenHash='f'.repeat(64);const {payload:discardedPayload,...oldFields}=orphan;orphan.payload=JSON.stringify(oldFields);
+  assert.throws(()=>validatePendingState(legacyPending),/IDENTITY_STATE/);
+  const migrated=restorePendingState(legacyPending);
+  assert.equal(migrated.challenges[challengeId],undefined);assert.deepEqual(migrated.permits,pendingState.permits);
+  assert(legacyPending.challenges[challengeId]); // pure migration leaves its input intact
+  assert.deepEqual(restorePendingState(pendingState),pendingState);
+  open();c.completeEnrollment('L-01','bmc-2',ep,sig(ep,pendingKey));
+  console.log('PASS T03 restored pending enrollment preserves exact pod, device, role, approved scope, expiry and payload bindings; 8 inconsistent detached records rejected');
+  console.log('PASS T03 legacy superseded enrollment challenge is discarded without discarding its valid replacement permit or changing any approved scope');
   assert(authenticate('L-01','bmc-2',pendingKey));
   const timeoutChallenge=c.challenge('L-01','bmc-2');
   at=JSON.parse(timeoutChallenge).exp;

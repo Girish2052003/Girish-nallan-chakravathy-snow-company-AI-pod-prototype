@@ -1,0 +1,12 @@
+{
+  "command": [
+    "node",
+    "--no-warnings",
+    "--test",
+    "tests/service.test.js"
+  ],
+  "exit": 0,
+  "seconds": 0.822,
+  "log": "service.log",
+  "sha256": "1743493f3bed65beb9888ce4b20d64d361ca4333b429db142f2bc01fcfe612ac"
+}

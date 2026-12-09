@@ -1,0 +1,39 @@
+{
+  "schema": "independent-root-integration-review-1",
+  "recordedAtUtc": "2026-12-08T01:24:52.233596+00:00",
+  "baseCommit": "3770229ebc91ed514095cd38aa009cd6dfff0056",
+  "checkoutState": "working changes reviewed by exact per-file hashes; not a clean release acceptance",
+  "findings": [
+    {
+      "id": "IDS-SOURCE-ATTRIBUTION",
+      "severity": "traceability clarification",
+      "finding": "Manual identifies remote set/unset by Snow; fixture control prohibition is current-user task scope. Cite both sources separately.",
+      "status": "RESOLVED",
+      "evidence": "W35 source array and contract explicitly distinguish public reporting capability from the task authorization boundary."
+    }
+  ],
+  "result": "No remaining material finding in reviewed root integration/mapping/evidence-tooling changes at these hashes. Product integration and final matched CI artifacts pending.",
+  "guards": "tests/snow-v63-evidence.js exited 0; 17 refusal cases; synthetic reporting-guard test only.",
+  "historicalArtifactGuard": "Actual pre-IDS 46-command artifact rejected because 47 commands are required.",
+  "mapping": "All 171 original rows unchanged; W35 added; 172 total; 55 public items; every fieldAccepted remains false.",
+  "sourceArticle": "part-ids exists; retained full 550-character text hash independently recomputed: 88533b963d21ed2bd53cd8c8e8fac6cf63565dbc8c9388f9cb3b6309fea638dc.",
+  "remaining": "Final working hashes may change; compare before accepting. Final full software/browser/cluster acceptance required; physical routing and hardware acceptance remain open.",
+  "reviewedHashes": {
+    "scripts/snow-v63-combine-acceptance.js": "b6bca876e16f808a263c59002e1442ea0dee1a568106a1802c8fd78589bc99bc",
+    "scripts/verify-snow-v62.js": "3ed1ad6ad3e2b6a89bc3a0a766c38b1c58e6fd2f29541f042e6e2bbbb488fac7",
+    "tests/snow-v63-evidence.js": "480c6cd0d161f35bf6edd7058bd356dd16815b5beb745c9bef52e8a4426a1155",
+    "tests/snow-v62-traceability.js": "c127298242712d2dc00e38700c16dc40d5343a1e4fbe4e1d97c013cd825e231a",
+    "docs/snow-v62-requirements.json": "2ee339f8daefb375dec98cdaa0aba783b4bf948e04a297fd274e5d2c38f72c5f",
+    "docs/snow-v62-source-register.json": "6d0d354d0267dd76060671a70e4b650f920635276ae103820162605fe218401e",
+    "docs/snow-v63-source-review.json": "ed40a838fb90c986533d7c12ecb4e976ca880ff1cea8f18ca7903cef43f5722d",
+    "docs/snow-v63-intrusion-contract.md": "cad5e0857a0e3cbb25ec4d7e629842301dd4e34ebdb7bffc15de5638ceeaab96",
+    "docs/snow-v62-field-gates.md": "ea8e6636c8ccaba53012aff2725b3e4965b9819a86f6b45187cf379479772063",
+    "docs/snow-v63-review.md": "43b1b4da6349ff880761c2e182bac53d0c4f640531c34e32c4a952dfb5f46b39",
+    "docs/snow-v63-runbook.md": "6bc3c6c9b6e6d7ed9358147b2b906cbf0f859f62e3708799d165865b1783b55d"
+  },
+  "evidenceFiles": [
+    "evidence-guards.log",
+    "mapping-comparison.json",
+    "old-acceptance-rejection.json"
+  ]
+}

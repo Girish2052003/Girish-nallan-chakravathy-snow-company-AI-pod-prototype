@@ -1,0 +1,3740 @@
+{
+  "schema": "snow.source-code-review.v63/1",
+  "reviewedAtUtc": "2026-12-08T00:19:44.446357+00:00",
+  "sourceInventory": "current-source-inventory.json",
+  "scope": "All54 existing public W/A/H rows plus T04/T08. Source review includes all121 current manual articles,10 complete English blogs,31 company views across30 URLs,8 Harvest tours50 steps. Code-path review is detailed for alarm/sensors/reporting/thermal/advisory/root power changes; cross-review rows identify parent or sibling ownership instead of claiming independent field acceptance.",
+  "matrixCapturedSha256": "46b345ad358f5da32214a38a870b8796c09468cba353ebbe1e0b05feb7f006c0",
+  "count": 56,
+  "rows": [
+    {
+      "id": "T04",
+      "exactRequirementFromCurrentMatrix": "Deliver CTL-601 ordered P1/P2/P3 alarms to the NOC, with timing and recovery; distinguish injected from observation-derived evidence.",
+      "applicableProfile": "XS then P40",
+      "source": [
+        "TIM-2026-12-01",
+        "Current user verification and isolation instructions",
+        {
+          "url": "https://power.snowpod.eu/",
+          "locator": "See corresponding W rows and source census"
+        }
+      ],
+      "freshManualArticles": [],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "CORRECTED_AND_REVIEWED",
+      "review": "All42 source groups and their subordinate predicates are retained, plus the separately sourced IRC condition. Numeric predicates and observed BMS/FACP booleans remain distinct evidence. Partial UNKNOWN fire clauses now preserve the last known severe stage across a reporter restart, even if the optional aggregate unknown list is omitted. Priority, detection evidence, lifecycle confidence and physical release are separate.",
+      "implementation": [
+        "runtime/snow-v6/alarm-observations.js",
+        "runtime/snow-v6/alarm-source-catalog.json",
+        "runtime/snow-v6/alarms.js",
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/reporting.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/alarm-observations.js": "1faba2240168f35a8f71049ee8908c3faf70a14cd85eeb83d05a3ee9635acd43",
+        "runtime/snow-v6/alarm-source-catalog.json": "631c4c5d170aca1888804580bb6b324392c965ad1e410b32b2ce85dfd41a46e0",
+        "runtime/snow-v6/alarms.js": "b5bba78481f31bba7d0875418c5f8ea469e7dd61ad3b6416f2de25a8a12b686e",
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/reporting.js": "978232fa27ea41d8034c6b081f2aaaa091888117f8a5b537415cd085f51232bf"
+      },
+      "positiveTest": "All 42 source rows plus supplemental IRC condition, grouped clauses, boundaries, UPS escalation, low-air dwell, signed delivery and alarm lifecycle. Blocked intake at150Pa retains P2 while stopping modeled servers and holding work. Fire stages retain prior severity with explicit uncertainty until usable complete evidence supports recovery.",
+      "negativeTest": "Wrong profile, stale/missing/invalid evidence, conflicting/late captures, all-IRC contradictory counts, ASD fire versus negative summary, and severe-latch clearing denied or held. Partial UNKNOWN fire clauses cannot de-escalate even when the optional aggregate unknown list is omitted; clear intake readings cannot reset a confirmed local protective latch.",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v62-alarms.js",
+        "node --no-warnings tests/snow-v62-alarm-integration.js",
+        "node --no-warnings tests/snow-v62-reporting.js",
+        "node --no-warnings tests/snow-v62-demo.js",
+        "node --no-warnings tests/snow-v63-contracts.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Physical CTL-601 acceptance, device-derived statuses, installed timing and a real alarm-delivery test remain open.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "T08",
+      "exactRequirementFromCurrentMatrix": "Add fleet hazard and shared-dependency visibility to local AT-101/ash mode without letting external uncertainty clear local protection.",
+      "applicableProfile": "XS then P40",
+      "source": [
+        "TIM-2026-12-01",
+        "Current user verification and isolation instructions",
+        {
+          "url": "https://power.snowpod.eu/",
+          "locator": "See corresponding W rows and source census"
+        }
+      ],
+      "freshManualArticles": [],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "REVIEWED_NO_NEW_CODE_GAP",
+      "review": "Fresh manual ash text specifies local mode and recirculation but no numerical PM10 entry/clear thresholds, dwell or hysteresis. Advisory projection preserves external stale/unavailable status and local last-known state; it has no local control route and does not infer site coverage. The offline source-reader fixture was independently rerun.",
+      "implementation": [
+        "runtime/snow-v6/advisories.js",
+        "runtime/snow-v6/manual-sensors.js",
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/push-sync.js",
+        "runtime/hazards.js",
+        "model/exposure.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/advisories.js": "e6a02c2ef104f037401c28e164c8200c7e0f611db4d3af67762410dff1e1cc35",
+        "runtime/snow-v6/manual-sensors.js": "d40637b3de9e0c9acdb1de7593b87452ac8743c16e5dab3bc38df1855b613a41",
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/push-sync.js": "2072983d9867b311d9c420f100864104ab5dd7240636ea681811da2098753119",
+        "runtime/hazards.js": "f25882b968ee7d3b9624456d89cf34ea8ed74230b5859bb56a04bd43011cbce2",
+        "model/exposure.js": "12ffe4cea0e5bc96e656f53c735a0cdb10ae4bc705dfaa529840350205b2cee6"
+      },
+      "positiveTest": "Local ash during WAN loss; separate VALS/VONA fixtures, shared power/fibre/road dependencies, AT-101 raw value and visibly last-known NOC state.",
+      "negativeTest": "Missing/stale/contradictory public data never becomes all-clear, resets protection or operates a damper; old transport success cannot refresh plant observation.",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v62-sync.js",
+        "node --no-warnings tests/snow-v62-provenance.js",
+        "node --no-warnings tests/snow-v62-sensors.js",
+        "node --no-warnings tests/snow-v62-demo.js",
+        "node --no-warnings tests/snow-v61-advisories.js",
+        "node --no-warnings tests/hazards.test.js",
+        "node --no-warnings tests/exposure.js",
+        "node --no-warnings tests/snow-v63-freshness.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Site geometry, authoritative routes, external-source operational acceptance and local ash thresholds remain field inputs.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W01",
+      "exactRequirementFromCurrentMatrix": "Reporting selects operator fibre, then 4G. During total WAN loss, local controls remain autonomous and NOC last-known state is visibly stale.",
+      "applicableProfile": "BOTH",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "path-10-bms",
+            "part-router"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "path-10-bms",
+          "sha256": "2ece4f0d085d9fb69a7b8e3219ad464f36c80ee73d6b2bf7223086653ebc9c16"
+        },
+        {
+          "id": "part-bms",
+          "sha256": "6119fb10deb09533143450bdb5df999c55df65ca5cfee8b242d524fbdebe5815"
+        },
+        {
+          "id": "part-sn5600",
+          "sha256": "aac5769e52dcad0abcd13e25bb3c0f04f0b6e76f01e8c6217a1148dcc841d8af"
+        },
+        {
+          "id": "part-storage",
+          "sha256": "b9e05b3f83396ac80a28e2275c91c3d566408ee3c4082612168a43ca6270bc9b"
+        },
+        {
+          "id": "part-mgmt_sw",
+          "sha256": "fcaf8b05b3dbfacc1565d0159211608fcae0ba5d9a73c49e9a9c130aae0d170e"
+        },
+        {
+          "id": "part-router",
+          "sha256": "64272f52a99830ca20fbe8193e7d46f7ee8d1a0a10742ca9926305feee0a439f"
+        },
+        {
+          "id": "part-fibre",
+          "sha256": "b70ca5731125f83c0152463e1ab581e57722ca6c2ceca5c3d0a5af653bf6f66a"
+        },
+        {
+          "id": "part-odf",
+          "sha256": "67430699af5dbbc327745b9c72ea77936ba189fc910effcaec7ac1d7e99668f9"
+        },
+        {
+          "id": "part-r1pdu3",
+          "sha256": "1c31fdc7df03597f4e5304f0ee84e54d48c6d6457d196e5f1cf818320190536c"
+        },
+        {
+          "id": "part-sse_t8264",
+          "sha256": "5a7fa9b4002097c4eb3caee0f9f4328d6fde3e490444cb016f41b8ba48064b65"
+        },
+        {
+          "id": "part-asg_storage",
+          "sha256": "e6d976c6892ce3992c789cb6c23b22e7603bbfc193a3c593ae065c7a674a2f03"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "CROSS_REVIEW",
+      "review": "The public route preference is fibre then cellular. Current model and signed outbound projection preserve local operation and visible stale NOC evidence; transport labels are simulated and cannot establish real carrier failover. Parent/baseline own the current process-start/reconnect review.",
+      "implementation": [
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/push-sync.js",
+        "runtime/snow-v6/recovery.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/push-sync.js": "2072983d9867b311d9c420f100864104ab5dd7240636ea681811da2098753119",
+        "runtime/snow-v6/recovery.js": "9b7e742c6ff436b009ba4846322679693c2c365a8b4a87db996ff1b5ffe0a2aa"
+      },
+      "positiveTest": "WAN transitions and last-known NOC projection A separately signed current frontier binds immutable queued-page receipts to source production time, current head and durable delivery sequence; complete current capture is required for usable fixture freshness.",
+      "negativeTest": "Complete loss, replay and fresh HTTP with old state Delayed first delivery, multi-page catch-up, lost ACK, replay and restart cannot refresh old observations. Clock rollback remains uncertain through NOC restart and across pods; legacy captures without production time remain unknown.",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v62-sync.js",
+        "node --no-warnings tests/snow-v62-provenance.js",
+        "node --no-warnings tests/snow-v63-freshness.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Router, VPN, carriers and measured failover require authorized installed equipment.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W02",
+      "exactRequirementFromCurrentMatrix": "Use outbound VPN and separate customer VLAN and out-of-band management. Management carries BMCs, PDUs, tap-offs and BMS; its loss prevents Redfish reachability.",
+      "applicableProfile": "BOTH",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "part-router",
+            "part-mgmt_sw",
+            "part-fibre"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "path-07-racks",
+          "sha256": "49801e02b1a3674772d14adea41f365d3ad3c5ab9ba91bcb9e7e079abf1ab3ee"
+        },
+        {
+          "id": "path-10-bms",
+          "sha256": "2ece4f0d085d9fb69a7b8e3219ad464f36c80ee73d6b2bf7223086653ebc9c16"
+        },
+        {
+          "id": "part-bms",
+          "sha256": "6119fb10deb09533143450bdb5df999c55df65ca5cfee8b242d524fbdebe5815"
+        },
+        {
+          "id": "part-sn5600",
+          "sha256": "aac5769e52dcad0abcd13e25bb3c0f04f0b6e76f01e8c6217a1148dcc841d8af"
+        },
+        {
+          "id": "part-storage",
+          "sha256": "b9e05b3f83396ac80a28e2275c91c3d566408ee3c4082612168a43ca6270bc9b"
+        },
+        {
+          "id": "part-mgmt_sw",
+          "sha256": "fcaf8b05b3dbfacc1565d0159211608fcae0ba5d9a73c49e9a9c130aae0d170e"
+        },
+        {
+          "id": "part-router",
+          "sha256": "64272f52a99830ca20fbe8193e7d46f7ee8d1a0a10742ca9926305feee0a439f"
+        },
+        {
+          "id": "part-fibre",
+          "sha256": "b70ca5731125f83c0152463e1ab581e57722ca6c2ceca5c3d0a5af653bf6f66a"
+        },
+        {
+          "id": "part-odf",
+          "sha256": "67430699af5dbbc327745b9c72ea77936ba189fc910effcaec7ac1d7e99668f9"
+        },
+        {
+          "id": "part-r1pdu3",
+          "sha256": "1c31fdc7df03597f4e5304f0ee84e54d48c6d6457d196e5f1cf818320190536c"
+        },
+        {
+          "id": "part-sse_t8264",
+          "sha256": "5a7fa9b4002097c4eb3caee0f9f4328d6fde3e490444cb016f41b8ba48064b65"
+        },
+        {
+          "id": "part-asg_storage",
+          "sha256": "e6d976c6892ce3992c789cb6c23b22e7603bbfc193a3c593ae065c7a674a2f03"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "CROSS_REVIEW",
+      "review": "Outbound VPN and customer versus management separation are source requirements. The fixture signed-push/TLS/CNI setup exercises isolated process trust and network policy; it does not prove a production VPN, VLAN configuration or Redfish path.",
+      "implementation": [
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/push-sync.js",
+        "runtime/snow-v6/recovery.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/push-sync.js": "2072983d9867b311d9c420f100864104ab5dd7240636ea681811da2098753119",
+        "runtime/snow-v6/recovery.js": "9b7e742c6ff436b009ba4846322679693c2c365a8b4a87db996ff1b5ffe0a2aa"
+      },
+      "positiveTest": "Edge-originated signed reporting; no edge listener in push module",
+      "negativeTest": "Bad endpoint/key/source denied; no inbound edge control route",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v62-sync.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Approved router/switch configuration, VLAN/VPN design and actual device reachability remain open.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W03",
+      "exactRequirementFromCurrentMatrix": "PM-01 Modbus readings include power, electrical units, phase and neutral currents and cumulative kWh. Preserve device identity and configuration at capture.",
+      "applicableProfile": "BOTH",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "part-meter"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "path-05-msb",
+          "sha256": "b32ec491b877bd58bcf9211b8789b34c5d7b4fa52ccc6e91a843cb6eadc5fa4f"
+        },
+        {
+          "id": "field-numbers",
+          "sha256": "562623b2bf2034b395d22a436b38c1784874d0f5003e0933a662319a04c39656"
+        },
+        {
+          "id": "part-meter",
+          "sha256": "bd58e3c529f1da6a418e3136c0044a6ee26c3a026588f3b5f058bab52b362b67"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "CROSS_REVIEW",
+      "review": "Fresh PM-01 article includes electrical power, apparent power, power factor, voltage, phase and neutral currents and energy. Current meter schema separates quantities/units and configuration-at-capture. No public register addresses, scaling, clock accuracy or calibration tolerance were discovered; email reviewer owns the current normalization/recovery counterexamples.",
+      "implementation": [
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/meter-schema.js",
+        "runtime/snow-v6/validation.js",
+        "runtime/snow-v6/recovery.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/meter-schema.js": "68936a8f96bb6d06e702b72e79e6ed8c411911cb0c10380e9b7ac141b94c4210",
+        "runtime/snow-v6/validation.js": "64e69231e16ea73317d7321ace56c6aad627d5543a0630bb2505f15df519f905",
+        "runtime/snow-v6/recovery.js": "9b7e742c6ff436b009ba4846322679693c2c365a8b4a87db996ff1b5ffe0a2aa"
+      },
+      "positiveTest": "All electrical quantity/channel fixtures preserve capture configuration Meter-first configuration receipts bind the source profile durably, and older legitimately captured meter samples remain admissible after current state advances.",
+      "negativeTest": "Wrong units/channels, impossible values, conflicting duplicates A meter-first profile switch and present-state configuration rollback below an already accepted meter configuration are rejected after SQLite checkpoint reopen.",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v62-meter-quantities.js",
+        "node --no-warnings tests/snow-v62-provenance.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Approved Modbus register map, installed CTs, scaling, calibration and clock/quality contract.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W04",
+      "exactRequirementFromCurrentMatrix": "PCP-01 gateways HM-FARM ultrasonic flow, supply and return temperatures, thermal power and thermal energy. Do not assume HM-FARM on XS.",
+      "applicableProfile": "P40",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "part-pcp01",
+            "part-heatmeter"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "p40-03-hveragerdi",
+          "sha256": "d1b0a25f7c394a2774f6b36e085c00e960e7d1350294174af1ca95c8d32bcf93"
+        },
+        {
+          "id": "part-pcp01",
+          "sha256": "c5e90355593da419cc0beaa7f211fbc1d9be02e81299a6d17dc4774073411628"
+        },
+        {
+          "id": "part-leak",
+          "sha256": "bec926c4473bd17aa8d905bfbd8f060e700d48c3fc9a0e8e8a47d9b64543f05d"
+        },
+        {
+          "id": "part-heatmeter",
+          "sha256": "c8d7f2be551ad33d632c4bda58d6f0d19b936712c9cc071de42949b7900ab391"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "CROSS_REVIEW",
+      "review": "Fresh PCP/HM-FARM text describes an ultrasonic heat meter using flow and two temperature probes. The P40-only schema keeps power/energy/flow/supply/return temperature distinct; PCP is a gateway, not evidence that the underlying meter was healthy.",
+      "implementation": [
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/meter-schema.js",
+        "runtime/snow-v6/validation.js",
+        "runtime/snow-v6/recovery.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/meter-schema.js": "68936a8f96bb6d06e702b72e79e6ed8c411911cb0c10380e9b7ac141b94c4210",
+        "runtime/snow-v6/validation.js": "64e69231e16ea73317d7321ace56c6aad627d5543a0630bb2505f15df519f905",
+        "runtime/snow-v6/recovery.js": "9b7e742c6ff436b009ba4846322679693c2c365a8b4a87db996ff1b5ffe0a2aa"
+      },
+      "positiveTest": "P40 thermal power/energy/flow/supply/return fixtures Meter-first configuration receipts bind the source profile durably, and older legitimately captured meter samples remain admissible after current state advances.",
+      "negativeTest": "HM-FARM on XS denied; bad flow/temperature/units rejected A meter-first profile switch and present-state configuration rollback below an already accepted meter configuration are rejected after SQLite checkpoint reopen.",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v62-meter-quantities.js",
+        "node --no-warnings tests/snow-v62-provenance.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Approved heat-meter/PCP register map, units/scaling, calibration, clock and physical boundary.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W05",
+      "exactRequirementFromCurrentMatrix": "Losing one XS feed caps every server to 11.7 kW within 10 seconds. Both feeds must remain restored for five minutes before the feed cap lifts.",
+      "applicableProfile": "XS",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "path-06-busways"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "path-06-busways",
+          "sha256": "0d7aad4d5da70263cf538ec9b953f5778f0cfe0f8405e7327198c646180bda74"
+        },
+        {
+          "id": "path-07-racks",
+          "sha256": "49801e02b1a3674772d14adea41f365d3ad3c5ab9ba91bcb9e7e079abf1ab3ee"
+        },
+        {
+          "id": "path-10-bms",
+          "sha256": "2ece4f0d085d9fb69a7b8e3219ad464f36c80ee73d6b2bf7223086653ebc9c16"
+        },
+        {
+          "id": "field-numbers",
+          "sha256": "562623b2bf2034b395d22a436b38c1784874d0f5003e0933a662319a04c39656"
+        },
+        {
+          "id": "part-bms",
+          "sha256": "6119fb10deb09533143450bdb5df999c55df65ca5cfee8b242d524fbdebe5815"
+        },
+        {
+          "id": "part-pdu",
+          "sha256": "728061d257062a9e0fdd80a3688cc86a5a4c4c294b7aa42a3fc37db45b91a8da"
+        },
+        {
+          "id": "part-b200",
+          "sha256": "c40e58e2ca0540bbeba3f804565e09a6563204d7a974b28ac9b9060713fe53ff"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "CORRECTED_AND_REVIEWED",
+      "review": "The five-minute feed recovery interval must be energized. The preserved grid interruption counterexample formerly consumed the interval in darkness. Current model resets pending stability on grid loss, retains the feed episode, and starts a fresh300-second interval when both energized feeds return. The same six-event witness and current bounded tests pass.",
+      "implementation": [
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/workload-bridge.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/workload-bridge.js": "06b02d686c3a16a578d684cdb320a12636ff0e1129165ea785e4b69f0c156f1c"
+      },
+      "positiveTest": "XS feed cap and 5 minute lift Both-feeds recovery requires300 uninterrupted energized seconds; grid loss interrupts the interval and a return while unpowered cannot start it.",
+      "negativeTest": "Repeated feed loss resets restoration; one-to-zero-to-two retained History-sensitive cases prevent counting a grid outage as stable feed operation, or reusing consumed recovery authority; legacy sheds with unknown cause stay held.",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v62-power.js",
+        "node --no-warnings tests/snow-v63-contracts.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "11.7kW application/readback within10seconds is simulated; actual Redfish timing remains open.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W06",
+      "exactRequirementFromCurrentMatrix": "Failed XS supply fan caps each server to 12.2 kW. The source does not specify a fan recovery timer.",
+      "applicableProfile": "XS",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "path-10-bms"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "path-09-air",
+          "sha256": "2b6def894b1ce5e26266815310a0396f195155850913c5c03157d74ca917a224"
+        },
+        {
+          "id": "path-10-bms",
+          "sha256": "2ece4f0d085d9fb69a7b8e3219ad464f36c80ee73d6b2bf7223086653ebc9c16"
+        },
+        {
+          "id": "field-numbers",
+          "sha256": "562623b2bf2034b395d22a436b38c1784874d0f5003e0933a662319a04c39656"
+        },
+        {
+          "id": "part-bms",
+          "sha256": "6119fb10deb09533143450bdb5df999c55df65ca5cfee8b242d524fbdebe5815"
+        },
+        {
+          "id": "part-b200",
+          "sha256": "c40e58e2ca0540bbeba3f804565e09a6563204d7a974b28ac9b9060713fe53ff"
+        },
+        {
+          "id": "part-md01",
+          "sha256": "87b3962e6033056431ebde149ea214fc439fd40e8c3d536af7fec8584c7c0d25"
+        },
+        {
+          "id": "part-md02",
+          "sha256": "1a2a875c61a0256cac65869d590171b8e4023ab0454d65bbb1c7efeacfdc36fb"
+        },
+        {
+          "id": "part-md04",
+          "sha256": "c513df4d2555f6c298bffd5648da967e0ac90289462be1a6d29bc368bc2f96da"
+        },
+        {
+          "id": "part-fan",
+          "sha256": "5c2cfd7037c3436d6e5512c25d128831ad19f74eeecc7ae62e5ad40a6a311c21"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "CORRECTED_AND_REVIEWED",
+      "review": "The XS fan condition has a12.2kW model cap, but public text supplies no restart timer for a server shed under that condition. Cause-bound recovery now prevents an old or later feed episode from authorizing fan-only restart.",
+      "implementation": [
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/workload-bridge.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/workload-bridge.js": "06b02d686c3a16a578d684cdb320a12636ff0e1129165ea785e4b69f0c156f1c"
+      },
+      "positiveTest": "Fan loss requests12.2 kW simulation",
+      "negativeTest": "Fan-only shed recovery stays blocked pending local policy",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v62-power.js",
+        "node --no-warnings tests/snow-v63-contracts.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Approved local recovery/reset procedure and actual fan/cap performance.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W07",
+      "exactRequirementFromCurrentMatrix": "If capping is disabled or unreachable, shed the lowest-priority server on a PDU above 25.6 A, one server every 10 seconds. Actual mapped current is required. Configured shed priority1 is first; lower valid ordinal ranks are shed first. Equal ranks use ascending server ID as an explicit fixture tie policy; the accepted1..1000 bound is a fixture limit.",
+      "applicableProfile": "XS",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "path-06-busways"
+          ]
+        },
+        {
+          "url": "https://power.snowpod.eu/",
+          "locator": "part-b200 Settings: numeric shed-priority ordering"
+        },
+        {
+          "url": "https://power.snowpod.eu/",
+          "locator": "part-b200l Settings: numeric shed-priority ordering"
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "path-06-busways",
+          "sha256": "0d7aad4d5da70263cf538ec9b953f5778f0cfe0f8405e7327198c646180bda74"
+        },
+        {
+          "id": "path-07-racks",
+          "sha256": "49801e02b1a3674772d14adea41f365d3ad3c5ab9ba91bcb9e7e079abf1ab3ee"
+        },
+        {
+          "id": "path-10-bms",
+          "sha256": "2ece4f0d085d9fb69a7b8e3219ad464f36c80ee73d6b2bf7223086653ebc9c16"
+        },
+        {
+          "id": "field-numbers",
+          "sha256": "562623b2bf2034b395d22a436b38c1784874d0f5003e0933a662319a04c39656"
+        },
+        {
+          "id": "part-bms",
+          "sha256": "6119fb10deb09533143450bdb5df999c55df65ca5cfee8b242d524fbdebe5815"
+        },
+        {
+          "id": "part-pdu",
+          "sha256": "728061d257062a9e0fdd80a3688cc86a5a4c4c294b7aa42a3fc37db45b91a8da"
+        },
+        {
+          "id": "part-b200",
+          "sha256": "c40e58e2ca0540bbeba3f804565e09a6563204d7a974b28ac9b9060713fe53ff"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "CORRECTED_AND_REVIEWED",
+      "review": "Server part settings explicitly define priority1 as shed first. Current candidates sort ascending priority and use ascending server ID only as a declared fixture tie-break. They require a fresh explicitly mapped simulated PDU current strictly above25.6A, one decision per10seconds. Invalid priority0 cannot be set, selected or accepted by the receiver.",
+      "implementation": [
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/workload-bridge.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/workload-bridge.js": "06b02d686c3a16a578d684cdb320a12636ff0e1129165ea785e4b69f0c156f1c"
+      },
+      "positiveTest": "Lowest-priority mapped server shed every10 s when PDU>25.6 A Shed events record their recovery cause; only feed-related sheds can use feed restoration.",
+      "negativeTest": "At25.6 A, missing/stale current and absent map do not invent a shed input Completed old feed episodes and later unrelated feed episodes cannot release fan-only sheds; rank0 and invalid ranks are rejected.",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v62-power.js",
+        "node --no-warnings tests/snow-v63-contracts.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Actual PDU-to-server map, sampling/freshness contract, current response and controlled shedding acceptance.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W08",
+      "exactRequirementFromCurrentMatrix": "The 40 ft profile has no one-feed capping. Preserve this exception.",
+      "applicableProfile": "P40",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "path-10-bms"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "path-07-racks",
+          "sha256": "49801e02b1a3674772d14adea41f365d3ad3c5ab9ba91bcb9e7e079abf1ab3ee"
+        },
+        {
+          "id": "path-10-bms",
+          "sha256": "2ece4f0d085d9fb69a7b8e3219ad464f36c80ee73d6b2bf7223086653ebc9c16"
+        },
+        {
+          "id": "p40-01-liquid",
+          "sha256": "465d8840bf6d235f04d77e4cc2b142feaca6ccc6093d01e6915e1868674568ed"
+        },
+        {
+          "id": "part-bms",
+          "sha256": "6119fb10deb09533143450bdb5df999c55df65ca5cfee8b242d524fbdebe5815"
+        },
+        {
+          "id": "part-b200l",
+          "sha256": "cb8f4691060a1824f5f621e64f11e5b3e3af8836188249979ea444fc1f902b73"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "REVIEWED_NO_NEW_CODE_GAP",
+      "review": "The P40 exception remains explicit: no XS single-feed/fan cap or XS synthetic PDU fallback is silently applied. The bounded contracts include both profiles.",
+      "implementation": [
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/workload-bridge.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/workload-bridge.js": "06b02d686c3a16a578d684cdb320a12636ff0e1129165ea785e4b69f0c156f1c"
+      },
+      "positiveTest": "P40 one-feed condition leaves no feed cap",
+      "negativeTest": "XS one-feed policy is never applied to P40",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v62-power.js",
+        "node --no-warnings tests/snow-v6.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "P40 installed electrical design and independent thermal/OEM protections.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W09",
+      "exactRequirementFromCurrentMatrix": "Compute is not UPS-backed and stops on grid loss. Management UPS is P2 for the first 120 seconds, then P1. Network shutdown occurs at 480 seconds.",
+      "applicableProfile": "BOTH",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "path-08-ups",
+            "part-ups"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "path-08-ups",
+          "sha256": "c3abd06c1832cb29ab90fedfd4908830590d9df6133141fc07877c28e692bec1"
+        },
+        {
+          "id": "path-10-bms",
+          "sha256": "2ece4f0d085d9fb69a7b8e3219ad464f36c80ee73d6b2bf7223086653ebc9c16"
+        },
+        {
+          "id": "field-numbers",
+          "sha256": "562623b2bf2034b395d22a436b38c1784874d0f5003e0933a662319a04c39656"
+        },
+        {
+          "id": "part-ups",
+          "sha256": "2113f68f396a76f210e278c9b273a52689fe7be354785feb444c14f4bca9193d"
+        },
+        {
+          "id": "part-db_ups",
+          "sha256": "2e4d6b65342d6c1dd004b4da1532736b975171c64d575c52411d939ac5041dcb"
+        },
+        {
+          "id": "part-bms",
+          "sha256": "6119fb10deb09533143450bdb5df999c55df65ca5cfee8b242d524fbdebe5815"
+        },
+        {
+          "id": "part-b200",
+          "sha256": "c40e58e2ca0540bbeba3f804565e09a6563204d7a974b28ac9b9060713fe53ff"
+        },
+        {
+          "id": "part-r1pdu",
+          "sha256": "5fe4dc7c3769db71338ffefa78b56f4f3edb2e075fbe62f8509b6aa3fde462bc"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "REVIEWED_NO_NEW_CODE_GAP",
+      "review": "Grid loss stops modeled compute immediately; management battery priority changes at120seconds and network cut occurs at480. No observed source text justifies placing compute on the management UPS.",
+      "implementation": [
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/workload-bridge.js",
+        "runtime/snow-v6/push-sync.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/workload-bridge.js": "06b02d686c3a16a578d684cdb320a12636ff0e1129165ea785e4b69f0c156f1c",
+        "runtime/snow-v6/push-sync.js": "2072983d9867b311d9c420f100864104ab5dd7240636ea681811da2098753119"
+      },
+      "positiveTest": "Grid loss stops model compute; UPS120/480 s boundaries",
+      "negativeTest": "No compute supplied by management UPS",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v6.js",
+        "node --no-warnings tests/snow-v62-alarms.js",
+        "node --no-warnings tests/snow-v62-demo.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Actual UPS load/autonomy, timed local shutdown, checkpoint/worker effects on installed hardware.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W10",
+      "exactRequirementFromCurrentMatrix": "After supply returns, wait 120 stable seconds, then release one server every 30 seconds. A new loss interrupts that stable return.",
+      "applicableProfile": "BOTH",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "path-08-ups"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "path-08-ups",
+          "sha256": "c3abd06c1832cb29ab90fedfd4908830590d9df6133141fc07877c28e692bec1"
+        },
+        {
+          "id": "path-10-bms",
+          "sha256": "2ece4f0d085d9fb69a7b8e3219ad464f36c80ee73d6b2bf7223086653ebc9c16"
+        },
+        {
+          "id": "field-numbers",
+          "sha256": "562623b2bf2034b395d22a436b38c1784874d0f5003e0933a662319a04c39656"
+        },
+        {
+          "id": "part-ups",
+          "sha256": "2113f68f396a76f210e278c9b273a52689fe7be354785feb444c14f4bca9193d"
+        },
+        {
+          "id": "part-db_ups",
+          "sha256": "2e4d6b65342d6c1dd004b4da1532736b975171c64d575c52411d939ac5041dcb"
+        },
+        {
+          "id": "part-bms",
+          "sha256": "6119fb10deb09533143450bdb5df999c55df65ca5cfee8b242d524fbdebe5815"
+        },
+        {
+          "id": "part-r1pdu",
+          "sha256": "5fe4dc7c3769db71338ffefa78b56f4f3edb2e075fbe62f8509b6aa3fde462bc"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "REVIEWED_NO_NEW_CODE_GAP",
+      "review": "Restart is delayed120stable seconds and staggered30seconds per server. The source also requires the P40 IRC restart hold. Grid interruption resets the pending supply return; validated model histories retain workload ownership fencing.",
+      "implementation": [
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/workload-bridge.js",
+        "runtime/snow-v6/push-sync.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/workload-bridge.js": "06b02d686c3a16a578d684cdb320a12636ff0e1129165ea785e4b69f0c156f1c",
+        "runtime/snow-v6/push-sync.js": "2072983d9867b311d9c420f100864104ab5dd7240636ea681811da2098753119"
+      },
+      "positiveTest": "Stable120 s plus 30 s server stagger",
+      "negativeTest": "Renewed loss resets timer; IRC blocking does not accumulate burst restart",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v6.js",
+        "node --no-warnings tests/snow-v62-alarm-integration.js",
+        "node --no-warnings tests/snow-v62-demo.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Physical restart timing and authorized local release/previous-owner acknowledgement.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W11",
+      "exactRequirementFromCurrentMatrix": "XS 6 kVA UPS supports fabric, storage, router and management. P40 10 kVA UPS supports router and management on A1 only. Ten minutes at end-of-battery life is a physical design obligation.",
+      "applicableProfile": "PROFILE_SPECIFIC",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "part-ups",
+            "part-r1pdu",
+            "part-r1pdu3"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "path-08-ups",
+          "sha256": "c3abd06c1832cb29ab90fedfd4908830590d9df6133141fc07877c28e692bec1"
+        },
+        {
+          "id": "field-numbers",
+          "sha256": "562623b2bf2034b395d22a436b38c1784874d0f5003e0933a662319a04c39656"
+        },
+        {
+          "id": "part-ups",
+          "sha256": "2113f68f396a76f210e278c9b273a52689fe7be354785feb444c14f4bca9193d"
+        },
+        {
+          "id": "part-db_ups",
+          "sha256": "2e4d6b65342d6c1dd004b4da1532736b975171c64d575c52411d939ac5041dcb"
+        },
+        {
+          "id": "part-sn5600",
+          "sha256": "aac5769e52dcad0abcd13e25bb3c0f04f0b6e76f01e8c6217a1148dcc841d8af"
+        },
+        {
+          "id": "part-storage",
+          "sha256": "b9e05b3f83396ac80a28e2275c91c3d566408ee3c4082612168a43ca6270bc9b"
+        },
+        {
+          "id": "part-mgmt_sw",
+          "sha256": "fcaf8b05b3dbfacc1565d0159211608fcae0ba5d9a73c49e9a9c130aae0d170e"
+        },
+        {
+          "id": "part-router",
+          "sha256": "64272f52a99830ca20fbe8193e7d46f7ee8d1a0a10742ca9926305feee0a439f"
+        },
+        {
+          "id": "part-r1pdu",
+          "sha256": "5fe4dc7c3769db71338ffefa78b56f4f3edb2e075fbe62f8509b6aa3fde462bc"
+        },
+        {
+          "id": "part-fibre",
+          "sha256": "b70ca5731125f83c0152463e1ab581e57722ca6c2ceca5c3d0a5af653bf6f66a"
+        },
+        {
+          "id": "part-odf",
+          "sha256": "67430699af5dbbc327745b9c72ea77936ba189fc910effcaec7ac1d7e99668f9"
+        },
+        {
+          "id": "part-r1pdu3",
+          "sha256": "1c31fdc7df03597f4e5304f0ee84e54d48c6d6457d196e5f1cf818320190536c"
+        },
+        {
+          "id": "part-sse_t8264",
+          "sha256": "5a7fa9b4002097c4eb3caee0f9f4328d6fde3e490444cb016f41b8ba48064b65"
+        },
+        {
+          "id": "part-asg_storage",
+          "sha256": "e6d976c6892ce3992c789cb6c23b22e7603bbfc193a3c593ae065c7a674a2f03"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "PHYSICAL_BOUNDARY",
+      "review": "XS6kVA and P4010kVA describe different backed-up loads. The model preserves XS fabric versus P40 management-only behavior; ten minutes at end-of-life is an installed battery obligation, not established by a clock fixture.",
+      "implementation": [
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/workload-bridge.js",
+        "runtime/snow-v6/push-sync.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/workload-bridge.js": "06b02d686c3a16a578d684cdb320a12636ff0e1129165ea785e4b69f0c156f1c",
+        "runtime/snow-v6/push-sync.js": "2072983d9867b311d9c420f100864104ab5dd7240636ea681811da2098753119"
+      },
+      "positiveTest": "Profile-specific UPS fabric state",
+      "negativeTest": "P40 compute fabric unavailable on UPS",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v6.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Authorized load-bank/end-of-life battery and wiring evidence.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W12",
+      "exactRequirementFromCurrentMatrix": "BMS has a four-hour battery; FACP has an independent battery. Local controls continue during WAN loss; battery health is observed.",
+      "applicableProfile": "BOTH",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "part-bms",
+            "part-facp"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "path-08-ups",
+          "sha256": "c3abd06c1832cb29ab90fedfd4908830590d9df6133141fc07877c28e692bec1"
+        },
+        {
+          "id": "path-10-bms",
+          "sha256": "2ece4f0d085d9fb69a7b8e3219ad464f36c80ee73d6b2bf7223086653ebc9c16"
+        },
+        {
+          "id": "part-bms",
+          "sha256": "6119fb10deb09533143450bdb5df999c55df65ca5cfee8b242d524fbdebe5815"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "REVIEWED_NO_NEW_CODE_GAP",
+      "review": "BMS four-hour battery is represented with14399/14400-second boundaries. The FACP battery is independent and its autonomy duration is not invented. Local control ownership remains separate from WAN visibility.",
+      "implementation": [
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/workload-bridge.js",
+        "runtime/snow-v6/push-sync.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/workload-bridge.js": "06b02d686c3a16a578d684cdb320a12636ff0e1129165ea785e4b69f0c156f1c",
+        "runtime/snow-v6/push-sync.js": "2072983d9867b311d9c420f100864104ab5dd7240636ea681811da2098753119"
+      },
+      "positiveTest": "BMS4h model boundary and independent reported local battery status",
+      "negativeTest": "WAN failure cannot remove local control authority; no FACP autonomy time invented",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v6.js",
+        "node --no-warnings tests/snow-v62-power.js",
+        "node --no-warnings tests/snow-v62-alarms.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Installed BMS and FACP battery health/autonomy measurements.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W13",
+      "exactRequirementFromCurrentMatrix": "Track all 42 alarm table groups and subordinate clauses with source priorities. Missing, stale or invalid evidence never becomes healthy. Exact predicates are in the alarm source catalog.",
+      "applicableProfile": "PROFILE_SPECIFIC",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "field-alarms"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "path-09-air",
+          "sha256": "2b6def894b1ce5e26266815310a0396f195155850913c5c03157d74ca917a224"
+        },
+        {
+          "id": "field-alarms",
+          "sha256": "560a8cd99785d337055afed335ac8c285de1e936643cc4a424eec42dd0a97046"
+        },
+        {
+          "id": "field-faults",
+          "sha256": "51f7ddc23c5d6e7bbdf6fd5476fa90f499adcf10e7725ee51ad2613d7fa67ab4"
+        },
+        {
+          "id": "field-numbers",
+          "sha256": "562623b2bf2034b395d22a436b38c1784874d0f5003e0933a662319a04c39656"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "CORRECTED_AND_REVIEWED",
+      "review": "All42 table groups remain in the catalog and no P1/P2/P3 classification was changed to obtain a software hold. Raw numeric predicates, observed local statuses, injected alarms, unknown subordinate clauses and grouped lifecycle confidence stay distinguishable.",
+      "implementation": [
+        "runtime/snow-v6/alarm-observations.js",
+        "runtime/snow-v6/alarm-source-catalog.json",
+        "runtime/snow-v6/alarms.js",
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/reporting.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/alarm-observations.js": "1faba2240168f35a8f71049ee8908c3faf70a14cd85eeb83d05a3ee9635acd43",
+        "runtime/snow-v6/alarm-source-catalog.json": "631c4c5d170aca1888804580bb6b324392c965ad1e410b32b2ce85dfd41a46e0",
+        "runtime/snow-v6/alarms.js": "b5bba78481f31bba7d0875418c5f8ea469e7dd61ad3b6416f2de25a8a12b686e",
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/reporting.js": "978232fa27ea41d8034c6b081f2aaaa091888117f8a5b537415cd085f51232bf"
+      },
+      "positiveTest": "Every 42 row and subordinate clause has source predicate Blocked intake at150Pa retains P2 while stopping modeled servers and holding work. Fire stages retain prior severity with explicit uncertainty until usable complete evidence supports recovery.",
+      "negativeTest": "All quality classes, conflicts and profile mismatches Partial UNKNOWN fire clauses cannot de-escalate even when the optional aggregate unknown list is omitted; clear intake readings cannot reset a confirmed local protective latch.",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v62-alarms.js",
+        "node --no-warnings tests/snow-v62-alarm-integration.js",
+        "node --no-warnings tests/snow-v63-contracts.js",
+        "node --no-warnings tests/snow-v62-reporting.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Exact private CTL definitions, status-register bindings and installed timing/priority acceptance.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W14",
+      "exactRequirementFromCurrentMatrix": "All in-row coolers failed, or none running, is an additional P1. Hold staged restarts until one IRC runs.",
+      "applicableProfile": "P40",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "p40-05-air"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "p40-05-air",
+          "sha256": "8ee3dcb666be8011b34816f8088a88817a5b68e09d0b9a7aa33cd43987f117bb"
+        },
+        {
+          "id": "part-irc",
+          "sha256": "7a5a5145da2dff6f8ee89130b3f2945aa6cba142b146f574b3a6e026a94f9829"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "REVIEWED_NO_NEW_CODE_GAP",
+      "review": "P40 supplemental IRC P1 is true if allthree are failed OR none is running, including contradictory aggregate status. Restart remains held until usable evidence shows one running. These aggregate counts are reported inputs, not an independent cooler detector.",
+      "implementation": [
+        "runtime/snow-v6/alarm-observations.js",
+        "runtime/snow-v6/alarm-source-catalog.json",
+        "runtime/snow-v6/alarms.js",
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/reporting.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/alarm-observations.js": "1faba2240168f35a8f71049ee8908c3faf70a14cd85eeb83d05a3ee9635acd43",
+        "runtime/snow-v6/alarm-source-catalog.json": "631c4c5d170aca1888804580bb6b324392c965ad1e410b32b2ce85dfd41a46e0",
+        "runtime/snow-v6/alarms.js": "b5bba78481f31bba7d0875418c5f8ea469e7dd61ad3b6416f2de25a8a12b686e",
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/reporting.js": "978232fa27ea41d8034c6b081f2aaaa091888117f8a5b537415cd085f51232bf"
+      },
+      "positiveTest": "All 3 IRC failed OR none running ->P1 and restart hold",
+      "negativeTest": "Contradictory failed 3/running 1 cannot look healthy; no restart burst",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v62-alarms.js",
+        "node --no-warnings tests/snow-v62-alarm-integration.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Approved per-IRC status binding and local staged-restart acceptance.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W15",
+      "exactRequirementFromCurrentMatrix": "Observe leak detection and NOC reporting. The public source specifies neither leak alarm priority nor remote reset or valve authority. A negative leak indication is usable only with a fresh available PCP dependency and a negative capture at or after its latest recovery; a blind interval cannot establish all-clear.",
+      "applicableProfile": "P40",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "p40-06-leaks",
+            "part-pcp01",
+            "part-leak"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "p40-06-leaks",
+          "sha256": "31265dc6a9866e2c913e519afb1d93f960919214ce3118c110eca4d8eb23bc97"
+        },
+        {
+          "id": "part-cdm",
+          "sha256": "d9064dfed7ea483f8cb97585535a0aabeea380d8bfa1908dd47d71ec126c5749"
+        },
+        {
+          "id": "part-tcs_main",
+          "sha256": "ca203aaaaae99a4604aeea40f8f05194f3672051954936baa81fec0c85e655b4"
+        },
+        {
+          "id": "part-cdu_farm",
+          "sha256": "83c24ff207a9ba0d807aab08d0d40c8dbfebe69c604a3fee10ad86a1dfb69cf3"
+        },
+        {
+          "id": "part-cdu_gly",
+          "sha256": "f77af1e95f61e6f564f4145a1bd342eafd7858db097910b4c6cc18177b38437c"
+        },
+        {
+          "id": "part-pcp01",
+          "sha256": "c5e90355593da419cc0beaa7f211fbc1d9be02e81299a6d17dc4774073411628"
+        },
+        {
+          "id": "part-leak",
+          "sha256": "bec926c4473bd17aa8d905bfbd8f060e700d48c3fc9a0e8e8a47d9b64543f05d"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "CORRECTED_AND_REVIEWED",
+      "review": "Fresh PCP availability is a dependency of negative leak clearance. Current persisted continuity timer prevents a pre-outage leak=false sample from returning to all-clear when PCP recovers. It requires a usable negative leak capture at/after recovery; positive reported leak remains protective and uncertain if the dependency is lost. No published leak priority is invented.",
+      "implementation": [
+        "runtime/snow-v6/alarm-observations.js",
+        "runtime/snow-v6/alarm-source-catalog.json",
+        "runtime/snow-v6/alarms.js",
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/reporting.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/alarm-observations.js": "1faba2240168f35a8f71049ee8908c3faf70a14cd85eeb83d05a3ee9635acd43",
+        "runtime/snow-v6/alarm-source-catalog.json": "631c4c5d170aca1888804580bb6b324392c965ad1e410b32b2ce85dfd41a46e0",
+        "runtime/snow-v6/alarms.js": "b5bba78481f31bba7d0875418c5f8ea469e7dd61ad3b6416f2de25a8a12b686e",
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/reporting.js": "978232fa27ea41d8034c6b081f2aaaa091888117f8a5b537415cd085f51232bf"
+      },
+      "positiveTest": "Reported P40 leak is visible unclassified and latches local work hold Recovery watermark persists through JSON reconstruction and healthy heartbeats; a fresh post-recovery negative can clear uncertainty. Positive leak evidence remains protective and priority remains unassigned.",
+      "negativeTest": "Missing leak holds without inventing CTL priority or remote reset Missing, stale, invalid, conflicting or unavailable PCP evidence produces unknown leak visibility; restoring PCP alone cannot revive an earlier leak-clear reading.",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v62-alarm-integration.js",
+        "node --no-warnings tests/snow-v62-alarms.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Leak priority, installed scan/clock/freshness policy, cable/PCP failure detection, local rack stop and valve/reset authority.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W16",
+      "exactRequirementFromCurrentMatrix": "Ash is a local PM10-based mode with intake closed and recirculation. Entry and clear thresholds, persistence and hysteresis remain unspecified.",
+      "applicableProfile": "XS",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "field-alarms",
+            "part-sensor",
+            "part-md01"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "path-09-air",
+          "sha256": "2b6def894b1ce5e26266815310a0396f195155850913c5c03157d74ca917a224"
+        },
+        {
+          "id": "path-10-bms",
+          "sha256": "2ece4f0d085d9fb69a7b8e3219ad464f36c80ee73d6b2bf7223086653ebc9c16"
+        },
+        {
+          "id": "part-bms",
+          "sha256": "6119fb10deb09533143450bdb5df999c55df65ca5cfee8b242d524fbdebe5815"
+        },
+        {
+          "id": "part-md01",
+          "sha256": "87b3962e6033056431ebde149ea214fc439fd40e8c3d536af7fec8584c7c0d25"
+        },
+        {
+          "id": "part-md02",
+          "sha256": "1a2a875c61a0256cac65869d590171b8e4023ab0454d65bbb1c7efeacfdc36fb"
+        },
+        {
+          "id": "part-md04",
+          "sha256": "c513df4d2555f6c298bffd5648da967e0ac90289462be1a6d29bc368bc2f96da"
+        },
+        {
+          "id": "part-fan",
+          "sha256": "5c2cfd7037c3436d6e5512c25d128831ad19f74eeecc7ae62e5ad40a6a311c21"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "REVIEWED_NO_NEW_CODE_GAP",
+      "review": "Manual AT-101 PM10 sensing and local ash mode are retained independently from fleet advisory. Closed intake is compatible with the source recirculation description; no unsourced concentration or clear timer was added.",
+      "implementation": [
+        "runtime/snow-v6/advisories.js",
+        "runtime/snow-v6/manual-sensors.js",
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/push-sync.js",
+        "runtime/hazards.js",
+        "model/exposure.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/advisories.js": "e6a02c2ef104f037401c28e164c8200c7e0f611db4d3af67762410dff1e1cc35",
+        "runtime/snow-v6/manual-sensors.js": "d40637b3de9e0c9acdb1de7593b87452ac8743c16e5dab3bc38df1855b613a41",
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/push-sync.js": "2072983d9867b311d9c420f100864104ab5dd7240636ea681811da2098753119",
+        "runtime/hazards.js": "f25882b968ee7d3b9624456d89cf34ea8ed74230b5859bb56a04bd43011cbce2",
+        "model/exposure.js": "12ffe4cea0e5bc96e656f53c735a0cdb10ae4bc705dfaa529840350205b2cee6"
+      },
+      "positiveTest": "AT-101 retained and explicit BMS ashmode remains separate",
+      "negativeTest": "No numeric PM10 threshold guessed; external feed cannot set/clear it",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v62-sensors.js",
+        "node --no-warnings tests/snow-v62-sync.js",
+        "node --no-warnings tests/snow-v62-demo.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Approved ash entry/clear thresholds, persistence, hysteresis, recirculation limits and physical air-path evidence.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W17",
+      "exactRequirementFromCurrentMatrix": "MD-01 spring-closes within 20 seconds on gas, power loss, ash or blocked intake. MD-02 spring-opens for R1 recirculation on UPS. These are physical controls.",
+      "applicableProfile": "XS",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "part-md01",
+            "part-md02"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "path-09-air",
+          "sha256": "2b6def894b1ce5e26266815310a0396f195155850913c5c03157d74ca917a224"
+        },
+        {
+          "id": "part-db_f",
+          "sha256": "9c5991c2fb211dfb90770fa2466253d8aace4336e64476da07c52024b4e6e00d"
+        },
+        {
+          "id": "part-cb103",
+          "sha256": "08e8fea2b2094a61f5f157aa8b4381187a42b59b1936b99bf0e00ff6eaa33b1f"
+        },
+        {
+          "id": "part-htr131",
+          "sha256": "4c088740b4d540ec486c2563a35563d3b9419b5f93832e6fa66d7564f01cc9b1"
+        },
+        {
+          "id": "part-tf01",
+          "sha256": "26488b0ec4af73e5c0d95be6d769464434fd1162efa6c0f2caeded7bab7593e0"
+        },
+        {
+          "id": "part-htr103",
+          "sha256": "7f2b865e4682429e8fa54f43c400c372393657416e4a04b79e91881fa75e190d"
+        },
+        {
+          "id": "part-md01",
+          "sha256": "87b3962e6033056431ebde149ea214fc439fd40e8c3d536af7fec8584c7c0d25"
+        },
+        {
+          "id": "part-md02",
+          "sha256": "1a2a875c61a0256cac65869d590171b8e4023ab0454d65bbb1c7efeacfdc36fb"
+        },
+        {
+          "id": "part-md04",
+          "sha256": "c513df4d2555f6c298bffd5648da967e0ac90289462be1a6d29bc368bc2f96da"
+        },
+        {
+          "id": "part-fan",
+          "sha256": "5c2cfd7037c3436d6e5512c25d128831ad19f74eeecc7ae62e5ad40a6a311c21"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "PHYSICAL_BOUNDARY",
+      "review": "MD-01 spring closure within20seconds and MD-02 spring-open UPS recirculation are local physical protections. The D33 workload/server model correction does not claim that a real damper closed or that Nexus is permitted to command one.",
+      "implementation": [
+        "runtime/snow-v6/advisories.js",
+        "runtime/snow-v6/manual-sensors.js",
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/push-sync.js",
+        "runtime/hazards.js",
+        "model/exposure.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/advisories.js": "e6a02c2ef104f037401c28e164c8200c7e0f611db4d3af67762410dff1e1cc35",
+        "runtime/snow-v6/manual-sensors.js": "d40637b3de9e0c9acdb1de7593b87452ac8743c16e5dab3bc38df1855b613a41",
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/push-sync.js": "2072983d9867b311d9c420f100864104ab5dd7240636ea681811da2098753119",
+        "runtime/hazards.js": "f25882b968ee7d3b9624456d89cf34ea8ed74230b5859bb56a04bd43011cbce2",
+        "model/exposure.js": "12ffe4cea0e5bc96e656f53c735a0cdb10ae4bc705dfaa529840350205b2cee6"
+      },
+      "positiveTest": "Synthetic local ash/intake state and preserved local authority",
+      "negativeTest": "No physical damper write/reset path; spring timing is not claimed tested",
+      "existingTestCommands": [
+        "node --no-warnings tests/edge.test.js",
+        "node --no-warnings tests/snow-v62-demo.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Actuator travel-time, fail-position, interlock and local commissioning evidence.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W18",
+      "exactRequirementFromCurrentMatrix": "Observe outside and intake temperatures, humidity, PM10, filter/intake/aisle pressure, rack inlets, exhaust and power room. Retain the 14 sensor tags.",
+      "applicableProfile": "XS",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "path-09-air",
+            "part-sensor"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "path-09-air",
+          "sha256": "2b6def894b1ce5e26266815310a0396f195155850913c5c03157d74ca917a224"
+        },
+        {
+          "id": "path-10-bms",
+          "sha256": "2ece4f0d085d9fb69a7b8e3219ad464f36c80ee73d6b2bf7223086653ebc9c16"
+        },
+        {
+          "id": "field-numbers",
+          "sha256": "562623b2bf2034b395d22a436b38c1784874d0f5003e0933a662319a04c39656"
+        },
+        {
+          "id": "part-db_f",
+          "sha256": "9c5991c2fb211dfb90770fa2466253d8aace4336e64476da07c52024b4e6e00d"
+        },
+        {
+          "id": "part-cb103",
+          "sha256": "08e8fea2b2094a61f5f157aa8b4381187a42b59b1936b99bf0e00ff6eaa33b1f"
+        },
+        {
+          "id": "part-htr131",
+          "sha256": "4c088740b4d540ec486c2563a35563d3b9419b5f93832e6fa66d7564f01cc9b1"
+        },
+        {
+          "id": "part-tf01",
+          "sha256": "26488b0ec4af73e5c0d95be6d769464434fd1162efa6c0f2caeded7bab7593e0"
+        },
+        {
+          "id": "part-bms",
+          "sha256": "6119fb10deb09533143450bdb5df999c55df65ca5cfee8b242d524fbdebe5815"
+        },
+        {
+          "id": "part-htr103",
+          "sha256": "7f2b865e4682429e8fa54f43c400c372393657416e4a04b79e91881fa75e190d"
+        },
+        {
+          "id": "part-sensor",
+          "sha256": "7b15fcbc4dfc0fbf0e5043ef4c62a30ac1553196f8e6ed4bf43e4fc08e159423"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "CORRECTED_AND_REVIEWED",
+      "review": "All14 XS tags keep units, capture times, quality and captured configuration. Pressure at150Pa is both a P2 alarm and a modeled stop condition. Missing/stale/invalid pressure holds work without fabricating a confirmed blockage; fresh clear evidence cannot reset a confirmed latched stop. Separate rack temperatures prevent hot and cold values cancelling each other.",
+      "implementation": [
+        "runtime/snow-v6/manual-sensors.js",
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/validation.js",
+        "runtime/snow-v6/recovery.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/manual-sensors.js": "d40637b3de9e0c9acdb1de7593b87452ac8743c16e5dab3bc38df1855b613a41",
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/validation.js": "64e69231e16ea73317d7321ace56c6aad627d5543a0630bb2505f15df519f905",
+        "runtime/snow-v6/recovery.js": "9b7e742c6ff436b009ba4846322679693c2c365a8b4a87db996ff1b5ffe0a2aa"
+      },
+      "positiveTest": "All 14 named XS sensors with per-rack and capture-configured evidence PDT-102 exactly150Pa stops the modeled servers independently of its P2 alarm class; unknown pressure holds work without fabricating a confirmed physical stop.",
+      "negativeTest": "Simultaneous hot/cold, missingtag, badunit, stale, late/replayed/conflicting frames",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v62-sensors.js",
+        "node --no-warnings tests/snow-v62-alarm-integration.js",
+        "node --no-warnings tests/snow-v63-contracts.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Approved sensor bindings, calibration, freshness/clock policy and physical stop/reset verification.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W19",
+      "exactRequirementFromCurrentMatrix": "CDU-01 leads heat delivery to the farm; CDU-02 rejects the remainder. Either pumps all racks, but CDU-02 alone can cool independently of farm demand.",
+      "applicableProfile": "P40",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "p40-02-cdus",
+            "part-cdu_farm",
+            "part-cdu_gly"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "p40-01-liquid",
+          "sha256": "465d8840bf6d235f04d77e4cc2b142feaca6ccc6093d01e6915e1868674568ed"
+        },
+        {
+          "id": "p40-02-cdus",
+          "sha256": "8bb2165f165f11f430770a1e63783a3ae0379b11bd8e3537f4d6ff4d68f071e6"
+        },
+        {
+          "id": "part-cdm",
+          "sha256": "d9064dfed7ea483f8cb97585535a0aabeea380d8bfa1908dd47d71ec126c5749"
+        },
+        {
+          "id": "part-tcs_main",
+          "sha256": "ca203aaaaae99a4604aeea40f8f05194f3672051954936baa81fec0c85e655b4"
+        },
+        {
+          "id": "part-cdu_farm",
+          "sha256": "83c24ff207a9ba0d807aab08d0d40c8dbfebe69c604a3fee10ad86a1dfb69cf3"
+        },
+        {
+          "id": "part-cdu_gly",
+          "sha256": "f77af1e95f61e6f564f4145a1bd342eafd7858db097910b4c6cc18177b38437c"
+        },
+        {
+          "id": "part-gly_main",
+          "sha256": "3b06a607b22f8fa1c9185a993f65b2ea640ad061f81ce47a9f3ef2be856b3c12"
+        },
+        {
+          "id": "part-hm01",
+          "sha256": "455cb9da22af0f0748d73b8821c50af1ec2c57d096d586dc6e4ad399afa827a4"
+        },
+        {
+          "id": "part-dc01",
+          "sha256": "1a25e8a17a83261d98062ceabdfc51761aed90513c28d99c1209d1ea5295167a"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "PHYSICAL_BOUNDARY",
+      "review": "CDU-01 farm lead and CDU-02 dry-cooler lag are not interchangeable heat-delivery claims. A grouped CDU availability count cannot identify the available heat-rejection path; current thermal engine keeps profile-specific cooling and rejection constraints.",
+      "implementation": [
+        "engine.js",
+        "runtime/edge.js",
+        "runtime/devices.js",
+        "docs/snow-v62-source-register.json"
+      ],
+      "implementationHashes": {
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b",
+        "runtime/edge.js": "d97abeb4d6e6f469813318c2a3b937decd88abf0779830f03ac3d5406b526326",
+        "runtime/devices.js": "ef63395091b0b5815486943aafca3cbc9e5e5950288a588ae83e67af05d2e662",
+        "docs/snow-v62-source-register.json": "bb200a3ec39c4f249f7ccefdfa5daa38faa5b37cd94449a7258ee640cbd71f3f"
+      },
+      "positiveTest": "CDU redundancy statuses; preserved independent heat-rejection model",
+      "negativeTest": "Farm demand cannot clear local cooling holds",
+      "existingTestCommands": [
+        "node --no-warnings tests/integration-model.js",
+        "node --no-warnings tests/service.test.js",
+        "node --no-warnings tests/snow-v62-alarms.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "As-built CDU/hydraulic path mapping, capacities and local pump controls.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W20",
+      "exactRequirementFromCurrentMatrix": "The farmer owns the farm-water circulator; the pod never pumps farm water. Backup and supplementary heat remain farm-owned. Heat demand cannot override safe cooling.",
+      "applicableProfile": "P40",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "p40-03-hveragerdi",
+            "part-gh_water",
+            "part-farm_pipe"
+          ]
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step6",
+          "classification": "CONCEPT_AND_OWNER_BOUNDARY"
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "p40-02-cdus",
+          "sha256": "8bb2165f165f11f430770a1e63783a3ae0379b11bd8e3537f4d6ff4d68f071e6"
+        },
+        {
+          "id": "p40-03-hveragerdi",
+          "sha256": "d1b0a25f7c394a2774f6b36e085c00e960e7d1350294174af1ca95c8d32bcf93"
+        },
+        {
+          "id": "part-cdm",
+          "sha256": "d9064dfed7ea483f8cb97585535a0aabeea380d8bfa1908dd47d71ec126c5749"
+        },
+        {
+          "id": "part-tcs_main",
+          "sha256": "ca203aaaaae99a4604aeea40f8f05194f3672051954936baa81fec0c85e655b4"
+        },
+        {
+          "id": "part-cdu_farm",
+          "sha256": "83c24ff207a9ba0d807aab08d0d40c8dbfebe69c604a3fee10ad86a1dfb69cf3"
+        },
+        {
+          "id": "part-cdu_gly",
+          "sha256": "f77af1e95f61e6f564f4145a1bd342eafd7858db097910b4c6cc18177b38437c"
+        },
+        {
+          "id": "part-farm_pipe",
+          "sha256": "9524ec9722f04ee62de7815d5d337d8a3142159983d6f0dc902a57341a99e487"
+        },
+        {
+          "id": "part-gh_water",
+          "sha256": "5aa4d6d042c831b760ce3d2d2267cb75e56a070117f83413237d0d0af20ff3b2"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [
+        6
+      ],
+      "disposition": "PHYSICAL_BOUNDARY",
+      "review": "Farm-water circulation and backup/supplemental heat remain farm-owned. A failed farm pump may remove useful heat acceptance but cannot authorize stopping independent safe rejection or commanding farm equipment.",
+      "implementation": [
+        "engine.js",
+        "runtime/edge.js",
+        "runtime/devices.js",
+        "docs/snow-v62-source-register.json",
+        "runtime/commissioning.js"
+      ],
+      "implementationHashes": {
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b",
+        "runtime/edge.js": "d97abeb4d6e6f469813318c2a3b937decd88abf0779830f03ac3d5406b526326",
+        "runtime/devices.js": "ef63395091b0b5815486943aafca3cbc9e5e5950288a588ae83e67af05d2e662",
+        "docs/snow-v62-source-register.json": "bb200a3ec39c4f249f7ccefdfa5daa38faa5b37cd94449a7258ee640cbd71f3f",
+        "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639"
+      },
+      "positiveTest": "Separate farm pump/backup/heat-demand fixtures",
+      "negativeTest": "Unavailable farm pump removes heat credit; no farmer control authority",
+      "existingTestCommands": [
+        "node --no-warnings tests/integration-model.js",
+        "node --no-warnings tests/edge.test.js",
+        "node --no-warnings tests/service.test.js",
+        "node --no-warnings tests/commissioning-v5.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Farm interface agreement, pump/backup acceptance and physical heat-transfer performance.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W21",
+      "exactRequirementFromCurrentMatrix": "Glycol mixing avoids cooler supply below 20 degrees C. The dry cooler cannot cool below ambient temperature. Ambient capacity limits must be retained.",
+      "applicableProfile": "P40",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "p40-04-glycol",
+            "part-hm01",
+            "part-dc01"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "p40-04-glycol",
+          "sha256": "59289c800c459577a0affb0596c94b2fb154ca5a2d0425aac6995dfd0ae57e58"
+        },
+        {
+          "id": "part-gly_main",
+          "sha256": "3b06a607b22f8fa1c9185a993f65b2ea640ad061f81ce47a9f3ef2be856b3c12"
+        },
+        {
+          "id": "part-hm01",
+          "sha256": "455cb9da22af0f0748d73b8821c50af1ec2c57d096d586dc6e4ad399afa827a4"
+        },
+        {
+          "id": "part-dc01",
+          "sha256": "1a25e8a17a83261d98062ceabdfc51761aed90513c28d99c1209d1ea5295167a"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "PHYSICAL_BOUNDARY",
+      "review": "The20C mixing minimum and dry-cooler ambient limit are physical design/commissioning constraints. Source design examples do not prove installed cooling capacity over ambient conditions.",
+      "implementation": [
+        "engine.js",
+        "runtime/edge.js",
+        "runtime/devices.js",
+        "docs/snow-v62-source-register.json"
+      ],
+      "implementationHashes": {
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b",
+        "runtime/edge.js": "d97abeb4d6e6f469813318c2a3b937decd88abf0779830f03ac3d5406b526326",
+        "runtime/devices.js": "ef63395091b0b5815486943aafca3cbc9e5e5950288a588ae83e67af05d2e662",
+        "docs/snow-v62-source-register.json": "bb200a3ec39c4f249f7ccefdfa5daa38faa5b37cd94449a7258ee640cbd71f3f"
+      },
+      "positiveTest": "Cooling quality, glycol warning and separate rejection constraints",
+      "negativeTest": "No guarantee that dry cooler cools below ambient; no valve actuation",
+      "existingTestCommands": [
+        "node --no-warnings tests/integration-model.js",
+        "node --no-warnings tests/snow-v62-alarms.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Commissioned mixing controls, glycol properties and manufacturer capacity curves.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W22",
+      "exactRequirementFromCurrentMatrix": "The public model caps at 9 kW above 50 degrees C TCS and 7 kW above 53. Self-throttling above 55 and shutdown at 60 are OEM/local protections, not Nexus commands.",
+      "applicableProfile": "P40",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "p40-04-glycol",
+            "part-b200l"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "p40-01-liquid",
+          "sha256": "465d8840bf6d235f04d77e4cc2b142feaca6ccc6093d01e6915e1868674568ed"
+        },
+        {
+          "id": "p40-04-glycol",
+          "sha256": "59289c800c459577a0affb0596c94b2fb154ca5a2d0425aac6995dfd0ae57e58"
+        },
+        {
+          "id": "part-b200l",
+          "sha256": "cb8f4691060a1824f5f621e64f11e5b3e3af8836188249979ea444fc1f902b73"
+        },
+        {
+          "id": "part-cdm",
+          "sha256": "d9064dfed7ea483f8cb97585535a0aabeea380d8bfa1908dd47d71ec126c5749"
+        },
+        {
+          "id": "part-tcs_main",
+          "sha256": "ca203aaaaae99a4604aeea40f8f05194f3672051954936baa81fec0c85e655b4"
+        },
+        {
+          "id": "part-cdu_farm",
+          "sha256": "83c24ff207a9ba0d807aab08d0d40c8dbfebe69c604a3fee10ad86a1dfb69cf3"
+        },
+        {
+          "id": "part-cdu_gly",
+          "sha256": "f77af1e95f61e6f564f4145a1bd342eafd7858db097910b4c6cc18177b38437c"
+        },
+        {
+          "id": "part-gly_main",
+          "sha256": "3b06a607b22f8fa1c9185a993f65b2ea640ad061f81ce47a9f3ef2be856b3c12"
+        },
+        {
+          "id": "part-hm01",
+          "sha256": "455cb9da22af0f0748d73b8821c50af1ec2c57d096d586dc6e4ad399afa827a4"
+        },
+        {
+          "id": "part-dc01",
+          "sha256": "1a25e8a17a83261d98062ceabdfc51761aed90513c28d99c1209d1ea5295167a"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "REVIEWED_NO_NEW_CODE_GAP",
+      "review": "Read-only thermal reference uses TCS>50C→9kW and>53C→7kW as public model values; >55C throttle and>=60C shutdown are OEM/local ranges. Unknown TCS remains unknown. The reference does not change P40 server capW or issue a BMC request.",
+      "implementation": [
+        "runtime/snow-v6/thermal-reference.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/thermal-reference.js": "837f3c4509e2ea61c491488acec843e857dbd6ed01967907ec93bf57e84c5465"
+      },
+      "positiveTest": "Read-only educational P40 TCS 9 kW/7 kW envelope with source provenance",
+      "negativeTest": "Unknown/stale observations, invalid values and one-feed exception remain explicit",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v62-thermal.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "OEM operating envelope, physical protection and any approved applied/read-back caps.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W23",
+      "exactRequirementFromCurrentMatrix": "P40 room temperature above 29 degrees C produces P2 and above 32 P1. Self-throttling above 40 and shutdown above 45 are local protections requiring OEM evidence.",
+      "applicableProfile": "P40",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "p40-05-air"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "p40-01-liquid",
+          "sha256": "465d8840bf6d235f04d77e4cc2b142feaca6ccc6093d01e6915e1868674568ed"
+        },
+        {
+          "id": "p40-05-air",
+          "sha256": "8ee3dcb666be8011b34816f8088a88817a5b68e09d0b9a7aa33cd43987f117bb"
+        },
+        {
+          "id": "part-b200l",
+          "sha256": "cb8f4691060a1824f5f621e64f11e5b3e3af8836188249979ea444fc1f902b73"
+        },
+        {
+          "id": "part-irc",
+          "sha256": "7a5a5145da2dff6f8ee89130b3f2945aa6cba142b146f574b3a6e026a94f9829"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "REVIEWED_NO_NEW_CODE_GAP",
+      "review": "Room>29C P2 and>32C P1 are source-backed; >40C throttling and>45C shutdown remain local protection ranges. No room-dependent numeric cap appears in the public text, so reference output explicitly leaves it unspecified.",
+      "implementation": [
+        "runtime/snow-v6/alarm-observations.js",
+        "runtime/snow-v6/alarm-source-catalog.json",
+        "runtime/snow-v6/alarms.js",
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/reporting.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/alarm-observations.js": "1faba2240168f35a8f71049ee8908c3faf70a14cd85eeb83d05a3ee9635acd43",
+        "runtime/snow-v6/alarm-source-catalog.json": "631c4c5d170aca1888804580bb6b324392c965ad1e410b32b2ce85dfd41a46e0",
+        "runtime/snow-v6/alarms.js": "b5bba78481f31bba7d0875418c5f8ea469e7dd61ad3b6416f2de25a8a12b686e",
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/reporting.js": "978232fa27ea41d8034c6b081f2aaaa091888117f8a5b537415cd085f51232bf"
+      },
+      "positiveTest": "P40 room29/32C warning/P1 and separately reported local protection envelope",
+      "negativeTest": "Do not invent numeric room cap step or claim OEM throttle/shutdown measurement",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v62-alarms.js",
+        "node --no-warnings tests/snow-v62-thermal.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Approved room cap function, sensor binding and OEM/local protection acceptance.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W24",
+      "exactRequirementFromCurrentMatrix": "The XS greenhouse has a 900 mm gap, never encloses the pod exhaust and uses independently powered EF-01. No water heat exchanger or thermal store is assumed.",
+      "applicableProfile": "XS",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "heat-bambahus",
+            "part-bambahus"
+          ]
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step3",
+          "classification": "ENERGY_ACCOUNTING_RATIONALE"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step6",
+          "classification": "CONCEPT_AND_OWNER_BOUNDARY"
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "heat-bambahus",
+          "sha256": "cdcb008340c704e209d3bc56daa86f3fa9c792fc7159a9af1f8415981edfd1b6"
+        },
+        {
+          "id": "part-bambahus",
+          "sha256": "20d562d5908f31ab060d7accad194307c5452f91c2dc36aed8bc8ef15f9aec07"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [
+        3,
+        6
+      ],
+      "disposition": "PHYSICAL_BOUNDARY",
+      "review": "The900mm air gap, independent EF-01 and partial/seasonal useful heat apply to XS. Neither the new Heat tour nor general storage examples override the no-XS-water-loop/storage boundary.",
+      "implementation": [
+        "engine.js",
+        "runtime/edge.js",
+        "runtime/devices.js",
+        "docs/snow-v62-source-register.json",
+        "runtime/snow-v6/reporting.js",
+        "runtime/commissioning.js"
+      ],
+      "implementationHashes": {
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b",
+        "runtime/edge.js": "d97abeb4d6e6f469813318c2a3b937decd88abf0779830f03ac3d5406b526326",
+        "runtime/devices.js": "ef63395091b0b5815486943aafca3cbc9e5e5950288a588ae83e67af05d2e662",
+        "docs/snow-v62-source-register.json": "bb200a3ec39c4f249f7ccefdfa5daa38faa5b37cd94449a7258ee640cbd71f3f",
+        "runtime/snow-v6/reporting.js": "978232fa27ea41d8034c6b081f2aaaa091888117f8a5b537415cd085f51232bf",
+        "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639"
+      },
+      "positiveTest": "XS air heat has separate extractor and no water tank binding",
+      "negativeTest": "No default water buffer/exchanger or full exhaust capture",
+      "existingTestCommands": [
+        "node --no-warnings tests/integration-model.js",
+        "node --no-warnings tests/points.test.js",
+        "node --no-warnings tests/service.test.js",
+        "node --no-warnings tests/snow-v62-reporting.js",
+        "node --no-warnings tests/commissioning-v5.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Site geometry, independent fan power and measured capture/demand evidence.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W25",
+      "exactRequirementFromCurrentMatrix": "Alarm priorities have text and symbols. The header must not look healthy during active P1/P2. Record raised, escalated and cleared events; use time-weighted averages, energy integration and explicit PUE boundaries.",
+      "applicableProfile": "BOTH",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "start-console",
+            "start-trend"
+          ]
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step2",
+          "classification": "BACKGROUND"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step3",
+          "classification": "ENERGY_ACCOUNTING_RATIONALE"
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "start-console",
+          "sha256": "5d7349d8f3ce2c407877e8fbd6b65df2770da3bc4a86eba70c3d85c4cb4cb907"
+        },
+        {
+          "id": "start-trend",
+          "sha256": "3e9a8a95d88fc784058ae87490a6bc6c5411f8a9931290eb86343c92d7a5414b"
+        },
+        {
+          "id": "field-alarms",
+          "sha256": "560a8cd99785d337055afed335ac8c285de1e936643cc4a424eec42dd0a97046"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [
+        2,
+        3
+      ],
+      "disposition": "CORRECTED_AND_REVIEWED",
+      "review": "Reporting preserves priority text/number/shape, uncertain evidence and lifecycle transitions. A partial fire group can no longer de-escalate on missing evidence, including restart/omitted optional aggregate. Time-weighted windows retain capture/configuration/age gaps and explicit window-end time; PUE requires an independent denominator. Snow Power editor-specific scales/sparklines/rack hover interactions are W31 editor instructions, not a claim that Nexus reproduces that UI.",
+      "implementation": [
+        "runtime/snow-v6/alarm-observations.js",
+        "runtime/snow-v6/alarm-source-catalog.json",
+        "runtime/snow-v6/alarms.js",
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/reporting.js",
+        "runtime/snow-v6/report-viewer.js",
+        "engine.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/alarm-observations.js": "1faba2240168f35a8f71049ee8908c3faf70a14cd85eeb83d05a3ee9635acd43",
+        "runtime/snow-v6/alarm-source-catalog.json": "631c4c5d170aca1888804580bb6b324392c965ad1e410b32b2ce85dfd41a46e0",
+        "runtime/snow-v6/alarms.js": "b5bba78481f31bba7d0875418c5f8ea469e7dd61ad3b6416f2de25a8a12b686e",
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/reporting.js": "978232fa27ea41d8034c6b081f2aaaa091888117f8a5b537415cd085f51232bf",
+        "runtime/snow-v6/report-viewer.js": "3505f6d98dd110c62fe52ff316c138395ffd2be0de8477ada4489dbbe4864c3d",
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b"
+      },
+      "positiveTest": "P1/P2/P3 text+symbol header and lifecycle; time-weighted accounting and explicit PUE inputs; render an escaped self-contained report from actual demo output with all sensor captures, priority/lifecycle, full capture configuration and window-end accounting Actual generated-report Chromium smoke checks desktop/mobile body width, all sensor and requirement labels, priority text/symbols and missing accounting boundaries, with no scripts, external requests or operational controls. Fire stages retain prior severity with explicit uncertainty until usable complete evidence supports recovery.",
+      "negativeTest": "Unknown observations, gaps, changed config and absent IT/network boundary never yield false-normal or invented PUE; reject malformed or contradictory report fields and escape untrusted text without scripts, external assets or controls Partial UNKNOWN fire clauses cannot de-escalate even when the optional aggregate unknown list is omitted.",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v62-reporting.js",
+        "node --no-warnings tests/snow-v62-demo.js",
+        "node --no-warnings tests/snow-v62-viewer.js",
+        "node --no-warnings tests/snow-v62-viewer-browser.js",
+        "node --no-warnings tests/integration-model.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Current candidate browser verification, operator/accessibility acceptance, real measured accounting boundaries and a calibrated PUE denominator.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W26",
+      "exactRequirementFromCurrentMatrix": "FACP owns the two-independent-device sequence: HVAC off at zero seconds, Q0 and UPS off at 25, gas release at 30. HOLD pauses; LOCK-OFF or open door inhibits release. No remote Nexus actuation or reset.",
+      "applicableProfile": "BOTH",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "path-11-fire",
+            "part-facp",
+            "part-ig55",
+            "part-asd"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "path-11-fire",
+          "sha256": "62cc9efd485e0bb8a9af4ebe86110606c3e0a065e340dc4ecb96d5d4c663c352"
+        },
+        {
+          "id": "field-epo-test",
+          "sha256": "26c6c43075eb1c234b3c0f7780ea0221b28debbcd4ae7415e14288eceb831dfc"
+        },
+        {
+          "id": "part-facp",
+          "sha256": "d51a957b9dfa88fc1d69724c64202213e8f231a47dc536fa1968ad36017c1899"
+        },
+        {
+          "id": "part-ig55",
+          "sha256": "0edca54a25f08ee4e655966a8f1684a31ee3add5df053df3ec7473470b9f6a34"
+        },
+        {
+          "id": "part-asd",
+          "sha256": "67d32ac7c53181d14e1ee5e5d93afb150277d2033cad6951861b1de29fc9e1b4"
+        },
+        {
+          "id": "part-sd",
+          "sha256": "f7d1c828cc9e6bbc2aad6413e70d3ce4ec9fc7683dcb0b7842f65ad9ecd6ade4"
+        },
+        {
+          "id": "part-sounder",
+          "sha256": "ea95c955b9268342183032a78a04a734b7a02cad24d667d66e24c24fbf259860"
+        },
+        {
+          "id": "part-fbs",
+          "sha256": "fef1897d56416d8de73e8e34c1c93bfa8a5c22e663b54ffe4549dd7604f5056b"
+        },
+        {
+          "id": "part-door",
+          "sha256": "9d256a8640104119196ffc2424bb783731b958cee4f18781aa2f42df45459d2e"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "PHYSICAL_BOUNDARY",
+      "review": "One-device, independent confirmation and gas-release evidence stay separate. ASD FIRE1/FIRE2 may establish escalation but never synthesizes confirmation or gas release. FACP owns zero/25/30-second actions and HOLD/LOCK-OFF/door interlocks. Nexus has no physical release/reset authority.",
+      "implementation": [
+        "runtime/snow-v6/alarm-observations.js",
+        "runtime/snow-v6/alarm-source-catalog.json",
+        "runtime/snow-v6/alarms.js",
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/reporting.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/alarm-observations.js": "1faba2240168f35a8f71049ee8908c3faf70a14cd85eeb83d05a3ee9635acd43",
+        "runtime/snow-v6/alarm-source-catalog.json": "631c4c5d170aca1888804580bb6b324392c965ad1e410b32b2ce85dfd41a46e0",
+        "runtime/snow-v6/alarms.js": "b5bba78481f31bba7d0875418c5f8ea469e7dd61ad3b6416f2de25a8a12b686e",
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/reporting.js": "978232fa27ea41d8034c6b081f2aaaa091888117f8a5b537415cd085f51232bf"
+      },
+      "positiveTest": "Reported fire/ASD status produces priority and local workhold",
+      "negativeTest": "No synthesized gas release/confirmed fire fromone ASD and no remote FACP actuation/reset",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v62-alarms.js",
+        "node --no-warnings tests/snow-v62-alarm-integration.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "FACP/OEM cause-and-effect, device independence, installed timing and authorized local acceptance.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W27",
+      "exactRequirementFromCurrentMatrix": "EPO removes designated loads but leaves some upstream equipment live. Qualified staff own lockout, inspection and physical reset. Nexus must not reset it.",
+      "applicableProfile": "BOTH",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "part-epo",
+            "field-epo-test"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "path-08-ups",
+          "sha256": "c3abd06c1832cb29ab90fedfd4908830590d9df6133141fc07877c28e692bec1"
+        },
+        {
+          "id": "path-11-fire",
+          "sha256": "62cc9efd485e0bb8a9af4ebe86110606c3e0a065e340dc4ecb96d5d4c663c352"
+        },
+        {
+          "id": "field-epo-test",
+          "sha256": "26c6c43075eb1c234b3c0f7780ea0221b28debbcd4ae7415e14288eceb831dfc"
+        },
+        {
+          "id": "part-epo",
+          "sha256": "5de12b3f4f7906602d1f9dc081a46851ae54bcf18427ca50faa9889cd396363e"
+        },
+        {
+          "id": "part-facp",
+          "sha256": "d51a957b9dfa88fc1d69724c64202213e8f231a47dc536fa1968ad36017c1899"
+        },
+        {
+          "id": "part-ig55",
+          "sha256": "0edca54a25f08ee4e655966a8f1684a31ee3add5df053df3ec7473470b9f6a34"
+        },
+        {
+          "id": "part-asd",
+          "sha256": "67d32ac7c53181d14e1ee5e5d93afb150277d2033cad6951861b1de29fc9e1b4"
+        },
+        {
+          "id": "part-sd",
+          "sha256": "f7d1c828cc9e6bbc2aad6413e70d3ce4ec9fc7683dcb0b7842f65ad9ecd6ade4"
+        },
+        {
+          "id": "part-sounder",
+          "sha256": "ea95c955b9268342183032a78a04a734b7a02cad24d667d66e24c24fbf259860"
+        },
+        {
+          "id": "part-fbs",
+          "sha256": "fef1897d56416d8de73e8e34c1c93bfa8a5c22e663b54ffe4549dd7604f5056b"
+        },
+        {
+          "id": "part-door",
+          "sha256": "9d256a8640104119196ffc2424bb783731b958cee4f18781aa2f42df45459d2e"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "PHYSICAL_BOUNDARY",
+      "review": "An EPO indication does not establish that all upstream equipment is de-energized. Model latches and worker holds are not lockout/tagout or physical reset instructions.",
+      "implementation": [
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/workload-bridge.js",
+        "runtime/snow-v6/push-sync.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/workload-bridge.js": "06b02d686c3a16a578d684cdb320a12636ff0e1129165ea785e4b69f0c156f1c",
+        "runtime/snow-v6/push-sync.js": "2072983d9867b311d9c420f100864104ab5dd7240636ea681811da2098753119"
+      },
+      "positiveTest": "Local trip dominates compute and restart",
+      "negativeTest": "No model reset event or remote breaker/EPO reclose",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v6.js",
+        "node --no-warnings tests/edge.test.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Qualified electrical isolation, inspection, residual-live identification and reset procedure.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W28",
+      "exactRequirementFromCurrentMatrix": "Protective earth, RCDs, selectivity, touch hazards and earthing verification are physical electrical protections. Nexus only observes approved status interfaces.",
+      "applicableProfile": "BOTH",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "field-earthing",
+            "phys-earthing",
+            "phys-rcd",
+            "part-earth",
+            "part-met"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "path-03-kiosk",
+          "sha256": "7e68b4da833f48614ccb664aa15f6bb674a54ea0ee0208fcaecaa643a9391b1c"
+        },
+        {
+          "id": "path-04-cable-earth",
+          "sha256": "bf95180a196f2d8eaac6e50afa4bbe0a3951969f35eb741d66c77a53c30e4543"
+        },
+        {
+          "id": "path-05-msb",
+          "sha256": "b32ec491b877bd58bcf9211b8789b34c5d7b4fa52ccc6e91a843cb6eadc5fa4f"
+        },
+        {
+          "id": "path-12-people",
+          "sha256": "9798c73900db17db89066ae224c876ba5e85480697de0306f2d08718beb5994b"
+        },
+        {
+          "id": "field-earthing",
+          "sha256": "5782bc7ab8611363a6eb9027585bd73158d7768089d526a960d1c99ccade9f80"
+        },
+        {
+          "id": "phys-fault-current",
+          "sha256": "9c19fa90c37c7f7029b6f3dd9cffa3bf1eb1282d8cc43707487dd485faeae141"
+        },
+        {
+          "id": "phys-selectivity",
+          "sha256": "5a4e4b2e62d148b76bbcc12df9a4e2db4722ef216d5ecffcb76e197c07e718a2"
+        },
+        {
+          "id": "phys-earthing",
+          "sha256": "8a54bc2af20c2dad715be02a74d9c9f65df8efbb2d418a63b0cce36d9b9eebe2"
+        },
+        {
+          "id": "phys-rcd",
+          "sha256": "71eef19fc762b5de119211537873abd0e723b4a80aba6c0f0be23c9426e38499"
+        },
+        {
+          "id": "phys-derating",
+          "sha256": "ca7a0aa6dc77a27fc35d37f1fb2f037f36ab26c04f788e620065f7871be3be81"
+        },
+        {
+          "id": "part-earth",
+          "sha256": "f8634fbd4a65587e9d8184bf9acade16227292d75b90f995a8cbb860a60b0fee"
+        },
+        {
+          "id": "part-mccb",
+          "sha256": "ab1adebe56669583e1a8e4981f8dc2d0c108e64b24008a5fa1337528347f2f1f"
+        },
+        {
+          "id": "part-spd",
+          "sha256": "ce6b31589205298cdd76908fa2c80d7a3e3e3bd2c4be6acc32bb72398128edad"
+        },
+        {
+          "id": "part-mcb4",
+          "sha256": "f415cac07ad0a2f19d08b4b7d34a79f9c1fa91af57de7648373b52acbaf77e83"
+        },
+        {
+          "id": "part-mcb1",
+          "sha256": "62808ee615b5d9fe4b4f13ed6adc869e6e4b8c4083a5c4af0b8d2b3e57075a21"
+        },
+        {
+          "id": "part-met",
+          "sha256": "b14f7692dc767ab4818bb7ef044820f6e32869bb1eefe0d82ced7104c9f74773"
+        },
+        {
+          "id": "part-acb",
+          "sha256": "b2fa6c5e55f3b733e5ec4cbbf34985772d373e627e79c3cdff662966a0a22e0c"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "PHYSICAL_BOUNDARY",
+      "review": "Protective-earth/RCD/selectivity/touch predicates use reported approved statuses where public numeric proof is absent. They cannot establish measured impedance, RCD trip current or a safe touch voltage.",
+      "implementation": [
+        "runtime/snow-v6/alarm-observations.js",
+        "runtime/snow-v6/alarm-source-catalog.json",
+        "runtime/snow-v6/alarms.js",
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/reporting.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/alarm-observations.js": "1faba2240168f35a8f71049ee8908c3faf70a14cd85eeb83d05a3ee9635acd43",
+        "runtime/snow-v6/alarm-source-catalog.json": "631c4c5d170aca1888804580bb6b324392c965ad1e410b32b2ce85dfd41a46e0",
+        "runtime/snow-v6/alarms.js": "b5bba78481f31bba7d0875418c5f8ea469e7dd61ad3b6416f2de25a8a12b686e",
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/reporting.js": "978232fa27ea41d8034c6b081f2aaaa091888117f8a5b537415cd085f51232bf"
+      },
+      "positiveTest": "Explicit earth/touch/branch status remains observable",
+      "negativeTest": "No electrical setting, touch threshold or protection study inferred",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v62-alarms.js",
+        "node --no-warnings tests/snow-v62-alarm-integration.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Approved electrical design and qualified measurement/commissioning evidence.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W29",
+      "exactRequirementFromCurrentMatrix": "Represent power ancestors, ratings and shared failure domains. Actual as-built ratings and protection settings must be revisioned, not inferred from illustrative circuits.",
+      "applicableProfile": "BOTH",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "path-01-station",
+            "path-02-grid",
+            "path-03-kiosk",
+            "path-04-cable-earth",
+            "path-05-msb"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "start-wires",
+          "sha256": "28d64ddcfb3e2153111de36307ff6d5edf00003ab199355b6ee67594448e9ffc"
+        },
+        {
+          "id": "path-01-station",
+          "sha256": "de17bedd937598a2fd689dd823756d77880388f687e7fcb00ac4776d98a43470"
+        },
+        {
+          "id": "path-02-grid",
+          "sha256": "9bf1a117289a538a7c1878da1ab82cc015bb1454185e485283377fbf3f990774"
+        },
+        {
+          "id": "path-03-kiosk",
+          "sha256": "7e68b4da833f48614ccb664aa15f6bb674a54ea0ee0208fcaecaa643a9391b1c"
+        },
+        {
+          "id": "path-04-cable-earth",
+          "sha256": "bf95180a196f2d8eaac6e50afa4bbe0a3951969f35eb741d66c77a53c30e4543"
+        },
+        {
+          "id": "path-05-msb",
+          "sha256": "b32ec491b877bd58bcf9211b8789b34c5d7b4fa52ccc6e91a843cb6eadc5fa4f"
+        },
+        {
+          "id": "path-06-busways",
+          "sha256": "0d7aad4d5da70263cf538ec9b953f5778f0cfe0f8405e7327198c646180bda74"
+        },
+        {
+          "id": "p40-01-liquid",
+          "sha256": "465d8840bf6d235f04d77e4cc2b142feaca6ccc6093d01e6915e1868674568ed"
+        },
+        {
+          "id": "field-energise",
+          "sha256": "3c4314b8d869e64093e33c01b8a21c0c57c0a22f57eedbd8bff8ccf3d2caeee7"
+        },
+        {
+          "id": "field-numbers",
+          "sha256": "562623b2bf2034b395d22a436b38c1784874d0f5003e0933a662319a04c39656"
+        },
+        {
+          "id": "part-plant_geo",
+          "sha256": "45a3e34994d7016f6edf79fedc239ce5b12eee7eb0bb84e3b92399605b40326b"
+        },
+        {
+          "id": "part-plant_hydro",
+          "sha256": "ec371fcd11738da2d9a597a59fc23fab07d91070228d5dd9a473dea99a5db1ed"
+        },
+        {
+          "id": "part-line_hv",
+          "sha256": "77ce664dcc856b46bd5ab5e90279223e383d4297960c0336e80a43bdf3c2f45b"
+        },
+        {
+          "id": "part-substation",
+          "sha256": "d530c3c420e1b601d2f1a8c71ff929661827185f638d1bed7268f04e46ec63bb"
+        },
+        {
+          "id": "part-line_mv",
+          "sha256": "4f012f3438c6edff01efdfc8713d894564e2382b40a2cab8aff326e549f3d60b"
+        },
+        {
+          "id": "part-rmu",
+          "sha256": "b4f7f55f93ff4780fe55090c36442f831dfdbb99aaf0de147613689ad3e6c808"
+        },
+        {
+          "id": "part-tx",
+          "sha256": "85c478e6236416f9e75eaf85acc9b057e007667408affab0c88c632706bc974f"
+        },
+        {
+          "id": "part-lv_fs",
+          "sha256": "c67eae801f76b5fd39a5674e5376cd08a2c753fb4fc5a6b8ab277669e3cb4deb"
+        },
+        {
+          "id": "part-cable_lv",
+          "sha256": "fd9b796610080e87724476d202ecf0c63b57d0723c1f8be51212061108c6c749"
+        },
+        {
+          "id": "part-earth",
+          "sha256": "f8634fbd4a65587e9d8184bf9acade16227292d75b90f995a8cbb860a60b0fee"
+        },
+        {
+          "id": "part-cable_al",
+          "sha256": "5154570656a04f4400cc34ddb5980bf4852b567932770e58c865b8db9e815ed2"
+        },
+        {
+          "id": "part-mccb",
+          "sha256": "ab1adebe56669583e1a8e4981f8dc2d0c108e64b24008a5fa1337528347f2f1f"
+        },
+        {
+          "id": "part-spd",
+          "sha256": "ce6b31589205298cdd76908fa2c80d7a3e3e3bd2c4be6acc32bb72398128edad"
+        },
+        {
+          "id": "part-busbar",
+          "sha256": "502f944e480b6693d57bc8559d7dc197e2560a790ac632cc949331425678cafa"
+        },
+        {
+          "id": "part-mcb4",
+          "sha256": "f415cac07ad0a2f19d08b4b7d34a79f9c1fa91af57de7648373b52acbaf77e83"
+        },
+        {
+          "id": "part-mcb1",
+          "sha256": "62808ee615b5d9fe4b4f13ed6adc869e6e4b8c4083a5c4af0b8d2b3e57075a21"
+        },
+        {
+          "id": "part-met",
+          "sha256": "b14f7692dc767ab4818bb7ef044820f6e32869bb1eefe0d82ced7104c9f74773"
+        },
+        {
+          "id": "part-cable_fdr",
+          "sha256": "80021a67979991f012001f2ea1cff1a8cba1d5e12d55a291d4330fd3cf632867"
+        },
+        {
+          "id": "part-acb",
+          "sha256": "b2fa6c5e55f3b733e5ec4cbbf34985772d373e627e79c3cdff662966a0a22e0c"
+        },
+        {
+          "id": "part-busway",
+          "sha256": "d195a0a667d52c801f30875317f1ae7a7594ea94b67429c1adec1fe47f7d02d2"
+        },
+        {
+          "id": "part-tapoff",
+          "sha256": "cf20085f23710eab2d40d3c1e8d668dc73298ef0cd5942e012c4eacf15a95dd6"
+        },
+        {
+          "id": "part-pdu",
+          "sha256": "728061d257062a9e0fdd80a3688cc86a5a4c4c294b7aa42a3fc37db45b91a8da"
+        },
+        {
+          "id": "part-b200",
+          "sha256": "c40e58e2ca0540bbeba3f804565e09a6563204d7a974b28ac9b9060713fe53ff"
+        },
+        {
+          "id": "part-busway8",
+          "sha256": "f037b4feb27e087fd6d6b3b3bf127d569520a749f8405bc5660f3596d2e628f7"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "CROSS_REVIEW",
+      "review": "Shared power ancestors/ratings are real admission constraints; fixtures and educational circuit values are not a surveyed as-built revision. Current scheduling review belongs to parent/baseline and must preserve reservations/non-pod load.",
+      "implementation": [
+        "model/scheduling.js",
+        "model/network.js",
+        "runtime/commissioning.js",
+        "engine.js"
+      ],
+      "implementationHashes": {
+        "model/scheduling.js": "2dc9773c3d7650621cdb80965af8101303e41883b4e4929a5f5507b0552346fc",
+        "model/network.js": "304ef341bb4bfb36ab0790ab4b8b9bbd2aa4ea32de5adb87307f8ad180de253f",
+        "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639",
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b"
+      },
+      "positiveTest": "Shared electrical/network capacity and neutral-design review",
+      "negativeTest": "Oversubscribed ancestors, unknown topology and unapproved source revision rejected",
+      "existingTestCommands": [
+        "node --no-warnings tests/scheduling.js",
+        "node --no-warnings tests/network.js",
+        "node --no-warnings tests/commissioning-v5.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Revisioned as-built topology, ratings, protection and operating headroom.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W30",
+      "exactRequirementFromCurrentMatrix": "Energising, tripping and fault exercises are editor simulations or qualified commissioning procedures. They do not authorize remote execution.",
+      "applicableProfile": "BOTH",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "field-energise",
+            "field-faults",
+            "field-numbers"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "field-energise",
+          "sha256": "3c4314b8d869e64093e33c01b8a21c0c57c0a22f57eedbd8bff8ccf3d2caeee7"
+        },
+        {
+          "id": "field-faults",
+          "sha256": "51f7ddc23c5d6e7bbdf6fd5476fa90f499adcf10e7725ee51ad2613d7fa67ab4"
+        },
+        {
+          "id": "field-earthing",
+          "sha256": "5782bc7ab8611363a6eb9027585bd73158d7768089d526a960d1c99ccade9f80"
+        },
+        {
+          "id": "field-epo-test",
+          "sha256": "26c6c43075eb1c234b3c0f7780ea0221b28debbcd4ae7415e14288eceb831dfc"
+        },
+        {
+          "id": "part-fault",
+          "sha256": "779b4a74ed14d8a8b89420146f372a0c680445559260e818d8019dc214431da9"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "EDITOR_OR_COMMISSIONING_BOUNDARY",
+      "review": "Manual mission energize/trip/reset steps describe an educational editor or qualified commissioning context. They are not imported as permissions to operate remote plant.",
+      "implementation": [
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/workload-bridge.js",
+        "runtime/snow-v6/push-sync.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/workload-bridge.js": "06b02d686c3a16a578d684cdb320a12636ff0e1129165ea785e4b69f0c156f1c",
+        "runtime/snow-v6/push-sync.js": "2072983d9867b311d9c420f100864104ab5dd7240636ea681811da2098753119"
+      },
+      "positiveTest": "Simulation/commissioning scope remains explicit",
+      "negativeTest": "No authority to energize an actual installation",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v6.js",
+        "node --no-warnings tests/commissioning-v5.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Authorized physical commissioning procedure where relevant; no additional remote actuator is warranted.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W31",
+      "exactRequirementFromCurrentMatrix": "Editor palettes, keyboard controls, wire inspection and import/export explain the circuit model. They are not new Nexus actuator requirements.",
+      "applicableProfile": "BOTH",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "start-here",
+            "start-controls",
+            "start-wires"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "start-here",
+          "sha256": "89036b55184083ef0ba634de4901700199e16359e8c2d314c251696f3cde145d"
+        },
+        {
+          "id": "start-controls",
+          "sha256": "d8feab44e8f1d310dd01072cb62b12519d4909abe0c063fe7bde000e3deb4eee"
+        },
+        {
+          "id": "start-wires",
+          "sha256": "28d64ddcfb3e2153111de36307ff6d5edf00003ab199355b6ee67594448e9ffc"
+        },
+        {
+          "id": "start-console",
+          "sha256": "5d7349d8f3ce2c407877e8fbd6b65df2770da3bc4a86eba70c3d85c4cb4cb907"
+        },
+        {
+          "id": "start-trend",
+          "sha256": "3e9a8a95d88fc784058ae87490a6bc6c5411f8a9931290eb86343c92d7a5414b"
+        },
+        {
+          "id": "part-fault",
+          "sha256": "779b4a74ed14d8a8b89420146f372a0c680445559260e818d8019dc214431da9"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "EDITOR_BACKGROUND",
+      "review": "Palette, wire routing, keyboard shortcuts, graph import/export, animated circuit gauges and editor controls describe Snow Power itself. They are explicitly inventoried rather than silently promoted into Nexus control functions or claimed as implemented viewer features.",
+      "implementation": [
+        "docs/snow-v62-source-register.json",
+        "docs/snow-v62.md"
+      ],
+      "implementationHashes": {
+        "docs/snow-v62-source-register.json": "bb200a3ec39c4f249f7ccefdfa5daa38faa5b37cd94449a7258ee640cbd71f3f",
+        "docs/snow-v62.md": "647e70908a80d951822ae315e6e581ad320a662128bf02274829180d84774f3c"
+      },
+      "positiveTest": "Manual editor instructions classified as editor behavior",
+      "negativeTest": "No editor action translated into physical authority",
+      "existingTestCommands": [],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "No physical requirement is inferred; any requested Nexus UI parity needs a separate explicit product specification.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W32",
+      "exactRequirementFromCurrentMatrix": "Electrical education establishes units and constraints. It does not provide approved device settings or commissioning measurements.",
+      "applicableProfile": "BOTH",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "phys-why-high-voltage",
+            "phys-three-phase",
+            "phys-kw-kva",
+            "phys-volt-drop",
+            "phys-fault-current",
+            "phys-selectivity",
+            "phys-derating"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "start-here",
+          "sha256": "89036b55184083ef0ba634de4901700199e16359e8c2d314c251696f3cde145d"
+        },
+        {
+          "id": "start-wires",
+          "sha256": "28d64ddcfb3e2153111de36307ff6d5edf00003ab199355b6ee67594448e9ffc"
+        },
+        {
+          "id": "path-01-station",
+          "sha256": "de17bedd937598a2fd689dd823756d77880388f687e7fcb00ac4776d98a43470"
+        },
+        {
+          "id": "phys-why-high-voltage",
+          "sha256": "763f7396bd35e4c6d8fa9244f38326ae83a65bdc86f71d3c0f9ac01c170ee517"
+        },
+        {
+          "id": "phys-three-phase",
+          "sha256": "2d4f20e35b4a223d4c16bcbbf6fa5d588b0081983ec43eb9a5f84065c98c675f"
+        },
+        {
+          "id": "phys-kw-kva",
+          "sha256": "a7a9d01ddf7b35dfa0446276994f8766280685e193ad3c71d96674b8da101901"
+        },
+        {
+          "id": "phys-volt-drop",
+          "sha256": "b64e0bd5648104004e74edb0998674eb41aabdb28d9ecb12e3273f8b8077324c"
+        },
+        {
+          "id": "phys-fault-current",
+          "sha256": "9c19fa90c37c7f7029b6f3dd9cffa3bf1eb1282d8cc43707487dd485faeae141"
+        },
+        {
+          "id": "phys-selectivity",
+          "sha256": "5a4e4b2e62d148b76bbcc12df9a4e2db4722ef216d5ecffcb76e197c07e718a2"
+        },
+        {
+          "id": "phys-earthing",
+          "sha256": "8a54bc2af20c2dad715be02a74d9c9f65df8efbb2d418a63b0cce36d9b9eebe2"
+        },
+        {
+          "id": "phys-rcd",
+          "sha256": "71eef19fc762b5de119211537873abd0e723b4a80aba6c0f0be23c9426e38499"
+        },
+        {
+          "id": "phys-derating",
+          "sha256": "ca7a0aa6dc77a27fc35d37f1fb2f037f36ab26c04f788e620065f7871be3be81"
+        },
+        {
+          "id": "part-plant_geo",
+          "sha256": "45a3e34994d7016f6edf79fedc239ce5b12eee7eb0bb84e3b92399605b40326b"
+        },
+        {
+          "id": "part-plant_hydro",
+          "sha256": "ec371fcd11738da2d9a597a59fc23fab07d91070228d5dd9a473dea99a5db1ed"
+        },
+        {
+          "id": "part-line_hv",
+          "sha256": "77ce664dcc856b46bd5ab5e90279223e383d4297960c0336e80a43bdf3c2f45b"
+        },
+        {
+          "id": "part-substation",
+          "sha256": "d530c3c420e1b601d2f1a8c71ff929661827185f638d1bed7268f04e46ec63bb"
+        },
+        {
+          "id": "part-line_mv",
+          "sha256": "4f012f3438c6edff01efdfc8713d894564e2382b40a2cab8aff326e549f3d60b"
+        },
+        {
+          "id": "part-rmu",
+          "sha256": "b4f7f55f93ff4780fe55090c36442f831dfdbb99aaf0de147613689ad3e6c808"
+        },
+        {
+          "id": "part-tx",
+          "sha256": "85c478e6236416f9e75eaf85acc9b057e007667408affab0c88c632706bc974f"
+        },
+        {
+          "id": "part-lv_fs",
+          "sha256": "c67eae801f76b5fd39a5674e5376cd08a2c753fb4fc5a6b8ab277669e3cb4deb"
+        },
+        {
+          "id": "part-cable_lv",
+          "sha256": "fd9b796610080e87724476d202ecf0c63b57d0723c1f8be51212061108c6c749"
+        },
+        {
+          "id": "part-cable_al",
+          "sha256": "5154570656a04f4400cc34ddb5980bf4852b567932770e58c865b8db9e815ed2"
+        },
+        {
+          "id": "part-busbar",
+          "sha256": "502f944e480b6693d57bc8559d7dc197e2560a790ac632cc949331425678cafa"
+        },
+        {
+          "id": "part-cable_fdr",
+          "sha256": "80021a67979991f012001f2ea1cff1a8cba1d5e12d55a291d4330fd3cf632867"
+        },
+        {
+          "id": "part-busway",
+          "sha256": "d195a0a667d52c801f30875317f1ae7a7594ea94b67429c1adec1fe47f7d02d2"
+        },
+        {
+          "id": "part-tapoff",
+          "sha256": "cf20085f23710eab2d40d3c1e8d668dc73298ef0cd5942e012c4eacf15a95dd6"
+        },
+        {
+          "id": "part-busway8",
+          "sha256": "f037b4feb27e087fd6d6b3b3bf127d569520a749f8405bc5660f3596d2e628f7"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "EDUCATIONAL_BACKGROUND",
+      "review": "Electrical explanations establish units and design reasoning. They do not replace device parameter sheets, approved calculations or commissioned measurements.",
+      "implementation": [
+        "docs/snow-v62-source-register.json",
+        "docs/snow-v62.md"
+      ],
+      "implementationHashes": {
+        "docs/snow-v62-source-register.json": "bb200a3ec39c4f249f7ccefdfa5daa38faa5b37cd94449a7258ee640cbd71f3f",
+        "docs/snow-v62.md": "647e70908a80d951822ae315e6e581ad320a662128bf02274829180d84774f3c"
+      },
+      "positiveTest": "Units and educational material retained as source background",
+      "negativeTest": "No pedagogical examples promoted to accepted settings",
+      "existingTestCommands": [],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Private/as-built engineering inputs remain required for field assertions.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W33",
+      "exactRequirementFromCurrentMatrix": "Alternate generation, battery and transfer-switch components are available editor scenarios. Do not assume they are installed at every pod.",
+      "applicableProfile": "BOTH",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "part-plant_geo",
+            "part-plant_hydro",
+            "part-gen_dsl",
+            "part-bess",
+            "part-ats",
+            "path-13-other-sources"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "path-13-other-sources",
+          "sha256": "039bcdef94601d5d6314d7c90faf3e8d0c21c845c3c32a39df6a5e431229e696"
+        },
+        {
+          "id": "part-farm_db",
+          "sha256": "336bda9345decfc6be1fdd9ef0c8a19eea3e596d83eacd450e96e668b2405ac4"
+        },
+        {
+          "id": "part-gen_dsl",
+          "sha256": "a11e70f7e716727c66a2447fe3581e703ba9d237ca29e869d16661b32300b049"
+        },
+        {
+          "id": "part-bess",
+          "sha256": "8f205321e08352de4914c11c6eb1668144297dc33d7f96dd8759f6e9238703f1"
+        },
+        {
+          "id": "part-ats",
+          "sha256": "a1ebce4735ec5a0bd94d645ee36d19f710cc2eecf299ce591b1d6d885da0750e"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "EDITOR_BACKGROUND",
+      "review": "Alternate source/battery/transfer-switch components and new solar examples are available scenarios, not evidence that each XS/P40 deployment contains that equipment.",
+      "implementation": [
+        "docs/snow-v62-source-register.json",
+        "docs/snow-v62.md"
+      ],
+      "implementationHashes": {
+        "docs/snow-v62-source-register.json": "bb200a3ec39c4f249f7ccefdfa5daa38faa5b37cd94449a7258ee640cbd71f3f",
+        "docs/snow-v62.md": "647e70908a80d951822ae315e6e581ad320a662128bf02274829180d84774f3c"
+      },
+      "positiveTest": "Conditional generation/ATS/battery examples retained as background",
+      "negativeTest": "No assumption all pods contain alternative source equipment",
+      "existingTestCommands": [],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Profile-specific surveyed installation and approved configuration.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "W34",
+      "exactRequirementFromCurrentMatrix": "Access, fire, security and lighting fittings remain physical equipment under authorized local control. Retain relevant observed alarms without physical writes.",
+      "applicableProfile": "BOTH",
+      "source": [
+        {
+          "url": "https://power.snowpod.eu/",
+          "manualArticles": [
+            "part-door",
+            "part-ids",
+            "part-pir",
+            "part-batten",
+            "part-emlum",
+            "part-socket",
+            "part-sd",
+            "part-sounder",
+            "part-fbs"
+          ]
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "path-12-people",
+          "sha256": "9798c73900db17db89066ae224c876ba5e85480697de0306f2d08718beb5994b"
+        },
+        {
+          "id": "part-db_f",
+          "sha256": "9c5991c2fb211dfb90770fa2466253d8aace4336e64476da07c52024b4e6e00d"
+        },
+        {
+          "id": "part-cb103",
+          "sha256": "08e8fea2b2094a61f5f157aa8b4381187a42b59b1936b99bf0e00ff6eaa33b1f"
+        },
+        {
+          "id": "part-htr131",
+          "sha256": "4c088740b4d540ec486c2563a35563d3b9419b5f93832e6fa66d7564f01cc9b1"
+        },
+        {
+          "id": "part-tf01",
+          "sha256": "26488b0ec4af73e5c0d95be6d769464434fd1162efa6c0f2caeded7bab7593e0"
+        },
+        {
+          "id": "part-facp",
+          "sha256": "d51a957b9dfa88fc1d69724c64202213e8f231a47dc536fa1968ad36017c1899"
+        },
+        {
+          "id": "part-ig55",
+          "sha256": "0edca54a25f08ee4e655966a8f1684a31ee3add5df053df3ec7473470b9f6a34"
+        },
+        {
+          "id": "part-asd",
+          "sha256": "67d32ac7c53181d14e1ee5e5d93afb150277d2033cad6951861b1de29fc9e1b4"
+        },
+        {
+          "id": "part-htr103",
+          "sha256": "7f2b865e4682429e8fa54f43c400c372393657416e4a04b79e91881fa75e190d"
+        },
+        {
+          "id": "part-batten",
+          "sha256": "543ebdba601a57857a5083c753e5b5233ba08401ccef02bd93144e9d71a98a99"
+        },
+        {
+          "id": "part-emlum",
+          "sha256": "49e934ca126251a571384777f531ef66db0aaf667923d6d7ee8c79fe44dc6628"
+        },
+        {
+          "id": "part-socket",
+          "sha256": "21ef24b89e31fb16660fb391c3cbc6c8059d2bf73b6e1ad885a685fa88f0029c"
+        },
+        {
+          "id": "part-sd",
+          "sha256": "f7d1c828cc9e6bbc2aad6413e70d3ce4ec9fc7683dcb0b7842f65ad9ecd6ade4"
+        },
+        {
+          "id": "part-sounder",
+          "sha256": "ea95c955b9268342183032a78a04a734b7a02cad24d667d66e24c24fbf259860"
+        },
+        {
+          "id": "part-fbs",
+          "sha256": "fef1897d56416d8de73e8e34c1c93bfa8a5c22e663b54ffe4549dd7604f5056b"
+        },
+        {
+          "id": "part-door",
+          "sha256": "9d256a8640104119196ffc2424bb783731b958cee4f18781aa2f42df45459d2e"
+        },
+        {
+          "id": "part-ids",
+          "sha256": "88533b963d21ed2bd53cd8c8e8fac6cf63565dbc8c9388f9cb3b6309fea638dc"
+        },
+        {
+          "id": "part-pir",
+          "sha256": "fc74918d36fa9717bc7032f87a9f355dd7371f069f124976d6663f3d7f151955"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "PHYSICAL_BOUNDARY",
+      "review": "Intrusion is armed+triggered; a local alarm remains distinct from remote door or lighting control. Fire/security/access/light fittings and warming heaters remain under their local owners.",
+      "implementation": [
+        "runtime/snow-v6/alarm-observations.js",
+        "runtime/snow-v6/alarm-source-catalog.json",
+        "runtime/snow-v6/alarms.js",
+        "runtime/snow-v6/model.js",
+        "runtime/snow-v6/reporting.js"
+      ],
+      "implementationHashes": {
+        "runtime/snow-v6/alarm-observations.js": "1faba2240168f35a8f71049ee8908c3faf70a14cd85eeb83d05a3ee9635acd43",
+        "runtime/snow-v6/alarm-source-catalog.json": "631c4c5d170aca1888804580bb6b324392c965ad1e410b32b2ce85dfd41a46e0",
+        "runtime/snow-v6/alarms.js": "b5bba78481f31bba7d0875418c5f8ea469e7dd61ad3b6416f2de25a8a12b686e",
+        "runtime/snow-v6/model.js": "7d80b80d3044c6a6c7fec5e00e27fc2ad63ca80f8deda5f9a021e6ae6a314a6f",
+        "runtime/snow-v6/reporting.js": "978232fa27ea41d8034c6b081f2aaaa091888117f8a5b537415cd085f51232bf"
+      },
+      "positiveTest": "Observed intrusion/fire/panel state has explicit source priority",
+      "negativeTest": "No lock, light, fire station or door actuator endpoint",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v62-alarms.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Approved local status interfaces and physical acceptance; no remote actuation added.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "A01",
+      "exactRequirementFromCurrentMatrix": "Use separate cooling and rejection limits for each profile; verify safe heat removal when the farm accepts no heat.",
+      "applicableProfile": "PROFILE_SPECIFIC",
+      "source": [
+        {
+          "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+          "section": "1–2"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step3",
+          "classification": "ENERGY_ACCOUNTING_RATIONALE"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step4",
+          "classification": "BACKGROUND"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step5",
+          "classification": "PLANNING_RATIONALE"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step6",
+          "classification": "CONCEPT_AND_OWNER_BOUNDARY"
+        }
+      ],
+      "freshManualArticles": [],
+      "freshBlogArticles": [],
+      "heatTourSteps": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "disposition": "CROSS_REVIEW",
+      "review": "Fresh architecture text and Heat tour distinguish generated heat, useful delivered heat and independent rejection. Farm acceptance of zero cannot remove safe cooling obligations.",
+      "implementation": [
+        "engine.js",
+        "model/scheduling.js",
+        "model/network.js",
+        "model/exposure.js",
+        "runtime/commissioning.js",
+        "runtime/snow-v6/reporting.js"
+      ],
+      "implementationHashes": {
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b",
+        "model/scheduling.js": "2dc9773c3d7650621cdb80965af8101303e41883b4e4929a5f5507b0552346fc",
+        "model/network.js": "304ef341bb4bfb36ab0790ab4b8b9bbd2aa4ea32de5adb87307f8ad180de253f",
+        "model/exposure.js": "12ffe4cea0e5bc96e656f53c735a0cdb10ae4bc705dfaa529840350205b2cee6",
+        "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639",
+        "runtime/snow-v6/reporting.js": "978232fa27ea41d8034c6b081f2aaaa091888117f8a5b537415cd085f51232bf"
+      },
+      "positiveTest": "Distinct air/liquid heat and no-demand rejection",
+      "negativeTest": "Unavailable cooling and farm transfer cannot produce useful-heat credit",
+      "existingTestCommands": [
+        "node --no-warnings tests/integration-model.js",
+        "node --no-warnings tests/service.test.js",
+        "node --no-warnings tests/snow-v62-reporting.js",
+        "node --no-warnings tests/architecture-v4.js",
+        "node --no-warnings tests/commissioning-v5.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Physical thermal capacities and independent rejection tests.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "A02",
+      "exactRequirementFromCurrentMatrix": "Shared substation failure can remove multiple pods. Disclose remaining capacity and unmet commitments.",
+      "applicableProfile": "PROFILE_SPECIFIC",
+      "source": [
+        {
+          "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+          "section": "3"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step1",
+          "classification": "BACKGROUND"
+        }
+      ],
+      "freshManualArticles": [],
+      "freshBlogArticles": [],
+      "heatTourSteps": [
+        1
+      ],
+      "disposition": "CROSS_REVIEW",
+      "review": "Shared substation failure is a correlated loss, not independent pod availability. The new Heat tour concentration example reinforces this background but supplies no new topology.",
+      "implementation": [
+        "engine.js",
+        "model/scheduling.js",
+        "model/network.js",
+        "model/exposure.js",
+        "runtime/commissioning.js"
+      ],
+      "implementationHashes": {
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b",
+        "model/scheduling.js": "2dc9773c3d7650621cdb80965af8101303e41883b4e4929a5f5507b0552346fc",
+        "model/network.js": "304ef341bb4bfb36ab0790ab4b8b9bbd2aa4ea32de5adb87307f8ad180de253f",
+        "model/exposure.js": "12ffe4cea0e5bc96e656f53c735a0cdb10ae4bc705dfaa529840350205b2cee6",
+        "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639"
+      },
+      "positiveTest": "Shared feeder/substation consequences visible",
+      "negativeTest": "A physically unaffected pod sharing failed power still loses capacity",
+      "existingTestCommands": [
+        "node --no-warnings tests/exposure.js",
+        "node --no-warnings tests/integration-model.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Surveyed common-cause infrastructure and committed capacity.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "A03",
+      "exactRequirementFromCurrentMatrix": "Keep indivisible, tightly coupled work inside approved latency and locality limits. Portable work moves only after prior ownership release.",
+      "applicableProfile": "PROFILE_SPECIFIC",
+      "source": [
+        {
+          "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+          "section": "4"
+        }
+      ],
+      "freshManualArticles": [],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "CROSS_REVIEW",
+      "review": "Tightly coupled indivisible jobs require approved locality/latency; checkpoint portability does not permit duplicate ownership. Existing transfer fence remains the authority, not a scheduler intent.",
+      "implementation": [
+        "engine.js",
+        "model/scheduling.js",
+        "model/network.js",
+        "model/exposure.js",
+        "runtime/commissioning.js"
+      ],
+      "implementationHashes": {
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b",
+        "model/scheduling.js": "2dc9773c3d7650621cdb80965af8101303e41883b4e4929a5f5507b0552346fc",
+        "model/network.js": "304ef341bb4bfb36ab0790ab4b8b9bbd2aa4ea32de5adb87307f8ad180de253f",
+        "model/exposure.js": "12ffe4cea0e5bc96e656f53c735a0cdb10ae4bc705dfaa529840350205b2cee6",
+        "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639"
+      },
+      "positiveTest": "Whole-server/tight-job fit and actual release-gated CPU move",
+      "negativeTest": "Pinned/tenant/country mismatch or unconfirmed owner denies move",
+      "existingTestCommands": [
+        "node --no-warnings tests/snow-v62-workloads.js",
+        "node --no-warnings tests/scheduling.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Actual workload/GPU checkpoint portability and previous-owner release across hosts.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "A04",
+      "exactRequirementFromCurrentMatrix": "Admission checks residual capacity at every power ancestor, including existing reservations and non-pod load.",
+      "applicableProfile": "PROFILE_SPECIFIC",
+      "source": [
+        {
+          "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+          "section": "5"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step6",
+          "classification": "CONCEPT_AND_OWNER_BOUNDARY"
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "path-02-grid",
+          "sha256": "9bf1a117289a538a7c1878da1ab82cc015bb1454185e485283377fbf3f990774"
+        }
+      ],
+      "freshBlogArticles": [],
+      "heatTourSteps": [
+        6
+      ],
+      "disposition": "CROSS_REVIEW",
+      "review": "Admission must consider each electrical ancestor plus reserved and non-pod demand; the Heat tour water/power shorthand provides no numeric headroom.",
+      "implementation": [
+        "engine.js",
+        "model/scheduling.js",
+        "model/network.js",
+        "model/exposure.js",
+        "runtime/commissioning.js"
+      ],
+      "implementationHashes": {
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b",
+        "model/scheduling.js": "2dc9773c3d7650621cdb80965af8101303e41883b4e4929a5f5507b0552346fc",
+        "model/network.js": "304ef341bb4bfb36ab0790ab4b8b9bbd2aa4ea32de5adb87307f8ad180de253f",
+        "model/exposure.js": "12ffe4cea0e5bc96e656f53c735a0cdb10ae4bc705dfaa529840350205b2cee6",
+        "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639"
+      },
+      "positiveTest": "Atomic reservation across every ancestor",
+      "negativeTest": "Capacity/reserve/external-load overcommit rejected",
+      "existingTestCommands": [
+        "node --no-warnings tests/scheduling.js",
+        "node --no-warnings tests/integration-model.js",
+        "node --no-warnings tests/commissioning-v5.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "As-built ratings and current reserved/non-pod load.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "A05",
+      "exactRequirementFromCurrentMatrix": "The target is at least two fibre routes on different ground. Shared trenches are common failure domains. Fibre-to-4G pilot behavior does not prove surveyed route diversity.",
+      "applicableProfile": "PROFILE_SPECIFIC",
+      "source": [
+        {
+          "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+          "section": "6"
+        }
+      ],
+      "freshManualArticles": [],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "CROSS_REVIEW",
+      "review": "Two routes on different ground is a physical diversity objective. Fibre plus4G simulation does not establish surveyed route separation or trench independence.",
+      "implementation": [
+        "engine.js",
+        "model/scheduling.js",
+        "model/network.js",
+        "model/exposure.js",
+        "runtime/commissioning.js"
+      ],
+      "implementationHashes": {
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b",
+        "model/scheduling.js": "2dc9773c3d7650621cdb80965af8101303e41883b4e4929a5f5507b0552346fc",
+        "model/network.js": "304ef341bb4bfb36ab0790ab4b8b9bbd2aa4ea32de5adb87307f8ad180de253f",
+        "model/exposure.js": "12ffe4cea0e5bc96e656f53c735a0cdb10ae4bc705dfaa529840350205b2cee6",
+        "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639"
+      },
+      "positiveTest": "Distinct synthetic paths and shared-risk groups",
+      "negativeTest": "Shared trench and deficient checkpoint bandwidth hold admission",
+      "existingTestCommands": [
+        "node --no-warnings tests/network.js",
+        "node --no-warnings tests/exposure.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Carrier/route survey and actual failover evidence.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "A06",
+      "exactRequirementFromCurrentMatrix": "Independent-load scaling assumptions do not establish resilience to correlated weather, power or network failures.",
+      "applicableProfile": "PROFILE_SPECIFIC",
+      "source": [
+        {
+          "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+          "section": "7"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step1",
+          "classification": "BACKGROUND"
+        }
+      ],
+      "freshManualArticles": [],
+      "freshBlogArticles": [],
+      "heatTourSteps": [
+        1
+      ],
+      "disposition": "CROSS_REVIEW",
+      "review": "Independent-load scaling is an assumption and cannot establish correlated weather/grid/network resilience. The manual and map examples are not measured fleet capacity.",
+      "implementation": [
+        "engine.js",
+        "model/scheduling.js",
+        "model/network.js",
+        "model/exposure.js",
+        "runtime/commissioning.js"
+      ],
+      "implementationHashes": {
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b",
+        "model/scheduling.js": "2dc9773c3d7650621cdb80965af8101303e41883b4e4929a5f5507b0552346fc",
+        "model/network.js": "304ef341bb4bfb36ab0790ab4b8b9bbd2aa4ea32de5adb87307f8ad180de253f",
+        "model/exposure.js": "12ffe4cea0e5bc96e656f53c735a0cdb10ae4bc705dfaa529840350205b2cee6",
+        "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639"
+      },
+      "positiveTest": "Bounded topology/model and actual local HTTP/SQLite load",
+      "negativeTest": "Correlated shock does not get independent-load resilience claim",
+      "existingTestCommands": [
+        "node --no-warnings tests/scheduling.js",
+        "node --no-warnings tests/fleet-load-v5.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Operational correlated-loss evidence and validated forecasting assumptions.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "A07",
+      "exactRequirementFromCurrentMatrix": "Placement considers local time, heat demand, temperature, forecasts and deadlines while preserving ownership and locality restrictions.",
+      "applicableProfile": "PROFILE_SPECIFIC",
+      "source": [
+        {
+          "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+          "section": "8"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step5",
+          "classification": "PLANNING_RATIONALE"
+        }
+      ],
+      "freshManualArticles": [],
+      "freshBlogArticles": [],
+      "heatTourSteps": [
+        5
+      ],
+      "disposition": "CROSS_REVIEW",
+      "review": "Placement considers local time, heat demand, temperature/forecast and deadline while respecting ownership and locality. Heat-tour demand mismatch supplies rationale, not a new unbounded thermal entitlement.",
+      "implementation": [
+        "engine.js",
+        "model/scheduling.js",
+        "model/network.js",
+        "model/exposure.js",
+        "runtime/commissioning.js"
+      ],
+      "implementationHashes": {
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b",
+        "model/scheduling.js": "2dc9773c3d7650621cdb80965af8101303e41883b4e4929a5f5507b0552346fc",
+        "model/network.js": "304ef341bb4bfb36ab0790ab4b8b9bbd2aa4ea32de5adb87307f8ad180de253f",
+        "model/exposure.js": "12ffe4cea0e5bc96e656f53c735a0cdb10ae4bc705dfaa529840350205b2cee6",
+        "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639"
+      },
+      "positiveTest": "Forecast and IANA/calendar/deadline fixtures",
+      "negativeTest": "Unknown locality, missed window, unavailable capacity held",
+      "existingTestCommands": [
+        "node --no-warnings tests/integration-model.js",
+        "node --no-warnings tests/architecture-v4.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Operational forecast/demand quality and actual workload timing.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "A08",
+      "exactRequirementFromCurrentMatrix": "Model only finite, physically compatible storage and independent backup. The 10 cubic metre, 25 K, approximately 290 kWh water example is not an XS water-storage capability.",
+      "applicableProfile": "PROFILE_SPECIFIC",
+      "source": [
+        {
+          "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+          "section": "9"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step4",
+          "classification": "BACKGROUND"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step5",
+          "classification": "PLANNING_RATIONALE"
+        }
+      ],
+      "freshManualArticles": [],
+      "freshBlogArticles": [],
+      "heatTourSteps": [
+        4,
+        5
+      ],
+      "disposition": "CROSS_REVIEW",
+      "review": "Finite water storage example does not add water storage to XS. Storage, independent backup and heat interfaces remain profile-specific.",
+      "implementation": [
+        "engine.js",
+        "model/scheduling.js",
+        "model/network.js",
+        "model/exposure.js",
+        "runtime/commissioning.js"
+      ],
+      "implementationHashes": {
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b",
+        "model/scheduling.js": "2dc9773c3d7650621cdb80965af8101303e41883b4e4929a5f5507b0552346fc",
+        "model/network.js": "304ef341bb4bfb36ab0790ab4b8b9bbd2aa4ea32de5adb87307f8ad180de253f",
+        "model/exposure.js": "12ffe4cea0e5bc96e656f53c735a0cdb10ae4bc705dfaa529840350205b2cee6",
+        "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639"
+      },
+      "positiveTest": "Finite water buffer, backup and explicit unmet heat",
+      "negativeTest": "No energy from empty store; no XS water-store assumption",
+      "existingTestCommands": [
+        "node --no-warnings tests/run.js",
+        "node --no-warnings tests/integration-model.js",
+        "node --no-warnings tests/architecture-v4.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Commissioned compatible storage capacity and backup performance.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "A09",
+      "exactRequirementFromCurrentMatrix": "Keep road access, utilities and ash exposure separate. Distinguish XS air cooling from P40 liquid cooling; external advisories cannot alter local controls.",
+      "applicableProfile": "PROFILE_SPECIFIC",
+      "source": [
+        {
+          "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+          "section": "10"
+        }
+      ],
+      "freshManualArticles": [],
+      "freshBlogArticles": [],
+      "heatTourSteps": [],
+      "disposition": "REVIEWED_NO_NEW_CODE_GAP",
+      "review": "Road access, power/network utility failures and ash exposure are separate dimensions. The current advisory boundary never changes local ash mode or claims site coverage from a volcano notice alone.",
+      "implementation": [
+        "engine.js",
+        "model/scheduling.js",
+        "model/network.js",
+        "model/exposure.js",
+        "runtime/commissioning.js"
+      ],
+      "implementationHashes": {
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b",
+        "model/scheduling.js": "2dc9773c3d7650621cdb80965af8101303e41883b4e4929a5f5507b0552346fc",
+        "model/network.js": "304ef341bb4bfb36ab0790ab4b8b9bbd2aa4ea32de5adb87307f8ad180de253f",
+        "model/exposure.js": "12ffe4cea0e5bc96e656f53c735a0cdb10ae4bc705dfaa529840350205b2cee6",
+        "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639"
+      },
+      "positiveTest": "Separate road/power/fibre hazard impacts",
+      "negativeTest": "External stale advice cannot act or clear local ash",
+      "existingTestCommands": [
+        "node --no-warnings tests/hazards.test.js",
+        "node --no-warnings tests/exposure.js",
+        "node --no-warnings tests/snow-v62-sync.js",
+        "node --no-warnings tests/snow-v62-demo.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Site geometry/exposure and operational source acceptance.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "A10",
+      "exactRequirementFromCurrentMatrix": "Site onboarding records seasonal useful heat, electrical headroom, fibre and backup. A 10,000-pod illustration is not a measured scale result.",
+      "applicableProfile": "PROFILE_SPECIFIC",
+      "source": [
+        {
+          "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+          "section": "11–12"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step6",
+          "classification": "CONCEPT_AND_OWNER_BOUNDARY"
+        }
+      ],
+      "freshManualArticles": [],
+      "freshBlogArticles": [],
+      "heatTourSteps": [
+        6
+      ],
+      "disposition": "CROSS_REVIEW",
+      "review": "Seasonal useful heat, electrical headroom, fibre and backup are onboarding fields. Ten-thousand-pod imagery and recruitment targets are not an achieved scale benchmark.",
+      "implementation": [
+        "engine.js",
+        "model/scheduling.js",
+        "model/network.js",
+        "model/exposure.js",
+        "runtime/commissioning.js"
+      ],
+      "implementationHashes": {
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b",
+        "model/scheduling.js": "2dc9773c3d7650621cdb80965af8101303e41883b4e4929a5f5507b0552346fc",
+        "model/network.js": "304ef341bb4bfb36ab0790ab4b8b9bbd2aa4ea32de5adb87307f8ad180de253f",
+        "model/exposure.js": "12ffe4cea0e5bc96e656f53c735a0cdb10ae4bc705dfaa529840350205b2cee6",
+        "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639"
+      },
+      "positiveTest": "Screening/dossier gates and finite scale evidence",
+      "negativeTest": "Screening cannot approve a site or claim measured10000-pod operations",
+      "existingTestCommands": [
+        "node --no-warnings tests/investor.js",
+        "node --no-warnings tests/commissioning-v5.js",
+        "node --no-warnings tests/integration-model.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Signed surveys and actual load/scale measurements.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "H000",
+      "exactRequirementFromCurrentMatrix": "Community solar, batteries, local inference, farmer data kept local unless shared with consent, and midday heavy jobs are proposed new profiles. Public decisions remain human-accountable; these are not the current XS/P40 supply specifications.",
+      "applicableProfile": "SOURCE_SPECIFIC",
+      "source": [
+        "https://snowpod.eu/blog/african-solarpunk/"
+      ],
+      "freshManualArticles": [],
+      "freshBlogArticles": [
+        {
+          "url": "https://snowpod.eu/blog/african-solarpunk/",
+          "sha256": "ab67d2605f91ccfb1403648fe4078441032d7f0b761e0ada25966323c8fb51da"
+        }
+      ],
+      "heatTourSteps": [],
+      "disposition": "BACKGROUND_AND_NEW_PROFILE",
+      "review": "Community solar/battery/local inference and consent-based data examples describe future or different profiles. Midday-heavy-job ideas and human accountability do not modify current XS/P40 electrical limits.",
+      "implementation": [
+        "model/company.js",
+        "runtime/investor.js",
+        "runtime/domain-data.js",
+        "runtime/commissioning.js",
+        "engine.js"
+      ],
+      "implementationHashes": {
+        "model/company.js": "30e6df3138d9553aef3341c3a9068e871163cbdb5d5f6dfa274d1f4d52482cc7",
+        "runtime/investor.js": "4a1916daa0d3314c578b8363c82e89fe8acc0756527574ef0cba91e65b4d3c9e",
+        "runtime/domain-data.js": "66330b13aa84272bb38578f8c20f3c92ee3bb492116da74ea63bb60ee6548b87",
+        "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639",
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b"
+      },
+      "positiveTest": "Generated community workflow constraints",
+      "negativeTest": "No current XS/P40 solar/battery hardware assumed",
+      "existingTestCommands": [
+        "node --no-warnings tests/catalog-v5.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Separate approved profile and consent/operating specification before adoption.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "H001",
+      "exactRequirementFromCurrentMatrix": "Data ownership, permission, license provenance and aggregate transparency are relevant background. AI-economy opinions, prices, model rankings and legal claims do not create Nexus protection thresholds.",
+      "applicableProfile": "SOURCE_SPECIFIC",
+      "source": [
+        "https://snowpod.eu/blog/you-are-the-oil/",
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step1",
+          "classification": "BACKGROUND"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step2",
+          "classification": "BACKGROUND"
+        }
+      ],
+      "freshManualArticles": [],
+      "freshBlogArticles": [
+        {
+          "url": "https://snowpod.eu/blog/you-are-the-oil/",
+          "sha256": "70843678c0bb2bfbc96ea778f44075e21adf8cb702353f2173c5271be370d1d5"
+        }
+      ],
+      "heatTourSteps": [
+        1,
+        2
+      ],
+      "disposition": "BACKGROUND",
+      "review": "Economic opinions, prices/rankings and legal claims are background. Data ownership, permission and licensing provenance are relevant governance boundaries, not thresholds or legal certification.",
+      "implementation": [
+        "model/company.js",
+        "runtime/investor.js",
+        "runtime/domain-data.js",
+        "runtime/commissioning.js",
+        "engine.js"
+      ],
+      "implementationHashes": {
+        "model/company.js": "30e6df3138d9553aef3341c3a9068e871163cbdb5d5f6dfa274d1f4d52482cc7",
+        "runtime/investor.js": "4a1916daa0d3314c578b8363c82e89fe8acc0756527574ef0cba91e65b4d3c9e",
+        "runtime/domain-data.js": "66330b13aa84272bb38578f8c20f3c92ee3bb492116da74ea63bb60ee6548b87",
+        "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639",
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b"
+      },
+      "positiveTest": "Permission/provenance and local purge workflow",
+      "negativeTest": "Unknown rights/revoked access denied; economic opinions not control inputs",
+      "existingTestCommands": [
+        "node --no-warnings tests/governance-v5.js",
+        "node --no-warnings tests/catalog-v5.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Actual data license/consent and contract evidence.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "H002",
+      "exactRequirementFromCurrentMatrix": "The P40 farm-water interface uses roughly 53/28 degrees C, the farmer owns the pump, and independent backup and surplus rejection are required. Preserve electrical versus thermal quantities and design revisions.",
+      "applicableProfile": "SOURCE_SPECIFIC",
+      "source": [
+        "https://snowpod.eu/blog/agriculture-intelligence/"
+      ],
+      "freshManualArticles": [],
+      "freshBlogArticles": [
+        {
+          "url": "https://snowpod.eu/blog/agriculture-intelligence/",
+          "sha256": "0aa03f58cd6ed300d4664d5738568f022546c1fa5d1c6d75f3dd108b393cd9c8"
+        }
+      ],
+      "heatTourSteps": [],
+      "disposition": "PHYSICAL_BOUNDARY",
+      "review": "P40 farm53/28C water and average/peak/monthly quantities retain their units and design dates. Farm pump ownership and independent surplus rejection remain explicit.",
+      "implementation": [
+        "model/company.js",
+        "runtime/investor.js",
+        "runtime/domain-data.js",
+        "runtime/commissioning.js",
+        "engine.js"
+      ],
+      "implementationHashes": {
+        "model/company.js": "30e6df3138d9553aef3341c3a9068e871163cbdb5d5f6dfa274d1f4d52482cc7",
+        "runtime/investor.js": "4a1916daa0d3314c578b8363c82e89fe8acc0756527574ef0cba91e65b4d3c9e",
+        "runtime/domain-data.js": "66330b13aa84272bb38578f8c20f3c92ee3bb492116da74ea63bb60ee6548b87",
+        "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639",
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b"
+      },
+      "positiveTest": "P40 heat/farm pump boundary",
+      "negativeTest": "No pod authority over farm pump/backup",
+      "existingTestCommands": [
+        "node --no-warnings tests/integration-model.js",
+        "node --no-warnings tests/service.test.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "As-built heat interface, pump acceptance and measured electrical/thermal performance.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "H003",
+      "exactRequirementFromCurrentMatrix": "XS requires a site, power and fibre survey. Its earlier energy estimate differs from later designs; retain quantity, time basis and revision.",
+      "applicableProfile": "SOURCE_SPECIFIC",
+      "source": [
+        "https://snowpod.eu/blog/agriculture-intelligence-xs/"
+      ],
+      "freshManualArticles": [],
+      "freshBlogArticles": [
+        {
+          "url": "https://snowpod.eu/blog/agriculture-intelligence-xs/",
+          "sha256": "fedb7ceafe61a5ab9712d9181e731ee1c78ac6182b3a6ca62f50c8dc877ec0a4"
+        }
+      ],
+      "heatTourSteps": [],
+      "disposition": "BACKGROUND_AND_REVISION",
+      "review": "Earlier XS energy estimate differs from newer design values. Survey obligations persist; one estimate must not silently overwrite a later design or be presented as a measurement.",
+      "implementation": [
+        "model/company.js",
+        "runtime/investor.js",
+        "runtime/domain-data.js",
+        "runtime/commissioning.js",
+        "engine.js"
+      ],
+      "implementationHashes": {
+        "model/company.js": "30e6df3138d9553aef3341c3a9068e871163cbdb5d5f6dfa274d1f4d52482cc7",
+        "runtime/investor.js": "4a1916daa0d3314c578b8363c82e89fe8acc0756527574ef0cba91e65b4d3c9e",
+        "runtime/domain-data.js": "66330b13aa84272bb38578f8c20f3c92ee3bb492116da74ea63bb60ee6548b87",
+        "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639",
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b"
+      },
+      "positiveTest": "Source revision and screening kept separate",
+      "negativeTest": "Conflicting early energy examples not silently reconciled",
+      "existingTestCommands": [
+        "node --no-warnings tests/commissioning-v5.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Current approved design revision and site survey.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "H004",
+      "exactRequirementFromCurrentMatrix": "XS air heat crosses a 900 mm gap with partial capture and seasonal demand. Independent fan power and local farmer outage notification are described; no measured delivery SLA is supplied.",
+      "applicableProfile": "SOURCE_SPECIFIC",
+      "source": [
+        "https://snowpod.eu/blog/the-bambahus/",
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step3",
+          "classification": "ENERGY_ACCOUNTING_RATIONALE"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step4",
+          "classification": "BACKGROUND"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step5",
+          "classification": "PLANNING_RATIONALE"
+        },
+        {
+          "url": "https://snowpod.eu/harvest/",
+          "locator": "The heat we throw away, step6",
+          "classification": "CONCEPT_AND_OWNER_BOUNDARY"
+        }
+      ],
+      "freshManualArticles": [
+        {
+          "id": "heat-bambahus",
+          "sha256": "cdcb008340c704e209d3bc56daa86f3fa9c792fc7159a9af1f8415981edfd1b6"
+        }
+      ],
+      "freshBlogArticles": [
+        {
+          "url": "https://snowpod.eu/blog/the-bambahus/",
+          "sha256": "9d78d5761ec6fdce83e1f1c5e6dc1551b1f0174b55f04f8d168f62ff76700497"
+        }
+      ],
+      "heatTourSteps": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "disposition": "PHYSICAL_BOUNDARY",
+      "review": "The complete Bambahus article specifies an open900mm gap, partial air capture, seasonal demand and independent farm fan. Outage-notification language supplies no measured notification SLA. The new Heat tour is reconciled to these limits.",
+      "implementation": [
+        "model/company.js",
+        "runtime/investor.js",
+        "runtime/domain-data.js",
+        "runtime/commissioning.js",
+        "engine.js",
+        "runtime/snow-v6/reporting.js",
+        "model/scheduling.js"
+      ],
+      "implementationHashes": {
+        "model/company.js": "30e6df3138d9553aef3341c3a9068e871163cbdb5d5f6dfa274d1f4d52482cc7",
+        "runtime/investor.js": "4a1916daa0d3314c578b8363c82e89fe8acc0756527574ef0cba91e65b4d3c9e",
+        "runtime/domain-data.js": "66330b13aa84272bb38578f8c20f3c92ee3bb492116da74ea63bb60ee6548b87",
+        "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639",
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b",
+        "runtime/snow-v6/reporting.js": "978232fa27ea41d8034c6b081f2aaaa091888117f8a5b537415cd085f51232bf",
+        "model/scheduling.js": "2dc9773c3d7650621cdb80965af8101303e41883b4e4929a5f5507b0552346fc"
+      },
+      "positiveTest": "Partial XS capture, separate fan/backup and synthetic cabinet receipt",
+      "negativeTest": "No physical heat/alert SLA claimed",
+      "existingTestCommands": [
+        "node --no-warnings tests/integration-model.js",
+        "node --no-warnings tests/warnings.test.js",
+        "node --no-warnings tests/service.test.js",
+        "node --no-warnings tests/snow-v62-reporting.js",
+        "node --no-warnings tests/architecture-v4.js",
+        "node --no-warnings tests/commissioning-v5.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Site geometry, measured useful heat and actual local farmer notification acceptance.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "H005",
+      "exactRequirementFromCurrentMatrix": "Fisheries examples use weekly vessel/site training and overnight packing deadlines. Cold-store and transport data are explicitly absent future inputs. Scripted success figures are not measured product results.",
+      "applicableProfile": "SOURCE_SPECIFIC",
+      "source": [
+        "https://snowpod.eu/blog/icelandic-solarpunk/"
+      ],
+      "freshManualArticles": [],
+      "freshBlogArticles": [
+        {
+          "url": "https://snowpod.eu/blog/icelandic-solarpunk/",
+          "sha256": "cc5563576dbdf98f62709d1be3b59361dbcb259bd42b75dd4565709d2c75d2ab"
+        }
+      ],
+      "heatTourSteps": [],
+      "disposition": "BACKGROUND_AND_WORKLOAD",
+      "review": "All fisheries workflow examples and footnotes were read. Weekly/site training and overnight packing are scenario constraints; cold-store/transport data are described as future absent inputs. Illustrative performance is not a measured model result.",
+      "implementation": [
+        "model/company.js",
+        "runtime/investor.js",
+        "runtime/domain-data.js",
+        "runtime/commissioning.js",
+        "engine.js"
+      ],
+      "implementationHashes": {
+        "model/company.js": "30e6df3138d9553aef3341c3a9068e871163cbdb5d5f6dfa274d1f4d52482cc7",
+        "runtime/investor.js": "4a1916daa0d3314c578b8363c82e89fe8acc0756527574ef0cba91e65b4d3c9e",
+        "runtime/domain-data.js": "66330b13aa84272bb38578f8c20f3c92ee3bb492116da74ea63bb60ee6548b87",
+        "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639",
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b"
+      },
+      "positiveTest": "Enabled fisheries workflows, deadlines and site-owned synthetic records",
+      "negativeTest": "Two absent-data future workflows stay disabled",
+      "existingTestCommands": [
+        "node --no-warnings tests/catalog-v5.js",
+        "node --no-warnings tests/architecture-v4.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Actual data access, entitlements, locality and workload/deadline validation.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "H006",
+      "exactRequirementFromCurrentMatrix": "All twelve architecture sections are mapped to A01–A10 and the existing R requirements.",
+      "applicableProfile": "SOURCE_SPECIFIC",
+      "source": [
+        "https://snowpod.eu/blog/lessons-from-life-on-earth/"
+      ],
+      "freshManualArticles": [],
+      "freshBlogArticles": [
+        {
+          "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+          "sha256": "1d974cfc04659e421073d64a9d85bdc347d262f683ca13473fa02ba6f7cb94ad"
+        }
+      ],
+      "heatTourSteps": [],
+      "disposition": "CROSS_REVIEW",
+      "review": "All12 architecture sections are mapped through A01–A10 and preserved earlier requirements. Current source freshness does not itself rerun each scheduling/ownership acceptance test.",
+      "implementation": [
+        "model/company.js",
+        "runtime/investor.js",
+        "runtime/domain-data.js",
+        "runtime/commissioning.js",
+        "engine.js"
+      ],
+      "implementationHashes": {
+        "model/company.js": "30e6df3138d9553aef3341c3a9068e871163cbdb5d5f6dfa274d1f4d52482cc7",
+        "runtime/investor.js": "4a1916daa0d3314c578b8363c82e89fe8acc0756527574ef0cba91e65b4d3c9e",
+        "runtime/domain-data.js": "66330b13aa84272bb38578f8c20f3c92ee3bb492116da74ea63bb60ee6548b87",
+        "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639",
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b"
+      },
+      "positiveTest": "All12 architecture sections mapped",
+      "negativeTest": "Mapping consistency does not establish operational acceptance",
+      "existingTestCommands": [
+        "node --no-warnings tests/traceability.js",
+        "node --no-warnings tests/snow-v62-traceability.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Parent complete-candidate regression plus as-built/operational gates.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "H007",
+      "exactRequirementFromCurrentMatrix": "Six care workflows retrain from their own ward data. Patient data stays in Iceland, which is stricter than EEA. Medical-device ambitions do not prove validation or authorize clinical actuation.",
+      "applicableProfile": "SOURCE_SPECIFIC",
+      "source": [
+        "https://snowpod.eu/blog/applied-robotics/"
+      ],
+      "freshManualArticles": [],
+      "freshBlogArticles": [
+        {
+          "url": "https://snowpod.eu/blog/applied-robotics/",
+          "sha256": "914fc5814269e7d8d053195ed454f80062390dc22595af6722243156ef9c2d6a"
+        }
+      ],
+      "heatTourSteps": [],
+      "disposition": "BACKGROUND_AND_OWNER_BOUNDARY",
+      "review": "Six care workflows use their own ward data and require Iceland residency, stricter than EEA. Clinical/robotics or medical-device ambitions do not prove clinical validation or authorize treatment/physical actuation.",
+      "implementation": [
+        "model/company.js",
+        "runtime/investor.js",
+        "runtime/domain-data.js",
+        "runtime/commissioning.js",
+        "engine.js"
+      ],
+      "implementationHashes": {
+        "model/company.js": "30e6df3138d9553aef3341c3a9068e871163cbdb5d5f6dfa274d1f4d52482cc7",
+        "runtime/investor.js": "4a1916daa0d3314c578b8363c82e89fe8acc0756527574ef0cba91e65b4d3c9e",
+        "runtime/domain-data.js": "66330b13aa84272bb38578f8c20f3c92ee3bb492116da74ea63bb60ee6548b87",
+        "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639",
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b"
+      },
+      "positiveTest": "Six care workflows require Iceland/locality in fixture policy",
+      "negativeTest": "EEA outside Iceland, unapproved release and autonomous clinical action excluded",
+      "existingTestCommands": [
+        "node --no-warnings tests/company.js",
+        "node --no-warnings tests/catalog-v5.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Clinical/data governance, actual Iceland deployment and specialist validation.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "H008",
+      "exactRequirementFromCurrentMatrix": "Seventeen mine workflows use mine-owned records and return models before the morning shift. Hot-climate mines use the liquid pod. Spare hours require explicit contract rights. Coal-mine robot certification is expressly absent; hazardous plant controls remain excluded.",
+      "applicableProfile": "SOURCE_SPECIFIC",
+      "source": [
+        "https://snowpod.eu/blog/applied-ai-to-africas-mines/"
+      ],
+      "freshManualArticles": [],
+      "freshBlogArticles": [
+        {
+          "url": "https://snowpod.eu/blog/applied-ai-to-africas-mines/",
+          "sha256": "e9443e76581fdf8ea8e9734a842c2af2d626707bdd28ce1568774f12f72dd3fb"
+        }
+      ],
+      "heatTourSteps": [],
+      "disposition": "BACKGROUND_AND_OWNER_BOUNDARY",
+      "review": "All17 mine workflows and notes were read. Mine-owned training, morning delivery, hot-climate P40 and explicit spare-hour rights remain distinct. Note63 describes mine changehouse hot-water hygiene around60C; this is a farm/mine physical protection, not a Nexus heater command or generic P40 cap. Hazardous robot certification is not asserted.",
+      "implementation": [
+        "model/company.js",
+        "runtime/investor.js",
+        "runtime/domain-data.js",
+        "runtime/commissioning.js",
+        "engine.js"
+      ],
+      "implementationHashes": {
+        "model/company.js": "30e6df3138d9553aef3341c3a9068e871163cbdb5d5f6dfa274d1f4d52482cc7",
+        "runtime/investor.js": "4a1916daa0d3314c578b8363c82e89fe8acc0756527574ef0cba91e65b4d3c9e",
+        "runtime/domain-data.js": "66330b13aa84272bb38578f8c20f3c92ee3bb492116da74ea63bb60ee6548b87",
+        "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639",
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b"
+      },
+      "positiveTest": "Separate mine sites/deadlines/entitlements and15enabled workflows",
+      "negativeTest": "Cross-mine data, unconsented spare capacity and hazardous-control workflows denied",
+      "existingTestCommands": [
+        "node --no-warnings tests/company.js",
+        "node --no-warnings tests/catalog-v5.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Mine contracts/data, workload validation, local hot-water hygiene/plant controls and specialist certification.",
+      "fieldAccepted": false
+    },
+    {
+      "id": "H009",
+      "exactRequirementFromCurrentMatrix": "Five local clinic workflows use overnight model delivery and recurrent local training on XS. Other customers may use spare hours only with explicit entitlement. Illustrative performance is not clinical validation.",
+      "applicableProfile": "SOURCE_SPECIFIC",
+      "source": [
+        "https://snowpod.eu/blog/applied-ai-in-a-vet-clinic/"
+      ],
+      "freshManualArticles": [],
+      "freshBlogArticles": [
+        {
+          "url": "https://snowpod.eu/blog/applied-ai-in-a-vet-clinic/",
+          "sha256": "73fcdf3a1574dd215be490024d45d64630b9e3bdf83faaaabee46b856eac357a"
+        }
+      ],
+      "heatTourSteps": [],
+      "disposition": "BACKGROUND_AND_WORKLOAD",
+      "review": "Allfive clinic scenarios use recurring local training and overnight XS delivery. Spare-time use requires contract permission. Scripted success/performance examples are not actual veterinary or clinical validation.",
+      "implementation": [
+        "model/company.js",
+        "runtime/investor.js",
+        "runtime/domain-data.js",
+        "runtime/commissioning.js",
+        "engine.js"
+      ],
+      "implementationHashes": {
+        "model/company.js": "30e6df3138d9553aef3341c3a9068e871163cbdb5d5f6dfa274d1f4d52482cc7",
+        "runtime/investor.js": "4a1916daa0d3314c578b8363c82e89fe8acc0756527574ef0cba91e65b4d3c9e",
+        "runtime/domain-data.js": "66330b13aa84272bb38578f8c20f3c92ee3bb492116da74ea63bb60ee6548b87",
+        "runtime/commissioning.js": "ae683949699377f689524c693436fb518e0e44055eebfe5b6037e860b5392639",
+        "engine.js": "1c4a1222b2544ea0e521d173a2e8714216ac37396c23123cb11c6b6ea093bb4b"
+      },
+      "positiveTest": "Five clinic workflows with local recurrent lifecycle",
+      "negativeTest": "Unapproved spare use, cross-site records and autonomous clinical release excluded",
+      "existingTestCommands": [
+        "node --no-warnings tests/company.js",
+        "node --no-warnings tests/catalog-v5.js"
+      ],
+      "actualResultPolicy": "Use only named command exit/result logs from the current candidate. This source/code reconciliation is not a new behavioral pass for every linked test. Root owns complete-candidate execution; historical V6.2 acceptance remains historical.",
+      "remainingGap": "Clinic data rights, entitlements, locality and specialist model validation.",
+      "fieldAccepted": false
+    }
+  ],
+  "focusedCurrentVerification": [
+    "alarms-after-review.log",
+    "reporting-after-review.log",
+    "sensors-after.log",
+    "independent-root-tests.json",
+    "feed-grid-interruption-after.json"
+  ],
+  "noUnboundedProofClaim": true,
+  "noHardwareAcceptance": true,
+  "matrixReconciliation": {
+    "atUtc": "2026-12-08T00:24:00.370272+00:00",
+    "rowsReconciled": 56,
+    "changedRows": [
+      "W07",
+      "W13",
+      "W15",
+      "W25"
+    ],
+    "result": "All56 rows now match matrix46b345ad358f5da32214a38a870b8796c09468cba353ebbe1e0b05feb7f006c0. New source clauses and all six Heat-step classifications match the fresh-source findings. The root applied the four precise mapping-link corrections, which were independently read and confirmed. Independent dispositions, reviewer notes and fieldAccepted=false remain unchanged.",
+    "executionScope": "Actual executed source-relevant checks remain the focused logs named in focusedCurrentVerification. The separate tests/snow-v63-evidence.js run is synthetic reporting-guard verification only and does not certify any requirement, browser or cluster.",
+    "mappingLinkCorrections": [
+      {
+        "id": "W07",
+        "note": "Add part-b200 and part-b200l as direct locators for the ordinal1-first label; path-06-busways supplies the fallback condition.",
+        "status": "ROOT_APPLIED_AND_INDEPENDENTLY_REVIEWED"
+      },
+      {
+        "id": "W15",
+        "note": "Add tests/snow-v62-alarms.js for the PCP continuity/recovery-watermark regressions.",
+        "status": "ROOT_APPLIED_AND_INDEPENDENTLY_REVIEWED"
+      },
+      {
+        "id": "W13",
+        "note": "Add tests/snow-v62-reporting.js for the appended partial-UNKNOWN lifecycle requirements.",
+        "status": "ROOT_APPLIED_AND_INDEPENDENTLY_REVIEWED"
+      },
+      {
+        "id": "W25",
+        "note": "Either remove the unrelated D33 server-stop assertion appended to this reporting row or link tests/snow-v62-alarm-integration.js that actually exercises it.",
+        "status": "ROOT_APPLIED_AND_INDEPENDENTLY_REVIEWED"
+      }
+    ],
+    "pendingRootMappingLinkNotes": []
+  }
+}

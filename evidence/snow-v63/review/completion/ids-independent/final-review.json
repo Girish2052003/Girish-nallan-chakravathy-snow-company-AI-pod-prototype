@@ -1,0 +1,40 @@
+{
+  "reviewer": "/root/runtime_independent_review",
+  "time_utc": "2026-12-08T01:27:05.393081+00:00",
+  "parent_commit": "3770229ebc91ed514095cd38aa009cd6dfff0056",
+  "source_files": {
+    "runtime/snow-v6/intrusion-reporting.js": "ca0a9ccd67019c0e0d11f7be1a05512b64639157b9ee17ae48efcc531f859da6",
+    "runtime/snow-v6/intrusion-demo.js": "75ec39f36367d51ccc8300b4a4fa1d672c4b20f7a3290ce675cfd7de44ce4c58",
+    "tests/snow-v63-intrusion.js": "36b632af48d6f2668055849f500aafa5ea98b642355f2c84e91eff9dc484c032"
+  },
+  "source_unchanged": true,
+  "commands": [
+    {
+      "command": [
+        "node",
+        "--no-warnings",
+        "tests/snow-v63-intrusion.js"
+      ],
+      "exit": 0,
+      "seconds": 2.173,
+      "log": "authored-suite.log",
+      "sha256": "2678cf522f872013bd6dd9da3e014411607973f305bb84787df0770f144dc97e",
+      "tail": "true,\"captures\":3,\"finalCursors\":{\"NOC_DIRECT\":3,\"BMS_LOCAL\":3},\"limits\":{\"captures\":256,\"unacknowledgedPerRoute\":128,\"receipts\":32,\"bodyBytes\":16384,\"timeoutMs\":1000},\"scope\":\"One generated IDS source, two independently stopped loopback HTTP recipients and persistent SQLite files; existing simulated BMS P1/local hold; no physical write or real alert.\",\"remaining\":\"Installed IDS protocol, production identities, approved routing/acknowledgment policy, independently surveyed carriers and actual alarm delivery require authorized field acceptance.\"}\nLIMIT: bounded fixture verification, not unbounded formal refinement, actual IDS hardware, physical carrier diversity or operational alarm delivery\n"
+    },
+    {
+      "command": [
+        "node",
+        "--no-warnings",
+        "/workspace/scratch/ebd431242791/ids-independent-review/probes.js",
+        "/workspace/scratch/ebd431242791/snow-nexus"
+      ],
+      "exit": 0,
+      "seconds": 0.314,
+      "log": "independent-probes-final.log",
+      "sha256": "6a059b18189a47e64bb8fdd3a43de159b5634eb052e2cf4a6abeee1bda3f3307",
+      "tail": "PASS independent receiver probes: 28 authenticated rejection cases; fresh/backlog/active/stale/clock controls and exact immutable replay\nPASS independent source probes: 9 malicious ACK variants rejected; correct pinned ACK advances only intended route\n{\n  \"result\": \"PASS\",\n  \"independentAssertions\": 108,\n  \"scope\": \"Local signed HTTP and SQLite only; no physical IDS, carrier diversity or real alert\"\n}\n"
+    }
+  ],
+  "findings": [],
+  "result": "PASS_WITH_STATED_SCOPE"
+}

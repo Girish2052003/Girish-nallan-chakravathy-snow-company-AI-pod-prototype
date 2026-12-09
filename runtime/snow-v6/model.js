@@ -15,7 +15,7 @@ const MAX_OUTBOX=128;
 // are simulator stop rules, not new CTL priorities or permission to operate plant.
 const LATCHING_INDICATIONS=new Set(['fire-escalation','touch-hazard','no-protective-earth','intrusion',
   'server-trip','incomer-trip','sustained-low-air','supply-fan-failed','inlet-hot','inlet-cold',
-  'room-hot','coolant-hot','coolant-flow-or-level','glycol-flow']);
+  'room-hot','coolant-hot','coolant-flow-or-level','glycol-flow','blocked-intake']);
 function config(profile,version,settings){
   if(!Number.isSafeInteger(version)||version<1||!settings||
      Object.keys(settings).length!==1||!Number.isInteger(settings.samplePeriodS)||
@@ -30,7 +30,8 @@ function create(profile='XS',pod='XS-01'){
   const cfg=config(profile,1,{samplePeriodS:5});
   const s={profile,pod,now:0,downAt:null,latestReturn:null,feedLostAt:null,bothAt:null,fanFailed:false,
     feeds:2,fibre:true,cellular:true,trip:false,ash:false,transport:'FIBRE',servers:Array.from({length:PROFILES[profile].servers},(_,i)=>({id:i+1,on:true,capW:null,capFault:false,priority:i+1})),
-    capAvailable:true,capRequest:null,capEvidence:[],pduReadings:[],nextShedAt:null,shed:[],powerEvents:[],powerHold:false,
+    capAvailable:true,capRequest:null,capEvidence:[],pduReadings:[],nextShedAt:null,shed:[],feedShed:[],powerEvents:[],powerHold:false,
+    intakeBlockedHold:false,
     alarmObservations:null,manualSensors:null,observationHold:false,observationHoldLatched:false,
     restartBlockedAt:null,restartDelayedS:0,restartHold:false,
     config:cfg,configHistory:[{activeAt:0,definition:cfg}],observed:[],
@@ -44,12 +45,14 @@ function refresh(s){
     // The local worker's conservative hold is a simulator policy, not a PLC reset.
     // Confirmed severe indications latch it for the rest of this exercise.
     if(evaluated.alarms.some(a=>LATCHING_INDICATIONS.has(a.id))||evaluated.unclassified?.status==='ACTIVE')s.observationHoldLatched=true;
-    observedHold=evaluated.alarms.some(a=>a.priority===1)||evaluated.unknown.some(a=>a.priority===1)||evaluated.unclassified?.status==='UNKNOWN';
+    if(evaluated.alarms.some(a=>a.id==='blocked-intake'))s.intakeBlockedHold=true;
+    observedHold=evaluated.alarms.some(a=>a.priority===1)||evaluated.unknown.some(a=>a.priority===1||a.id==='blocked-intake')||evaluated.unclassified?.status==='UNKNOWN';
     s.restartHold=s.profile==='P40'&&(evaluated.alarms.some(a=>a.id==='irc-unavailable')||evaluated.unknown.some(a=>a.id==='irc-unavailable'));
   }
   if(s.manualSensors){
     const tagged=manualSensors.view(s.manualSensors,s.now);
     if(tagged.alarms.some(a=>a.priority===1))s.observationHoldLatched=true;
+    if(tagged.alarms.some(a=>a.id==='blocked-intake')){s.intakeBlockedHold=true;s.observationHoldLatched=true;}
     observedHold=observedHold||tagged.holdsWork;
   }
   s.observationHold=s.observationHoldLatched||observedHold;
@@ -82,20 +85,34 @@ function refresh(s){
       // Input is a read-only, explicitly synthetic PDU sample. No inferred current
       // drop or invented device map after shedding; another sample is needed.
       const overloaded=s.pduReadings.filter(p=>p.quality==='SIMULATED'&&p.observedAt<=s.now&&s.now-p.observedAt<=60&&p.currentA>LIMITS.pduLimitA);
-      const candidates=s.servers.filter(x=>x.on&&!s.shed.includes(x.id)&&overloaded.some(p=>p.servers.includes(x.id)))
-        .sort((a,b)=>b.priority-a.priority||b.id-a.id);
+      const candidates=s.servers.filter(x=>x.on&&Number.isInteger(x.priority)&&x.priority>=1&&x.priority<=1000&&
+        !s.shed.includes(x.id)&&overloaded.some(p=>p.servers.includes(x.id)))
+        // Public part-b200: shed priority 1 is shed first. Equal values use
+        // ascending server ID as an explicit deterministic fixture tie-break.
+        .sort((a,b)=>a.priority-b.priority||a.id-b.id);
       if(!s.trip&&s.downAt===null&&s.feeds>0&&candidates.length){
         const x=candidates[0],pdu=overloaded.find(p=>p.servers.includes(x.id));
-        s.shed.push(x.id);s.powerEvents.push({at:s.now,kind:'SHED_SIMULATED',server:x.id,pdu:pdu.id,currentA:pdu.currentA,observedAt:pdu.observedAt,basis:'PUBLIC_MANUAL_MODEL'});
+        s.shed.push(x.id);
+        // Only a feed-related shed belongs to the feed restoration contract.
+        // A later feed episode cannot authorize an earlier fan-only restart.
+        s.feedShed??=[];
+        if(single||retained)s.feedShed.push(x.id);
+        s.powerEvents.push({at:s.now,kind:'SHED_SIMULATED',server:x.id,pdu:pdu.id,currentA:pdu.currentA,observedAt:pdu.observedAt,basis:'PUBLIC_MANUAL_MODEL',
+          recoveryBasis:single||retained?'FEED_RESTORATION':'LOCAL_RECOVERY_POLICY_REQUIRED'});
         s.powerEvents=s.powerEvents.slice(-128);
       }
       s.nextShedAt=s.now+LIMITS.shedSpacingS;
     }
   }else s.nextShedAt=null;
-  if(s.feeds===2&&s.bothAt!==null&&s.now-s.bothAt>=LIMITS.capLiftS&&s.capAvailable&&!s.fanFailed)s.shed=[];
+  if(s.downAt===null&&s.feeds===2&&s.bothAt!==null&&s.now-s.bothAt>=LIMITS.capLiftS&&s.capAvailable&&!s.fanFailed){
+    const recoverable=new Set(s.feedShed||[]);
+    s.shed=s.shed.filter(id=>!recoverable.has(id));s.feedShed=[];
+    // Consume this completed episode; it must never become reusable authority.
+    s.bothAt=null;s.feedLostAt=null;
+  }
   for(const x of s.servers){
     const ready=s.latestReturn===null||!s.restartHold&&s.now>=s.latestReturn+s.restartDelayedS+LIMITS.restartDelayS+(x.id-1)*LIMITS.restartSpacingS;
-    x.on=!s.trip&&s.downAt===null&&s.feeds>0&&ready&&!s.shed.includes(x.id)&&!(cap!==null&&x.capFault);
+    x.on=!s.trip&&!s.intakeBlockedHold&&s.downAt===null&&s.feeds>0&&ready&&!s.shed.includes(x.id)&&!(cap!==null&&x.capFault);
     x.capW=x.on&&s.capAvailable?cap:null;
   }
 }
@@ -183,9 +200,14 @@ function step(state,event){
     case 'wan':s.fibre=bool(event.fibre);s.cellular=bool(event.cellular);break;
     case 'grid':
       if(bool(event.up)){
-        if(s.downAt!==null){s.downAt=null;s.latestReturn=s.now;s.restartDelayedS=0;s.restartBlockedAt=null;}
+        if(s.downAt!==null){
+          s.downAt=null;s.latestReturn=s.now;s.restartDelayedS=0;s.restartBlockedAt=null;
+          if(s.profile==='XS'&&s.feeds===2&&s.feedLostAt!==null)s.bothAt=s.now;
+        }
       }else if(s.downAt===null){
         s.downAt=s.now;s.latestReturn=null;s.restartDelayedS=0;s.restartBlockedAt=null;
+        // An unpowered interval is not stable operation on both feeds.
+        s.bothAt=null;
         for(const j of s.jobs) if(j.owner==='LOCAL'){
           j.owner='UNCERTAIN';j.server=null;
         }
@@ -194,7 +216,7 @@ function step(state,event){
     case 'feeds':
       if(![0,1,2].includes(event.count))throw Error('FEEDS');
       if(event.count===1&&s.feeds!==1){s.feedLostAt=s.now;s.bothAt=null;}
-      if(event.count===2&&s.feeds!==2&&s.feedLostAt!==null)s.bothAt=s.now;
+      if(event.count===2&&s.feeds!==2&&s.feedLostAt!==null&&s.downAt===null)s.bothAt=s.now;
       if(event.count===0)s.bothAt=null;
       s.feeds=event.count;break;
     case 'fan':s.fanFailed=bool(event.failed);break;
@@ -213,7 +235,7 @@ function step(state,event){
         currentA:event.quality==='SIMULATED'?event.currentA:null,mappingBasis:'EXPLICIT_FIXTURE_MAPPING'});break;}
     case 'server-priority':{
       const x=s.servers.find(x=>x.id===event.server);
-      if(!x||!Number.isInteger(event.priority)||event.priority<0||event.priority>1000)throw Error('SERVER_PRIORITY');
+      if(!x||!Number.isInteger(event.priority)||event.priority<1||event.priority>1000)throw Error('SERVER_PRIORITY');
       x.priority=event.priority;break;}
     case 'cap-fixture':{
       const server=s.servers.find(x=>x.id===event.server);if(!server)throw Error('SERVER');

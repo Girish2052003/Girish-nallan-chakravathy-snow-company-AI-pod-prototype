@@ -1,0 +1,21 @@
+{
+  "schema": "snow-v63-completion-freeze-1",
+  "baseCommit": "3770229ebc91ed514095cd38aa009cd6dfff0056",
+  "mode": "SIMULATION_ONLY",
+  "review": "Separate authors and independent reviewers; see adjacent manifests and raw logs.",
+  "sourceHashes": {
+    "runtime/snow-v6/intrusion-reporting.js": "ca0a9ccd67019c0e0d11f7be1a05512b64639157b9ee17ae48efcc531f859da6",
+    "runtime/snow-v6/intrusion-demo.js": "75ec39f36367d51ccc8300b4a4fa1d672c4b20f7a3290ce675cfd7de44ce4c58",
+    "tests/snow-v63-intrusion.js": "36b632af48d6f2668055849f500aafa5ea98b642355f2c84e91eff9dc484c032",
+    "runtime/snow-v6/review-demo.js": "4cfab82c68ac9d4cdd76b290c5172f9e9feb0f59f908c7ddef0f249aeae1b213",
+    "runtime/snow-v6/report-viewer.js": "2b72fd317afe6400d606ebeb813da8fcdd99d5480fb05f5f11f367667f0a5ca6",
+    "tests/snow-v62-demo.js": "03db75259943c3b60355443013f61ace080853f54389b86b0ce8272275910da8",
+    "tests/snow-v62-viewer.js": "205e20df97a12aa6854763628fa0a4236da4f1a05fe409d0daa478c9284f2a0d",
+    "tests/snow-v62-viewer-browser.js": "f0f247c935379d417adfc5a8caa6dece0431146908424c0dbe78b8abfdbe97a2",
+    "scripts/snow-v63-combine-acceptance.js": "b6bca876e16f808a263c59002e1442ea0dee1a568106a1802c8fd78589bc99bc",
+    "scripts/verify-snow-v62.js": "3ed1ad6ad3e2b6a89bc3a0a766c38b1c58e6fd2f29541f042e6e2bbbb488fac7",
+    "docs/snow-v62-requirements.json": "2ee339f8daefb375dec98cdaa0aba783b4bf948e04a297fd274e5d2c38f72c5f"
+  },
+  "verification": "Focused authored and independent suites passed. Complete clean-checkout47-command and isolated-cluster acceptance required for this source before merge.",
+  "fieldAccepted": false
+}

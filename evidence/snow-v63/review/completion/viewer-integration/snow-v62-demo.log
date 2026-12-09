@@ -1,0 +1,7 @@
+{"command": ["node", "--no-warnings", "tests/snow-v62-demo.js"], "startedAtUtc": "2026-12-08T01:27:12.804526+00:00", "cwd": "/workspace/scratch/ebd431242791/snow-nexus", "exitCode": 0}
+PASS integrated review demo: one XS + one NOC, then a P40 edge; 79 actual loopback HTTP calls
+PASS T01–T09 executable simulation evidence: signed durable reporting, three protocol qualities, device keys, 42+1 alarms, CPU ownership, power/caps, capture provenance and advisory separation
+PASS source CPU termination precedes accepted stop readback and destination CPU execution; temporary state and runtime keys removed
+PASS fourteen raw sensor tags, priority symbols and alarm transitions, time-weighted PM-01 energy with explicit gaps and unavailable PUE
+PASS W35 independent IDS paths, separate signed receipts, durable replay, BMS-derived P1 and retained local hold; no physical panel control
+STILL OPEN: isolated Kubernetes execution, production transport/IAM, approved device/specification maps and authorized hardware measurements

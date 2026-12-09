@@ -88,6 +88,7 @@ function policy(job, site) {
 
 async function openCoordinator({filename,sites,identities,port=0,clock=Date.now}) {
   requireThat(typeof filename==='string' && filename!==':memory:','PERSISTENT_DB_REQUIRED');
+  requireThat(typeof clock==='function','BRIDGE_CLOCK');
   requireThat(Array.isArray(sites) && sites.length>0 && sites.length<=8 &&
     sites.every(s=>s && typeof s.pod==='string' && POD.test(s.pod) &&
       Object.hasOwn(PROFILES,s.profile) && typeof s.tenant==='string' &&
@@ -114,12 +115,27 @@ async function openCoordinator({filename,sites,identities,port=0,clock=Date.now}
         seq INTEGER NOT NULL, digest TEXT NOT NULL, body TEXT NOT NULL, received INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS bridge_boots(pod TEXT NOT NULL, boot TEXT NOT NULL, PRIMARY KEY(pod,boot));
       INSERT OR IGNORE INTO bridge_boots SELECT pod,boot FROM bridge_sessions;
+      CREATE TABLE IF NOT EXISTS bridge_clock(id INTEGER PRIMARY KEY CHECK(id=1),
+        high_water INTEGER NOT NULL CHECK(high_water>=0)) STRICT;
       CREATE TABLE IF NOT EXISTS bridge_audit(seq INTEGER PRIMARY KEY, kind TEXT NOT NULL, body TEXT NOT NULL);`);
     const definition = JSON.stringify(sites.map(s=>({...s,
       publicKey:trusted.get(s.pod).publicKey,tokenHash:hash(trusted.get(s.pod).token)})));
     db.prepare('INSERT OR IGNORE INTO bridge_config VALUES(1,?)').run(definition);
     requireThat(db.prepare('SELECT body FROM bridge_config WHERE id=1').get().body===definition,
       'BRIDGE_TRUST_OR_PROFILE_CHANGED');
+    const saveClock=db.prepare(`INSERT INTO bridge_clock VALUES(1,?) ON CONFLICT(id)
+      DO UPDATE SET high_water=MAX(bridge_clock.high_water,excluded.high_water)`);
+    const readClock=db.prepare('SELECT high_water FROM bridge_clock WHERE id=1');
+    // Older checkpoints have no clock row. Every durable session receipt is a
+    // known receiver time, including one from a different pod.
+    const inherited=db.prepare('SELECT MAX(received) AS at FROM bridge_sessions').get().at;
+    if(inherited!==null){requireThat(Number.isSafeInteger(inherited)&&inherited>=0,'BRIDGE_CLOCK');saveClock.run(inherited);}
+    function recordClock(){
+      const now=clock(),previous=readClock.get()?.high_water;
+      requireThat(Number.isSafeInteger(now)&&now>=0&&(previous===undefined||now>=previous),'BRIDGE_CLOCK');
+      if(now!==previous)saveClock.run(now);
+      return now;
+    }
     const dispatch = createDispatch({db});
     const connected = new Set();
     const audit = (kind,body) => db.prepare('INSERT INTO bridge_audit(kind,body) VALUES(?,?)')
@@ -127,26 +143,26 @@ async function openCoordinator({filename,sites,identities,port=0,clock=Date.now}
     const jobs = () => db.prepare('SELECT * FROM bridge_jobs ORDER BY id').all()
       .map(r=>({...JSON.parse(r.body),desired:r.desired}));
     const session = pod => db.prepare('SELECT * FROM bridge_sessions WHERE pod=?').get(pod);
-    function fresh(row) {
-      const age = row ? clock()-row.received : -1;
+    function fresh(row,now) {
+      const age = row ? now-row.received : -1;
       return row && connected.has(row.pod) && age>=0 && age<=FRESH_MS;
     }
-    function fleet() {
+    function fleet(now) {
       const all = jobs();
       return {central:true,pods:sites.map(site=>{
         const row = session(site.pod), s = row && JSON.parse(row.body);
         const allowed = permittedJobs(s);
-        return {id:site.pod,trip:s?.trip===true,links:[Boolean(fresh(row) && s.transport!=='DOWN')],
-          edgeHealth:fresh(row)?'HEALTHY':'UNKNOWN',hazard:'CLEAR',
+        return {id:site.pod,trip:s?.trip===true,links:[Boolean(fresh(row,now) && s.transport!=='DOWN')],
+          edgeHealth:fresh(row,now)?'HEALTHY':'UNKNOWN',hazard:'CLEAR',
           alloc:all.filter(j=>j.desired===site.pod && allowed.has(j.id) &&
             s.jobs.some(observed=>observed.id===j.id && observed.watts===j.watts &&
               observed.portable===j.portable && observed.checkpoint===j.checkpoint) &&
             policy(j,site).ok).map(j=>j.id)};
       })};
     }
-    function current(pod,boot) {
+    function current(pod,boot,now) {
       const row = session(pod);
-      requireThat(fresh(row) && row.boot===boot,'FRESH_EDGE_SESSION_REQUIRED');
+      requireThat(fresh(row,now) && row.boot===boot,'FRESH_EDGE_SESSION_REQUIRED');
     }
     function authenticate(req,body) {
       const token = /^Bearer ([a-f0-9]{64})$/.exec(req.headers.authorization||'')?.[1];
@@ -193,24 +209,28 @@ async function openCoordinator({filename,sites,identities,port=0,clock=Date.now}
               'OBSERVATION_BOOT_LIMIT');
           }
           requireThat(!previous || s.at>=JSON.parse(previous.body).at,'OBSERVATION_CLOCK');
-          requireThat(Number.isSafeInteger(clock()) && clock()>=0,'BRIDGE_CLOCK');
+          const now=recordClock();
           db.prepare(`INSERT INTO bridge_sessions VALUES(?,?,?,?,?,?) ON CONFLICT(pod) DO UPDATE SET
             boot=excluded.boot,seq=excluded.seq,digest=excluded.digest,body=excluded.body,received=excluded.received`)
-            .run(pod,boot,value.sequence,digest,JSON.stringify(s),clock());
+            .run(pod,boot,value.sequence,digest,JSON.stringify(s),now);
           db.prepare('INSERT OR IGNORE INTO bridge_boots VALUES(?,?)').run(pod,boot);
           connected.add(pod);
           audit('OBSERVATION_ACCEPTED',{pod,sequence:value.sequence,at:s.at,running:s.running});
           return send(200,{accepted:true,duplicate:false});
         }
-        current(pod,boot);
+        // Retain age-evaluating reads as well as receipts. An old observation
+        // cannot regain dispatch/result authority after a clock rollback. All
+        // pods in this request use this single checked epoch; V5 leases remain
+        // unchanged. The exact duplicate-observation path above stays read-only.
+        const now=recordClock();current(pod,boot,now);
         if (req.method==='GET' && req.url==='/api/dispatch') {
-          const offer = dispatch.offer(pod,fleet());
+          const offer = dispatch.offer(pod,fleet(now));
           audit('WORKSET_OFFER',{pod,generation:offer.generation,revision:offer.revision,work:offer.work});
           return send(200,offer);
         }
         if (req.method==='POST' && req.url==='/api/result') {
           requireThat(value?.pod_id===pod,'BRIDGE_POD_SCOPE',403);
-          const receipt = dispatch.result(pod,value,fleet());
+          const receipt = dispatch.result(pod,value,fleet(now));
           audit('STOP_OR_WORK_READBACK_ACCEPTED',{pod,generation:value.generation,
             revision:value.revision,outcome:value.outcome,applied:value.applied,duplicate:receipt.duplicate});
           return send(200,receipt);

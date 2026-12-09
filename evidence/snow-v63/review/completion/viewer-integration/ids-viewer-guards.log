@@ -1,0 +1,3 @@
+{"command": ["node", "--no-warnings", "/workspace/scratch/ebd431242791/email-handoff-review/viewer-integration/ids-viewer-guards.js", "/workspace/scratch/ebd431242791/snow-nexus"], "startedAtUtc": "2026-12-08T01:27:51.318660+00:00", "cwd": "/workspace/scratch/ebd431242791/snow-nexus", "exitCode": 0}
+PASS independent synthetic IDS renderer guards: both new free-text fields escaped, 24 missing/false/scope/cursor inputs rejected, and original historical report remains supported without an IDS claim.
+SCOPE: rendering validation only; no new product, browser, cluster or hardware acceptance.

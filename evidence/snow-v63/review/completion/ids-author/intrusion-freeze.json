@@ -1,0 +1,24 @@
+{
+  "schema": "snow.independent-ids-freeze/1",
+  "createdAtUtc": "2026-12-08T01:27:22.388048+00:00",
+  "repository": "/workspace/scratch/ebd431242791/snow-nexus",
+  "baseHead": "3770229ebc91ed514095cd38aa009cd6dfff0056",
+  "node": "v24.22.3",
+  "files": {
+    "runtime/snow-v6/intrusion-reporting.js": "ca0a9ccd67019c0e0d11f7be1a05512b64639157b9ee17ae48efcc531f859da6",
+    "runtime/snow-v6/intrusion-demo.js": "75ec39f36367d51ccc8300b4a4fa1d672c4b20f7a3290ce675cfd7de44ce4c58",
+    "tests/snow-v63-intrusion.js": "36b632af48d6f2668055849f500aafa5ea98b642355f2c84e91eff9dc484c032"
+  },
+  "verification": {
+    "command": [
+      "node",
+      "--no-warnings",
+      "tests/snow-v63-intrusion.js"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 1.9635268800011545,
+    "log": "/workspace/scratch/ebd431242791/source_review/intrusion-final-authored.log",
+    "logSha256": "fc93153cc4e4c690d7ab2a962159476aebe86adbd48453a61a1f1cf92d64fbc2"
+  },
+  "scope": "Actual local fixture implementation, durable SQLite, signed loopback HTTP, existing simulated BMS P1 and latched hold. Not authorized IDS hardware, physical path diversity, real alerts or production commissioning."
+}

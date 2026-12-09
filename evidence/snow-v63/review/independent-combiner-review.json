@@ -1,0 +1,40 @@
+{
+  "command": [
+    "node",
+    "--no-warnings",
+    "tests/snow-v63-evidence.js"
+  ],
+  "startedAtUtc": "2026-12-08T00:22:30.650470+00:00",
+  "exitCode": 0,
+  "scope": "SYNTHETIC_REPORTING_GUARDS_ONLY; no software/browser/cluster/device acceptance was executed or generated.",
+  "filesReviewed": {
+    "scripts/snow-v63-combine-acceptance.js": "f835e496558da7caa3093043e30e1e6f2fed841f21593736e3c975180d79027d",
+    "tests/snow-v63-evidence.js": "e80aa96252d258442f786cfcf23043cfe5196f7c8a6f7c6c1304911831693848"
+  },
+  "log": "independent-combiner-guards.log",
+  "logSha256": "72a44663e328fbca10939ef8fde8c2648fa9b24fc590ae13b228270e130fd9d1",
+  "reviewCompletedAtUtc": "2026-12-08T00:23:06.000708+00:00",
+  "disposition": "NO_MATERIAL_FINDING_IN_PROMOTED_HELPER_SCOPE",
+  "expectedCensus": {
+    "nodeSuites": 41,
+    "shellSyntax": 2,
+    "browser": 3,
+    "total": 46,
+    "uniqueLogs": 46
+  },
+  "syntheticRefusalCases": 16,
+  "preservedGates": [
+    "clean unchanged tested source",
+    "same commit and tree across jobs",
+    "identical complete recorded source-hash maps",
+    "all46 named command outcomes and raw log hashes",
+    "all required cluster readbacks, command log and final resource evidence present and hashed",
+    "cluster script and fixture match tested source hashes",
+    "one-node fixture scope with no hardware or production claim",
+    "171-row mapping reconstructed exactly to tested source hash",
+    "requirement/source/profile/test wording preserved and every fieldAccepted false",
+    "resolved software/manifest.json pointer with original base matrix copied unchanged",
+    "new output resolves outside either input before mkdir"
+  ],
+  "remainingTrustBoundary": "The helper does not authenticate GitHub downloads or independently execute checks. The caller must supply reviewed genuine run/job/artifact provenance. Synthetic guard success is not cluster acceptance."
+}

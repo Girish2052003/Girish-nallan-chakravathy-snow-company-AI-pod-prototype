@@ -1,0 +1,7 @@
+$ node --no-warnings tests/snow-v63-contracts.js
+PASS actual transition implementation: {"shedCases":2697,"recoveryCases":12,"intakeCases":20,"gridCases":9,"total":2738,"bounds":{"servers":3,"mappings":7,"priorityPermutations":6,"equalPriorityCase":true,"profiles":2,"faultKinds":2,"capAvailability":2,"qualities":4,"currentBoundaries":[25.6,25.61],"feedHistoryCycles":[0,1,2,3],"futureFeedCycles":[0,1,2],"intakePressures":[0,149.99,150,151,100000],"gridLossTimes":[1,2,300],"gridOutageDurations":[1,300,1000],"clock":"nondecreasing integer simulated seconds"},"assumptions":["honest explicitly synthetic observations","fixed public-manual thresholds","atomic step transitions","cause metadata retained in local JSON checkpoint","no unbounded schedule, real sensor, Redfish timing or hardware proof"]}
+PASS negative control rejects actual implementation mutation: reversed priority
+PASS negative control rejects actual implementation mutation: unrelated recovery
+PASS negative control rejects actual implementation mutation: missing server stop
+PASS negative control rejects actual implementation mutation: missing energized stability
+LIMIT: bounded executable source contracts, not an unbounded formal refinement proof or authorized hardware acceptance

@@ -8,6 +8,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const http = require('node:http');
 const net = require('node:net');
+const {DatabaseSync} = require('node:sqlite');
 const {setTimeout:sleep} = require('node:timers/promises');
 const {create,step,snapshot} = require('../runtime/snow-v6/model');
 const {openCoordinator,createLocalEdge,fixtureIdentity,signedBytes} = require('../runtime/snow-v6/workload-bridge');
@@ -129,7 +130,65 @@ async function observationRetryChecks() {
     fs.rmSync(directory,{recursive:true,force:true});
   }
 }
+async function coordinatorClockChecks() {
+  const directory=fs.mkdtempSync(path.join(os.tmpdir(),'snow-workload-clock-'));
+  const sites=[site('XS-CLOCK','XS'),site('XS-PEER','XS')],identities=sites.map(s=>fixtureIdentity(s.pod));
+  const boots=sites.map(()=>crypto.randomUUID()),filename=path.join(directory,'coordinator.sqlite');
+  let now=1000,coordinator;
+  const options={filename,sites,identities,clock:()=>now};
+  const job={id:'J-CLOCK',originPod:sites[0].pod,watts:9000,portable:false,checkpoint:true,
+    tenant:sites[0].tenant,allowedPods:[sites[0].pod],allowedCountries:['IS']};
+  const model=go(create('XS',sites[0].pod),0,'job',job),peer=create('XS',sites[1].pod);
+  const observation=(i,sequence,state)=>({mode:'SIMULATION_ONLY',pod:sites[i].pod,sequence,snapshot:snapshot(state)});
+  const post=(i,body)=>signedRequest(coordinator.url,identities[i],boots[i],'/bridge/observation',body);
+  const get=i=>signedGet(coordinator.url,identities[i],boots[i],'/api/dispatch');
+  try {
+    coordinator=await openCoordinator(options);coordinator.registerJob(job);
+    const original=observation(0,1,model);assert.equal((await post(0,original)).status,200);
+    const first=await get(0);assert.equal(first.status,200);assert.deepEqual(first.body.work,['J-CLOCK']);
+    now=6000;assert.equal((await get(0)).status,200,'5000 ms age boundary remains usable');
+    now=6001;assert.deepEqual(await get(0),{status:409,body:{error:'FRESH_EDGE_SESSION_REQUIRED'}});
+    const retained=coordinator.snapshot(),next=observation(0,2,go(model,1,'clock'));
+    now=2000;
+    assert.deepEqual(await get(0),{status:409,body:{error:'BRIDGE_CLOCK'}},'aged observation cannot become fresh after rollback');
+    assert.deepEqual(await post(0,next),{status:409,body:{error:'BRIDGE_CLOCK'}});
+    assert.deepEqual(await post(1,observation(1,1,peer)),{status:409,body:{error:'BRIDGE_CLOCK'}},'clock guard is global even before another pod first connects');
+    assert.deepEqual(await post(0,original),{status:200,body:{accepted:true,duplicate:true}},'exact duplicate retains its historical ACK under reversed time');
+    assert.deepEqual(coordinator.snapshot(),retained,'denied requests and exact duplicate do not refresh sessions, audit or reservations');
+    const attemptedStop={version:1,pod_id:sites[0].pod,generation:first.body.generation,
+      revision:first.body.revision,outcome:'LOCAL_HOLD',applied:[]};
+    assert.deepEqual(await signedRequest(coordinator.url,identities[0],boots[0],'/api/result',attemptedStop),
+      {status:409,body:{error:'BRIDGE_CLOCK'}});
+    assert.deepEqual(coordinator.snapshot().reservations,retained.reservations,'uncertain time never releases ownership');
+    await coordinator.close();coordinator=await openCoordinator(options);
+    assert.deepEqual(coordinator.snapshot().reservations,retained.reservations);
+    assert.deepEqual(await post(0,next),{status:409,body:{error:'BRIDGE_CLOCK'}},'clock high water survives coordinator restart');
+    assert.deepEqual(await post(0,original),{status:200,body:{accepted:true,duplicate:true}});
+    assert.deepEqual(await get(0),{status:409,body:{error:'BRIDGE_CLOCK'}});
+    now=6001;assert.equal((await post(0,next)).status,200);assert.equal((await get(0)).status,200);
+    now=8000;assert.equal((await post(1,observation(1,1,peer))).status,200);
+    now=7000;const third=observation(0,3,go(model,2,'clock'));
+    assert.deepEqual(await post(0,third),{status:409,body:{error:'BRIDGE_CLOCK'}},'another pod receipt advances the same receiver clock');
+    await coordinator.close();coordinator=null;
+    // Emulate the existing checkpoint format without the new clock table. Do
+    // not delete sessions, jobs, dispatch reservations or previous-boot fences.
+    const legacy=new DatabaseSync(filename);try{legacy.exec('DROP TABLE bridge_clock');}finally{legacy.close();}
+    coordinator=await openCoordinator(options);
+    assert.deepEqual(coordinator.snapshot().reservations,retained.reservations);
+    assert.deepEqual(await post(0,third),{status:409,body:{error:'BRIDGE_CLOCK'}},'legacy reopen inherits maximum session receipt across pods');
+    assert.deepEqual(await post(1,observation(1,1,peer)),{status:200,body:{accepted:true,duplicate:true}});
+    now=8000;assert.equal((await post(0,third)).status,200);assert.equal((await get(0)).status,200);
+    for(const invalid of [NaN,Infinity,-1]){
+      now=invalid;assert.deepEqual(await get(0),{status:409,body:{error:'BRIDGE_CLOCK'}});
+      assert.deepEqual(coordinator.snapshot().reservations,retained.reservations);
+    }
+    console.log('PASS coordinator clock: exact 5s boundary, expired-session rollback denial, durable/global high water, legacy cross-pod receipt fallback, duplicate ACK without reconnect, and no reservation release under uncertain time');
+  } finally {
+    await coordinator?.close();fs.rmSync(directory,{recursive:true,force:true});
+  }
+}
 async function main() {
+  await coordinatorClockChecks();
   await observationRetryChecks();
   const directory=fs.mkdtempSync(path.join(os.tmpdir(),'snow-workload-bridge-'));
   const sites=[site('XS-01','XS'),site('L-02','P40'),site('XS-OTHER','XS','tenant-b'),
