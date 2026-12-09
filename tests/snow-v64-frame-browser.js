@@ -23,7 +23,14 @@ async function main(){
     const page=await browser.newPage();
     const errors=[],requests=[];
     page.on('pageerror',e=>errors.push(e.message));page.on('request',req=>requests.push([req.method(),req.url()]));
-    await page.goto(fleet.url);await page.getByRole('link',{name:'Pod parts'}).click();
+    await page.goto(fleet.url);
+    await page.getByRole('link',{name:'Engineering report'}).click();
+    await page.getByRole('heading',{name:'Portable CPU job',exact:true}).waitFor();
+    const packet=await fetch(fleet.url+'/evidence/snow-v64/showcase/report.json');
+    assert(packet.headers.get('content-type').startsWith('application/json'));
+    const recorded=await packet.json();
+    assert.equal(recorded.requirements.length,9);assert.equal(recorded.physicalWrites,0);
+    await page.goBack();await page.getByRole('link',{name:'Pod parts'}).click();
     const status=page.locator('#status'),part=page.getByLabel('Component',{exact:true}),source=page.getByLabel('Published circuit');
     const filter=page.getByLabel('Find a tag, device type or reading'),file=page.locator('#local-frame');
     const waitForStatus=text=>page.waitForFunction(t=>document.querySelector('#status').textContent.includes(t),text);

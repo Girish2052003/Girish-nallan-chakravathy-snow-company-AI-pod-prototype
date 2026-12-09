@@ -19,6 +19,20 @@ async function main(){
     await page.locator('#replay').waitFor({state:'visible'});
     assert((await page.locator('#load-status').textContent()).includes('Generated fixture captures'));
     assert.equal(await page.locator('#servers meter').count(),9);
+    await page.getByLabel('History',{exact:true}).selectOption('120');
+    const history=await (await page.request.get(fleet.url+'/api/operator-trends')).json();
+    const xs=history.profiles.find(p=>p.profile==='XS').frames;
+    const tail=xs.filter(f=>f.at>=3480);
+    const slider=page.locator('#instant');
+    await slider.fill(String(tail.findIndex(f=>f.at===3540)));
+    assert.match(await page.locator('#power-path').innerText(),/Synchronized training/);
+    assert.deepEqual(await page.locator('#servers meter').evaluateAll(m=>m.map(x=>x.value)),Array(9).fill(14.3));
+    await slider.press('ArrowRight');assert.equal(await page.locator('#clock').textContent(),'3541 s');
+    assert.deepEqual(await page.locator('#servers meter').evaluateAll(m=>m.map(x=>x.value)),Array(9).fill(7.15));
+    await page.getByLabel('History',{exact:true}).selectOption('3600');
+    await slider.fill(String(xs.findIndex(f=>f.at===2760)));
+    assert.match(await page.locator('#power-path').innerText(),/3 \/ 3 stages · 3\.3 kW/);
+    await page.getByLabel('History',{exact:true}).selectOption('600');
     assert.equal(await page.getByRole('link',{name:'Download the fixture captures (JSON)'}).getAttribute('href'),'/api/operator-trends');
     const expand=page.getByRole('button',{name:'Full screen',exact:true});await expand.click();
     await page.waitForFunction(()=>!!document.fullscreenElement);
@@ -40,6 +54,16 @@ async function main(){
     const alert=page.locator('details').filter({has:page.getByText('■ P1 coolant-hot',{exact:true})});
     await alert.locator('summary').focus();await page.keyboard.press('Enter');assert(await alert.locator('p').isVisible());
     assert((await alert.locator('p').textContent()).includes('Coolant supply 56'));
+    assert.match(await alert.locator('small').innerText(),/field-alarms · P1 row 12 · First action/);
+    assert.match(await alert.innerText(),/heat sink through coolant distribution, the glycol loop, the dry cooler and greenhouse heat delivery/);
+    const guide=page.locator('#alarm-guide');
+    await guide.locator('summary').click();
+    assert.equal(await guide.locator('tbody tr').count(),42);
+    assert.match(await guide.locator('tbody tr').nth(21).innerText(),/branch-trip.*downstream circuit/s);
+    assert.match(await guide.locator('tbody tr').last().innerText(),/source-offline.*grid continues supplying.*P3 row 3/s);
+    await guide.locator('summary').click();
+    const activeLabels=await page.locator('#alarms summary').allInnerTexts();
+    assert(activeLabels.indexOf('■ P1 room-hot')>=0 && activeLabels.indexOf('■ P1 room-hot')<activeLabels.indexOf('■ P1 coolant-hot'));
     assert((await page.locator('#selected-temps').textContent()).includes('Coolant supply 56 °C'));
     const lines=await page.locator('#power-chart svg path[stroke-dasharray]').count();assert.equal(lines,5);
     for(const id of ['#power-chart','#temp-chart']){
@@ -58,6 +82,15 @@ async function main(){
     }
     assert.deepEqual(errors,[]);
     assert(requests.every(([m,url])=>m==='GET'&&new URL(url).origin===fleet.url));
+    await page.route('**/api/operator-trends',async route=>{
+      const response=await route.fetch(),legacy=await response.json();
+      delete legacy.alarmGuide;
+      await route.fulfill({response,json:legacy});
+    });
+    await page.reload();
+    await page.locator('#replay').waitFor({state:'visible'});
+    assert.equal(await page.locator('#alarm-guide summary').innerText(),'Guidance unavailable for this replay');
+    await page.unroute('**/api/operator-trends');
     await page.route('**/api/operator-trends',route=>route.fulfill({status:503,body:'unavailable'}));
     await page.reload();await page.getByText('Replay unavailable.',{exact:false}).waitFor();
     assert.equal(await page.locator('#replay').isVisible(),false);

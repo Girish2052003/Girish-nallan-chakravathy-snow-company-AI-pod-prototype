@@ -18,7 +18,11 @@ for (const level of ['CLEAR','ALERT','ACTION','FIRE1','FIRE2',null]) {
     const completions = [];
     for (let bits=0; bits<16; bits++) completions.push(values.filter((v,i)=>v ?? !!(bits & (1<<i))).length>=2);
     const expected = completions.every(Boolean) ? true : completions.some(Boolean) ? null : false;
-    assert.equal(detectorEvidence(data).confirmed, expected);
+    const observed=detectorEvidence(data);
+    assert.equal(observed.confirmed, expected);
+    const anyPreAlarm = level !== null && level !== 'CLEAR' || [first,second,third].includes(true);
+    const anyUnknown = [level,first,second,third].includes(null);
+    assert.equal(observed.preAlarm,anyPreAlarm ? true : anyUnknown ? null : false);
     census++;
   }
 }

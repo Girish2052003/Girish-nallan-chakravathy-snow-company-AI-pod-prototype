@@ -1,4 +1,5 @@
 'use strict';
+const {compareAlarmRows}=require('./alarm-order');
 
 // Read-only evaluator for synthetic observations. Source: Snow Power's public
 // field manual, P-002 Rev D / P-001 Rev B, reviewed 2026-12-07. It does not
@@ -230,9 +231,9 @@ function evaluate(state,now,profile){
         clauses.every(x=>x.observationKind==='REPORTED_LOCAL_STATUS')?'REPORTED_LOCAL_STATUS':'COMPOSITE',
       evidenceScope:'SIMULATION_ONLY'});
   }
-  const alarms=details.filter(x=>x.status==='ACTIVE').sort((a,b)=>a.priority-b.priority||a.id.localeCompare(b.id));
+  const alarms=details.filter(x=>x.status==='ACTIVE').sort(compareAlarmRows);
   const unknown=details.filter(x=>x.status==='UNKNOWN'||x.missing.length).map(x=>({id:x.id,priority:x.priority,status:'UNKNOWN',
-    partial:x.status!=='UNKNOWN',missing:x.missing,source:x.source}));
+    partial:x.status!=='UNKNOWN',missing:x.missing,source:x.source})).sort(compareAlarmRows);
   const leak=profile==='P40'?reading(state,'leak_detected',now):null;
   const pcp=leak?reading(state,'pcp_available',now):null;
   // p40-06-leaks: the sensing cable terminates at PCP-01; when that panel is

@@ -115,7 +115,7 @@ function detectorEvidence(detectors = {}) {
   const known = points.filter(p => p === true).length;
   const possible = known + points.filter(p => p === null).length;
   return {confirmed: known >= 2 ? true : possible < 2 ? false : null, known, possible,
-    preAlarm: known > 0 || (asd != null && asd !== 'CLEAR')};
+    preAlarm: any([asd == null ? null : asd !== 'CLEAR', ...points.slice(1)])};
 }
 function match(observed, expected) {
   const value = tri(observed);

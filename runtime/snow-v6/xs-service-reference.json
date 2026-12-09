@@ -1,0 +1,882 @@
+{
+  "scope": "PUBLIC_EDITOR_SIMULATION_ONLY",
+  "browser": "158.0.8127.0",
+  "browserExternalRequests": 0,
+  "observations": {
+    "jobOff": {
+      "at": 1,
+      "itKW": 0.45,
+      "meterKW": 3.36944,
+      "perServerKW": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05
+      ]
+    },
+    "jobStart": {
+      "at": 2,
+      "itKW": 128.7,
+      "meterKW": 131.80853,
+      "perServerKW": [
+        14.3,
+        14.3,
+        14.3,
+        14.3,
+        14.3,
+        14.3,
+        14.3,
+        14.3,
+        14.3
+      ]
+    },
+    "sync": [
+      {
+        "at": 2.25,
+        "itKW": 128.7,
+        "meterKW": 131.86435,
+        "perServerKW": [
+          14.3,
+          14.3,
+          14.3,
+          14.3,
+          14.3,
+          14.3,
+          14.3,
+          14.3,
+          14.3
+        ]
+      },
+      {
+        "at": 2.5,
+        "itKW": 128.7,
+        "meterKW": 131.89666,
+        "perServerKW": [
+          14.3,
+          14.3,
+          14.3,
+          14.3,
+          14.3,
+          14.3,
+          14.3,
+          14.3,
+          14.3
+        ]
+      },
+      {
+        "at": 2.75,
+        "itKW": 128.7,
+        "meterKW": 131.93212,
+        "perServerKW": [
+          14.3,
+          14.3,
+          14.3,
+          14.3,
+          14.3,
+          14.3,
+          14.3,
+          14.3,
+          14.3
+        ]
+      },
+      {
+        "at": 3,
+        "itKW": 128.7,
+        "meterKW": 131.97088,
+        "perServerKW": [
+          14.3,
+          14.3,
+          14.3,
+          14.3,
+          14.3,
+          14.3,
+          14.3,
+          14.3,
+          14.3
+        ]
+      },
+      {
+        "at": 3.25,
+        "itKW": 64.35,
+        "meterKW": 67.59166,
+        "perServerKW": [
+          7.15,
+          7.15,
+          7.15,
+          7.15,
+          7.15,
+          7.15,
+          7.15,
+          7.15,
+          7.15
+        ]
+      },
+      {
+        "at": 3.5,
+        "itKW": 64.35,
+        "meterKW": 67.63716,
+        "perServerKW": [
+          7.15,
+          7.15,
+          7.15,
+          7.15,
+          7.15,
+          7.15,
+          7.15,
+          7.15,
+          7.15
+        ]
+      },
+      {
+        "at": 3.75,
+        "itKW": 64.35,
+        "meterKW": 67.68677,
+        "perServerKW": [
+          7.15,
+          7.15,
+          7.15,
+          7.15,
+          7.15,
+          7.15,
+          7.15,
+          7.15,
+          7.15
+        ]
+      },
+      {
+        "at": 4,
+        "itKW": 64.35,
+        "meterKW": 67.74031,
+        "perServerKW": [
+          7.15,
+          7.15,
+          7.15,
+          7.15,
+          7.15,
+          7.15,
+          7.15,
+          7.15,
+          7.15
+        ]
+      }
+    ],
+    "syncMean": {
+      "at": 64,
+      "itKW": 96.525,
+      "meterKW": 100.88707,
+      "perServerKW": [
+        10.725,
+        10.725,
+        10.725,
+        10.725,
+        10.725,
+        10.725,
+        10.725,
+        10.725,
+        10.725
+      ]
+    },
+    "service": {
+      "intact": {
+        "lights": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "sockets": [
+          true,
+          true,
+          true
+        ],
+        "residualProtectionTripped": false,
+        "danger": false
+      },
+      "toolKW": 2,
+      "leak": {
+        "lights": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "sockets": [
+          false,
+          false,
+          false
+        ],
+        "residualProtectionTripped": true,
+        "danger": false
+      },
+      "withoutResidualProtection": {
+        "lights": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "sockets": [
+          true,
+          true,
+          true
+        ],
+        "residualProtectionTripped": false,
+        "danger": true
+      },
+      "openChain": {
+        "lights": [
+          true,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "sockets": [
+          false,
+          false,
+          false
+        ],
+        "residualProtectionTripped": false,
+        "danger": false
+      }
+    },
+    "heater": {
+      "mild": {
+        "stages": 0,
+        "elementKW": 0,
+        "stormDetected": false,
+        "pdtPa": 109.56922,
+        "blocked": false
+      },
+      "first": {
+        "stages": 1,
+        "elementKW": 1.1,
+        "stormDetected": true,
+        "pdtPa": 58.03692,
+        "blocked": false
+      },
+      "second": {
+        "stages": 2,
+        "elementKW": 2.2,
+        "stormDetected": true,
+        "pdtPa": 87.08479,
+        "blocked": false
+      },
+      "third": {
+        "stages": 3,
+        "elementKW": 3.3,
+        "stormDetected": true,
+        "pdtPa": 129.62753,
+        "blocked": false
+      },
+      "disabled": [
+        {
+          "stages": 0,
+          "elementKW": 0,
+          "stormDetected": true,
+          "pdtPa": 58.00944,
+          "blocked": false
+        },
+        {
+          "stages": 0,
+          "elementKW": 0,
+          "stormDetected": true,
+          "pdtPa": 57.73406,
+          "blocked": false
+        },
+        {
+          "stages": 0,
+          "elementKW": 0,
+          "stormDetected": true,
+          "pdtPa": 59.89883,
+          "blocked": false
+        },
+        {
+          "stages": 0,
+          "elementKW": 0,
+          "stormDetected": true,
+          "pdtPa": 66.24264,
+          "blocked": false
+        },
+        {
+          "stages": 0,
+          "elementKW": 0,
+          "stormDetected": true,
+          "pdtPa": 76.41949,
+          "blocked": false
+        },
+        {
+          "stages": 0,
+          "elementKW": 0,
+          "stormDetected": true,
+          "pdtPa": 90.43085,
+          "blocked": false
+        },
+        {
+          "stages": 0,
+          "elementKW": 0,
+          "stormDetected": true,
+          "pdtPa": 108.27265,
+          "blocked": false
+        },
+        {
+          "stages": 0,
+          "elementKW": 0,
+          "stormDetected": true,
+          "pdtPa": 129.8887,
+          "blocked": false
+        },
+        {
+          "stages": 0,
+          "elementKW": 0,
+          "stormDetected": true,
+          "pdtPa": 145.62965,
+          "blocked": false
+        },
+        {
+          "stages": 0,
+          "elementKW": 0,
+          "stormDetected": true,
+          "pdtPa": 148.32976,
+          "blocked": false
+        },
+        {
+          "stages": 0,
+          "elementKW": 0,
+          "stormDetected": true,
+          "pdtPa": 31.01093,
+          "blocked": true
+        }
+      ],
+      "noFeeder": {
+        "stages": 0,
+        "elementKW": 0,
+        "stormDetected": true,
+        "pdtPa": 58.00944,
+        "blocked": false
+      },
+      "openWire": {
+        "stages": 0,
+        "elementKW": 0,
+        "stormDetected": true,
+        "pdtPa": 58.00944,
+        "blocked": false
+      },
+      "fire": {
+        "stages": 0,
+        "elementKW": 0,
+        "stormDetected": true,
+        "pdtPa": 0,
+        "blocked": false,
+        "fireSignal": true
+      }
+    },
+    "air": {
+      "mild": [
+        {
+          "at": 1,
+          "outsideC": 6,
+          "inletC": 15.98755,
+          "exhaustC": 30.85482,
+          "mixedC": 15.55865,
+          "outsideFraction": 0.61543,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 18.0001,
+          "intakeOpening": 0.96016,
+          "returnOpening": 1,
+          "transferRunning": true
+        },
+        {
+          "at": 101,
+          "outsideC": 6,
+          "inletC": 15.99941,
+          "exhaustC": 30.84605,
+          "mixedC": 15.54896,
+          "outsideFraction": 0.61568,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 18.02567,
+          "intakeOpening": 0.96119,
+          "returnOpening": 1,
+          "transferRunning": true
+        },
+        {
+          "at": 301,
+          "outsideC": 6,
+          "inletC": 16.00086,
+          "exhaustC": 30.84897,
+          "mixedC": 15.55229,
+          "outsideFraction": 0.61559,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 18.0705,
+          "intakeOpening": 0.96082,
+          "returnOpening": 1,
+          "transferRunning": true
+        },
+        {
+          "at": 601,
+          "outsideC": 6,
+          "inletC": 15.99935,
+          "exhaustC": 30.83966,
+          "mixedC": 15.54939,
+          "outsideFraction": 0.61556,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 18.12484,
+          "intakeOpening": 0.96071,
+          "returnOpening": 1,
+          "transferRunning": true
+        },
+        {
+          "at": 1001,
+          "outsideC": 6,
+          "inletC": 15.99881,
+          "exhaustC": 30.83913,
+          "mixedC": 15.54999,
+          "outsideFraction": 0.61553,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 18.17842,
+          "intakeOpening": 0.96057,
+          "returnOpening": 1,
+          "transferRunning": true
+        }
+      ],
+      "winter": [
+        {
+          "at": 1,
+          "outsideC": -20,
+          "inletC": 15.98836,
+          "exhaustC": 30.21126,
+          "mixedC": 15.59078,
+          "outsideFraction": 0.29118,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 17.9949,
+          "intakeOpening": 0.24648,
+          "returnOpening": 1,
+          "transferRunning": true
+        },
+        {
+          "at": 101,
+          "outsideC": -20,
+          "inletC": 15.999,
+          "exhaustC": 30.20182,
+          "mixedC": 15.55003,
+          "outsideFraction": 0.29186,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 17.52251,
+          "intakeOpening": 0.24729,
+          "returnOpening": 1,
+          "transferRunning": true
+        },
+        {
+          "at": 301,
+          "outsideC": -20,
+          "inletC": 16.00053,
+          "exhaustC": 30.20548,
+          "mixedC": 15.55121,
+          "outsideFraction": 0.29189,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 16.69219,
+          "intakeOpening": 0.24732,
+          "returnOpening": 1,
+          "transferRunning": true
+        },
+        {
+          "at": 601,
+          "outsideC": -20,
+          "inletC": 15.99931,
+          "exhaustC": 30.19583,
+          "mixedC": 15.55024,
+          "outsideFraction": 0.29177,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 15.68788,
+          "intakeOpening": 0.24718,
+          "returnOpening": 1,
+          "transferRunning": true
+        },
+        {
+          "at": 1001,
+          "outsideC": -20,
+          "inletC": 15.99964,
+          "exhaustC": 30.19553,
+          "mixedC": 15.55123,
+          "outsideFraction": 0.29174,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 14.69717,
+          "intakeOpening": 0.24715,
+          "returnOpening": 1,
+          "transferRunning": true
+        }
+      ],
+      "summer": [
+        {
+          "at": 1,
+          "outsideC": 14,
+          "inletC": 22.15949,
+          "exhaustC": 37.07213,
+          "mixedC": 21.72523,
+          "outsideFraction": 0.66517,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 18.00375,
+          "intakeOpening": 1,
+          "returnOpening": 0.83894,
+          "transferRunning": true
+        },
+        {
+          "at": 101,
+          "outsideC": 14,
+          "inletC": 22.17259,
+          "exhaustC": 37.06327,
+          "mixedC": 21.7222,
+          "outsideFraction": 0.66517,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 18.57666,
+          "intakeOpening": 1,
+          "returnOpening": 0.83894,
+          "transferRunning": true
+        },
+        {
+          "at": 301,
+          "outsideC": 14,
+          "inletC": 22.17122,
+          "exhaustC": 37.06547,
+          "mixedC": 21.7229,
+          "outsideFraction": 0.66517,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 19.58362,
+          "intakeOpening": 1,
+          "returnOpening": 0.83894,
+          "transferRunning": true
+        },
+        {
+          "at": 601,
+          "outsideC": 14,
+          "inletC": 22.16948,
+          "exhaustC": 37.05491,
+          "mixedC": 21.71939,
+          "outsideFraction": 0.66517,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 20.80137,
+          "intakeOpening": 1,
+          "returnOpening": 0.83894,
+          "transferRunning": true
+        },
+        {
+          "at": 1001,
+          "outsideC": 14,
+          "inletC": 22.16839,
+          "exhaustC": 37.05404,
+          "mixedC": 21.71905,
+          "outsideFraction": 0.66517,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 22.00253,
+          "intakeOpening": 1,
+          "returnOpening": 0.83894,
+          "transferRunning": true
+        }
+      ],
+      "heat": [
+        {
+          "at": 1,
+          "outsideC": 27,
+          "inletC": 18.39694,
+          "exhaustC": 26.14599,
+          "mixedC": 26.09003,
+          "outsideFraction": 0.01838,
+          "supplyM3h": 1942.6,
+          "powerRoomC": 18.00503,
+          "intakeOpening": 0.01111,
+          "returnOpening": 0.98889,
+          "transferRunning": true
+        },
+        {
+          "at": 101,
+          "outsideC": 27,
+          "inletC": 30.62248,
+          "exhaustC": 37.87101,
+          "mixedC": 30.62328,
+          "outsideFraction": 0.66517,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 18.98816,
+          "intakeOpening": 1,
+          "returnOpening": 0.83894,
+          "transferRunning": false
+        },
+        {
+          "at": 301,
+          "outsideC": 27,
+          "inletC": 33.8954,
+          "exhaustC": 46.75025,
+          "mixedC": 33.60835,
+          "outsideFraction": 0.66517,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 20.25578,
+          "intakeOpening": 1,
+          "returnOpening": 0.83894,
+          "transferRunning": false
+        },
+        {
+          "at": 601,
+          "outsideC": 27,
+          "inletC": 34.98858,
+          "exhaustC": 49.58485,
+          "mixedC": 34.56136,
+          "outsideFraction": 0.66517,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 22.07419,
+          "intakeOpening": 1,
+          "returnOpening": 0.83894,
+          "transferRunning": false
+        },
+        {
+          "at": 1001,
+          "outsideC": 27,
+          "inletC": 32.99304,
+          "exhaustC": 48.21173,
+          "mixedC": 32.60645,
+          "outsideFraction": 0.73571,
+          "supplyM3h": 22970.86469,
+          "powerRoomC": 24.26752,
+          "intakeOpening": 1,
+          "returnOpening": 0.5987,
+          "transferRunning": false
+        }
+      ],
+      "coolingWeather": [
+        {
+          "at": 1,
+          "outsideC": 14,
+          "inletC": 22.15949,
+          "exhaustC": 37.07213,
+          "mixedC": 21.72523,
+          "outsideFraction": 0.66517,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 18.00375,
+          "intakeOpening": 1,
+          "returnOpening": 0.83894,
+          "transferRunning": true
+        },
+        {
+          "at": 11,
+          "outsideC": 13.53104,
+          "inletC": 22.08937,
+          "exhaustC": 37.05617,
+          "mixedC": 21.40844,
+          "outsideFraction": 0.66517,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 18.06256,
+          "intakeOpening": 1,
+          "returnOpening": 0.83894,
+          "transferRunning": true
+        },
+        {
+          "at": 101,
+          "outsideC": 9.59104,
+          "inletC": 19.48838,
+          "exhaustC": 35.85736,
+          "mixedC": 18.39008,
+          "outsideFraction": 0.66517,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 18.45965,
+          "intakeOpening": 1,
+          "returnOpening": 0.83894,
+          "transferRunning": true
+        },
+        {
+          "at": 301,
+          "outsideC": 2.41418,
+          "inletC": 13.20255,
+          "exhaustC": 30.32277,
+          "mixedC": 13.2142,
+          "outsideFraction": 0.61318,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 18.42838,
+          "intakeOpening": 0.9511,
+          "returnOpening": 1,
+          "transferRunning": true
+        },
+        {
+          "at": 601,
+          "outsideC": -5.22366,
+          "inletC": 15.88345,
+          "exhaustC": 30.40394,
+          "mixedC": 15.4439,
+          "outsideFraction": 0.4199,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 17.88546,
+          "intakeOpening": 0.4343,
+          "returnOpening": 1,
+          "transferRunning": true
+        },
+        {
+          "at": 1001,
+          "outsideC": -11.52202,
+          "inletC": 15.95989,
+          "exhaustC": 30.38934,
+          "mixedC": 15.51467,
+          "outsideFraction": 0.35491,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 16.98954,
+          "intakeOpening": 0.3301,
+          "returnOpening": 1,
+          "transferRunning": true
+        },
+        {
+          "at": 1501,
+          "outsideC": -15.76651,
+          "inletC": 15.98485,
+          "exhaustC": 30.30042,
+          "mixedC": 15.53754,
+          "outsideFraction": 0.32047,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 15.81955,
+          "intakeOpening": 0.28296,
+          "returnOpening": 1,
+          "transferRunning": true
+        }
+      ]
+    },
+    "pi": [
+      {
+        "before": {
+          "integral": 0.4,
+          "inletC": 14
+        },
+        "dt": 1,
+        "inletAfterC": 14.0966,
+        "afterIntegral": 0.40494,
+        "returnDemand": 0.50247,
+        "intakeOpening": 0.97128,
+        "returnOpening": 1
+      },
+      {
+        "before": {
+          "integral": 0.4,
+          "inletC": 18
+        },
+        "dt": 1,
+        "inletAfterC": 17.89667,
+        "afterIntegral": 0.39506,
+        "returnDemand": 0.29764,
+        "intakeOpening": 0.97128,
+        "returnOpening": 0.98889
+      },
+      {
+        "before": {
+          "integral": 0.4,
+          "inletC": 16
+        },
+        "dt": 1,
+        "inletAfterC": 15.99542,
+        "afterIntegral": 0.4,
+        "returnDemand": 0.40008,
+        "intakeOpening": 0.97128,
+        "returnOpening": 0.98889
+      },
+      {
+        "before": {
+          "integral": 0.999,
+          "inletC": 10
+        },
+        "dt": 1,
+        "inletAfterC": 10.29917,
+        "afterIntegral": 1,
+        "returnDemand": 1,
+        "intakeOpening": 0.94905,
+        "returnOpening": 1
+      },
+      {
+        "before": {
+          "integral": 0.001,
+          "inletC": 25
+        },
+        "dt": 1,
+        "inletAfterC": 24.55104,
+        "afterIntegral": 0,
+        "returnDemand": 0,
+        "intakeOpening": 0.97128,
+        "returnOpening": 0.98889
+      }
+    ],
+    "transfer": [
+      {
+        "initialRoomC": 6,
+        "connected": true,
+        "after": {
+          "at": 2,
+          "outsideC": 6,
+          "inletC": 15.98858,
+          "exhaustC": 30.85494,
+          "mixedC": 15.55924,
+          "outsideFraction": 0.6154,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 6.02065,
+          "intakeOpening": 0.96005,
+          "returnOpening": 1,
+          "transferRunning": true
+        }
+      },
+      {
+        "initialRoomC": 6,
+        "connected": false,
+        "after": {
+          "at": 2,
+          "outsideC": 6,
+          "inletC": 15.98858,
+          "exhaustC": 30.85494,
+          "mixedC": 15.55924,
+          "outsideFraction": 0.6154,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 6.01466,
+          "intakeOpening": 0.96005,
+          "returnOpening": 1,
+          "transferRunning": false
+        }
+      },
+      {
+        "initialRoomC": 35,
+        "connected": true,
+        "after": {
+          "at": 2,
+          "outsideC": 6,
+          "inletC": 15.98858,
+          "exhaustC": 30.85494,
+          "mixedC": 15.55924,
+          "outsideFraction": 0.6154,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 34.98553,
+          "intakeOpening": 0.96005,
+          "returnOpening": 1,
+          "transferRunning": true
+        }
+      },
+      {
+        "initialRoomC": 35,
+        "connected": false,
+        "after": {
+          "at": 2,
+          "outsideC": 6,
+          "inletC": 15.98858,
+          "exhaustC": 30.85494,
+          "mixedC": 15.55924,
+          "outsideFraction": 0.6154,
+          "supplyM3h": 25406.85,
+          "powerRoomC": 34.99693,
+          "intakeOpening": 0.96005,
+          "returnOpening": 1,
+          "transferRunning": false
+        }
+      }
+    ]
+  }
+}

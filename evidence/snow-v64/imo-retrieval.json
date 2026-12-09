@@ -1,0 +1,28 @@
+{
+  "mode": "live",
+  "status": "ok",
+  "checkedAt": "2026-12-09T19:03:38.923Z",
+  "lastSuccessAt": "2026-12-09T19:03:38.922Z",
+  "attribution": "Icelandic Meteorological Office (Veðurstofa Íslands), CC BY 4.0",
+  "actionability": "advisory-only",
+  "sourceUrl": "https://api.vedur.is/volcanoes/",
+  "streams": {
+    "vals": {
+      "state": "ok",
+      "checkedAt": "2026-12-09T19:03:38.902Z",
+      "lastSuccessAt": "2026-12-09T19:03:38.889Z",
+      "count": 33,
+      "error": null
+    },
+    "vona": {
+      "state": "ok",
+      "checkedAt": "2026-12-09T19:03:38.923Z",
+      "lastSuccessAt": "2026-12-09T19:03:38.922Z",
+      "count": 33,
+      "error": null
+    }
+  },
+  "recordScope": "Separate latest normalized entries per product and volcanic system at retrieval time. This count measures notices returned, not eruptions or deliveries.",
+  "normalizedNoticesSha256": "66d2be33e6e330f27bab184a11999d1fd9c48e351714ad72e3458d8fb810a436",
+  "externalNotificationsSent": 0
+}

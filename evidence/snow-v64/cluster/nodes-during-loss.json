@@ -1,0 +1,14 @@
+[
+  {
+    "name": "snow-v64-ci-control-plane",
+    "ready": "True"
+  },
+  {
+    "name": "snow-v64-ci-worker",
+    "ready": "Unknown"
+  },
+  {
+    "name": "snow-v64-ci-worker2",
+    "ready": "True"
+  }
+]

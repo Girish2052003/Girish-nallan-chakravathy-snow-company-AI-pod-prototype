@@ -32,7 +32,11 @@
         "tests/snow-v64-cellular.js"
       ],
       "demonstratedObligation": "Bind collector and BMC peers and separate reporting authority. The isolated network workflow additionally tests management and tenant separation.",
-      "remainingBoundary": "Site VLAN assignment, production transport and operational credentials."
+      "remainingBoundary": "Site VLAN assignment, production transport and operational credentials.",
+      "separateWorkflow": {
+        "file": ".github/workflows/snow-v64-network.yml",
+        "observation": "Isolated Linux networking, real encrypted tunnel and management-only loss with WAN still up. Read the run artifact for that tree."
+      }
     },
     {
       "id": "device-reads",
@@ -113,7 +117,8 @@
         "R12"
       ],
       "tests": [
-        "tests/snow-v64-protection.js"
+        "tests/snow-v64-protection.js",
+        "tests/snow-v64-leak-exercise.js"
       ],
       "demonstratedObligation": "Compare independent battery states, detector combinations, leak observations, local protective sequences, upstream live circuits and commissioning evidence under fixture clocks.",
       "remainingBoundary": "Qualified electrical/fire commissioning, installed battery/valve performance, signed operating procedures."
@@ -138,7 +143,8 @@
         "U04"
       ],
       "tests": [
-        "tests/snow-v64-plant.js"
+        "tests/snow-v64-plant.js",
+        "tests/snow-v64-xs-service.js"
       ],
       "demonstratedObligation": "Exercise damper and temperature timing, extraction, independent farm circulation, two-CDU delivery/rejection and energy conservation. Manual and editor variants remain named separately.",
       "remainingBoundary": "Real mechanical movement, exchanger performance, piping, room capture, backup heat, OEM acceptance."
@@ -174,7 +180,11 @@
         "tests/snow-v64-node-loss.js"
       ],
       "demonstratedObligation": "Transfer a job-specific CPU checkpoint only with valid authorization, stop evidence and destination grant. Resume the suffix and match uninterrupted execution. Hold uncertain owners during process and logical-node failure.",
-      "remainingBoundary": "Tenant checkpoint compatibility, provider integration, real GPU and distinct physical-host recovery."
+      "remainingBoundary": "Tenant checkpoint compatibility, provider integration, real GPU and distinct physical-host recovery.",
+      "separateWorkflow": {
+        "file": ".github/workflows/snow-v64-cluster.yml",
+        "observation": "Separate logical nodes, ownership retained during suspension and durable old-owner denial. Read the run artifact for that tree."
+      }
     },
     {
       "id": "operator",
@@ -189,7 +199,8 @@
       ],
       "tests": [
         "tests/snow-v64-viewer.js",
-        "tests/snow-v64-viewer-browser.js"
+        "tests/snow-v64-viewer-browser.js",
+        "tests/snow-v64-showcase.js"
       ],
       "demonstratedObligation": "Two synchronized operator charts expose real fixture timestamps, source identity, limits, time-weighted aggregates, alarm lifecycle and unknown data.",
       "remainingBoundary": "Human task trials, assistive technology coverage and operator acceptance."
@@ -209,10 +220,16 @@
       ],
       "tests": [
         "tests/snow-v64-editor.js",
-        "tests/snow-v64-frame-browser.js"
+        "tests/snow-v64-frame-browser.js",
+        "tests/snow-v64-native-replay.js",
+        "tests/snow-v64-public-model.js"
       ],
-      "demonstratedObligation": "Import the public v3 circuit format, inspect component observations and a verified public reference board for each pod family.",
-      "remainingBoundary": "Public editor compatibility is scoped to the recorded revision. Installed drawings, site private schemas and as-built wiring remain external."
+      "demonstratedObligation": "Import the public v3 circuit format, inspect component observations and a verified public reference board for each pod family. Run a bounded imported native circuit against integrity-pinned public solver modules in isolated Chromium.",
+      "remainingBoundary": "Public editor compatibility is scoped to the recorded revision. Installed drawings, site private schemas and as-built wiring remain external.",
+      "separateWorkflow": {
+        "file": ".github/workflows/snow-v64-public-model.yml",
+        "observation": "Acquire the exact reviewed public source modules, replay both original native exports, custom native circuits and electrical and XS reference scenarios in isolated Chromium, compare with recorded observations."
+      }
     },
     {
       "id": "corpus",
@@ -243,6 +260,90 @@
       ],
       "demonstratedObligation": "Compare an optional parameterized storage case against no storage under the same heat and demand inputs.",
       "remainingBoundary": "No material, actual reaction or farm installation has been specified."
+    },
+    {
+      "id": "optional-sources",
+      "extends": [
+        "W33",
+        "R04",
+        "R07",
+        "A02"
+      ],
+      "tests": [
+        "tests/snow-v64-optional-power.js"
+      ],
+      "demonstratedObligation": "Track separately configured farm, grid, generator and finite battery inputs. Model a break before transferring sources and report a wrong parallel-source indication.",
+      "remainingBoundary": "Per-site installation, permitted interconnection, actual capacity and measured transfer times."
+    },
+    {
+      "id": "ctl-order",
+      "extends": [
+        "T04",
+        "W13",
+        "W14",
+        "W25",
+        "R12"
+      ],
+      "tests": [
+        "tests/snow-v64-alarm-order.js",
+        "tests/snow-v64-alarm-guidance.js"
+      ],
+      "demonstratedObligation": "Resolve all 42 published priority/row positions and their action or meaning display column. For simultaneous changes keep priority and source table order while preserving the sequence of earlier captures. The supplemental IRC rule retains its own source. The read-only guide gives a source-reconciled first response or meaning for every mapped alarm.",
+      "remainingBoundary": "Approved CTL revision, local runbook and alarm recipients. The source provides a first-action column for P1 and a meaning column for P2/P3."
+    },
+    {
+      "id": "electrical-reference",
+      "extends": [
+        "T05",
+        "T06",
+        "T07",
+        "W25",
+        "W28",
+        "W29",
+        "W30",
+        "W32",
+        "A02",
+        "A04",
+        "R04"
+      ],
+      "tests": [
+        "tests/snow-v64-electrical.js",
+        "tests/snow-v64-xs-service.js"
+      ],
+      "demonstratedObligation": "Reconcile grid supply/loading, branch readbacks, source-specific transformer warning thresholds, timed protection, distinct phase/neutral currents, cable losses and bounded XS training load and heat responses with the public model.",
+      "remainingBoundary": "Physical conductor or protection selection, on-site transformer settings, earth, fault energy, voltage quality and calibrated equipment."
+    },
+    {
+      "id": "field-diagnostics",
+      "extends": [
+        "T02",
+        "T04",
+        "W13",
+        "W18",
+        "W27",
+        "W28",
+        "W29",
+        "W30",
+        "R02",
+        "R12"
+      ],
+      "tests": [
+        "tests/snow-v64-field-diagnostics.js"
+      ],
+      "demonstratedObligation": "Compare source-listed branch symptoms against fixture readings, preserve possible alternatives and withhold a diagnosis when evidence is stale, absent or inconsistent.",
+      "remainingBoundary": "Inspection, fault location and safe corrective action at an installed site belong to qualified staff."
+    },
+    {
+      "id": "public-compute-estimate",
+      "extends": [
+        "C02",
+        "C05"
+      ],
+      "tests": [
+        "tests/snow-v64-compute-quote.js"
+      ],
+      "demonstratedObligation": "Compare bounded whole-GPU and colocation estimates with the dated published calculator, including amount, term and prepayment. The example cannot reserve capacity or move money.",
+      "remainingBoundary": "Final negotiated pricing, billing and commercial acceptance belong to the provider."
     }
   ]
 }

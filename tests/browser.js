@@ -82,6 +82,22 @@ async function run() {
     demo = await launch({ port: 0, intervalMs: 500 });
     await page.setViewportSize({ width: 1300, height: 900 });
     await require('./snow-v64-editor').browser(page, demo.url);
+    await page.goto(demo.url+'/company.html');
+    const quote=page.locator('#compute-quote');
+    await textIncludes('#quote-result','$42,048.00');
+    await quote.locator('[name=years]').selectOption('0');
+    await textIncludes('#quote-result','$106.24 per hour');
+    await quote.locator('[name=profile]').selectOption('P40');
+    await quote.locator('[name=quantity]').fill('168');
+    await textIncludes('#quote-result','$1,115.52 per hour');
+    await quote.locator('[name=product]').selectOption('COLOCATION');
+    await quote.locator('[name=years]').selectOption('3');
+    await quote.locator('[name=quantity]').fill('240');
+    await textIncludes('#quote-result','$39,600.00 per month');
+    await quote.locator('[name=quantity]').fill('241');
+    await textIncludes('#quote-result','Enter 10–240 in steps of 5');
+    console.log('PASS — local public compute estimate, product and term changes, both profiles and invalid capacity');
+
     await page.goto(demo.url);
     await textIncludes('#mode', 'Distributed simulation');
     await page.waitForFunction(

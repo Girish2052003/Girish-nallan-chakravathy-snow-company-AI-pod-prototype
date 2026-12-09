@@ -1290,7 +1290,13 @@
       "http": 200,
       "characters": 755,
       "sha256": "444d2336fb50cfa6a69f55a7585e45cd5f8fe062cc57bb3198c4f55d6bcfa4d1",
-      "previousTextMatches": false
+      "previousTextMatches": false,
+      "scopeClassification": "COMPUTE_OFFER_WORKFLOWS",
+      "candidateRequirementIds": [
+        "C02",
+        "C03",
+        "C05"
+      ]
     },
     {
       "url": "https://compute.snowpod.eu/",
@@ -1298,7 +1304,13 @@
       "http": 200,
       "characters": 1927,
       "sha256": "0a8206fabf45c2ad0cd083c407c71148a1a12bda1740c287ed210413307cbb09",
-      "previousTextMatches": false
+      "previousTextMatches": false,
+      "scopeClassification": "COMPUTE_OFFER_WORKFLOWS",
+      "candidateRequirementIds": [
+        "C02",
+        "C03",
+        "C05"
+      ]
     },
     {
       "url": "https://snowpod.eu/",
@@ -1306,7 +1318,13 @@
       "http": 200,
       "characters": 688,
       "sha256": "a99959c73735d6701c012fb0d8174d45c692a046f90ac086b34f102e7afb32aa",
-      "previousTextMatches": false
+      "previousTextMatches": false,
+      "scopeClassification": "MISSION_AND_DISCOVERY",
+      "candidateRequirementIds": [
+        "R01",
+        "R04",
+        "R17"
+      ]
     },
     {
       "url": "https://snowpod.eu/about/",
@@ -1314,7 +1332,8 @@
       "http": 200,
       "characters": 2525,
       "sha256": "e04b2a4a8b8648472975a390680db856ac7ced5dc9dd21aa57be7d4300469cba",
-      "previousTextMatches": false
+      "previousTextMatches": false,
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/about/aditya-samant/",
@@ -1322,7 +1341,8 @@
       "http": 200,
       "characters": 413,
       "sha256": "1a4d1bb88c42ea19695642260303a926696186314ab00b53697132019db49dc8",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/about/asdis-agla-brynjolfsdottir/",
@@ -1330,7 +1350,8 @@
       "http": 200,
       "characters": 1597,
       "sha256": "f7a1065aa93b51f8ae48d2ccea5cd4c1a35c74e85c033c1e259fa982608c6d2b",
-      "previousTextMatches": null
+      "previousTextMatches": null,
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/about/girish-nallan-chakravathy/",
@@ -1338,7 +1359,8 @@
       "http": 200,
       "characters": 919,
       "sha256": "c890e5f0892e2b08715e8356ea17599137e4db544e5b7542af010974fe8f9611",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/about/sara-romac/",
@@ -1346,7 +1368,8 @@
       "http": 200,
       "characters": 827,
       "sha256": "80eae537be4492825eea0258497b6df66e8928be91ac7c16f74157d1e8af4d1b",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/about/simon-allen/",
@@ -1354,7 +1377,8 @@
       "http": 200,
       "characters": 1337,
       "sha256": "2f4a7ea220860b12ce995ddc72adebcaf98d0ae3f0cc396006b0a6c75c60b5cc",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/about/tshimega-molefe/",
@@ -1362,7 +1386,8 @@
       "http": 200,
       "characters": 213,
       "sha256": "1598b670189345d6c996fddbba614796f7af8fe026596645ba8bac8dc6fbc498",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/blog/",
@@ -1370,7 +1395,8 @@
       "http": 200,
       "characters": 2360,
       "sha256": "d39ed87ab93aa6cf713b8ea8774ba63d47a0608f91a53154e1b2dfdbb910c65b",
-      "previousTextMatches": null
+      "previousTextMatches": null,
+      "scopeClassification": "ARTICLE_DISCOVERY_INDEX"
     },
     {
       "url": "https://snowpod.eu/blog/african-solarpunk/",
@@ -1378,7 +1404,11 @@
       "http": 200,
       "characters": 31276,
       "sha256": "ab67d2605f91ccfb1403648fe4078441032d7f0b761e0ada25966323c8fb51da",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H000"
+      ]
     },
     {
       "url": "https://snowpod.eu/blog/agriculture-intelligence-xs/",
@@ -1386,7 +1416,11 @@
       "http": 200,
       "characters": 2116,
       "sha256": "f0e58aecd9b456e0ce0e02f9b9be74219fae0b2fb0db87ee8551196493f10b5d",
-      "previousTextMatches": false
+      "previousTextMatches": false,
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H003"
+      ]
     },
     {
       "url": "https://snowpod.eu/blog/agriculture-intelligence/",
@@ -1394,7 +1428,11 @@
       "http": 200,
       "characters": 4009,
       "sha256": "0ef7f5f8f112be8e3b98af54ed22d5ef03f11d5d0ecb6a8f367dbe98ac6e4d16",
-      "previousTextMatches": false
+      "previousTextMatches": false,
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H002"
+      ]
     },
     {
       "url": "https://snowpod.eu/blog/applied-ai-in-a-vet-clinic/",
@@ -1402,7 +1440,11 @@
       "http": 200,
       "characters": 9395,
       "sha256": "73fcdf3a1574dd215be490024d45d64630b9e3bdf83faaaabee46b856eac357a",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H009"
+      ]
     },
     {
       "url": "https://snowpod.eu/blog/applied-ai-to-africas-mines/",
@@ -1410,7 +1452,11 @@
       "http": 200,
       "characters": 44569,
       "sha256": "e9443e76581fdf8ea8e9734a842c2af2d626707bdd28ce1568774f12f72dd3fb",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H008"
+      ]
     },
     {
       "url": "https://snowpod.eu/blog/applied-robotics/",
@@ -1418,7 +1464,11 @@
       "http": 200,
       "characters": 6333,
       "sha256": "0975b2d8754b325e90c4b0f4b7d48a31673917ca3b3e74a20a131355d199e57c",
-      "previousTextMatches": false
+      "previousTextMatches": false,
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H007"
+      ]
     },
     {
       "url": "https://snowpod.eu/blog/icelandic-solarpunk/",
@@ -1426,7 +1476,11 @@
       "http": 200,
       "characters": 8326,
       "sha256": "69a68da60e7b8c03166f3bcadd1732214455e994b55ddcd574b740a759b95796",
-      "previousTextMatches": false
+      "previousTextMatches": false,
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H005"
+      ]
     },
     {
       "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
@@ -1434,7 +1488,11 @@
       "http": 200,
       "characters": 11988,
       "sha256": "1d974cfc04659e421073d64a9d85bdc347d262f683ca13473fa02ba6f7cb94ad",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H006"
+      ]
     },
     {
       "url": "https://snowpod.eu/blog/the-bambahus/",
@@ -1442,7 +1500,11 @@
       "http": 200,
       "characters": 9331,
       "sha256": "b509f919e3faad6d0c90fe66d6e34a07b98d0eec186401413a2d1dfe9b834e9e",
-      "previousTextMatches": false
+      "previousTextMatches": false,
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H004"
+      ]
     },
     {
       "url": "https://snowpod.eu/blog/you-are-the-oil/",
@@ -1450,7 +1512,11 @@
       "http": 200,
       "characters": 37789,
       "sha256": "70843678c0bb2bfbc96ea778f44075e21adf8cb702353f2173c5271be370d1d5",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H001"
+      ]
     },
     {
       "url": "https://snowpod.eu/careers/",
@@ -1458,7 +1524,8 @@
       "http": 200,
       "characters": 4117,
       "sha256": "26bc899ed399d46dfdfa937773c012bfd22fae49e38465c177f49b31b88244b6",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=clinical-lead",
@@ -1466,7 +1533,8 @@
       "http": 200,
       "characters": 1646,
       "sha256": "f064ac5fb73b3688bbe0617168227282103da4b0d79aa81751265845fd8f2f28",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=compute-sales-lead",
@@ -1474,7 +1542,8 @@
       "http": 200,
       "characters": 1271,
       "sha256": "b5129117b897f323fd63927aa95a052283db28dc1f98215727f496d671f9c25e",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=controls-engineer",
@@ -1482,7 +1551,8 @@
       "http": 200,
       "characters": 1868,
       "sha256": "f6068de536fcc6d84e6a82b9a4f35a319a5312e26e74daf6bcae02d5df464bed",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=data-centre-technician",
@@ -1490,7 +1560,8 @@
       "http": 200,
       "characters": 1420,
       "sha256": "1aaf73ed42b3712a09e012ab82d4c3e92076b2d2a5acfa942fe191c7a4397232",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=electrical-engineer",
@@ -1498,7 +1569,8 @@
       "http": 200,
       "characters": 1436,
       "sha256": "10e6d2e4b0c70c9f1ff752e3963b22a3babbffb365ac5f70ec9a9136f0467e2c",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=farm-partnerships-lead",
@@ -1506,7 +1578,8 @@
       "http": 200,
       "characters": 1321,
       "sha256": "b70e9bcf0fe7473246e70f4a35594c0bd289ab26fa332d45c1eedb869f95128d",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=finance-and-procurement",
@@ -1514,7 +1587,8 @@
       "http": 200,
       "characters": 1239,
       "sha256": "b846d93218a88b700d8e43d44170bbc8ea5dfadffca0be266f3774e48b13f35e",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=fish-processing-engineer",
@@ -1522,7 +1596,8 @@
       "http": 200,
       "characters": 1795,
       "sha256": "e7a19106e860e324305bf8f8c8692847a88a4b2a2144bfe6ccc59a84a90edb01",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=gpu-platform-engineer",
@@ -1530,7 +1605,8 @@
       "http": 200,
       "characters": 1338,
       "sha256": "5908e175392b9f63838319648f5861afb945195fba13bbd580fe575d79e149ee",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=heat-and-water-engineer",
@@ -1538,7 +1614,8 @@
       "http": 200,
       "characters": 1534,
       "sha256": "9c5dfe1a55ef80b9de9ba7443e045b814d263857c503c7a46d227130570eeea4",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=industry-partnerships-lead",
@@ -1546,7 +1623,8 @@
       "http": 200,
       "characters": 1426,
       "sha256": "f988344178e71b78e47f8074af48b57953c670b021155997b7378dd14bf0fd86",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=machine-learning-engineer",
@@ -1554,7 +1632,8 @@
       "http": 200,
       "characters": 1582,
       "sha256": "340cffe0bbf10acc8a8e3d0b837d7a1c370a921e8998b243cd6d9628b036dab5",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=mining-engineer",
@@ -1562,7 +1641,8 @@
       "http": 200,
       "characters": 2356,
       "sha256": "e1800ba8696f46f1465fe6f64527862c8c4d6a052d3552d776b226e6c723774d",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=network-engineer",
@@ -1570,7 +1650,8 @@
       "http": 200,
       "characters": 1316,
       "sha256": "1e2dfa444fc30803ed7a98f1549cf5e56710da42e1f9568e4a38739c324af16d",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=people-coordinator",
@@ -1578,7 +1659,8 @@
       "http": 200,
       "characters": 1678,
       "sha256": "bc75b22311c5c6eb52a1ea209efae32e986d1a2eb9f8ffb05503fdd50acdc24e",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=pod-site-lead",
@@ -1586,7 +1668,8 @@
       "http": 200,
       "characters": 1541,
       "sha256": "cbaf9a1eff86c9490e685e0c5d1f1f5e5bbfe1293555dc30044faf705053b1a3",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=robotics-engineer",
@@ -1594,7 +1677,8 @@
       "http": 200,
       "characters": 1737,
       "sha256": "fc6f456c8b4d215eb0e52c7c4202485ed2299023d459337f77b9a4e1fd56ba04",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=security-and-compliance-lead",
@@ -1602,7 +1686,8 @@
       "http": 200,
       "characters": 1330,
       "sha256": "2496f8ae072be9e313fc3b52995235652eab5d3b54e5ab6763e3f128968956cb",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/contact/",
@@ -1610,7 +1695,11 @@
       "http": 200,
       "characters": 646,
       "sha256": "f74030b8cb9d1276830fa73ebf407c9fdc99857c4a05d995da9160965b6704f9",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "CONTACT_OR_INTAKE_CONTEXT",
+      "candidateRequirementIds": [
+        "C01"
+      ]
     },
     {
       "url": "https://snowpod.eu/specifications/",
@@ -1618,7 +1707,12 @@
       "http": 401,
       "characters": 563,
       "sha256": "de107f64ac939f51f3b055c59c56df747dee6a7a32e74be234c6b6456b181a8d",
-      "previousTextMatches": true
+      "previousTextMatches": true,
+      "scopeClassification": "ACCESS_CONTROLLED",
+      "candidateRequirementIds": [
+        "R20",
+        "CUR10"
+      ]
     },
     {
       "url": "https://snowpod.eu/team/",
@@ -1626,7 +1720,8 @@
       "http": 200,
       "characters": 774,
       "sha256": "04c7488bcc1dc701957dd42a0109746311b1b44919222df62147b3998c8c3b00",
-      "previousTextMatches": false
+      "previousTextMatches": false,
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
     }
   ],
   "tourCaptionViews": [
@@ -1744,7 +1839,13 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 2929,
-      "sha256": "d515eefc8a138584bbcf397d18c90260ca0194c095451c16f88a2b14bada0e01"
+      "sha256": "d515eefc8a138584bbcf397d18c90260ca0194c095451c16f88a2b14bada0e01",
+      "scopeClassification": "COMPUTE_OFFER_WORKFLOWS",
+      "candidateRequirementIds": [
+        "C02",
+        "C03",
+        "C05"
+      ]
     },
     {
       "url": "https://compute.snowpod.eu/about/",
@@ -1752,7 +1853,8 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 2525,
-      "sha256": "e04b2a4a8b8648472975a390680db856ac7ced5dc9dd21aa57be7d4300469cba"
+      "sha256": "e04b2a4a8b8648472975a390680db856ac7ced5dc9dd21aa57be7d4300469cba",
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
     },
     {
       "url": "https://compute.snowpod.eu/blog/",
@@ -1760,7 +1862,8 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 2360,
-      "sha256": "d39ed87ab93aa6cf713b8ea8774ba63d47a0608f91a53154e1b2dfdbb910c65b"
+      "sha256": "d39ed87ab93aa6cf713b8ea8774ba63d47a0608f91a53154e1b2dfdbb910c65b",
+      "scopeClassification": "ARTICLE_DISCOVERY_INDEX"
     },
     {
       "url": "https://compute.snowpod.eu/contact/",
@@ -1768,7 +1871,11 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 646,
-      "sha256": "f74030b8cb9d1276830fa73ebf407c9fdc99857c4a05d995da9160965b6704f9"
+      "sha256": "f74030b8cb9d1276830fa73ebf407c9fdc99857c4a05d995da9160965b6704f9",
+      "scopeClassification": "CONTACT_OR_INTAKE_CONTEXT",
+      "candidateRequirementIds": [
+        "C01"
+      ]
     },
     {
       "url": "https://compute.snowpod.eu/specifications/",
@@ -1776,7 +1883,12 @@
       "htmlLang": "en",
       "http": 401,
       "characters": 563,
-      "sha256": "de107f64ac939f51f3b055c59c56df747dee6a7a32e74be234c6b6456b181a8d"
+      "sha256": "de107f64ac939f51f3b055c59c56df747dee6a7a32e74be234c6b6456b181a8d",
+      "scopeClassification": "ACCESS_CONTROLLED",
+      "candidateRequirementIds": [
+        "R20",
+        "CUR10"
+      ]
     },
     {
       "url": "https://power.snowpod.eu/snow.html",
@@ -1784,7 +1896,13 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 688,
-      "sha256": "a99959c73735d6701c012fb0d8174d45c692a046f90ac086b34f102e7afb32aa"
+      "sha256": "a99959c73735d6701c012fb0d8174d45c692a046f90ac086b34f102e7afb32aa",
+      "scopeClassification": "MISSION_AND_DISCOVERY",
+      "candidateRequirementIds": [
+        "R01",
+        "R04",
+        "R17"
+      ]
     },
     {
       "url": "https://snowpod.eu/careers/apply/",
@@ -1792,7 +1910,8 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 757,
-      "sha256": "d0d684c9d536ca6f8881328955d6bcc32e51e82dd5bb5a751b6b04248fb530d3"
+      "sha256": "d0d684c9d536ca6f8881328955d6bcc32e51e82dd5bb5a751b6b04248fb530d3",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=clinical-lead",
@@ -1800,7 +1919,8 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 860,
-      "sha256": "6e0799f55ca3fcf56c4644a01220d5282d09e3cff10f393d5e9fe3f7dafa66ae"
+      "sha256": "6e0799f55ca3fcf56c4644a01220d5282d09e3cff10f393d5e9fe3f7dafa66ae",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=compute-sales-lead",
@@ -1808,7 +1928,8 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 800,
-      "sha256": "aeef53768b7b0587a4d48d3860ab8cae53b17f2ea20be62e70e220058c73003d"
+      "sha256": "aeef53768b7b0587a4d48d3860ab8cae53b17f2ea20be62e70e220058c73003d",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=controls-engineer",
@@ -1816,7 +1937,8 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 838,
-      "sha256": "3500ac6bf35d634eda6f8c20a5a23bda3846593b6f6fd511c6b91e2383138bf7"
+      "sha256": "3500ac6bf35d634eda6f8c20a5a23bda3846593b6f6fd511c6b91e2383138bf7",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=data-centre-technician",
@@ -1824,7 +1946,8 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 817,
-      "sha256": "532cc8615acbf2ccc20cb00d11a3bf80f0514964bbd634c955572f90f2fe1f71"
+      "sha256": "532cc8615acbf2ccc20cb00d11a3bf80f0514964bbd634c955572f90f2fe1f71",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=electrical-engineer",
@@ -1832,7 +1955,8 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 818,
-      "sha256": "b7557589e5d8d794ba1ef736b6b63ed727d82107b74e0398e37220094b5bd40b"
+      "sha256": "b7557589e5d8d794ba1ef736b6b63ed727d82107b74e0398e37220094b5bd40b",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=farm-partnerships-lead",
@@ -1840,7 +1964,8 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 807,
-      "sha256": "bd0685fe5303238f61665453dd167b02d3772df214b01899f3fb52aa40c5c307"
+      "sha256": "bd0685fe5303238f61665453dd167b02d3772df214b01899f3fb52aa40c5c307",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=finance-and-procurement",
@@ -1848,7 +1973,8 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 810,
-      "sha256": "fbb74d36e0757bd4eafd8bb7d52b995f30176f938852a2e2431e462b74d7d95d"
+      "sha256": "fbb74d36e0757bd4eafd8bb7d52b995f30176f938852a2e2431e462b74d7d95d",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=fish-processing-engineer",
@@ -1856,7 +1982,8 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 902,
-      "sha256": "eaf9b1bfab3f61de839d16ee491e5e47435906c60be82f0cc5af9b850650f57c"
+      "sha256": "eaf9b1bfab3f61de839d16ee491e5e47435906c60be82f0cc5af9b850650f57c",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=gpu-platform-engineer",
@@ -1864,7 +1991,8 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 812,
-      "sha256": "84c2157097edce5220f0a5fbf6ef2d9b2f78f0b49e26447de5fe8eec46fe6f75"
+      "sha256": "84c2157097edce5220f0a5fbf6ef2d9b2f78f0b49e26447de5fe8eec46fe6f75",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=heat-and-water-engineer",
@@ -1872,7 +2000,8 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 846,
-      "sha256": "e707922193ec499f1a2cf5d6364bb9d1f92b31fbf8d1fc9a24a5d5ed7a81e068"
+      "sha256": "e707922193ec499f1a2cf5d6364bb9d1f92b31fbf8d1fc9a24a5d5ed7a81e068",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=industry-partnerships-lead",
@@ -1880,7 +2009,8 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 855,
-      "sha256": "277ff7905d9a67ba2309a28541d13ce2be3bcd0f36c66d48d3b619885c1f2d20"
+      "sha256": "277ff7905d9a67ba2309a28541d13ce2be3bcd0f36c66d48d3b619885c1f2d20",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=machine-learning-engineer",
@@ -1888,7 +2018,8 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 836,
-      "sha256": "987edbf98c2e80355593218d81fe3d30e0ebd24fdd24ab70f3f7f16da26f2df7"
+      "sha256": "987edbf98c2e80355593218d81fe3d30e0ebd24fdd24ab70f3f7f16da26f2df7",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=mining-engineer",
@@ -1896,7 +2027,8 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 887,
-      "sha256": "4d2ee1206b6b3485c6198a24429ad4fb6546d6250b5d29d8f48d45a521f6f95d"
+      "sha256": "4d2ee1206b6b3485c6198a24429ad4fb6546d6250b5d29d8f48d45a521f6f95d",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=network-engineer",
@@ -1904,7 +2036,8 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 793,
-      "sha256": "174518ff4bc0d1e3e089b3db9398a63b2160e23e1bc24518dd8f4b17cacf8745"
+      "sha256": "174518ff4bc0d1e3e089b3db9398a63b2160e23e1bc24518dd8f4b17cacf8745",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=people-coordinator",
@@ -1912,7 +2045,8 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 810,
-      "sha256": "6190c40a3f520998857c8f47ff164d0b3b7f84c2094f7e5640db84319e28a4ca"
+      "sha256": "6190c40a3f520998857c8f47ff164d0b3b7f84c2094f7e5640db84319e28a4ca",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=pod-site-lead",
@@ -1920,7 +2054,8 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 787,
-      "sha256": "a6bed336793337ed82d47c1b6f2f111c62a952cd31f665d185067a650fb1a51a"
+      "sha256": "a6bed336793337ed82d47c1b6f2f111c62a952cd31f665d185067a650fb1a51a",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=robotics-engineer",
@@ -1928,7 +2063,8 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 857,
-      "sha256": "4d9b5026dfc5caf80eccad8add7def526c9a45189c63784779511f1b564cfea5"
+      "sha256": "4d9b5026dfc5caf80eccad8add7def526c9a45189c63784779511f1b564cfea5",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=security-and-compliance-lead",
@@ -1936,7 +2072,8 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 842,
-      "sha256": "c0d1df64d78c55590c7a0995f82ee979f204cecb37a99f68cc569086c4aaa18c"
+      "sha256": "c0d1df64d78c55590c7a0995f82ee979f204cecb37a99f68cc569086c4aaa18c",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/compute/",
@@ -1944,7 +2081,13 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 755,
-      "sha256": "444d2336fb50cfa6a69f55a7585e45cd5f8fe062cc57bb3198c4f55d6bcfa4d1"
+      "sha256": "444d2336fb50cfa6a69f55a7585e45cd5f8fe062cc57bb3198c4f55d6bcfa4d1",
+      "scopeClassification": "COMPUTE_OFFER_WORKFLOWS",
+      "candidateRequirementIds": [
+        "C02",
+        "C03",
+        "C05"
+      ]
     },
     {
       "url": "https://snowpod.eu/contact/?topic=student",
@@ -1952,7 +2095,11 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 658,
-      "sha256": "c7a913d35bbeca600a91f12212e9df95107b80f2e92d275ee99cd0a7eaa3a718"
+      "sha256": "c7a913d35bbeca600a91f12212e9df95107b80f2e92d275ee99cd0a7eaa3a718",
+      "scopeClassification": "CONTACT_OR_INTAKE_CONTEXT",
+      "candidateRequirementIds": [
+        "C01"
+      ]
     },
     {
       "url": "https://snowpod.eu/specifications/privacy/",
@@ -1960,7 +2107,12 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 4966,
-      "sha256": "a34fe2d342f92c3c9c6e30d5546fe558818928d4d42574ef84263122dd426bba"
+      "sha256": "a34fe2d342f92c3c9c6e30d5546fe558818928d4d42574ef84263122dd426bba",
+      "scopeClassification": "PRIVACY_AND_DATA_HANDLING_CONTEXT",
+      "candidateRequirementIds": [
+        "C06",
+        "R16"
+      ]
     }
   ],
   "requestedIcelandicViews": [
@@ -1970,7 +2122,13 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 846,
-      "sha256": "c6fd320705f79f6321c9367745a2f4906d00a0412432e28678a948f25213cfd6"
+      "sha256": "c6fd320705f79f6321c9367745a2f4906d00a0412432e28678a948f25213cfd6",
+      "scopeClassification": "COMPUTE_OFFER_WORKFLOWS",
+      "candidateRequirementIds": [
+        "C02",
+        "C03",
+        "C05"
+      ]
     },
     {
       "url": "https://compute.snowpod.eu/about/",
@@ -1978,7 +2136,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 2767,
-      "sha256": "31cf814fcbfbf1eb0b441356e620f9d9f73be9f6cf2f16d601b6f5320502c271"
+      "sha256": "31cf814fcbfbf1eb0b441356e620f9d9f73be9f6cf2f16d601b6f5320502c271",
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
     },
     {
       "url": "https://compute.snowpod.eu/blog/",
@@ -1986,7 +2145,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 2463,
-      "sha256": "9ed3d3239c70b8385d9c4765726ba41ca4ce491ef36442026b477b4307f56970"
+      "sha256": "9ed3d3239c70b8385d9c4765726ba41ca4ce491ef36442026b477b4307f56970",
+      "scopeClassification": "ARTICLE_DISCOVERY_INDEX"
     },
     {
       "url": "https://compute.snowpod.eu/contact/",
@@ -1994,7 +2154,11 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 705,
-      "sha256": "e5977e7e10851ac13175c39b9ff78b5088843cf734df12ec0ba4ed23cdde7274"
+      "sha256": "e5977e7e10851ac13175c39b9ff78b5088843cf734df12ec0ba4ed23cdde7274",
+      "scopeClassification": "CONTACT_OR_INTAKE_CONTEXT",
+      "candidateRequirementIds": [
+        "C01"
+      ]
     },
     {
       "url": "https://compute.snowpod.eu/specifications/",
@@ -2002,7 +2166,12 @@
       "htmlLang": "en",
       "http": 401,
       "characters": 563,
-      "sha256": "de107f64ac939f51f3b055c59c56df747dee6a7a32e74be234c6b6456b181a8d"
+      "sha256": "de107f64ac939f51f3b055c59c56df747dee6a7a32e74be234c6b6456b181a8d",
+      "scopeClassification": "ACCESS_CONTROLLED",
+      "candidateRequirementIds": [
+        "R20",
+        "CUR10"
+      ]
     },
     {
       "url": "https://power.snowpod.eu/snow.html",
@@ -2010,7 +2179,13 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 706,
-      "sha256": "819acba77ecf3188bf7eb8a62033a7849d5683e8eceea09fd31794d8546872b8"
+      "sha256": "819acba77ecf3188bf7eb8a62033a7849d5683e8eceea09fd31794d8546872b8",
+      "scopeClassification": "MISSION_AND_DISCOVERY",
+      "candidateRequirementIds": [
+        "R01",
+        "R04",
+        "R17"
+      ]
     },
     {
       "url": "https://snowpod.eu/",
@@ -2018,7 +2193,13 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 706,
-      "sha256": "819acba77ecf3188bf7eb8a62033a7849d5683e8eceea09fd31794d8546872b8"
+      "sha256": "819acba77ecf3188bf7eb8a62033a7849d5683e8eceea09fd31794d8546872b8",
+      "scopeClassification": "MISSION_AND_DISCOVERY",
+      "candidateRequirementIds": [
+        "R01",
+        "R04",
+        "R17"
+      ]
     },
     {
       "url": "https://snowpod.eu/about/",
@@ -2026,7 +2207,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 2767,
-      "sha256": "31cf814fcbfbf1eb0b441356e620f9d9f73be9f6cf2f16d601b6f5320502c271"
+      "sha256": "31cf814fcbfbf1eb0b441356e620f9d9f73be9f6cf2f16d601b6f5320502c271",
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/about/aditya-samant/",
@@ -2034,7 +2216,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 394,
-      "sha256": "1f85626cc8bed4e3032f1051b7cf5d97012c8b11d57d06d4b4f427a688633237"
+      "sha256": "1f85626cc8bed4e3032f1051b7cf5d97012c8b11d57d06d4b4f427a688633237",
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/about/asdis-agla-brynjolfsdottir/",
@@ -2042,7 +2225,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 1527,
-      "sha256": "d8b454cc173fab8757a9a5d94a4a11ff8ce6650eb59ea1bddabde0f7e5a238cb"
+      "sha256": "d8b454cc173fab8757a9a5d94a4a11ff8ce6650eb59ea1bddabde0f7e5a238cb",
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/about/girish-nallan-chakravathy/",
@@ -2050,7 +2234,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 915,
-      "sha256": "00c9d722f988770f288a0762de29480370698eacd8d2fa247806ef3b02f5f132"
+      "sha256": "00c9d722f988770f288a0762de29480370698eacd8d2fa247806ef3b02f5f132",
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/about/sara-romac/",
@@ -2058,7 +2243,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 833,
-      "sha256": "a455048a0cab820678e6b37cff6f6ceb2a217c530238ae985b83f3a616cd31ee"
+      "sha256": "a455048a0cab820678e6b37cff6f6ceb2a217c530238ae985b83f3a616cd31ee",
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/about/simon-allen/",
@@ -2066,7 +2252,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 1342,
-      "sha256": "ddd8d0e3896c22792b24603b9a3e8d3a04c4c8c6cc1ad91a8ef1fa55a7341f80"
+      "sha256": "ddd8d0e3896c22792b24603b9a3e8d3a04c4c8c6cc1ad91a8ef1fa55a7341f80",
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/about/tshimega-molefe/",
@@ -2074,7 +2261,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 225,
-      "sha256": "6978972fbe8e57e7e3daa3b49b43e7445bdb746bad41cadd78e562c9fe9e85af"
+      "sha256": "6978972fbe8e57e7e3daa3b49b43e7445bdb746bad41cadd78e562c9fe9e85af",
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/blog/",
@@ -2082,7 +2270,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 2463,
-      "sha256": "9ed3d3239c70b8385d9c4765726ba41ca4ce491ef36442026b477b4307f56970"
+      "sha256": "9ed3d3239c70b8385d9c4765726ba41ca4ce491ef36442026b477b4307f56970",
+      "scopeClassification": "ARTICLE_DISCOVERY_INDEX"
     },
     {
       "url": "https://snowpod.eu/blog/african-solarpunk/",
@@ -2090,7 +2279,11 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 31324,
-      "sha256": "1384b7c42ef25e2ea810c6bf34b12541de68cefeda35fcbd66e60ba4918659c4"
+      "sha256": "1384b7c42ef25e2ea810c6bf34b12541de68cefeda35fcbd66e60ba4918659c4",
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H000"
+      ]
     },
     {
       "url": "https://snowpod.eu/blog/agriculture-intelligence-xs/",
@@ -2098,7 +2291,11 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 2164,
-      "sha256": "e8e9947a3d13daf1b39892b3efd2c9369bf3434e6fe0ff627943adffddc2709c"
+      "sha256": "e8e9947a3d13daf1b39892b3efd2c9369bf3434e6fe0ff627943adffddc2709c",
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H003"
+      ]
     },
     {
       "url": "https://snowpod.eu/blog/agriculture-intelligence/",
@@ -2106,7 +2303,11 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 4027,
-      "sha256": "1134c27ee334ad09d237c30fc0c1f97fcfe8cf857bd54e1caf20d38467ebaa11"
+      "sha256": "1134c27ee334ad09d237c30fc0c1f97fcfe8cf857bd54e1caf20d38467ebaa11",
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H002"
+      ]
     },
     {
       "url": "https://snowpod.eu/blog/applied-ai-in-a-vet-clinic/",
@@ -2114,7 +2315,11 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 10366,
-      "sha256": "0d81964278e9f8404a143b0190e8f16c9456709d7970d9645df26521b4ca587b"
+      "sha256": "0d81964278e9f8404a143b0190e8f16c9456709d7970d9645df26521b4ca587b",
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H009"
+      ]
     },
     {
       "url": "https://snowpod.eu/blog/applied-ai-to-africas-mines/",
@@ -2122,7 +2327,11 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 44989,
-      "sha256": "6ed7c95ff9902ab5e5ecbe89cacf5eb4dc15a0addbb1fb2e1c014ee0065f33ff"
+      "sha256": "6ed7c95ff9902ab5e5ecbe89cacf5eb4dc15a0addbb1fb2e1c014ee0065f33ff",
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H008"
+      ]
     },
     {
       "url": "https://snowpod.eu/blog/applied-robotics/",
@@ -2130,7 +2339,11 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 6490,
-      "sha256": "da231ace941bc8b41abff7b8a009441e35fbd91d6e3dfd795c513c793628d0a5"
+      "sha256": "da231ace941bc8b41abff7b8a009441e35fbd91d6e3dfd795c513c793628d0a5",
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H007"
+      ]
     },
     {
       "url": "https://snowpod.eu/blog/icelandic-solarpunk/",
@@ -2138,7 +2351,11 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 8900,
-      "sha256": "99eb65b385f6dc58eb93fd4966077841437a99d95f6b9890c9bc54f68785a1fa"
+      "sha256": "99eb65b385f6dc58eb93fd4966077841437a99d95f6b9890c9bc54f68785a1fa",
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H005"
+      ]
     },
     {
       "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
@@ -2146,7 +2363,11 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 12086,
-      "sha256": "7dbf653a1ec745449a6e4ccca509adeff3ac04bf2f43c0edb41be13d78a99112"
+      "sha256": "7dbf653a1ec745449a6e4ccca509adeff3ac04bf2f43c0edb41be13d78a99112",
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H006"
+      ]
     },
     {
       "url": "https://snowpod.eu/blog/the-bambahus/",
@@ -2154,7 +2375,11 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 9079,
-      "sha256": "ac078821ff7f21d3f76e870b533760f04ae95191a61294825bbd3ad1279309b5"
+      "sha256": "ac078821ff7f21d3f76e870b533760f04ae95191a61294825bbd3ad1279309b5",
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H004"
+      ]
     },
     {
       "url": "https://snowpod.eu/blog/you-are-the-oil/",
@@ -2162,7 +2387,11 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 38228,
-      "sha256": "775cef6ad5c8cc22a674812b4824315b674dca6683c9a74a037d633f90e00467"
+      "sha256": "775cef6ad5c8cc22a674812b4824315b674dca6683c9a74a037d633f90e00467",
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H001"
+      ]
     },
     {
       "url": "https://snowpod.eu/careers/",
@@ -2170,7 +2399,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 4758,
-      "sha256": "a97d745f3470fc7187dbc5741b2d6f94f1edc6a4b33d5ae3b865ae6f307812b2"
+      "sha256": "a97d745f3470fc7187dbc5741b2d6f94f1edc6a4b33d5ae3b865ae6f307812b2",
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/",
@@ -2178,7 +2408,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 831,
-      "sha256": "0c520e8bac8082790681ea41a5a6c40ad609f16070693e3dd98c52d24d393756"
+      "sha256": "0c520e8bac8082790681ea41a5a6c40ad609f16070693e3dd98c52d24d393756",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=clinical-lead",
@@ -2186,7 +2417,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 1009,
-      "sha256": "e32f75b78a36b52848f0f6ecc9d35b101c7853d240c2e985238a95585d2b1bc5"
+      "sha256": "e32f75b78a36b52848f0f6ecc9d35b101c7853d240c2e985238a95585d2b1bc5",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=compute-sales-lead",
@@ -2194,7 +2426,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 896,
-      "sha256": "11549f62e64e982f6663d7b2827a280d143dc94ce5265e91270ccf2b9732e5eb"
+      "sha256": "11549f62e64e982f6663d7b2827a280d143dc94ce5265e91270ccf2b9732e5eb",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=controls-engineer",
@@ -2202,7 +2435,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 932,
-      "sha256": "2815ffc4f0041a67e5edf425b4f5107f5deaed08759de3ce88a4696e0a269c45"
+      "sha256": "2815ffc4f0041a67e5edf425b4f5107f5deaed08759de3ce88a4696e0a269c45",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=data-centre-technician",
@@ -2210,7 +2444,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 909,
-      "sha256": "f81604f350446791f8b8255de4bbc579148af4f5c75951babcb1857e42e3c650"
+      "sha256": "f81604f350446791f8b8255de4bbc579148af4f5c75951babcb1857e42e3c650",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=electrical-engineer",
@@ -2218,7 +2453,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 904,
-      "sha256": "52ed39cd793e25a3bf5adde50064dbe7d2b012cfeddfaaf731b59dc5742afad9"
+      "sha256": "52ed39cd793e25a3bf5adde50064dbe7d2b012cfeddfaaf731b59dc5742afad9",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=farm-partnerships-lead",
@@ -2226,7 +2462,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 881,
-      "sha256": "40b2645ad48d7da754b4e928c2f85e1d63d8ec3fc7ae07f65287de48c146f528"
+      "sha256": "40b2645ad48d7da754b4e928c2f85e1d63d8ec3fc7ae07f65287de48c146f528",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=finance-and-procurement",
@@ -2234,7 +2471,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 941,
-      "sha256": "9601cf27675855e6b52ae7fc4742fee530ddd93b5ac981397e8323c35f42537c"
+      "sha256": "9601cf27675855e6b52ae7fc4742fee530ddd93b5ac981397e8323c35f42537c",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=fish-processing-engineer",
@@ -2242,7 +2480,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 995,
-      "sha256": "e76c1e33ccf5cc9a8b25088ea206a382af0630d6a3ecc0c2f0830c5cde44807d"
+      "sha256": "e76c1e33ccf5cc9a8b25088ea206a382af0630d6a3ecc0c2f0830c5cde44807d",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=gpu-platform-engineer",
@@ -2250,7 +2489,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 917,
-      "sha256": "517ed87e8002f3493692952047b9e3eac0464a267a37b3627c506aede300b9dc"
+      "sha256": "517ed87e8002f3493692952047b9e3eac0464a267a37b3627c506aede300b9dc",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=heat-and-water-engineer",
@@ -2258,7 +2498,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 937,
-      "sha256": "25e8db9ef27fbc9ea38102b37bd06268dd1eca997a5192f0c193639663f8bc8b"
+      "sha256": "25e8db9ef27fbc9ea38102b37bd06268dd1eca997a5192f0c193639663f8bc8b",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=industry-partnerships-lead",
@@ -2266,7 +2507,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 968,
-      "sha256": "310d70b87c66d00fbbddc165ef556e2eece2a9a11c718f88960a42505c65e508"
+      "sha256": "310d70b87c66d00fbbddc165ef556e2eece2a9a11c718f88960a42505c65e508",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=machine-learning-engineer",
@@ -2274,7 +2516,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 913,
-      "sha256": "6593f0fab77dec01b43fb69e413b68cef3993e67adaba5a258aa7e97f14e5e3d"
+      "sha256": "6593f0fab77dec01b43fb69e413b68cef3993e67adaba5a258aa7e97f14e5e3d",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=mining-engineer",
@@ -2282,7 +2525,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 1040,
-      "sha256": "ad65eeb82ab6b0bb1f1719fa2608b8565d7d4ed75eb9722239a5a8e3df21ca24"
+      "sha256": "ad65eeb82ab6b0bb1f1719fa2608b8565d7d4ed75eb9722239a5a8e3df21ca24",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=network-engineer",
@@ -2290,7 +2534,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 882,
-      "sha256": "ed3e4c78d7be6b3d7d5d4dbaa3f451160c75ec2ca22c8250c020951e1f17ba8c"
+      "sha256": "ed3e4c78d7be6b3d7d5d4dbaa3f451160c75ec2ca22c8250c020951e1f17ba8c",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=people-coordinator",
@@ -2298,7 +2543,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 903,
-      "sha256": "6296fe5edbf06292eb10f1ef4e99d39dba54b2b2dd80db47cf42f96569f70572"
+      "sha256": "6296fe5edbf06292eb10f1ef4e99d39dba54b2b2dd80db47cf42f96569f70572",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=pod-site-lead",
@@ -2306,7 +2552,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 903,
-      "sha256": "e65b464083d3ebe84ca30b5f5f22ff5266dd8e30a099d29bf54b4fd816d8e396"
+      "sha256": "e65b464083d3ebe84ca30b5f5f22ff5266dd8e30a099d29bf54b4fd816d8e396",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=robotics-engineer",
@@ -2314,7 +2561,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 976,
-      "sha256": "962f8004befff6690574b5f8d0b377dde374c6f1679e1a5399c0c3f6b803c6e0"
+      "sha256": "962f8004befff6690574b5f8d0b377dde374c6f1679e1a5399c0c3f6b803c6e0",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/apply/?r=security-and-compliance-lead",
@@ -2322,7 +2570,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 939,
-      "sha256": "e3fedd8aa4ea40a7c9a39a2d4c19791836709fcec4cc6bb8b7cc8b18bd7f4787"
+      "sha256": "e3fedd8aa4ea40a7c9a39a2d4c19791836709fcec4cc6bb8b7cc8b18bd7f4787",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=clinical-lead",
@@ -2330,7 +2579,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 1836,
-      "sha256": "a0ebd9b59d543823fa65ec9040d12c3ef050c3171e258e5adc17692f283aaf44"
+      "sha256": "a0ebd9b59d543823fa65ec9040d12c3ef050c3171e258e5adc17692f283aaf44",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=compute-sales-lead",
@@ -2338,7 +2588,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 1422,
-      "sha256": "713ffeccf09beb7f97cc19788f39cc02584c42bf737c8a9d7752e11aba93e849"
+      "sha256": "713ffeccf09beb7f97cc19788f39cc02584c42bf737c8a9d7752e11aba93e849",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=controls-engineer",
@@ -2346,7 +2597,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 1904,
-      "sha256": "566fd5d351f0bfe27fa9bf82fdb4a8a4b5ad4ad632f7a22254a35cc64044b0a1"
+      "sha256": "566fd5d351f0bfe27fa9bf82fdb4a8a4b5ad4ad632f7a22254a35cc64044b0a1",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=data-centre-technician",
@@ -2354,7 +2606,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 1558,
-      "sha256": "f216459c1b0a214d6180becba1fc265caac8b6113d58c40519ed995414af03be"
+      "sha256": "f216459c1b0a214d6180becba1fc265caac8b6113d58c40519ed995414af03be",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=electrical-engineer",
@@ -2362,7 +2615,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 1453,
-      "sha256": "2d8c35dea260532d2f2566eecf14f6904f5581ecfbe3cc945d0bd8653f0d14df"
+      "sha256": "2d8c35dea260532d2f2566eecf14f6904f5581ecfbe3cc945d0bd8653f0d14df",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=farm-partnerships-lead",
@@ -2370,7 +2624,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 1423,
-      "sha256": "19ac980cad979a73d38d6532e6ad78131e55ae23a3465f042cc8b8dba8e75ee2"
+      "sha256": "19ac980cad979a73d38d6532e6ad78131e55ae23a3465f042cc8b8dba8e75ee2",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=finance-and-procurement",
@@ -2378,7 +2633,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 1394,
-      "sha256": "6c43ad6aa07824d19eb9f3cd247a4aac4e93578093fa19dcc6b2844cd244e113"
+      "sha256": "6c43ad6aa07824d19eb9f3cd247a4aac4e93578093fa19dcc6b2844cd244e113",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=fish-processing-engineer",
@@ -2386,7 +2642,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 1909,
-      "sha256": "457d67a1be9a6adccc1e165a636804db5e1e4f36f89c3d1fb01ee68b2583d7c9"
+      "sha256": "457d67a1be9a6adccc1e165a636804db5e1e4f36f89c3d1fb01ee68b2583d7c9",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=gpu-platform-engineer",
@@ -2394,7 +2651,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 1471,
-      "sha256": "a3e56e4dea6bc5ba5a5e36a57f3fd9cd11330e3753d94699df86b11aec3bd48e"
+      "sha256": "a3e56e4dea6bc5ba5a5e36a57f3fd9cd11330e3753d94699df86b11aec3bd48e",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=heat-and-water-engineer",
@@ -2402,7 +2660,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 1590,
-      "sha256": "e8f14f79e319df4f13411c7790750962a45582fbf4840fae5d99f16506db4a15"
+      "sha256": "e8f14f79e319df4f13411c7790750962a45582fbf4840fae5d99f16506db4a15",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=industry-partnerships-lead",
@@ -2410,7 +2669,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 1593,
-      "sha256": "c09a0424da661e7b3c1f1ca2803843c765ef94f54b07cc543eb116d076dc0c49"
+      "sha256": "c09a0424da661e7b3c1f1ca2803843c765ef94f54b07cc543eb116d076dc0c49",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=machine-learning-engineer",
@@ -2418,7 +2678,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 1691,
-      "sha256": "01eb6252f8634d4301f5695194d88318e8fe5c56cef300c876d94ba320beaf83"
+      "sha256": "01eb6252f8634d4301f5695194d88318e8fe5c56cef300c876d94ba320beaf83",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=mining-engineer",
@@ -2426,7 +2687,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 2604,
-      "sha256": "4ee1ce3953da557c8cff42fbaaca0b440b90d4a39bf9c9e9efddd8a9d013de2e"
+      "sha256": "4ee1ce3953da557c8cff42fbaaca0b440b90d4a39bf9c9e9efddd8a9d013de2e",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=network-engineer",
@@ -2434,7 +2696,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 1425,
-      "sha256": "69267d23ae478434fd5ea10815bae79ee28ca3c55a8b888d9fd04228d670f902"
+      "sha256": "69267d23ae478434fd5ea10815bae79ee28ca3c55a8b888d9fd04228d670f902",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=people-coordinator",
@@ -2442,7 +2705,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 1808,
-      "sha256": "0a2ca74f4a3fb3788ced3ca581432aa37da476d79fb11986a10c231422ba0c81"
+      "sha256": "0a2ca74f4a3fb3788ced3ca581432aa37da476d79fb11986a10c231422ba0c81",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=pod-site-lead",
@@ -2450,7 +2714,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 1671,
-      "sha256": "76a28a8f2066a56ca97f2cf58a2de546d3114eedb5ae00a0695fb5e3673cfd86"
+      "sha256": "76a28a8f2066a56ca97f2cf58a2de546d3114eedb5ae00a0695fb5e3673cfd86",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=robotics-engineer",
@@ -2458,7 +2723,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 1859,
-      "sha256": "97b5afc7a4b6cb6eada0681f4b47c039b61f2172536103404b7899d649296fcf"
+      "sha256": "97b5afc7a4b6cb6eada0681f4b47c039b61f2172536103404b7899d649296fcf",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/careers/role/?r=security-and-compliance-lead",
@@ -2466,7 +2732,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 1442,
-      "sha256": "5a756d5a2d5aec5f81a0a02e3461f54a02e10e484e063e625da880fbfc544849"
+      "sha256": "5a756d5a2d5aec5f81a0a02e3461f54a02e10e484e063e625da880fbfc544849",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
     },
     {
       "url": "https://snowpod.eu/compute/",
@@ -2474,7 +2741,13 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 846,
-      "sha256": "c6fd320705f79f6321c9367745a2f4906d00a0412432e28678a948f25213cfd6"
+      "sha256": "c6fd320705f79f6321c9367745a2f4906d00a0412432e28678a948f25213cfd6",
+      "scopeClassification": "COMPUTE_OFFER_WORKFLOWS",
+      "candidateRequirementIds": [
+        "C02",
+        "C03",
+        "C05"
+      ]
     },
     {
       "url": "https://snowpod.eu/contact/",
@@ -2482,7 +2755,11 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 705,
-      "sha256": "e5977e7e10851ac13175c39b9ff78b5088843cf734df12ec0ba4ed23cdde7274"
+      "sha256": "e5977e7e10851ac13175c39b9ff78b5088843cf734df12ec0ba4ed23cdde7274",
+      "scopeClassification": "CONTACT_OR_INTAKE_CONTEXT",
+      "candidateRequirementIds": [
+        "C01"
+      ]
     },
     {
       "url": "https://snowpod.eu/contact/?topic=student",
@@ -2490,7 +2767,11 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 714,
-      "sha256": "c1a35bfaff6f31c85ff4c76889d092775f2eed8bb8195bb829677b2bc5a7e1e9"
+      "sha256": "c1a35bfaff6f31c85ff4c76889d092775f2eed8bb8195bb829677b2bc5a7e1e9",
+      "scopeClassification": "CONTACT_OR_INTAKE_CONTEXT",
+      "candidateRequirementIds": [
+        "C01"
+      ]
     },
     {
       "url": "https://snowpod.eu/specifications/",
@@ -2498,7 +2779,12 @@
       "htmlLang": "en",
       "http": 401,
       "characters": 563,
-      "sha256": "de107f64ac939f51f3b055c59c56df747dee6a7a32e74be234c6b6456b181a8d"
+      "sha256": "de107f64ac939f51f3b055c59c56df747dee6a7a32e74be234c6b6456b181a8d",
+      "scopeClassification": "ACCESS_CONTROLLED",
+      "candidateRequirementIds": [
+        "R20",
+        "CUR10"
+      ]
     },
     {
       "url": "https://snowpod.eu/specifications/privacy/",
@@ -2506,7 +2792,12 @@
       "htmlLang": "en",
       "http": 200,
       "characters": 4966,
-      "sha256": "a34fe2d342f92c3c9c6e30d5546fe558818928d4d42574ef84263122dd426bba"
+      "sha256": "a34fe2d342f92c3c9c6e30d5546fe558818928d4d42574ef84263122dd426bba",
+      "scopeClassification": "PRIVACY_AND_DATA_HANDLING_CONTEXT",
+      "candidateRequirementIds": [
+        "C06",
+        "R16"
+      ]
     },
     {
       "url": "https://snowpod.eu/team/",
@@ -2514,7 +2805,8 @@
       "htmlLang": "is",
       "http": 200,
       "characters": 853,
-      "sha256": "b5c445df03fac20f4b9f4b9a67324b2e86544c90bbde58823243e4f7d74b9687"
+      "sha256": "b5c445df03fac20f4b9f4b9a67324b2e86544c90bbde58823243e4f7d74b9687",
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
     }
   ],
   "catalog": {
@@ -2571,5 +2863,16 @@
     "The locale column records the language actually served. Some localized pages present English source text. Locale capture is not bilingual equivalence certification.",
     "Visible text can change with UI mode, selected offer, rendering time and editorial revisions. A false previousTextMatches is a changed snapshot, not by itself a detected technical requirement change.",
     "Arbitrary map/canvas combinations, every clock frame, third-party links, signed-in accounts and unlinked pages are outside this finite inventory. Public topology review does not certify a private installed board or the correctness of its wiring/settings."
-  ]
+  ],
+  "commercialEvidence": {
+    "renderedOfferChoices": 336,
+    "proof": "evidence/snow-v64/public-compute-offers.json",
+    "requirementIds": [
+      "C02",
+      "C03",
+      "C05"
+    ],
+    "status": "Public rate snapshot and whole-server/colocation choices are reproducible. Existing runtime retains independent contractual, budget and availability controls."
+  },
+  "viewInterpretation": "View-level candidate requirements identify relevant register entries. Recruitment, contact forms, branding and corporate biographies provide context. Translation fingerprints do not independently establish sentence-level equivalence. The commercial price matrix has a separate differential receipt."
 }

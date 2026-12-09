@@ -1,4 +1,5 @@
 'use strict';
+const {compareAlarmRows}=require('./alarm-order');
 // Stable simulator IDs, from the public Snow Power field-alarms list.
 const groups = [
   'grid-lost incomer-trip inlet-hot inlet-cold sustained-low-air supply-fan-failed feed-lost ups-prolonged ups-output-off server-trip room-hot coolant-hot coolant-flow-or-level glycol-flow bms-unavailable transformer-overload no-protective-earth touch-hazard intrusion fire-escalation suppression-depleted',
@@ -30,6 +31,6 @@ function alarms(s) {
     for(const row of require('./manual-sensors').view(s.manualSensors,s.now).alarms)
       result.set(row.id,{...catalog[row.id],...row});
   }
-  return [...result.values()].sort((a,b)=>a.priority-b.priority||a.id.localeCompare(b.id));
+  return [...result.values()].sort(compareAlarmRows);
 }
 module.exports={catalog,derived,alarms};

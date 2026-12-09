@@ -18,7 +18,7 @@ async function main(){
   assert(!/\b(?:src|href|action)\s*=/i.test(html));
   assert(!/url\((?!#)/i.test(html));
   assert(html.includes('Static rendering, schema and escaping checks do not establish browser layout'));
-  assert(html.includes('Hardware and isolated Kubernetes acceptance remain open'));
+  assert(html.includes('Kubernetes acceptance has separate evidence. Physical commissioning remains open.'));
   assert(html.includes('historical artifact, not a live operational dashboard'));
   for(const q of report.requirements)assert(html.includes(escape(q.title)),q.id);
   for(const tag of Object.keys(TAGS))assert(html.includes('<strong>'+tag+'</strong>'),tag);

@@ -64,7 +64,7 @@ async function main(){
         assert(text.includes(q.id+' · '+q.title));
         assert(text.includes('Verified in simulation'));
         assert(text.includes('Hardware: still open'));
-        if(q.id==='T09')assert(text.includes('Isolated cluster: still open'));
+        if(q.id==='T09')assert(text.includes('Cluster exercise: outside this local run'));
       }
 
       const intrusion=section('Independent intrusion reporting — W35');

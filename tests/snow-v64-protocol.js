@@ -147,6 +147,46 @@ test('an earlier real HTTPS poll finishing after a newer poll cannot refresh its
   });
 });
 
+test('protected GET and reply carry USM authPriv flags and call SHA-256 HMAC and AES-128-CFB in both directions', async () => {
+  const dgram = require('node:dgram'), crypto = require('node:crypto'), path = require('node:path');
+  const packageDir = path.resolve(__dirname, '../deploy/snow-v64-protocol');
+  const lib = require.resolve('net-snmp', {paths: [packageDir]});
+  const {Ber} = require(require.resolve('asn1-ber', {paths: [path.dirname(lib)]}));
+  const observed = [], primitives = new Set(), originalSocket = dgram.createSocket, originalCrypto = {};
+  // Keep only protocol metadata and algorithm names. No keys, packet contents,
+  // authentication codes or USM identifiers are retained or printed.
+  try {
+    for (const name of ['createHmac', 'createCipheriv', 'createDecipheriv']) {
+      originalCrypto[name] = crypto[name];
+      crypto[name] = function (algorithm, ...args) {
+        primitives.add(name + ':' + algorithm);
+        return originalCrypto[name].call(this, algorithm, ...args);
+      };
+    }
+    dgram.createSocket = function (...args) {
+      const sock = originalSocket.apply(this, args);
+      sock.on('message', raw => {
+        const r = new Ber.Reader(raw);r.readSequence();assert.equal(r.readInt(), 3);
+        r.readSequence();r.readInt();r.readInt();
+        const flags = r.readString(Ber.OctetString, true)[0], model = r.readInt();
+        if ((flags & 3) !== 3) return; // SNMPv3 discovery exchanges precede the protected GET.
+        const params = new Ber.Reader(r.readString(Ber.OctetString, true));params.readSequence();
+        params.readString(Ber.OctetString, true);params.readInt();params.readInt();params.readString();
+        const macLength = params.readString(Ber.OctetString, true).length;
+        const privacyLength = params.readString(Ber.OctetString, true).length;
+        observed.push({model, macLength, privacyLength, encrypted: r.peek() === Ber.OctetString});
+      });
+      return sock;
+    };
+    await withBench({snmpSecurity: 'authPriv'}, async bench => { assert((await bench.readProtocol('snmp')).usable); });
+  } finally { dgram.createSocket = originalSocket; Object.assign(crypto, originalCrypto); }
+  assert.equal(observed.length, 2);
+  assert(observed.every(p => p.model === 3 && p.macLength === 24 && p.privacyLength === 8 && p.encrypted));
+  for (const alg of ['createHmac:sha256', 'createCipheriv:aes-128-cfb', 'createDecipheriv:aes-128-cfb']) {
+    assert(primitives.has(alg), alg);
+  }
+});
+
 test('SNMPv3 denies unknown users, wrong per-user keys and requests without encryption; current of zero stays usable', async () => {
   for (const snmpCredentialCase of ['wrongUser', 'wrongAuth', 'wrongPrivacy', 'noPrivacy']) {
     await withBench({snmpSecurity: 'authPriv', snmpCredentialCase}, async bench => {

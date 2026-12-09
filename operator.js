@@ -7,6 +7,7 @@
   const styles={facility:['#1267a0',''],it:['#202c34',''],cooling:['#384650','9 5'],heat:['#475661','2 4'],limit:['#707b84','16 6'],
     rack_inlet_c:['#253a4a',''],server_room_c:['#253a4a','8 3'],tcs_supply_c:['#253a4a','']};
   let history,pod,window,frames,index;
+  let guideById;
   function element(tag,text){
     const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;
   }
@@ -113,8 +114,9 @@
       ['TX-01 · ELE-301',number(f.transformerLimitKW)+' kW at captured power factor'],
       ['PM-01 utility · ELE-301',number(f.power.facility)+' kW'],
       ['Busways A and B · ELE-302',(f.connectedFeedA?'A available':'A lost')+' · '+(f.connectedFeedB?'B available':'B lost')],
-      ['Servers + networking · ELE-302',number(f.power.it)+' kW'],
+      ['Servers + networking · ELE-302',number(f.power.it)+' kW · '+f.loadMode],
       ['Cooling + heaters · '+(pod.profile==='XS'?'MEC-101':'P-001'),number(f.power.cooling)+' kW'],
+      ...(pod.profile==='XS'?[['HTR-103 louvre',f.heaterStages+' / 3 stages · '+number(f.louvreHeaterKW)+' kW']]:[]),
       ['Greenhouse delivery · GRH-001',number(f.power.heat)+' kWth'],
       ['Local alarm observations · CTL-601 / FIR-401',f.alarm.status+' · '+f.alarm.active.length+' active']
     ]);
@@ -130,6 +132,9 @@
     if(!context&&a.id==='storm')context=f.weather+'. Compare cooling and heater demand to the earlier captures.';
     if(!context)context='Compare this observation with the previous capture and its alarm events.';
     row.append(summary,element('p',f.at+' s · '+context));
+    const guidance=guideById.get(a.id);
+    if(guidance)row.append(element('div',guidance.guidance));
+    if(a.manualRow)row.append(element('small','Snow Power manual · '+a.manualRow));
     row.addEventListener('pointerenter',ev=>{if(ev.pointerType==='mouse')row.open=true;});
     row.addEventListener('pointerleave',()=>{if(!row.contains(document.activeElement))row.open=false;});
     return row;
@@ -184,6 +189,14 @@
     if(!response.ok)throw Error('Replay unavailable');
     history=await response.json();
     if(history.mode!=='SIMULATED_HISTORICAL_REPLAY'||history.version!==1)throw Error('Unexpected replay format');
+    const guide=history.alarmGuide??[];
+    guideById=new Map(guide.map(g=>[g.id,g]));
+    if(guide.length) {
+      table(byId('guide-rows'),['Priority','Alarm','Operator guidance','Manual reference'],
+        guide.map(g=>[mark(g.priority),g.id,g.guidance,g.manualRow]));
+    } else {
+      byId('alarm-guide').querySelector('summary').textContent='Guidance unavailable for this replay';
+    }
     selectWindow();
     byId('load-status').textContent='Generated fixture captures · electrical kW and thermal kWth use separate boundaries. No instrument or farm is connected.';
     byId('replay').hidden=false;

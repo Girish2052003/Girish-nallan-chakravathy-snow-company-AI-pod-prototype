@@ -28,7 +28,41 @@ async function loadSources(directory) {
   return sources;
 }
 
-async function editorRun(sources) {
+function installFrameCapture() {
+  globalThis.captureReferenceFrame = function frame(devices, profile, atSeconds, omitted) {
+    return {schema: 'snow.public-editor-observations/1', profile, atSeconds, parts: devices.map(p => {
+        const readings = Object.create(null);
+        function omit(key, reason) { omitted.push({id:p.id, path:key, reason}); }
+        function collect(key, value, ancestors) {
+          if (value === null || typeof value === 'boolean' || Number.isFinite(value) ||
+              typeof value === 'string' && value.length <= 160) {
+            readings[key] = value;
+            return;
+          }
+          if (!value || typeof value !== 'object') { omit(key, 'NO_FINITE_BOUNDED_SCALAR'); return; }
+          if (ancestors.has(value)) { omit(key, 'CYCLIC_REFERENCE'); return; }
+          if (!(Array.isArray(value) || [null,Object.prototype].includes(Object.getPrototypeOf(value)))) {
+            omit(key, 'NON_DATA_OBJECT'); return;
+          }
+          if (ancestors.size > 8) { omit(key, 'DEPTH_LIMIT'); return; }
+          const entries = Object.entries(value);
+          if (!entries.length) { omit(key, 'EMPTY_CONTAINER'); return; }
+          ancestors.add(value);
+          for (const [member, child] of entries) {
+            const next = key ? key+'.'+member : member;
+            if (next.length > 128 || !/^[a-zA-Z0-9_-]+$/.test(member) ||
+                ['__proto__','prototype','constructor'].includes(member)) omit(next, 'UNSUPPORTED_PATH');
+            else collect(next, child, ancestors);
+          }
+          ancestors.delete(value);
+        }
+        collect('',p.rt,new Set());
+        return {id: p.id, kind: p.kind, tag: p.tagName, readings};
+      })};
+  };
+}
+
+async function runInEditor(sources, task, args, requireFullInventory = false) {
   const {chromium} = require('playwright');
   const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || undefined,
     args: ['--disable-dev-shm-usage']});
@@ -50,8 +84,25 @@ async function editorRun(sources) {
       return route.fulfill({contentType: 'text/javascript', body: sources.get(file)});
     });
     const page = await context.newPage();
+    await page.addInitScript(installFrameCapture);
     await page.goto(virtualOrigin);
-    const result = await page.evaluate(async () => {
+
+    let timer;
+    let result;
+    try {
+      result = await Promise.race([
+        page.evaluate(task, args),
+        new Promise((_, reject) => { timer = setTimeout(() => reject(Error('EDITOR_RUN_TIME_LIMIT')), 120000); })
+      ]);
+    } finally { clearTimeout(timer); }
+
+    assert.deepEqual([...blocked], []);
+    if (requireFullInventory) assert.deepEqual([...loaded].sort(), [...sources.keys()].sort());
+    return {browser: browser.version(), browserExternalRequests: 0, ...result};
+  } finally { await browser.close(); }
+}
+
+async function referenceBoards() {
       const {buildXSPod, buildXSBambahus, build40ftPod} = await import('./pod/layouts.js');
       const {resetWorld, WORLD, solvePod} = await import('./pod/solver.js');
       const {CATALOG} = await import('./pod/catalog.js');
@@ -98,40 +149,8 @@ async function editorRun(sources) {
               : r.liquid ? {kind:'WATER', deliveredKW:r.liquid.farm[0]?.gh?.delivered ?? null} : null};
         }
         const omitted = [];
-        function frame() {
-          return {schema: 'snow.public-editor-observations/1', profile: profile === 'P40' ? 'P40' : 'XS',
-            atSeconds: WORLD.simTime, parts: devices.map(p => {
-              const readings = Object.create(null);
-              function omit(key, reason) { omitted.push({id:p.id, path:key, reason}); }
-              function collect(key, value, ancestors) {
-                if (value === null || typeof value === 'boolean' || Number.isFinite(value) ||
-                    typeof value === 'string' && value.length <= 160) {
-                  readings[key] = value;
-                  return;
-                }
-                if (!value || typeof value !== 'object') { omit(key, 'NO_FINITE_BOUNDED_SCALAR'); return; }
-                if (ancestors.has(value)) { omit(key, 'CYCLIC_REFERENCE'); return; }
-                if (!(Array.isArray(value) || [null,Object.prototype].includes(Object.getPrototypeOf(value)))) {
-                  omit(key, 'NON_DATA_OBJECT'); return;
-                }
-                if (ancestors.size > 8) { omit(key, 'DEPTH_LIMIT'); return; }
-                const entries = Object.entries(value);
-                if (!entries.length) { omit(key, 'EMPTY_CONTAINER'); return; }
-                ancestors.add(value);
-                for (const [member, child] of entries) {
-                  const next = key ? key+'.'+member : member;
-                  if (next.length > 128 || !/^[a-zA-Z0-9_-]+$/.test(member) ||
-                      ['__proto__','prototype','constructor'].includes(member)) omit(next, 'UNSUPPORTED_PATH');
-                  else collect(next, child, ancestors);
-                }
-                ancestors.delete(value);
-              }
-              collect('',p.rt,new Set());
-              return {id: p.id, kind: p.kind, tag: p.tagName, readings};
-            })};
-        }
         const baseline = advance(10);
-        const baselineFrame = frame();
+        const baselineFrame = globalThis.captureReferenceFrame(devices, profile === 'P40' ? 'P40' : 'XS', WORLD.simTime, omitted);
         const model = tag => {
           const part = devices.find(p => p.tagName === tag);
           if (!part) throw Error('Missing fixture part ' + tag);
@@ -150,7 +169,8 @@ async function editorRun(sources) {
           result.ashSamples = [];
           function ashCapture(seconds) {
             const response = advance(seconds);
-            const readings = devices.filter(p => p.kind === 'SENSOR').map(p => [p.s.point, p.rt.val]);
+            const readings = devices.filter(p => p.kind === 'SENSOR').map(p =>
+              [p.s.point, p.rt.online === true ? p.rt.val : null]);
             result.ashSamples.push({at: WORLD.simTime, readings, editorAsh: response.ash});
             return response;
           }
@@ -181,12 +201,9 @@ async function editorRun(sources) {
         cases[profile] = result;
       }
       return {catalog, cases};
-    });
-    assert.deepEqual([...blocked], []);
-    assert.deepEqual([...loaded].sort(), [...sources.keys()].sort());
-    return {browser: browser.version(), browserExternalRequests: 0, ...result};
-  } finally { await browser.close(); }
 }
+
+function editorRun(sources) { return runInEditor(sources, referenceBoards, null, true); }
 
 function compare(result) {
   for (const [variant, r] of Object.entries(result.cases)) {
@@ -282,4 +299,5 @@ async function main() {
     Object.keys(result.catalog).length+' catalogue kinds, no external browser requests');
   for (const [k,v] of Object.entries(result.cases)) console.log(k, v.inventory.parts.length+' devices', v.inventory.wires.length+' wires');
 }
+module.exports = {loadSources, runInEditor, editorRun, compare, pins};
 if (require.main === module) main().catch(e=>{console.error(e);process.exitCode=1;});

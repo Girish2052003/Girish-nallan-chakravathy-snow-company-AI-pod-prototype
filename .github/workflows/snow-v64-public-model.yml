@@ -1,0 +1,46 @@
+name: Snow public educational model replay
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/snow-v64-public-model.yml'
+      - 'scripts/*snow-v64*'
+      - 'evidence/snow-v64/**'
+      - 'runtime/snow-v6/**'
+      - 'model/snow-power.js'
+      - 'tests/snow-v64-*.js'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/snow-v64-public-model.yml'
+      - 'scripts/*snow-v64*'
+      - 'evidence/snow-v64/**'
+      - 'runtime/snow-v6/**'
+      - 'model/snow-power.js'
+      - 'tests/snow-v64-*.js'
+
+permissions:
+  contents: read
+
+jobs:
+  pinned-model-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Check verifier rejection controls
+        run: node tests/snow-v64-public-model.js
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/snow-public-js" --ignore-scripts --no-audit --no-fund --save-exact playwright@1.58.0
+          echo "NODE_PATH=$RUNNER_TEMP/snow-public-js/node_modules" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/snow-public-js/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Replay pinned public model and compare stored readbacks
+        run: node scripts/verify-snow-v64-public-model.js

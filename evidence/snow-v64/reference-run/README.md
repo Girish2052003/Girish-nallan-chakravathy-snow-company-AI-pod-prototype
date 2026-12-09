@@ -1,0 +1,5 @@
+# Early PR 7 software reference run
+
+[GitHub job 148572527543](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/48379281882/job/148572527543) passed all 47 preserved commands and all 16 extension commands on tree `a261698a106c4b03a2d62db5f59599f2ebdb5025`. The [receipt](receipt.json) identifies every command, exit status and raw log digest, the tested merge commit, both manifests, and the [original ZIP](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/48379281882/artifacts/16323534985). The ZIP digest and CRCs, all 63 command log hashes, all 1,183 tracked source hashes, identical requirement wording and IDs for all 172 rows, and 13 extension groups were checked. Every field acceptance flag is false. These results belong to the early PR tree.
+
+The protected demo is one of the 16 extension commands. The receipt identifies its raw log and hash. The report covers local software and synthetic measurements. Separate Kubernetes and network jobs supply their own evidence.

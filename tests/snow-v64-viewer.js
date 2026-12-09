@@ -15,7 +15,17 @@ async function main(){
   assert.equal(instantRatio(20,10).value,2);
   let boundaries=0,comparisons=0;
   for(const p of history.profiles){
-    assert.equal(p.frames.length,121);
+    assert.equal(p.frames.length,p.profile==='XS'?137:121);
+    if(p.profile==='XS'){
+      const burst=p.frames.filter(f=>f.loadMode==='Synchronized training');
+      assert.equal(burst.length,16);
+      for(const f of burst)assert(f.servers.every(s=>s.kW===(f.at%2?7.15:14.3)));
+      for(const [at,kW] of [[2340,0],[2400,1.1],[2580,2.2],[2760,3.3],[3000,0]]){
+        const f=p.frames.find(s=>s.at===at);
+        assert.ok(Math.abs(f.louvreHeaterKW-kW)<1e-9);
+        assert.equal(f.power.cooling,7+kW);
+      }
+    }
     for(const frame of p.frames){
       const c={P1:0,P2:0,P3:0};
       for(const row of frame.alarm.active)c['P'+row.priority]++;

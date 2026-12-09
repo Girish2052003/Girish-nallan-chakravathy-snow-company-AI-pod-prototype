@@ -1,0 +1,129 @@
+{
+  "app": "snow-silicon",
+  "version": 3,
+  "savedAt": "2026-12-09T00:00:00Z",
+  "meta": {
+    "pod": "xs",
+    "weather": "mild"
+  },
+  "placed": [
+    {
+      "id": "F1",
+      "kind": "FARM_DB",
+      "x": 0,
+      "y": 0,
+      "s": {
+        "tag": "F1"
+      }
+    },
+    {
+      "id": "C1",
+      "kind": "CABLE_LV",
+      "x": 240,
+      "y": 0,
+      "s": {
+        "tag": "C1",
+        "m": 10,
+        "mm2": 240
+      }
+    },
+    {
+      "id": "M1",
+      "kind": "METER",
+      "x": 480,
+      "y": 0,
+      "s": {
+        "tag": "M1"
+      }
+    },
+    {
+      "id": "B1",
+      "kind": "MCB1",
+      "x": 720,
+      "y": 0,
+      "s": {
+        "tag": "B1",
+        "ph": 1,
+        "In": 16,
+        "rcd": 30
+      }
+    },
+    {
+      "id": "S1",
+      "kind": "SOCKET",
+      "x": 960,
+      "y": 0,
+      "s": {
+        "tag": "S1",
+        "tool": 1
+      }
+    },
+    {
+      "id": "X1",
+      "kind": "FAULT",
+      "x": 1200,
+      "y": 160,
+      "s": {
+        "tag": "X1",
+        "mode": "off"
+      }
+    }
+  ],
+  "wires": [
+    {
+      "id": "W1",
+      "from": {
+        "comp": "F1",
+        "pin": "out"
+      },
+      "to": {
+        "comp": "C1",
+        "pin": "in"
+      }
+    },
+    {
+      "id": "W2",
+      "from": {
+        "comp": "C1",
+        "pin": "out"
+      },
+      "to": {
+        "comp": "M1",
+        "pin": "in"
+      }
+    },
+    {
+      "id": "W3",
+      "from": {
+        "comp": "M1",
+        "pin": "out"
+      },
+      "to": {
+        "comp": "B1",
+        "pin": "in"
+      }
+    },
+    {
+      "id": "W4",
+      "from": {
+        "comp": "B1",
+        "pin": "out"
+      },
+      "to": {
+        "comp": "S1",
+        "pin": "in"
+      }
+    },
+    {
+      "id": "W5",
+      "from": {
+        "comp": "X1",
+        "pin": "tap"
+      },
+      "to": {
+        "comp": "S1",
+        "pin": "in"
+      }
+    }
+  ]
+}

@@ -57,6 +57,7 @@ function verify(out,baselineFile){
   manifest.passed=manifest.results.every(r=>r.passed)&&manifest.sourceUnchanged;
   fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
   assert(manifest.passed,'See raw logs and manifest');
+  assert.equal(fs.readFileSync(path.join(root,'docs/snow-v64-requirement-index.md'),'utf8'),require('./render-snow-v64-index').render(),'Stale requirement index');
   const rows=read(path.join(root,map.baseline)).requirements;
   const ids=new Set(rows.map(r=>r.id));assert.equal(ids.size,172);assert.equal(ids.size,rows.length);
   for(const group of map.groups)for(const id of group.extends)assert(ids.has(id),id);

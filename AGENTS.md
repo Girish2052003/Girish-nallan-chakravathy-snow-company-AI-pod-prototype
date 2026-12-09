@@ -1,4 +1,7 @@
 # Repository instructions for coding agents
+
+Start engineering-brief changes with [the V6.4 handoff](docs/snow-v64-acceptance.md). Retain source locators, separate profile definitions and tests for positive and denied outcomes. Extend the evidence map when a new test closes a prior gap. A public manual conflict requires evidence for the selected reference and a recorded question for the field owner.
+
 Start with PLAN.md. This is an independent proposal for Snow, not an official company repository or production control system. The repository is public. Never put private Snow documents, personal/customer/site data, credentials, API keys or proprietary hardware register maps here. Do not fetch restricted material without permission.
 
 ## Mission

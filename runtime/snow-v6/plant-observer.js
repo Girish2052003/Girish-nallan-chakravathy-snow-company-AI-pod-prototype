@@ -281,7 +281,7 @@ function runPlantExercise() {
       'TT-101': 1, 'MT-101': 95, 'TT-131': 9}).map(([tag, value]) => ({tag, value, unit: sensors.TAGS[tag].unit}))});
   const capPoint = {quality: 'SIMULATED', hasServers: true, tcsFlow: true, roomC: 33, tcsC: 45};
   return {scope: SCOPE, requirements: [...REQUIREMENTS], fieldAccepted: false, physicalWrites: 0,
-    phases: {noFlow: observeRackIntervals([10, 11].map((end, i) => ({start: i ? 10 : 0, end,
+    phases: {optionalSources: require('./optional-power').optionalSourceExercise(), leakMargin: require('./leak-exercise').runLeakExercise(), noFlow: observeRackIntervals([10, 11].map((end, i) => ({start: i ? 10 : 0, end,
       quality: 'SIMULATED', busy: true, tcsPumpAvailable: false, rackValvesOpen: true, roomC: 25, tcsC: 45}))),
       airLoops: observeAirLoops(sensorFrame, 0, {clearAirPath: true, fansAvailable: 2, serverAirDemandM3h: 19000}),
       editorCap: observeEditorCaps([0, 14, 15, 75].map(at => ({...capPoint, at, roomC: at === 75 ? 25 : 33})), 75),

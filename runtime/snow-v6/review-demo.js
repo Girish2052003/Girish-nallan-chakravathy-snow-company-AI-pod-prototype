@@ -74,13 +74,15 @@ async function runDemo({progress=()=>{},protectedSnmp=false}={}){
   let wall=3000000,noc,authority,coordinator;
   const clock=()=>wall;
   const signing=key();
-  const report={version:'6.2',mode:'SIMULATION_ONLY',result:VERIFIED,
+  const report={version:'6.2',implementationRelease:'6.4',mode:'SIMULATION_ONLY',result:VERIFIED,
     physicalWrites:0,externalAlerts:0,productionConnections:0,clusterExecuted:false,
     topology:{initial:{pods:['XS-01'],nocCount:1},expanded:{pods:['XS-01','L-02'],nocCount:1},
       logicalNocServices:['signed outbound telemetry receiver','signed workset coordinator'],
       preauthorizedFutureSite:'L-02 is an immutable allowlist entry; its edge starts only in phase 2'},
     phases:[],checks:[],timeline:[],requirements:[],scope:{
-      real:['loopback TCP/UDP/HTTP reads','Ed25519 signatures','SQLite persistence','local CPU thread termination and results'],
+      real:['FC04 over loopback TCP and instrument reads over UDP','mutually authenticated TLS Redfish readings',
+        protectedSnmp?'SNMPv3 authPriv over UDP':'SNMPv2c loopback compatibility reader','Ed25519 signatures','SQLite persistence',
+        'Nine synthetic cap endpoints with independent readbacks','local CPU thread stop, checkpoint migration and resumed result'],
       simulated:['electrical and cooling state','protocol values','fibre/4G selection','device inventory','seconds on plant timeline'],
       assumptions:['One trusted local operator, one SQLite writer and honest fixture workers.',
         'An authentic key does not attest physical truth. No production VPN or field TLS is exercised.',
@@ -533,6 +535,9 @@ async function runDemo({progress=()=>{},protectedSnmp=false}={}){
     report.checkpointTransfer=await require('./checkpoint-demo').runCheckpointDemo();
     report.plantExercise=require('./plant-observer').runPlantExercise();
     report.protectionExercise=require('./protection-observer').protectionDemo();
+    report.fieldDiagnostics=require('./field-diagnostics').fieldDiagnosticDemo();
+    report.xsServiceExercise=require('./xs-service').xsServiceExercise();
+    report.electricalStudy=require('./electrical-study').runElectricalStudy();
     pass('intrusion','W35: independent IDS-to-NOC and IDS-to-BMS delivery, with local hold and durable replay',intrusion);
     report.scope.assumptions.push('The IDS subsection is a separate bounded XS-01 reporting exercise with its own fixture clock and recipients; its captured times are not merged into the plant timeline.');
 
@@ -566,7 +571,7 @@ async function runDemo({progress=()=>{},protectedSnmp=false}={}){
     report.sourceGaps=['Supplier specifications require authorized access.',
       'Public model values are not field protection settings; contradictory heater/power ratings remain unresolved.',
       'Published website examples and workload performance are proposals or scripted demonstrations.',
-      'No Kubernetes, physical device, real alert or safety-reset result is claimed.'];
+      'This local report records no Kubernetes execution or site acceptance. Separate CI receipts document isolated cluster and network runs. Physical equipment, site alert receipt and protective resets require external acceptance.'];
     return report;
   }finally{
     for(const site of sites)await site.worker?.close();
