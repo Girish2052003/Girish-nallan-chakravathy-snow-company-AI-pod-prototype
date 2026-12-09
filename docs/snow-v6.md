@@ -1,4 +1,7 @@
 # Snow Power V6 reference demo
+
+This was the first test with one XS pod and one control room. The first command runs the demo. The second runs the meter test. To run the full project today, start with the [main guide](../README.md).
+
 **Simulation only.** Baseline V5 commit 7021425cc08297d6edfc8d6bbfbd1e42615bee49. V6 is additive; it does not replace V5 dispatch, protective policy, tenant admission or investor interfaces.
 
 ## Run from the repository root with Node 24

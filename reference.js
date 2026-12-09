@@ -13,7 +13,7 @@ function showReading(){
     const cell=document.createElement('td');cell.textContent=value===null?'Unknown':String(value);
     tr.append(name,cell);tbody.append(tr);
   }
-  byId('empty').textContent=part?(values.length?'':'The editor returned no scalar readings for this component.'):'No matching component.';
+  byId('empty').textContent=part?(values.length?'':'This part has no individual readings to show.'):'No matching component.';
 }
 function filter(){
   const text=byId('filter').value.trim().toLowerCase(),select=byId('part'),prior=select.value;

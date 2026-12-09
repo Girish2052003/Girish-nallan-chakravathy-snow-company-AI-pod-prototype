@@ -1,21 +1,21 @@
-# Field diagnostics in the XS demonstration
+# Trace an XS fault from the readings
 
-The protected report includes an example from Snow Power’s *Fault-finding playbook* (article `field-faults`, first table). The example traces a lost A-side busway past a live outgoing breaker to a missing feeder-cable output. A stationary fan and a rising rack inlet illustrate how a second fault can contribute to the same incident. [Public field manual](https://power.snowpod.eu/) · [Public article module](https://power.snowpod.eu/pod/manual/field.js)
+In the protected demo, the A-side power rail loses power even though the switch feeding it still reports on. The cable output is missing. A fan has also stopped, and the air entering the rack is getting warmer. The reader lists the evidence for each possible cause. When the evidence fits two causes it keeps both on screen. The source is Snow Power's *Fault-finding playbook*, article `field-faults`, first table. [Public field manual](https://power.snowpod.eu/) · [Article file](https://power.snowpod.eu/pod/manual/field.js)
 
-`inspectFieldFaults(frames, now)` accepts an ordered series of observations for one fictional XS pod, board configuration, server, tap-off and service circuit. Each frame includes `asset`, `configuration`, `profile: 'XS'`, integer time `at`, `quality: 'SIMULATED'`, and `points`. A point can carry its own `{value, at, quality}`. Omitted readings and observations older than the fixture's 60-second window have unknown values. Temperatures use °C. Boolean electrical inputs represent independently supplied local readbacks. The result records the observations and expected values behind each candidate. [Implementation](../runtime/snow-v6/field-diagnostics.js)
+1. Run `node tests/snow-v64-field-diagnostics.js` from the main project folder.
+2. Open **Branch circuit observations** in the [engineering report](../evidence/snow-v64/showcase/report.html).
+3. Find the row for a lost A or B feed. Compare what the switch, cable and end of the rail each report. A dead rail alone cannot identify which one failed.
 
-| Manual table row | Evidence evaluated |
-| --- | --- |
-| 2 | Main busbar and both downstream busways dark. Supply-chain candidates distinguish generation availability, substation feeder, RMU, fuse-switch and Q0 using upstream indications. |
-| 3 | Dead A or B busway with live busbar. Independent breaker, cable output and end-feed observations distinguish each side. |
-| 4 | One side of a dual-fed server absent. Tap-off, PDU input and server cord readbacks distinguish local faults from a lost upstream busway. |
-| 5 | Two or more increments at the same tap-off within the observation window. A separate busway readback establishes feed loss. Cap enablement, switch status, BMS LAN and server reachability distinguish candidate explanations. A counter reset or missing acquisition starts a new window. |
-| 6–7 | A powered stationary fan is compared with speed signal delivery and fan response. Two distinct inlet temperatures establish a rising trend. The diagnostic compares fans, damper supply and tracking, and the mixing sensors. |
-| 8 | A circuit RCD status and independently observed residual-current indications distinguish tool and cable candidates. The same symptom with no localization evidence leaves the cause unresolved. |
-| 9 | After a simulated local EPO observation and completed response capture, separate ST and RPO readbacks distinguish shunt-trip and UPS paths. An interrupt at just one endpoint remains visible. |
-| 10 | A running BMS reporting zero visible sensors can be compared against a complete, uniquely identified sensor-wire inventory and shared bus status. Disagreement with locally visible sensors is surfaced. |
-| 11 | A TT indication compared with the simulated transformer star-to-MET bond can support a missing bond or reveal conflicting observations. |
+| Manual row | Question the test asks |
+|---|---|
+| 2 | The main power bar and both rails are dark. Which upstream readings support a loss of generation, a substation feeder issue, or a problem at the ring main unit (RMU), fuse-switch or main switch Q0? |
+| 3 | The main bar has power but one rail is dark. What do the breaker, cable output and end of that rail report? Compare A and B separately. |
+| 4 | One server feed is missing. Does the fault appear at the rail, the tap-off, the power distribution unit (PDU) or the server cord? |
+| 5 | The same branch trip count increased at least twice. Is a feed actually down? Can the controller still reach the switch and server? Is the power cap enabled? A missing reading or reset count starts a new counting window. |
+| 6–7 | Is the powered fan receiving its speed request? Is it turning? Do two inlet readings show a rise? Check damper power, position and mixing sensors too. |
+| 8 | The leakage protection device (RCD) tripped. Do separate observations point to a tool or cable? If the location is unknown, the cause stays open. |
+| 9 | After a simulated local emergency power-off (EPO), did both the switch trip input (ST) and backup supply stop input (RPO) respond? One response cannot establish the other. |
+| 10 | The running controller reports no sensors. Do the individually identified wires and shared sensor bus agree? A partial list cannot establish loss of every sensor. |
+| 11 | A TT earthing indication appears. Does the reading for the transformer star-to-main-earth-terminal (MET) bond support that result or contradict it? |
 
-Multiple supported candidates remain visible. A supported candidate with unobserved alternatives is labeled separately. Empty, stale and contradictory inputs preserve uncertainty. The code has no field command channel. Site fault localization, wiring inspection, and physical protective tests require independent evidence.
-
-Run `node tests/snow-v64-field-diagnostics.js` for individual location witnesses, both feed paths, split EPO response, incomplete inventory, competing hypotheses, stale samples, counter resets and cross-asset/configuration rejection. [Executable tests](../tests/snow-v64-field-diagnostics.js)
+**How readings enter the check.** `inspectFieldFaults(frames, now)` takes readings in time order for one model XS pod, board setup, server, tap-off and service circuit. A frame includes `asset`, `configuration`, `profile: 'XS'`, whole-second time `at`, `quality: 'SIMULATED'` and `points`. A point can carry its own `{value, at, quality}`. Temperatures use °C. Each electrical status comes from a separate model reading. Omitted values and readings older than 60 seconds are unknown. Tests also cover contradictory inputs, counter resets and readings from the wrong asset or setup. Finding a physical fault still requires qualified inspection. [Implementation](../runtime/snow-v6/field-diagnostics.js) · [Executable tests](../tests/snow-v64-field-diagnostics.js)

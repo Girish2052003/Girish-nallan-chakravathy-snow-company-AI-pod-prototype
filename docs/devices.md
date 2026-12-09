@@ -1,24 +1,54 @@
-# Pod gateways, sensors and farm controls
+# Try the sensors and farm heat controls
 
-The distributed demo starts five independent Node gateway processes beside a single central service. Two gateways use the XS air profile, three use the 40 ft water profile. Across the fleet the service registers 134 pod-specific point bindings. The inventory is a proposed synthetic commissioning example. Snow has not supplied these sensor choices, addresses, state polarities or thresholds.
+The fleet demo starts five small programs on your computer. Each acts as the local controller (gateway) at a pod and talks to one central service. Two pods move heat with air. Three 40 ft pods use water. Together they report 134 points. This list uses example sensors, addresses, switch states and limits chosen for the demo. [Protected reads on the XS and P40](snow-v64-device-reads.md)
 
-Run `node runtime/demo.js` and open the URL printed at startup. Use `--mtls` to pass the five gateways through the optional mutual-TLS relay with distinct client identities. This option requires OpenSSL in PATH. Watch **Gateway** and **Sensors** while entering the following lines, one at a time, in the same terminal. The first command asks the synthetic gateway to pause its outgoing connection. Its own sampling, cabinet, thermostat and workload-protection loop continue.
+## Add a test sensor to a farm inventory
+
+You can give a farm a new sensor ID and see its first reading. This offline exercise uses two local files. One lists the sensors the operator approves. The other contains readings from pretend devices. It opens no network connections. The live farm demo keeps its fixed 134-point message format.
+
+1. From the project folder run the first two commands below in your terminal. Use new file names if those files already exist. Each command creates an editable JSON list outside the repo.
+2. Run the third command. Under `discovered`, look for `greenhouse-probe-2` at XS-01 with 18.5 °C. Under `quarantine`, look for `visitor-probe` with `NO_APPROVAL`. Under `missing`, the approved meter at L-03 has sent nothing.
+3. Open the **approved** file in a text editor. Copy its first object and change only its `deviceId` to `visitor-probe`. Keep commas between the objects. Save and run the third command again. Both probes now appear with their own readings. Remove the new approval and run again to put the visitor back in quarantine.
+4. To try the missing meter, add the object below to the **seen** list and run the third command. The new meter now reports 49.9 Hz. If you put a known ID in the seen file twice, both copies stay in quarantine. A missing or unreadable frame also stays there.
+
+```sh
+node runtime/sensor-inventory.js --example approved > ../snow-approved.json
+node runtime/sensor-inventory.js --example observed > ../snow-seen.json
+node runtime/sensor-inventory.js ../snow-approved.json ../snow-seen.json
+```
+
+```json
+{"podId":"L-03","deviceId":"extra-meter-1","point":"grid_frequency","adapter":"modbus","frame":{"words":[499]}}
+```
+
+Choose the point and adapter from that pod's [profile list](points.json). The seven local readers cover Modbus, OPC UA, BACnet, MQTT, SNMP, Redfish and DCGM. For `grid_frequency` the adapter name in the editable files is `modbus`. The point list names its separate socket bench. Each valid row in the report has the site, owner, unit and simulated value. A wrong pod, wrong point, changed binding or missing permission stays out of the accepted list. A bad approval file stops the run, so no partial set of permissions takes effect.
+
+Run `node --test tests/points.test.js` to check all seven readers, changed permissions, absent readings, duplicate IDs and the complete file exercise. The [signed identity exercise](snow-v64-device-reads.md) covers the separate engineering devices. Connecting real sensors would need site-approved identities, addresses and calibration.
+
+## Disconnect a pod and give it a leak
+
+Run `node runtime/demo.js` from the main folder. Open the address it prints. To try a separate encrypted link for each pod, add `--mtls`. That option needs OpenSSL. Select the pod and expand **All sensor and device readings** under **Gateway readings**. Enter these commands one at a time in the terminal where you started the demo. The first step pauses outgoing messages. The pod can still check its sensors and stop its own jobs.
 
 | Enter in the gateway console | Observe |
 | --- | --- |
-| `offline L-03` | Frames accumulate at the eastern gateway. Central knowledge remains at its last acknowledged observation and ages. |
-| `signal L-03 leak_detected true` | The leak sensor has a valid boolean reading. The local gateway latches a hold, lights its simulated cabinet alarm and drops its dummy work IDs immediately. |
-| `status L-03` | Inspect the local reason, worker, pending frame count and last receipt. These are available while transport is paused. |
-| `online L-03` | The gateway replays its queue over HTTP and validates its acknowledgements. Central shows the fault and redistributes eligible work under the model constraints. |
-| `review L-03` | The active leak indication prevents local release. |
-| `signal L-03 leak_detected false` then `review L-03` | The restored local input allows explicit local release. Central keeps its own hold until the simulated recovery review on the dashboard. |
-| `temp L-03 15` and later `temp L-03 21` | The farm thermostat changes its request and reports feedback after the following sample. Central receives the greenhouse temperature. |
+| `offline L-03` | Reports start to build up at the eastern gateway. The centre shows the last report it received and how old it is. |
+| `signal L-03 leak_detected true` | The leak sensor reports true. The gateway holds work, lights the local demo alarm and clears its dummy jobs. |
+| `status L-03` | Check the reason, running jobs, waiting reports and last receipt. You can read these while offline. |
+| `online L-03` | The pod sends its saved reports and checks each receipt. The centre sees the fault and moves jobs that can run elsewhere. |
+| `review L-03` | The leak is still active, so the gateway keeps the hold. |
+| `signal L-03 leak_detected false` then `review L-03` | After the local leak clears, the local review can release the hold. The centre still needs its separate recovery review on the dashboard. |
+| `temp L-03 15` and later `temp L-03 21` | Watch the farm thermostat change its heat request. Its feedback follows one sample later. The centre receives the indoor temperature. |
 
-Try `fault XS-04` to make the XS fan reading malformed. `repair XS-04` restores the fixture. `fault POD POINT` and `repair POD POINT` select any point in that profile, while `signal POD POINT value` changes an interlock, a farm availability boolean or the required coolant flow/fan speed fixture. A bad critical reading and a valid but adverse safety status both latch local protection. A failed noncritical bed temperature remains visible with value null. All local loops and effects are simulated. The dashboard's gateway fault/repair and transport controls go through the launcher to a specific child. Local release is available at the console. The separate fleet scenarios exercise the central twin. For a full service interruption, enter `stop-central`. The central HTTP listener and database owner close while all five gateways keep sampling. `fault L-03` and `status L-03` still work from the local console. Enter `start-central` to reopen the same port, replay central state, rotate gateway credentials and deliver the queued observations. The launcher represents the demo supervisor and stays running throughout this exercise.
+## Try a bad reading or stop the centre
 
-## Connector inventory
+- Enter `fault XS-04` to break the simulated XS fan reading. Enter `repair XS-04` to restore it. Use `fault POD POINT` and `repair POD POINT` for another point in that pod's profile. `signal POD POINT value` sets a switch, a farm availability flag, required water flow or fan speed.
+- A bad critical reading or a valid danger signal puts the pod on hold. A bad noncritical bed temperature shows `null`. These exercises change the local simulator. Fleet scenarios change the central model.
+- Enter `stop-central`. The service and its database writer close. All five gateways keep sampling. Try `fault L-03` and `status L-03` at the local console.
+- Enter `start-central`. The centre reopens the same port, reads its saved history, gives each gateway a new secret and receives its waiting reports. The launcher stays open throughout.
 
-`runtime/devices.js` is the machine-readable inventory. A binding key consists of site, pod and quantity. Each descriptor declares its unit, fixture type, owner, fixture driver, profile and criticality. Every accepted telemetry frame contains each bound point exactly once. Readings have a quality field and retain observation time on retransmission. A good simulated boolean uses true/false, a measured zero stays zero, and invalid/unavailable readings carry null. The central service also evaluates observation freshness. Calibration remains unset for every synthetic device.
+## What each pod measures
+
+Each point has a site, pod, signal name, unit, data type, owner, reader and importance. A complete report contains each of its pod’s points once. A repeated report keeps the time at which the gateway took the reading. A working switch can report true or false. A measured zero stays zero. A missing or invalid value is `null`. The centre also checks how old the reading is. All devices here use example values. [Device register](../runtime/devices.js)
 
 | Boundary | Fixture signals |
 | --- | --- |
@@ -27,26 +57,32 @@ Try `fault XS-04` to make the XS fan reading malformed. `repair XS-04` restores 
 | XS air | Intake/exhaust temperatures, fan speed, filter differential pressure, vent status and farm extractor |
 | 40 ft water | Supply and return temperatures, flow, pressure, pod pump, leak indication, dry cooler, separate farm pump and modeled tank energy |
 
-The running gateways obtain the frequency point from a real Modbus/TCP read of a synthetic meter bound to an ephemeral loopback port. The remaining drivers translate typed fixture frames for a signed 16-bit Modbus engineering value, OPC UA status/value, BACnet present value, MQTT JSON, SNMP variable, Redfish health and a DCGM gauge. Their compact shapes exercise the normalization contract. Their mappings do not establish full standards conformance, device compatibility or usable industrial addresses. Each gateway is the data source of record for its transmitted values. The shared model supplies prior-receipt estimates of meter power, route status, tank energy, outside temperature, backup and GPU utilization. Other nominal values come from the inventory until a named fault is injected. [Connector bench](connector-bench.md)
+Each gateway gets its frequency reading by sending a real Modbus/TCP request to a simulated meter on a local port. The other readers convert made-up device messages into a common format. They handle a signed 16-bit Modbus value, OPC UA status/value, BACnet present value, MQTT JSON, an SNMP variable, Redfish health and a DCGM gauge. The last centre reply supplies estimates for meter power, route status, tank energy, outside temperature, backup and GPU use. Other normal values come from the register until a test changes them. The gateway records which values it actually sends. Check a real device’s protocol, address and settings against its own manual. [Connector bench](connector-bench.md)
 
-In the farm-owned thermostat fixture, the example room target is 18 °C for the XS profile and 20 °C for the liquid profile. Demand changes to 100% when temperature falls 0.5 °C below the target and to 0% when it rises 0.5 °C above it. Inside that band it retains its prior request. These deliberately chosen demonstration constants describe a two-position thermostat. A bad room sensor suppresses the modeled request. Feedback follows the preceding local cycle. In the liquid profile the farm pump and pod pump have separate identities. The XS has no tank binding. An active smoke/E-stop/protection/leak status, closed XS vent, stopped pod pump, unavailable dry cooler or nonpositive required coolant flow/fan speed causes a conservative synthetic hold. Every real alarm policy, safe position and regulator deadband needs a commissioned owner-approved profile. No device writes or external alarm transmissions are exposed.
+## How the farm requests heat
 
-## Heat-path loss at a working gateway
+The demo thermostat targets 18 °C at an air-cooled XS and 20 °C at a water-cooled pod. It asks for 100% heat when the room falls 0.5 °C below target, and 0% when it rises 0.5 °C above. Between these points it keeps its last request. This gap keeps the switch from changing with every small fluctuation. A bad room reading blocks the heat request. Feedback follows one local cycle later.
 
-Enter `signal L-03 farm_pump_running false` and inspect the liquid pod. The farm circulation loop is unavailable, so the model credits zero direct delivery, tank transfer and backup delivery. The modeled dry cooler can still reject the pod's heat. Enter `signal L-03 dry_cooler_available false` to lose that independent protection path. The gateway and fleet now hold the compute workload until the required restoration and review. For the XS design, `signal XS-01 extractor_running false` cuts the recovered air delivery, while the farm's separate backup can still serve demand if its own status and regulator support delivery.
+The farm water pump and the pod pump have separate readings. The air-cooled XS has no water tank. Active smoke, emergency stop, electrical trip or leak puts the simulated pod on hold. So can a closed XS vent, stopped pod pump, unavailable dry cooler, or a required flow or fan speed at or below zero. The test only changes the model. The real farm owner and installer must agree each alarm, safe position and switching limit before use on site.
 
-The model uses each fresh farm-side request and position feedback separately. With a pending request and a closed regulator, the gateway reports the request while the model withholds delivery credit. A satisfied thermostat requests zero; the snapshot retains estimated heat loss separately. A stale report leaves farm transfer, backup and regulator availability unknown. No heat credit follows from an unknown path. These fixture assumptions need confirmation against the actual hydraulic or air schematic.
+## Turn off one heat path
 
-## Persistence and recovery
+1. Enter `signal L-03 farm_pump_running false`. Direct farm heat, tank transfer and backup delivery all fall to zero. The pod's dry cooler can still release heat outside.
+2. Enter `signal L-03 dry_cooler_available false`. With its independent cooling path lost, the gateway and fleet hold the pod’s compute work until repair and review.
+3. On an air-cooled pod try `signal XS-01 extractor_running false`. Recovered air heat stops reaching the farm. Separate backup can still supply heat when its own path is available and the regulator asks for heat.
 
-By default each launch uses a new temporary state directory. Use `node runtime/demo.js --state-dir /path/to/snow-demo-state` to resume after stopping with `quit`. Per-pod credentials are generated by the service and passed to children through local IPC. Each child writes its capture, local latch, thermostat, fault settings, gateway delivery identity and ordered outbox to its own file with temporary-file replacement. An unanswered transmission retains its exact frame for retry. A duplicate receipt with the matching sequence consumes that frame. On a process restart, a persisted delivery epoch continues until the spool drains; the new process starts with an empty worker.
+Read the heat request and valve feedback separately. When the farm asks for heat with a closed regulator, the model counts zero delivered heat. Once warm enough, the thermostat requests zero. You can still see the estimated heat the room is losing. With an old reading the model treats the farm, backup and regulator as unknown and gives no heat credit. A site test needs the farm’s actual pipe or air layout.
 
-The spool holds 24 unsent frames per pod. On overflow the gateway keeps the head and latest sample, drops a repeated intermediate state preferentially and increments a local loss counter. The central receipt records sequence gaps on reconnect. If every retained frame is a state transition, intermediate transitions can be lost under prolonged backpressure. Latest local state and cumulative alarm count remain on disk. This policy is suitable for a bounded interview demo. A field alarm historian would need separate durable priority capacity, authenticated identities, commissioned loss policy and measured storage retention. Disk power-loss endurance, broker redundancy and real hardware have no evidence from this run.
+## Save the test and try again
 
-## Replayable verification
+Run `node runtime/demo.js --state-dir /path/to/snow-demo-state` to reuse a folder. Enter `quit` to stop. By default the launcher uses a new temporary folder. Each gateway saves its readings, holds, thermostat state, fault settings, stream ID and waiting reports to its own file. It replaces that file in one step. The service passes new pod secrets to the child processes at startup. A restarted gateway keeps its saved stream until the queue drains and starts its worker empty. A missing or incorrect receipt leaves the report ready to retry. The gateway checks the status, sequence, message ID and report fingerprint before removing it. [Outbox guide](outbox.md)
 
-`node --test tests/edge.test.js tests/edge-process.test.js` checks registry and decoder behavior, local trip/repair/review, thermostat hysteresis, missing vs zero, durable retry, ordered delivery under concurrency, bounded queues, and the real five-process path through the central HTTP service. The process tests exercise the default and mutual-TLS modes. Each checks a loopback frequency read from each pod, a locally observed leak during a disconnect, central receipt after reconnection, and independent local/central recovery review.
+Each gateway in this five-pod demo stores up to 24 waiting reports. When full, it keeps the oldest and newest, tries to drop an intermediate repeat first and records a loss count. A long outage can also cost intermediate changes. The centre shows missing sequence numbers. The local disk keeps the latest state and total alarm count. A real alarm history needs its own storage budget, trusted identities, agreed rules for loss and measured retention. Disk power loss and redundant message servers still need separate tests.
 
-## Signal coverage and commissioning
+## Check the results automatically
 
-The fleet registers 19 shared point types, six XS-specific types and nine water-specific types. Expanding these profiles over two XS and three water pods gives 134 bindings. The [point-by-point matrix](points.json) gives the unit, owner and connector for each logical point. It also lists the planned signals and controls that need an as-built inventory, the party supplying that evidence and the bench test that can close the gap. For example, a working synthetic feed-voltage point covers one indication. Three-phase currents, power-factor measurements and meter integration still require a signed meter map and reference readings. Run `node --test tests/points.test.js` to check the matrix against the registered profiles and the fixture decoders.
+Run `node --test tests/edge.test.js tests/edge-process.test.js`. Look for checks on sensor tools, thermostat switching, local hold and review, missing values, retries, message order, storage limits and all five gateways. The process tests cover plain local and encrypted links. Each checks local frequency readings, an offline leak, reconnect and the separate local and central reviews.
+
+## Match the list to a real farm
+
+The register has 19 shared point types, six for air-cooled XS and nine for water-cooled pods. Two XS and three water pods give 134 points. The matrix lists each point’s unit, owner, connector, missing site records and the test for the real equipment. A demo voltage point is one signal. Real phase currents, power factor and meter reads need a confirmed meter map and reference readings. Run `node --test tests/points.test.js` to compare the matrix with the readers and both profiles. [Point list](points.json)

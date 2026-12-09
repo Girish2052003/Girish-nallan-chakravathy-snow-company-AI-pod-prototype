@@ -1,101 +1,136 @@
 # Snow Nexus
 
-A working, independent prototype for Snow's proposed farm-hosted AI network. Start five simulated pod gateways, watch the central scheduler move eligible jobs toward useful heat, then interrupt power, cooling or communications. The gateway console and dashboard show what each side knew during the interruption.
+**Start here, Tim.** This project lets you test how Snow’s farm pods could work together. Start with one small pod and one control room. Watch the pod read its meters, lose its link, keep working locally and send its saved readings when the link comes back. Then add the 40 ft pod and watch a job change hands. The steps below let you test that whole path yourself.
 
-## Demonstrate Tim’s engineering brief
+A **pod** is a container that holds servers. The **control room**, also called the **NOC**, receives reports from the pods. The small **XS** pod uses air to carry heat. The **P40** uses liquid. In this test, programs play the parts of the farm equipment. The programs really send messages, check keys, save data and run small CPU jobs. Heat, GPU power and danger at a farm are modelled.
 
-Start with **[the XS → NOC → 40 ft walkthrough](docs/snow-v64-acceptance.md)**. Download the [completed sample report](evidence/snow-v64/showcase/report.html) or use the command in the walkthrough to generate a fresh one. The guide also links the live multi-farm dashboard, operator console, source-by-source requirement trace and outstanding site decisions.
+## 1. Run the whole test from your browser
 
-![Central dashboard showing five simulated farm gateways and modeled heat and power](evidence/control-room.jpg)
+Use this route first. You can do it on Windows, Mac or Linux. GitHub supplies the test computers. You need a GitHub account to start a new run and download its results.
 
-## Run the investor demonstration (V3 operational candidate)
+1. Open [the project on GitHub](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype). Sign in. If you have write access, stay on this page. Otherwise click **Fork → Create fork**. This gives you a copy you can test. If you already have a copy, use **Sync fork → Update branch**.
+2. Open **Actions** in the copy you want to test. Enable workflows if GitHub asks. In the left menu, click **Test the whole Snow system**.
+3. Click **Run workflow**, choose **main**, then click the green **Run workflow** button. Refresh and open the new run. Keep its page. The short commit ID on that page tells you exactly which version ran.
+4. Wait for **Read the test result**. Open it. Green means all seven groups finished and passed. These groups cover the pod software and screens, one-node and three-node restarts, the network, the published pod model, the company tools, the eight specialist checks and today’s public sources. The result gives you the number of software commands that actually passed.
+5. On the run page, scroll to **Artifacts**. Click the ZIP whose name starts with **snow-v62-regressions-**. Unzip it. Open **v64/report.html** in a browser. This is the report from **your run**. **v64/report.json** contains the readings behind it.
+6. In the same ZIP, open **v64/coverage.json**. Search for a requirement such as **T04**. Each listed check points to its log. Compare the report with the nine rows below. Then open the network and cluster downloads to see what happened outside the two-pod report.
 
-Requires Node.js 22.13+ and OpenSSL for the original mTLS gateways. No npm install or paid API.
+If the final result is red, click the group with the red mark and open its first failed step. For a changed public source, read which page or file differed. The [full test guide](docs/full-test.md) names every group, download and file. It also gives the commands to repeat the software and browser checks on your own Linux machine.
+
+## 2. Know what to look for
+
+The engineering run starts with nine servers in the XS, then adds a 21-server P40. Their design figures are about 136 kW and 257 kW. The separate five-pod farm example uses the farm articles’ planning figures. Choose the two-pod report when checking Tim’s engineering brief. [Source figures and differences](docs/source-register.md)
+
+| Request | What to check in your run | Why it matters |
+|---|---|---|
+| T01 · Keep the pod connected | Cut fibre. Reports use the mobile link. Cut both. The centre shows old data and the pod saves reports. Restore a link and follow the receipts. | Silence from a farm must never look like a fresh, healthy reading. |
+| T02 · Read equipment | Find the XS electricity meter, power strip and server health. Find the P40 heat meter. Open the 12 received device messages to see good, late, missing and bad readings over Modbus, SNMP and Redfish, three ways equipment shares data. | A missing reading needs its own label. Zero is a real measurement. |
+| T03 · Give each device its own key | Find the router, switch and each server’s management computer. Check joining, changing keys, rejection of the old key, and loss of access after restart. There are 11 XS devices and 23 P40 devices. | One device must only be able to speak for itself. |
+| T04 · Bring every alarm to the centre | Follow the 42 manual rows and the extra cooling alarm. Find the priority, pod and separate receipts when each alarm starts and clears. Look at alarms that arrive together too. | The operator needs the most urgent fault first and evidence that it cleared. |
+| T05 · Lose power safely | Watch compute stop. The XS network stays up for eight modelled minutes. After power returns, wait two stable minutes and then 30 seconds between server starts. Follow the old job owner’s stop receipt. | A quiet pod might still own a job. Giving it away too soon can run it twice. |
+| T06 · Limit server power | Lose one XS power feed. All nine servers must report back an 11.7 kW limit within the same ten modelled seconds. Inspect what happens if a server misses the deadline or the management link breaks. | Sending a request alone cannot tell you the server obeyed. |
+| T07 · Keep the settings with each meter reading | Find PM-01 electricity and HM-FARM heat. Change settings, delay a reading, repeat a report and restart. Inspect the recorded time, unit and settings for each value. | The farm needs to know which settings produced the energy total. |
+| T08 · Handle ash and wider danger | Compare the local XS dust sensor with the warning for the region. Try a shared road, fibre or power loss. Check the local hold and the review before return. | A nearby farm can lose a shared service while its own air is still clear. |
+| T09 · Keep local and central jobs separate | Open the separate **snow-v64-node-loss-** ZIP. The XS node stops answering. P40 waits. Find the XS stop receipt before P40 gains the job. | The farm still needs its own protection while the control room is out of reach. |
+
+For step-by-step readings, parts and exact terms, open the [two-pod engineering guide](docs/snow-v64-acceptance.md). For requests beyond the nine, open the [172-row requirement index](docs/snow-v64-requirement-index.md). A row can describe software, a model or a check that still needs a real site.
+
+## 3. Make a new two-pod report on your computer
+
+You can also run the working example yourself. The first download needs internet. Use a terminal, the window where you type commands. Install Git, Node.js **24** with npm, and OpenSSL. On macOS this report also needs Python 3. The browser route above has these tools ready for you. [Node.js download](https://nodejs.org/en/download) · [Git download](https://git-scm.com/downloads)
+
+1. Download the project. Run these lines in order. The second line puts your terminal inside the project folder.
+
+   ```sh
+   git clone https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype.git snow-nexus
+   cd snow-nexus
+   ```
+
+2. Check the tools, install the locked package for reading network devices, then start the test. Keep this terminal in the project folder for the steps below.
+
+   ```sh
+   node --version
+   npm --version
+   openssl version
+   npm ci --ignore-scripts --no-audit --no-fund --prefix deploy/snow-v64-protocol
+   node runtime/snow-v6/showcase.js ../snow-review-01
+   ```
+
+3. Open the **snow-review-01** folder next to **snow-nexus**. Double-click **report.html**. Compare T01–T09 above with this report and the cluster results from section 1. This local command makes the two-pod report. The GitHub run in section 1 includes the clusters. For a second local run, use a new name such as **../snow-review-02**, so you keep the first result.
+
+If you only want to see the layout before you run anything, download and open the [saved example report](evidence/snow-v64/showcase/report.html). Its [data file](evidence/snow-v64/showcase/report.json) records the run that produced it.
+
+## 4. Take the controls yourself
+
+From the same project folder, start the five-pod farm. It gives each pod its own program. The centre can only show a reading after the pod sends it.
 
 ```sh
-node runtime/investor.js --showcase --mtls --state-dir .nexus-investor
+node runtime/demo.js --mtls --port 0
 ```
 
-The launcher opens two local services: the preserved fleet control room (normally port 8000) and the new investor control room (normally port 8001), with five existing simulated pod gateways and seven independent regional CPU worker processes. Open the investor URL printed in the terminal and enter the **viewer** token from the private access file it prints. The showcase executes eight generated-data learning, review, signed artifact delivery and inference workflows through the real authenticated API. Model training and persistence are real; locations, physical infrastructure, sector data, pricing and approvals are illustrative. These are not eight domain-validated AI products. The new company service reads fleet context but does not issue fleet workset leases or control hardware.
+Open the local address the terminal prints. Wait for five `Gateway … started; telemetry acknowledged.` lines. Keep the terminal open. Type the commands below **at the running program’s prompt**, one line at a time. Allow a few seconds for the next reading. The program makes local test certificates so each end can check who is calling.
 
-See [launch and presentation guide](docs/investor-release.md) and [V3 verification evidence](evidence/investor-v3.md). Full-checkout [GitHub acceptance](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/46207685081) passed the original 18 offline suites, both browser suites, the real company backend, the integrated mTLS fleet and eight-workflow showcase, and leased CPU workset execution. The initial local Chromium attempt was blocked, but GitHub Chromium subsequently passed. Gateway workset receipts are measured local CPU batches; their power/thermal effects are still modeled. The combined terminal preserves gateway status, fault, repair, local review, central restart and quit; a dedicated launcher acceptance check is included. Never publish the private access file or state directory.
-
-## Run the interview demo
-
-Use Node.js **22.13 or later** with built-in SQLite. The default run uses local processes, synthetic data and the loopback network. No accounts, API keys or npm installation are needed.
-
-```sh
-node runtime/demo.js
-```
-
-Open **http://127.0.0.1:8000/**. Wait for all five gateways to report. A port conflict can be avoided with `node runtime/demo.js --port 0`. The launcher prints the address. Enter `quit` in the same terminal to stop the processes. Supply `--state-dir /path/to/demo-state` to preserve local records across restarts. A fresh run otherwise gets its own temporary state.
-
-| Try this | What to show |
+| Do this in order | What you should see |
 |---|---|
-| Select **Cold front** and compare the eastern water pod before and after | The destination changes with useful heat, within capacity and tenant constraints. Compare planned jobs with the gateways' last reported worksets. |
-| Trigger the **volcanic exercise** | A fictional footprint affects a pod and shared infrastructure. Check which other farm loses capacity, where portable work goes, whether a pinned reservation moves, and how much heat remains available. Open the warning inbox to compare operator acknowledgement and the affected cabinet's actual gateway receipt. The pod stays on hold after acknowledgement. |
-| Enter `offline L-03`, then `fault L-03`, then `status L-03` in the terminal | One isolated edge detects its own cooling fault, sounds its simulated cabinet alarm and stops its dummy jobs. The centre can only report information it has received. |
-| Enter `online L-03`, `repair L-03`, then `review L-03` | Inspect ordered delivery after reconnect. Local clearance and the separate central simulated review are both observable. Use the dashboard's restore and review controls for an outstanding fleet exercise. |
-| Enter `temp XS-01 15` and inspect the pod's device readings | The greenhouse thermostat requests heat locally. Its simulated feedback follows on a later sample. Both readings reach the fleet view. |
+| Click **Cold front** in the browser. | Check the eastern water pod, L-03. It needs more heat. The message shows its job count before and after. That count can stay the same if jobs already have a place there. |
+| Click **Severe volcanic event**. Scroll to **Warning inbox**. Click **Acknowledge** in a **Fleet operator** row. | XS-04 and L-05 go on hold. Look for **Gateway received** on a farm cabinet row. That means the pod got the warning. The operator’s click records who saw it. |
+| Click **Restore simulated inputs**, then **Simulated recovery review**. | Restoring the inputs clears the danger. The two pods stay on hold until the review. |
+| Type `offline L-03`, then `fault L-03`, then `status L-03`. | The pod reports its cooling fault locally, holds work and keeps reports in its outbox. The centre still has its last reply. |
+| Type `online L-03`, then `status L-03`. Next type `repair L-03` and `review L-03`. Once the dashboard shows a healthy gateway for L-03, click **Simulated recovery review** again. | `pending` falls to zero as the centre confirms the saved reports. Repair leaves `localHold` true. The terminal review clears the pod’s hold. The final click clears the centre’s hold. |
+| Type `temp XS-01 24`. Wait a few seconds. Type `status XS-01` until `regulatorFeedback` is 0. Then type `temp XS-01 15`. Check `status XS-01` again a few seconds later. | At 24 °C the pod stops asking for heat. At 15 °C `regulatorRequest` changes to 100. On the next reading `regulatorFeedback` also reaches 100. |
+| Type `stop-central`. Wait at least four seconds and type `status XS-01`. Type `start-central`, then `status XS-01` again. | During the outage `pending` grows as the XS saves readings. After the centre restarts, `pending` falls to zero. |
+| Open **Operator replay**. Use **Snow Nexus / Fleet operations** to return. Open **Pod parts** and search for `AT-101`. Finally type `quit` in the terminal. | The replay shows a recorded hour of alarms and readings. The parts page shows the selected part’s saved readings. Quit stops the local run. |
 
-To demonstrate a full control-plane outage, enter `stop-central`. The five gateways continue sampling. Inject a fault or inspect the local cabinet, then enter `start-central` to restart the central service on the same address and reconcile buffered reports.
+The **Engineering report** link in the dashboard opens the saved example. Use the HTML from your own run in section 1 or 3 to see your results. [Outbox commands, limits and failure cases](docs/outbox.md) · [How the links work](docs/network.md) · [Warnings and official notices](docs/hazards.md)
 
-For a certificate-authenticated run, use `node runtime/demo.js --mtls` with OpenSSL installed. The local relay verifies both endpoints using TLS 1.3 and forwards only the gateway routes. The operator dashboard remains on loopback. See [transport details](docs/transport.md).
+### Try adding a sensor to the test inventory
 
-To present without Node, open `index.html` with the repository files beside it. That mode runs the deterministic model in one browser. Use the launcher when presenting gateway communications, sensor receipts and job readbacks.
-
-## Evidence and handoff
-
-- [Master engineering plan](PLAN.md) and [requirement-by-requirement status](docs/coverage.json)
-- [Public design evidence register](docs/source-register.md), including the 12 architecture topics and ten Harvest articles
-- [Wire protocol](docs/wire.md), [device inventory](docs/devices.md), [read-only Modbus bench](docs/connector-bench.md) and [hazard sources](docs/hazards.md)
-- [Architecture decisions and acceptance gates](docs/decisions.md), [verification boundaries](docs/assurance.md), [agent handoff](docs/progress.md) and [agent instructions](AGENTS.md)
+In a fresh copy, make two lists in the folder next to the project. Choose new names if you already have files with these names. The first says which devices the farm expects. The second says which devices sent a test reading. Then compare them.
 
 ```sh
-node tests/all.js
-node runtime/hazards.js
+node runtime/sensor-inventory.js --example approved > ../snow-approved.json
+node runtime/sensor-inventory.js --example observed > ../snow-observed.json
+node runtime/sensor-inventory.js ../snow-approved.json ../snow-observed.json
 ```
 
-The first command runs the offline checks. The second prints the advisory fixture. Add `--live-hazards` to the launcher for a read-only request to the Icelandic Meteorological Office. In live mode the service checks both official products periodically. All available VALS and VONA entries can be inspected. A failed initial retrieval appears as unavailable; a later failure marks cached records stale. Official notices do not automatically operate the simulated farm. Browser testing has a separate optional runner documented in the verification evidence.
+Look for one greenhouse probe reading **18.5 °C**, one unexpected probe set aside, and one expected meter missing. You can edit the files and run the last line again. This lets you try a changed device list without connecting to a farm. [Device guide](docs/devices.md#add-a-test-sensor-to-a-farm-inventory)
 
-All five pod profiles and their three host sites, equipment addresses, operating thresholds, portfolio jobs and site geometry are fictional. Snow's restricted engineering documents, calibrated devices and field acceptance remain necessary for any real installation.
+## 5. Try the company and customer side
 
+Start this after you quit the farm run. It opens the farm and company views together. Use a new folder name if you want a fresh set of results.
 
-## Company-wide platform extension
+```sh
+node runtime/investor.js --showcase-all --mtls --ha --state-dir ../snow-company-review-01
+```
 
-The original fleet demonstration is preserved. Open **Company platform** from the fleet navigation or visit `http://127.0.0.1:8000/company.html` with the same launcher. It also works standalone from `company.html`. This separate, simulation-only layer adds 39 sector profiles, regional/site locality policies, recurring model-delivery scenarios, approval/rollback, customer reservation and budget fixtures, farm screening and neutral electrical topology review. It reads the fleet's snapshot via GET only; it cannot dispatch workloads or reserve actual fleet capacity. The fixture catalog illustrates AI workflows. The electrical review also imports current Snow Power v3 board files, validates catalog endpoints and retains a read-only review summary. For the source and parser scope see [public-source audit](docs/snow-v64-source-and-editor.md).
+1. Open the **Investor control room** address printed in the terminal. Open the file named after **Private demo access tokens**. Under `"viewer"`, copy the value of `"token"` without the quote marks. Paste it into **Private demo access token** and click **Sign in**. This role can read the results. Keep that file and the state folder private.
+2. Wait for **Showcase finished** in the terminal. It gives the number of models delivered (36 with the current examples). On the investor screen, find **Train, check and deliver a model**. Each row shows the customer, site, result and a short code that identifies the model. **Meter receipts** shows the measured CPU time for the test booking. **Audit evidence** shows who took each step. The demo plays the customer, reviewer and approver using separate sign-in codes.
+3. Click **Fleet control room** on the investor screen, then **Company platform** on the fleet screen. Scroll to **Industry application catalog** to see all 39 profiles. Under **Reservations and usage**, click **Request on-demand capacity**, **Approve synthetic contract**, then **Meter 20 seconds**. Try **Try over-budget usage**, **Screen example farm** and **Review neutral circuit** to see each result. [Company guide](docs/company-platform.md)
+4. In the terminal, type `ha-status` and check `available` is true. Type `crash-central`. Wait for **Supervised central process restored**, then type `ha-status` again. The service is available again, with a higher `generation` and `restarts` count. Type `quit` when done. The [investor guide](docs/investor-release.md) and [restart and backup guide](docs/architecture-v5.md) give the full steps and explain which jobs use real CPU time.
 
-Start with [company architecture, protocol and agent packages](docs/company-platform.md), [company source/requirements audit](docs/company-coverage.md) and [extension evidence](evidence/company-extension.md). Keep the original R01–R20 and all gateway contracts and safety gates. Run `node tests/company.js` and `node tests/company-ui.js`; the combined suite includes both. The original process/browser acceptance logs are baseline evidence, not a guarantee that a subsequent revision passes.
+### Where to see the rest of the original project promises
 
+| What we set out to show | How Tim can test it |
+|---|---|
+| One centre can watch many farms, read their sensors and move work automatically | In step 4, compare each pod before and after the cold front. Check both the centre’s plan and the pod’s reply saying which jobs it actually runs. [Farm goals and checks](docs/coverage.json) |
+| The farm gets useful heat while power and customer rules still apply | Look at heat demand and job locations after the cold front, then try the regional power loss. Compare the air-heated greenhouse with the heat meter on the liquid-cooled pod. [Heat and power tests](docs/snow-v64-plant.md) |
+| Each pod can protect itself while disconnected and report what happened | Cut both links. Inject a cooling or ash fault. Compare the local state with the centre’s last reading. Reconnect and check the matching receipt before clearing the hold. [Saved reports and warnings](docs/outbox.md) |
+| Each installed part and its settings can be traced | Search a tag in **Pod parts**, then compare its readings, sign-in or meter settings in your new report. Find the code and saved log from the same commit in the coverage file. [Device tests](docs/snow-v64-device-reads.md) |
+| Eight engineering roles can work from one plan, with tests other people can repeat | Open the **Eight specialist test groups** job and read each result. The task list gives each role a starting point and a way to check its work. [Plan for the team](docs/agent-team.md) |
 
-## Engineering agent team
-Eight native Codex specialists and eight deterministic GitHub Actions verification lanes are configured. See [agent team](docs/agent-team.md). Run `node agents/launch.js --prompt` to print the first-wave audit assignment, or `node agents/launch.js` from a trusted project with a compatible ChatGPT-signed-in Codex CLI. No model API key or cloud agent daemon is provisioned. The specialist workflow automatically runs the existing tests by domain, independent of Codex.
+## 6. Follow the evidence or extend the project
 
+| If you want to check… | Open this |
+|---|---|
+| Every requirement, where it came from and what ran | [172 requirements](docs/snow-v64-requirement-index.md) · [source and test map](docs/snow-v64-evidence-map.json) · [original farm goals](docs/coverage.json) |
+| The public site, all 121 reviewed English manual articles, 1,999 visible blocks, design conflicts and offers | [Website and editor guide](docs/snow-v64-source-and-editor.md) · [source register](docs/source-register.md) · [public price examples](evidence/snow-v64/public-compute-offers.json) |
+| Sensors, heat, pumps, filters, alarms, switches, meters and backup power | [Device reads](docs/snow-v64-device-reads.md) · [plant tests](docs/snow-v64-plant.md) · [protection](docs/snow-v64-protection.md) · [electrical tests](docs/snow-v64-electrical-study.md) · [device list](docs/devices.md) |
+| Local warning, saved messages and jobs through a broken link | [Outbox](docs/outbox.md) · [message format](docs/wire.md) · [secure links](docs/transport.md) · [isolated network test](deploy/snow-v64-network/README.md) · [three-node job test](deploy/snow-v64/README.md) |
+| How to repeat a model, investigate a fault or try a farm meter | [Circuit replay](docs/snow-v64-native-replay.md) · [field symptoms](docs/snow-v64-field-diagnostics.md) · [meter bench](docs/connector-bench.md) |
+| What the company side covers and how to repeat earlier tests | [Company coverage](docs/company-coverage.md) · [V3 results](evidence/investor-v3.md) · [V4 audit](docs/architecture-v4.md) · [V5 audit](docs/architecture-v5.md) · [V6 run](docs/snow-v6.md) · [V6.2 results](docs/snow-v62-publication-results.md) · [V6.3 results](docs/snow-v63-review.md) |
+| How to contribute or give a task to another engineer or coding agent | [Master plan](PLAN.md) · [working rules](AGENTS.md) · [task list](docs/progress.md) · [eight specialist roles](docs/agent-team.md). Run `node agents/launch.js --prompt` to print the starting task. |
+| Which claims still need Snow, a farm or an outside service | [Checks still needed at a site](docs/snow-v62-field-gates.md) · [open choices](docs/decisions.md) · [what the tests prove](docs/assurance.md) |
 
-## V4 architecture audit and resilience
+A green run shows that the listed software passed that run’s checks. The cluster uses several test nodes on one physical machine. An installed farm still needs its own meter and device maps, calibrated sensors, real GPU and power tests, surveyed links, site settings and trained staff to approve the response. The public warning feeds are read-only. The warning buttons act on the test farms. Snow’s restricted specifications and each site’s signed settings are needed to check the installed design.
 
-The existing investor launcher also includes site-local dataset manifests, IANA calendar workflows, durable idempotency, signed and sequence-fenced regional commands, worker restart, exclusive state ownership, history and offline company-state backup/restore. See [V4 architecture audit](docs/architecture-v4.md), [36-requirement status](docs/architecture-status-v4.json) and [actual CI output](evidence/architecture-v4-ci.txt). Run `node tests/architecture-v4.js` and `node tests/architecture-coverage-v4.js`. Stop the company service before backup; the backup contains private credentials and must stay outside the public repository. Field, GPU, geographic deployment and domain-validation gates remain open.
-
-
-## V5 remaining architecture implementation
-
-Run `node runtime/investor.js --showcase-all --mtls --ha --state-dir .nexus-investor` for the expanded local demo. [V5 runbook and remaining architecture audit](docs/architecture-v5.md), [36-requirement ledger](docs/architecture-status-v5.json), and [actual CI evidence](evidence/architecture-v5-ci.txt) describe executable increments for all 18 previously partial/blocked items. Actual CUDA hardware, geographic deployment, native Snow Power, domain validation and authorized commissioning remain separate; never claim them from local tests.
-
-### Snow Power reference demo (V6; simulation only)
-Run node runtime/snow-v6/demo.js for the one-XS/one-NOC timeline and second-site fixture. The [runbook](docs/snow-v6.md) describes the tests, source traceability and what is not verified. All previous V5 entry points remain unchanged.
-
-### Current spec-to-code follow-up (V6.3)
-
-The [current review](docs/snow-v63-review.md), [reproducible runbook](docs/snow-v63-runbook.md), [fresh source census](docs/snow-v63-source-review.json) and [verification evidence](evidence/snow-v63/README.md) cover the follow-up from merged V6.2. The complete verifier now runs 47 commands, including actual-code bounded power contracts and signed freshness/clock regressions. All nine Tim checks remain individually mapped within 172 requirements. [Accepted V6.3 results](evidence/snow-v63/accepted-47967393207/README.md) record all 47 commands and the separate disposable cluster passing on the same source tree. The [resolved matrix](evidence/snow-v63/accepted-47967393207/source-to-test-matrix.md) identifies 15 open rows and the evidence required for field acceptance. The 43-command records below are historical V6.2 results.
-
-### Complete source review and integrated demonstration (V6.2)
-
-Run `node runtime/snow-v6/review-demo.js` for one XS reporting to one NOC, followed by a second P40 site. It executes local protocol reads, signed durable reporting and enrollment, real CPU stop/ownership acknowledgments, all 42 alarm groups plus the separate IRC condition, capture-configured meters, 14 named XS sensors and quality-aware accounting. Plant values, links and power timing remain simulated. See the [reproducible runbook](docs/snow-v62.md), [172-row source-to-test mapping](docs/snow-v62-requirements.json), [complete inventoried source corpus](docs/snow-v62-source-register.json) and [remaining evidence gates](docs/snow-v62-field-gates.md). The full verifier records raw current-checkout results; it never substitutes historical CI, YAML validation or a mock for a real cluster or hardware test. V5 commands and its 36 field-acceptance flags remain unchanged.
-
-The runbook also covers the self-contained read-only HTML report and the [isolated V6.2 deployment package](deploy/snow-v62/README.md). The [accepted one-node cluster review](evidence/snow-v62/accepted-20261208/independent-review/cluster-47942842366-evidence-review.md) records actual image, CNI, PVC and synthetic CPU ownership evidence. The same tested commit passed all three browser entrypoints, including the report at 390 px and 1440 px. Operator, accessibility, physical and production acceptance remain separate gates.
-
-### V6.2 verification evidence and publication
-
-**Accepted evidence: 43 commands passed, 0 failed, 0 blocked, plus a passed isolated one-node Kubernetes exercise on the same clean commit and source tree.** [The publication results](docs/snow-v62-publication-results.md), [nine-requirement verification report](docs/snow-v62-verification-report.md), [combined 171-row matrix](evidence/snow-v62/accepted-20261208/source-to-test-matrix.md) and [evidence index](evidence/snow-v62/README.md) identify the exact tested source and raw results from [run 47942842366](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/47942842366). Actual Chromium reports document/body widths of 390 px at the 390 px viewport and 1440 px at the 1440 px viewport, with no external requests or browser errors.
-
-[The fresh read-only demo report](evidence/snow-v62/accepted-20261208/demo/demo.html) retains its own simulation-only scope; the separate combined matrix records the browser and cluster evidence. Earlier local browser blocks and failed CI candidates remain historical evidence. Publication does not change any field-acceptance flag or certify hardware, operator usability, accessibility, multi-host availability or recovery of an unresolved previous worker owner.
+![The fleet screen showing five test pods, farm heat and power](evidence/control-room.jpg)

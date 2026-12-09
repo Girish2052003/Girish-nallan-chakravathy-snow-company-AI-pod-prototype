@@ -80,6 +80,17 @@ async function main(){
   cap.wireCaps=[await exerciseRackCap({at:2}),await exerciseRackCap({at:8,switchUp:false})];
   let extended=renderReport(old);for(const section of ['Farm heat and local plant observations','Standby power and local protection','XS server cap readbacks','9 / 9','0 / 9','TIMELY_CLOSURE_OBSERVED'])assert(extended.includes(section));
   cap.wireCaps[1].status='CONFIRMED';assert.throws(()=>renderReport(old),/VIEWER_RACK_CAP_COUNTS/);cap.wireCaps[1].status='HOLD';
+  const removed=await exerciseRackCap({at:12,limit:null});
+  cap.wireCaps.push(removed);
+  assert(renderReport(old).includes('<td>Remove limit</td><td>9</td><td>9 / 9</td>'));
+  const first=removed.receipts[0];
+  for(const [key,badValue] of [['accepted',false],['readAt',null],['elapsedSocketMs',null],['appliedW',11700]]){
+    const saved=first[key];first[key]=badValue;
+    assert.throws(()=>renderReport(old),/VIEWER_RACK_CAP_RECEIPT/);
+    first[key]=saved;
+  }
+  cap.wireCaps.push(await exerciseRackCap({at:24,limit:null,switchUp:false}));
+  assert(renderReport(old).includes('<td>Remove limit</td><td>0</td><td>0 / 9</td>'));
   old.protectionExercise.commissioning.energisationAuthorized=true;assert.throws(()=>renderReport(old),/VIEWER_PROTECTION_SCOPE/);old.protectionExercise.commissioning.energisationAuthorized=false;
   old.plantExercise.fieldAccepted=true;assert.throws(()=>renderReport(old),/VIEWER_PLANT_SCOPE/);old.plantExercise.fieldAccepted=false;
   const r=old.checks.find(c=>c.id==='reporting').evidence;

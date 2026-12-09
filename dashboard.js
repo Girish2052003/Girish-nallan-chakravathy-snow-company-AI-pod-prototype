@@ -71,16 +71,16 @@ function renderPod() {
   const heatSources = [heat.direct, heat.discharge, heat.backup, heat.unmet].map(number).join(' / ');
   byId('pod-detail').innerHTML = facts([
     ['Profile', p.kind === 'air' ? 'XS · air recovery' : '40 ft · liquid recovery'],
-    ['Dedicated slots active', `${p.pinnedActive} / ${p.pinned}`],
+    ['Reserved server slots in use', `${p.pinnedActive} / ${p.pinned}`],
     ['Portable jobs assigned', p.alloc.length],
     [
-      'Last gateway job readback',
+      'Jobs last confirmed by the gateway',
       dispatch?.received_at
         ? `${jobCount(dispatch.applied)} jobs · ${time(dispatch.received_at)}`
         : 'No readback',
     ],
     [
-      'Acknowledgement of plan',
+      'Did the pod confirm the plan?',
       mode === 'standalone'
         ? 'In-browser model'
         : dispatch?.confirmed &&
@@ -89,32 +89,32 @@ function renderPod() {
             p.links.some(Boolean) &&
             !p.trip &&
             JSON.stringify([...dispatch.applied].sort()) === JSON.stringify([...p.alloc].sort())
-          ? 'Last acknowledgement matches the model plan'
+          ? 'The pod confirmed this plan'
           : 'Unconfirmed',
     ],
     [
-      'Pending dispatch',
+      'Jobs waiting to be sent',
       dispatch?.pending
         ? `Revision ${dispatch.pending.revision}, ${jobCount(dispatch.pending.work)} jobs`
         : '—',
     ],
-    ['Power allocation', `${number(p.power)} / ${number(p.cap)} kW`],
-    ['Unconfirmed grid reservation', `${number(p.unconfirmedReservedKW ?? 0)} kW`],
-    ['Direct / store out / backup / unmet', `${heatSources} kW`],
-    ['Demand / heat rejected', `${number(heat.need)} / ${number(heat.rejected)} kW`],
-    ['Uncaptured / recovery spill', `${number(heat.uncaptured)} / ${number(heat.recoverySpill)} kW`],
-    ['Farm supply regime', heat.regime || '—'],
+    ['Power used / limit', `${number(p.power)} / ${number(p.cap)} kW`],
+    ['Power set aside while a reply is missing', `${number(p.unconfirmedReservedKW ?? 0)} kW`],
+    ['Heat from the pod / store / backup / still needed', `${heatSources} kW`],
+    ['Heat the farm needs / heat released outside', `${number(heat.need)} / ${number(heat.rejected)} kW`],
+    ['Heat missed at the pod / extra recovered heat released', `${number(heat.uncaptured)} / ${number(heat.recoverySpill)} kW`],
+    ['Farm heating mode', heat.regime || '—'],
     [
       'Heat demand estimate',
       heat.demandSource === 'GATEWAY_INDOOR_AND_OUTDOOR_MODEL'
-        ? 'Indoor gateway sample + outdoor model'
-        : 'Outdoor model',
+        ? 'Indoor reading and estimated outdoor temperature'
+        : 'Estimated outdoor temperature',
     ],
     [
-      'Reserve at current discharge',
-      heat.bufferHours == null ? 'No active discharge' : `${number(heat.bufferHours)} h`,
+      'Time the stored heat will last at this rate',
+      heat.bufferHours == null ? 'Stored heat is not being used' : `${number(heat.bufferHours)} h`,
     ],
-    ['Buffer', p.storeCap ? `${number(p.store)} / ${number(p.storeCap)} kWh` : 'No water store'],
+    ['Stored heat / capacity', p.storeCap ? `${number(p.store)} / ${number(p.storeCap)} kWh` : 'No water store'],
     ['Outdoor / forecast', `${number(p.outside)} / ${number(p.forecast)} °C`],
     ['Farm heat target', `${number(p.target)} °C`],
     ['Model fibre routes', p.links.map((up, i) => `${i + 1} ${up ? 'up' : 'down'}`).join(' · ')],
@@ -129,7 +129,7 @@ function renderPod() {
   byId('gateway-controls').hidden = !(distributed && snapshot.gatewayControls === true);
   byId('gateway-description').textContent = distributed
     ? `${gateway?.health || 'UNKNOWN'} · Last central receipt ${time(gateway?.received_at_utc)} · Sequence ${gateway?.sequence ?? '—'}.`
-    : 'Standalone twin. Start the distributed demo to read gateway samples and acknowledgements.';
+    : 'Browser-only model. Run node runtime/demo.js to see readings and replies from the five gateways.';
   const prettyValue = (d) => {
     if (d.value == null) return 'Unavailable';
     if (typeof d.value === 'boolean') return d.value ? 'Yes' : 'No';
@@ -156,7 +156,7 @@ function renderPod() {
       time(d.observed_at_utc),
       time(d.received_at_utc),
     ]),
-    'Waiting for the signal registry.',
+    'Waiting for the list of sensors and devices.',
   );
 }
 
@@ -204,7 +204,7 @@ function renderAdvisories(s) {
   byId('advisory-status').innerHTML =
     `<p>${badge(feed.mode === 'fixture' ? 'Offline fixtures' : 'Official feed (read-only)')} ${badge(feed.status, ['replay', 'ok'].includes(feed.status) ? 'dim' : 'warn')}</p>` +
     note(`${feed.attribution || 'Icelandic Meteorological Office'} · ${streams}`) +
-    note(`Last successful retrieval ${time(feed.lastSuccessAt)} · Last check ${time(feed.checkedAt)}.`);
+    note(`Last successful update ${time(feed.lastSuccessAt)} · Last check ${time(feed.checkedAt)}.`);
   const bySystem = new Map();
   for (const notice of feed.notices || []) {
     if (!bySystem.has(notice.volcanoCode)) bySystem.set(notice.volcanoCode, {});
@@ -218,12 +218,12 @@ function renderAdvisories(s) {
     byId('advisory-status').innerHTML += note('No notices are available. Coverage is unknown.');
   }
   const exposure = feed.exerciseExposure;
-  renderWhenChanged('exposure-preview', note('Official advisories are informational. Site restrictions in this demo come from the exercise.') +
-    (exposure?.exercise ? '<h3>Exercise exposure preview</h3>' +
+  renderWhenChanged('exposure-preview', note('The feed shows official notices. The exercise sets the site restrictions in this demo.') +
+    (exposure?.exercise ? '<h3>What this exercise affects</h3>' +
       table(
         ['Pod', 'Affected assets'],
         exposure.impacts.map((i) => [i.podId, i.reasons.map((r) => `${r.kind} · ${r.assetId}`).join(', ')]),
-        'No modeled intersections.',
+        'This exercise reaches none of the listed sites or links.',
       ) : ''));
 }
 
@@ -301,14 +301,14 @@ function render(s) {
       .join('') +
     note(
       s.central
-        ? 'Model control plane connected.'
-        : 'Model control plane partitioned. Local protection remains active.',
+        ? 'The test fleet is connected to its central controller.'
+        : 'The test fleet lost its link to the central controller. Local protection is still active.',
     );
   if (s.exposure?.exercise) {
     byId('risk-groups').innerHTML += table(
       ['Pod', 'Exercise impact'],
       s.exposure.impacts.map((i) => [i.podId, i.reasons.map((r) => r.effect).join(', ')]),
-      'No intersecting dependencies.',
+      'This exercise affects none of the listed sites or links.',
     );
   }
   renderAdvisories(s);
@@ -341,7 +341,7 @@ function render(s) {
       `${number(link.reservedMbps)} / ${number(link.capacityMbps)}`,
       number(link.availableMbps),
     ]),
-    'No capacity report in this model snapshot.',
+    'Waiting for the link capacity report.',
   );
   byId('decisions').innerHTML = table(
     ['Step', 'Event / scope', 'Decision'],
@@ -375,7 +375,7 @@ function render(s) {
     (s.receipts || [])
       .slice(0, 30)
       .map((r) => [time(r.received_at_utc), r.pod_id, r.sequence, r.local_hold ? 'Latched' : 'Clear']),
-    'No gateway receipts.',
+    'No gateway messages received yet.',
   );
 }
 
@@ -525,11 +525,11 @@ async function perform(button) {
     }
     if (target === 'disconnect')
       label.textContent +=
-        ' The central view retains the last sample until its freshness window expires.';
+        ' The control room keeps the last reading and marks it stale once it is too old.';
   } catch (error) {
     label.textContent = `${button.textContent.trim()} · ${error.message}.`;
     if (mode === 'distributed')
-      showError('The requested action could not be confirmed. Check the ledger before trying again.');
+      showError('The requested action could not be confirmed. Check Decisions before trying again.');
   } finally {
     pending = false;
     updateControls();

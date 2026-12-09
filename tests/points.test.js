@@ -77,3 +77,81 @@ test('uncommissioned families identify a field owner, required input and a repro
     'weather-environment', 'local-volcano-indicators', 'connectivity-monitoring',
     'identity-physical-protection', 'serial-modbus']) assert.ok(ids.has(id), id);
 });
+
+test('offline discovery reads the seven known adapter frames and checks both pod profiles', () => {
+  const { inventory } = require('../runtime/sensor-inventory');
+  const cases = [
+    ['XS-01', 'grid_frequency', 'modbus', {words: [499]}, 49.9],
+    ['L-03', 'coolant_flow', 'opcua', {status: 'Good', value: {value: 20}}, 20],
+    ['XS-01', 'greenhouse_temperature', 'bacnet', {property: 'present-value', value: 19}, 19],
+    ['L-03', 'tank_energy', 'mqtt', {body: '{"value":20}'}, 20],
+    ['XS-01', 'fan_rpm', 'snmp', {variable: {value: 1400}}, 1400],
+    ['L-03', 'server_healthy', 'redfish', {Status: {Health: 'OK'}}, true],
+    ['XS-01', 'gpu_temperature', 'dcgm', {status: 0, gauge: 55}, 55]
+  ];
+  const approved = cases.map(([podId, point, adapter], i) => ({podId, deviceId: 'added-' + i, point, adapter}));
+  const observed = approved.map((row, i) => ({...row, frame: cases[i][3]}));
+  const result = inventory(approved, observed);
+  assert.deepEqual(result.discovered.map(r => [r.value, r.quality, r.access]),
+    cases.map(c => [c[4], 'SIMULATED', 'read-only-fixture']));
+  assert.deepEqual(result.quarantine, []);
+  assert.deepEqual(result.missing, []);
+  const moved = {...approved[0], podId: 'L-03'};
+  const bound = inventory([...approved, moved], [...observed, {...moved, frame: {words: [505]}}]);
+  assert.equal(bound.discovered.length, 8);
+});
+
+test('offline discovery quarantines conflicts, unknown sensors and bad readings, and applies approval changes on rerun', () => {
+  const { inventory } = require('../runtime/sensor-inventory');
+  const sensor = {podId: 'XS-01', deviceId: 'new-2', point: 'greenhouse_temperature', adapter: 'bacnet'};
+  const frame = {property: 'present-value', value: 17};
+  const known = {...sensor, frame};
+  for (const [row, reason] of [
+    [null, 'BAD_RECORD'], [{...known, approved: true}, 'BAD_RECORD'],
+    [{...known, deviceId: 'stranger'}, 'NO_APPROVAL'], [{...known, podId: 'FARM'}, 'UNKNOWN_POD'],
+    [{...known, point: 'tank_energy'}, 'UNKNOWN_POINT_FOR_POD'], [{...known, adapter: 'raw'}, 'WRONG_ADAPTER'],
+    [{...known, point: 'outdoor_temperature'}, 'BINDING_CHANGED'],
+    [{...known, frame: null}, 'MISSING_READING'], [{...known, frame: {property: 'present-value', value: '17'}}, 'BAD_READING']
+  ]) {
+    const result = inventory([sensor], [row]);
+    assert.deepEqual(result.discovered, []);
+    assert.equal(result.quarantine[0].reason, reason);
+  }
+  assert.deepEqual(inventory([sensor], [known, {...known}]).quarantine.map(x => x.reason),
+    ['DUPLICATE_ID', 'DUPLICATE_ID']);
+  assert.deepEqual(inventory([sensor], []).missing, ['XS-01/new-2']);
+  assert.deepEqual(inventory([], [known]).discovered, []);
+  assert.equal(inventory([sensor], [known]).discovered.length, 1);
+  assert.throws(() => inventory([sensor, sensor], []), /DUPLICATE_ID/);
+  assert.throws(() => inventory([{...sensor, adapter: 'unknown'}], []), /Approval row 1/);
+  assert.throws(() => inventory([], {}), /list/);
+});
+
+test('a farm can edit the example files and see the new device through the CLI', t => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const path = require('node:path');
+  const {execFileSync, spawnSync} = require('node:child_process');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'snow-sensor-list-'));
+  t.after(() => fs.rmSync(dir, {recursive: true, force: true}));
+  const cli = path.resolve(__dirname, '../runtime/sensor-inventory.js');
+  const run = (...args) => JSON.parse(execFileSync(process.execPath, [cli, ...args], {encoding: 'utf8'}));
+  const approved = run('--example', 'approved');
+  const seen = run('--example', 'observed');
+  const a = path.join(dir, 'approved.json'), b = path.join(dir, 'seen.json');
+  fs.writeFileSync(a, JSON.stringify(approved));
+  fs.writeFileSync(b, JSON.stringify(seen));
+  const initial = run(a, b);
+  assert.equal(initial.discovered[0].value, 18.5);
+  assert.equal(initial.quarantine[0].reason, 'NO_APPROVAL');
+  assert.deepEqual(initial.missing, ['L-03/extra-meter-1']);
+  approved.push({...approved[0], deviceId: 'visitor-probe'});
+  fs.writeFileSync(a, JSON.stringify(approved));
+  const changed = run(a, b);
+  assert.deepEqual(changed.discovered.map(row => row.deviceId), ['greenhouse-probe-2', 'visitor-probe']);
+  assert.deepEqual(changed.quarantine, []);
+  fs.writeFileSync(a, '{');
+  const invalid = spawnSync(process.execPath, [cli, a, b], {encoding: 'utf8'});
+  assert.equal(invalid.status, 1);
+  assert.equal(invalid.stdout, '');
+});

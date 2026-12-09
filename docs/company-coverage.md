@@ -1,16 +1,18 @@
-# Company-wide public mission audit and extension ledger
-Review date 29 November 2026 (Helsinki). Existing [source register](source-register.md) maps farm architecture and all ten Harvest pieces. This additional ledger expands business and AI application sections; use it alongside [PLAN](../PLAN.md) and [company platform specification](company-platform.md). It distinguishes published proposals from executable synthetic features and missing authority. All observations below paraphrase public material, not a claim of deployments. 
-   
-## Public website census
+# Match the company website to a software check
+
+Snow's public articles describe farm hosting and uses for compute. This table records what our independent demo does with them. P numbers refer to company pages. H000–H009 are the ten Harvest articles. C numbers identify customer and company requirements. The farm requirements use a separate set, R01–R20. See the [design plan](../PLAN.md), [farm sources](source-register.md) and [engineering source review](snow-v64-source-and-editor.md).
+
+## Company pages and Harvest articles
+
 | Source | Public material reviewed | Extension implications |
 |---|---|---|
 | P01 [Homepage](https://snowpod.eu/) | Host form: pod size, farm, area, existing heat, nearby power, crop; visual full model | C01 host intake and survey; interactive 3D models not extracted |
 | P02 [About](https://snowpod.eu/about/) | Farm-first heat/rent, exclusive GPUs, EEA, open designs; early stage, first target 2027 | C01, C02, C04, C14; do not claim deployed sites |
 | P03 [Compute](https://compute.snowpod.eu/) | Dedicated whole servers, customer hardware, nonbinding reservation, contract term, USD/VAT, upcoming metered on-demand, partner channel, first-pod direct-rental qualification | C02–C05; signed offers and terms required |
 | P04 [Power](https://power.snowpod.eu/) | Circuit editor, inspect, wire current, import/export, share state in URL | C13. Current v3 read-only import and the full published manual were checked in V6.4. Approved installation drawings remain a field gate. |
-| P05 [Harvest map](https://snowpod.eu/harvest/) | Linked from About; page returned no readable text. Article index describes open maps of AI infrastructure and provenance | C14 proposed consented aggregate transparency; map content not verified |
+| P05 [Harvest map](https://snowpod.eu/harvest/) | V6.4 checked eight tours and all 50 stop captions. The map labels amounts as examples. | C14 covers shared totals, permission and the source of each number. Private map state and arbitrary queries remain outside the recorded tour. |
 | P06 [Team](https://snowpod.eu/team/), [Careers](https://snowpod.eu/careers/), [Contact](https://snowpod.eu/contact/) | Organisation, engineering/research interests, enquiry channels | C01/C15 role and ownership design; no contact form submissions or personal data |
-| P07 [Specifications](https://snowpod.eu/specifications/) | HTTP 401; exact vendor spec and drawing content not accessed | C13/C16, original G0; request authorized revisions privately |
+| P07 [Specifications](https://snowpod.eu/specifications/) | HTTP 401; exact vendor spec and drawing content not accessed | C13/C16 and G0 need the owner’s approved drawings. |
 | H000 [African Solarpunk](https://snowpod.eu/blog/african-solarpunk/) | Community compute, solar-aware timing, local inference, agricultural data, local language, conservation, rights, institutions and human decision accountability | C04/C06/C12/C14; country/site policy and consent, not EEA export |
 | H001 [You Are the Oil](https://snowpod.eu/blog/you-are-the-oil/) | Data ownership, permissions, local/open models, data/energy/money transparency and shared benefit | C06/C14/C15; provenance, licenses, consent, aggregate ledger |
 | H002 [Agriculture Intelligence](https://snowpod.eu/blog/agriculture-intelligence/) | 40 ft water heat, farm pump, utility and fiber, rent, backup | Existing R01–R20; C01/C14 host contract/accounting |
@@ -21,46 +23,33 @@ Review date 29 November 2026 (Helsinki). Existing [source register](source-regis
 | H007 [Applied Robotics](https://snowpod.eu/blog/applied-robotics/) | Room/cleanable arm, intake, medicine check, bed-exit mat, Icelandic speech notes, inventory; weekly local training and medical device ambitions | C06–C08/C10; care-room/intake/dose/night/note/stock; no clinical actuation |
 | H008 [Applied AI to Africa's mines](https://snowpod.eu/blog/applied-ai-to-africas-mines/) | Platinum, copper, coal workflows; per-mine weekly data, overnight return, liquid pod, local showers/laundry heat, spare hours | C04/C06–C08/C11/C14; all 17 workflow sections catalogued, blasting-related control excluded |
 | H009 [Applied AI in a vet clinic](https://snowpod.eu/blog/applied-ai-in-a-vet-clinic/) | Five local clinic workflows, overnight/nightly model delivery, XS, spare hours, existing products explicitly not built | C04/C06–C08/C10; vet-swab/pack/dispense/vial/lump; exclusions retained |
- 
-The articles use illustrative/scenario economics and scripted demonstrations. Do not present them as measured outcomes or product deployments. Site ownership, device interface, reviewed electrical native export, clinical/mine controls, model performance, jurisdictional rules, commercial rights and actual Snow requirements are not certified by public text.
- 
-## Extension requirements (C identifiers do not replace original R identifiers)
-| ID | Requirement and source | Current evidence | Remaining obligation |
+
+## Company requirements C01–C16
+
+| ID | What the source calls for | What you can check locally | What needs a real owner or site |
 |---|---|---|---|
-| C01 | Farm intake and screened host lifecycle (P01/P02/H002–H004) | Synthetic intake with survey-required state | Actual site survey, compensation contract, roles and approved local capacity |
-| C02 | Non-binding reservation vs approved contract (P03) | Model transition rejects usage prior to approval, cancellation | Signed contract workflow, durable records, activation SLA |
-| C03 | Dedicated/colocated and authorized spare capacity (P03/H008/H009) | Synthetic explicit server IDs and no duplicate reservations; original scheduler retains pinning | Transactional shared commercial + fleet inventory, signed ownership and rights |
-| C04 | Regional federation with strict customer locality (P02/P03/H000/H005/H007/H008/H009) | Country/region/site guards; same-country mine isolation, separate Zambia/South Africa/Kenya fixtures | Authenticated federation, real region policy and capacity leases, no raw export |
-| C05 | On-demand and marketplace route (P03) | Partner ID gate, fixture per-second usage, idempotence, fixed contract rate/limit, budget rejection | Partner authorization, verified offer, durable signed metering and legal/invoice review |
-| C06 | Tenant-owned dataset rights and isolation (H000/H001/H005/H007–H009) | Synthetic purpose/owner/consent checks, scope and revocation hold | Real identity, data lineage, licenses, storage, deletion and export control |
-| C07 | Recurring training delivery and scheduling windows (H005/H007–H009/H006) | Catalog cadence labels; manual deterministic job state and deadlines; holds on offer loss | Calendar/DST triggers, durable job/lease adapter, real trainer, forecast integration |
-| C08 | Governed model version/validation/release/rollback (H005/H007–H009) | Synthetic evidence flags, distinct reviewer/approver, stale-version rejection, rollback | Real metric thresholds, signatures, drift, independent validation and delivery receipt |
-| C09 | Fish industry adapter portfolio (H005) | 7 profiles, two data-dependent marked future, sample model flow | All actual source adapters, domain evidence and deployment |
-| C10 | Care and vet profiles (H007/H009) | 6 care + 5 vet profiles, Iceland/site policy, approval gate; no real clinical advice | Clinical/veterinary validation, device classification, privacy, human safety and local authority |
-| C11 | Mine portfolio and site-specific heat (H008) | 17 profiles, 2 blast-related control excluded, 3 site fixtures and policy; original thermal model unchanged | Mine-authorized read-only data, appropriate liquid heat design and measured demand, no autonomous hazardous operations |
-| C12 | Community local compute (H000) | 4 local-service profiles and synthetic regional fixture | Community/data governance, local energy and language evaluation, offline capability |
-| C13 | Native electrical digital twin integration (P04/P07/H006) | Read-only native Snow Power v3 and neutral topology imports; verified published XS and P40 reference files | Installed configuration, electrical qualification, metered quantities and original admission integration |
-| C14 | Data/energy/value transparency (H000/H001/P01–P03/H002–H006/H008) | Original energy/heat accounting preserved; scope and proposed reporting in spec | Consent, accurate metering, revenue/benefit baseline, audit, public aggregate reporting |
-| C15 | Company roles, operator views, secure API (P02/P03/P06/H001) | In-memory role fixture, separate company page, GET-only fleet context | Durable role/tenant/region auth, backend and audit, actual contact workflow |
-| C16 | Non-regression and field gates (P07/H006) | Existing original baseline preserved except navigation/static asset allowlist/test runner/doc additive changes; separate model checks | Full integrated Node/Chromium regression, independent review, field sign-off |
- 
-Application catalog total 39: fisheries 7, care 6, mining 17, vet 5, community 4. These are workflow profiles, not products. Farming infrastructure uses the existing R ledger; corporate commerce and design use the C ledger. 
-   
-## Acceptance evidence and status rules
-The extension's model and tests are in [company model](../model/company.js) and [company tests](../tests/company.js). Every C requirement above is partial/proposed or fixture-demonstrated, never certified. Each agent must cite one C ID plus affected original R IDs, source anchor, status, observable behavior, test path/commit, failure evidence, reviewer and outstanding production gate in handoff. Any edit to the original contract requires regression and independent review. 
+| C01 | Screen a farm and its heat needs (P01/P02/H002–H004). | Keep its site application and review in the local service. | Survey, signed terms and real site capacity. |
+| C02 | Separate a request from a contract (P03). | Request, review and cancel a local contract. A request alone cannot reserve a slot. | Signed customer terms and agreed service times. |
+| C03 | Respect dedicated and customer-owned servers (P03/H008/H009). | Test host capacity, slot ownership, duplicate reservations and opt-in for spare time. | Real hardware and agreed job rights. |
+| C04 | Keep jobs within allowed regions and sites (P02/P03/H000/H005/H007–H009). | Seven local workers check site, country and owner again. Two mines in the same country stay separate. TLS and signed results protect the local exchanges. | Actual regions, access rules, leases and networks. |
+| C05 | Support approved partner offers and metered use (P03). | Check partner scope, sample rates, repeat events and budget. Export signed local usage. | Approved partner agreements, trusted meters, real prices and billing review. |
+| C06 | Keep data and models under the owner’s control (H000/H001/H005/H007–H009). | Check purpose, consent, data digest and local deletion with two roles. Revoking access holds work. | Real data rights, licences, retention, private backups and verified removal. |
+| C07 | Run recurring jobs at the right local time (H005/H007–H009/H006). | Use saved schedules, time zones, deadlines, pause and restart. A withdrawn offer can hold a job. | Tenant schedules, actual available capacity and field timing. |
+| C08 | Check each model version before release (H005/H007–H009). | Separate reviewer and approver, signed results, refused stale releases, predictions and rollback. | A qualified owner’s data, accuracy rules and delivery sign-off. |
+| C09 | Represent fisheries work (H005). | Seven entries. Five run with generated data. Cold-store pallets and freight await data. | Permission, working site connectors and fisheries review. |
+| C10 | Represent care and vet work (H007/H009). | Six care and five vet entries run with generated data and local site rules. | Qualified clinical and veterinary review, privacy and real equipment. |
+| C11 | Represent mine work and local heat (H008). | Seventeen entries and three fictional sites. Fifteen entries run. Two hazardous controls stay disabled. | Mine-approved data, its own heat measurements and local safety staff. |
+| C12 | Represent community-owned compute (H000). | Four community workflows run with generated data and scoped site access. | Community permission, local power, language review and offline service checks. |
+| C13 | Read a Snow Power circuit (P04/P07/H006). | Import native Snow Power v3 and neutral examples. Verify public XS and P40 reference files. | Approved installation drawing, measured quantities and electrical sign-off. |
+| C14 | Explain where energy, data and value go (H000/H001/P01–P03/H002–H006/H008). | The fleet stores modeled energy history. The customer service can sign local sample usage records. | Actual meters, agreed baselines, benefit sharing and permission to publish. |
+| C15 | Show the right information to each role (P02/P03/P06/H001). | Check signed-in views and saved company records. The company page reads the fleet summary. | Production identities, partner permissions and staffed contact routes. |
+| C16 | Keep earlier behaviour and site approvals (P07/H006). | Run old and new checks, browser and whole-system tests. The evidence says which revision passed. | Independent review and each named field sign-off. |
 
+There are 39 customer workflow entries. Thirty-five can run a generated-data job. Four stay disabled. A separate CPU benchmark also runs. Each test checks the software path. For the ready-to-run steps see the [investor guide](investor-release.md) and [current full test](../README.md).
 
-## V3 evidence increment (same C01–C16)
+## Which evidence goes with each version?
 
-The [operational investor candidate](investor-release.md) now implements real local services for C01/C02/C03/C05 (durable screening, logical site-slot requests/contract review and CPU timing/budget), C04/C06/C07/C08 (logical site/tenant/consent policy, seven separate local processes, interval scheduling, actual generic generated-data training/held-out evaluation, verified signed receipts, model delivery/inference/rollback), C09–C12 (eight selected workflow profiles exercised through the generic pipeline), C13 (durable neutral graph review), C14/C15 (scoped HTTP views, local role credentials and SQLite audit), and C16 (new tests and reproducible evidence). All 39 catalog profiles remain; 35 enabled sector profiles and a separate compute benchmark may exercise generic training. Four future/excluded profiles remain disabled. This is not 35 domain products, a real shared GPU inventory, geographically separated data plane or authorized industrial integration. C01–C16 residual obligations remain open. See [test evidence](../evidence/investor-v3.md) for what was actually run, what was blocked and what remains to verify.
-
-V3.1 clean-checkout acceptance at `7f1dd97` is recorded in [GitHub run 46207685081](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/46207685081). The combined fleet/company demonstration also produces actual bounded CPU results under acknowledged pod worksets; this does not establish real customer GPU placements or measured heat. Existing production C/R residuals stay open.
-
-
-## V4 increment
-See [V4 audit](architecture-v4.md) for executable additions to C02–C08 and C14–C16, including atomic request replay, site-scoped entitlement, persisted data provenance, timezone calendar, signed/fenced commands, local worker recovery, history and backup/restore. Existing sector profiles still use generic generated-data learning. No real GPU, international infrastructure, actual commercial contract, physical meter, field interface or domain-specific product is claimed. The [36-requirement ledger](architecture-status-v4.json) preserves every remaining obligation.
-
-
-## V5 implementation increment
-
-See [V5 audit](architecture-v5.md) and [requirement ledger](architecture-status-v5.json): all 35 enabled catalog profiles plus compute benchmark complete actual generic synthetic learning and delivery; site-specific datasets and approved local purge, regional TLS, actual host capacity, optional unverified physical CUDA path, partner scopes, signed local usage and audit evidence, and neutral design/evidence review. These are not 35 trained domain products, actual geographically deployed GPU pools, native Snow Power import or real commercial operations.
+- The [original company model](../model/company.js) and its [tests](../tests/company.js) show the in-memory examples. The [V2 design](company-platform.md) explains the roles and limits.
+- [V3 results](../evidence/investor-v3.md) show saved local jobs, roles, training and signed results. The [V3.1 whole-fleet run](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/46207685081) exercised real local worker processes and both browsers.
+- [V4 records](architecture-v4.md) cover schedules, rights, signed messages, history and private restore. [V5 records](architecture-v5.md) cover all enabled workflows, local TLS, data removal rules, device reads and the engineering document review.
+- [V6.4](snow-v64-source-and-editor.md) covers the native public circuit files, Power manual and all 50 Harvest tour captions. Actual installed wiring, protected documents and customer records still need the [site owners](decisions.md).

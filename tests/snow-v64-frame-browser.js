@@ -26,6 +26,26 @@ async function main(){
     await page.goto(fleet.url);
     await page.getByRole('link',{name:'Engineering report'}).click();
     await page.getByRole('heading',{name:'Portable CPU job',exact:true}).waitFor();
+    const deviceMessages=page.locator('#device-delivery');
+    await deviceMessages.locator('summary').click();
+    assert.equal(await deviceMessages.locator('tbody tr').count(),12);
+    for(const protocol of ['modbus','snmp','redfish']){
+      const missing=deviceMessages.locator('tr').filter({hasText:protocol}).filter({hasText:'missing'});
+      assert((await missing.innerText()).includes('Unknown'));
+    }
+    await deviceMessages.locator('summary').click();
+    const delivery=page.locator('#alarm-delivery');
+    await delivery.locator('summary').click();
+    const arrivals=delivery.locator('tbody tr');
+    assert.equal(await arrivals.count(),43);
+    assert((await arrivals.first().innerText()).includes('grid-lost'));
+    assert((await arrivals.last().innerText()).includes('irc-unavailable'));
+    for(const width of [390,1440]){
+      await page.setViewportSize({width,height:950});
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width,'The engineering report must fit the screen.');
+      assert(await arrivals.first().isVisible()&&await arrivals.last().isVisible());
+    }
+    await delivery.locator('summary').click();
     const packet=await fetch(fleet.url+'/evidence/snow-v64/showcase/report.json');
     assert(packet.headers.get('content-type').startsWith('application/json'));
     const recorded=await packet.json();
@@ -72,7 +92,7 @@ async function main(){
     for(const [query,id] of [['one','P1'],['TYPE-B','P2'],['other','P2'],['p3','P3']]){
       await filter.fill(query);assert.equal(await part.locator('option').count(),1);assert.equal(await part.inputValue(),id);
     }
-    assert((await page.locator('#empty').textContent()).includes('no scalar readings'));
+    assert((await page.locator('#empty').textContent()).includes('no individual readings'));
     await filter.fill('no-match-key');assert.equal(await part.locator('option').count(),0);assert.equal(await page.locator('#values tr').count(),0);
     await filter.fill('');
     for(const bad of ['{',JSON.stringify({...local,profile:'other'}),JSON.stringify({...local,parts:[local.parts[0],local.parts[0]]}),

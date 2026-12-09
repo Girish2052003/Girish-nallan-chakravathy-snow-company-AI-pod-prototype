@@ -42,6 +42,17 @@ async function main(){
     assert.equal(readings.bmcHealth.podId,'XS-01');assert.equal(readings.bmcHealth.deviceId,'bmc-1');
     for(const reading of Object.values(readings))assert.equal(reading.usable,mode==='ok');
   }
+  const journal=result('telemetry').nocReadings;
+  assert.equal(journal.length,12);assert.equal(new Set(journal.map(row=>row.sequence)).size,12);
+  for(const [scenario,quality] of Object.entries({ok:'SIMULATED',stale:'STALE',missing:'UNAVAILABLE',invalid:'INVALID'})){
+    const captured=journal.filter(row=>row.scenario===scenario).map(row=>row.reading);
+    assert.deepEqual(captured.map(row=>row.protocol),['modbus','snmp','redfish']);
+    for(const row of captured){
+      const observed=result('telemetry').modes[scenario][row.quantity];
+      for(const field of Object.keys(row))assert.deepEqual(row[field],observed[field]);
+      assert.equal(row.quality,quality);assert.equal(row.podId,'XS-01');
+    }
+  }
   const capture=result('telemetry').pm01Capture;
   assert.equal(capture.receipts.length,11);
   for(const field of capture.fields){
@@ -53,9 +64,14 @@ async function main(){
   assert.equal(result('identity').revokedAfterRestart,11);
   assert.deepEqual(result('cap').shed.map(s=>[s.at,s.server]),[[377,3],[387,2]]);
   assert(result('cap').perServerCapEvidence.every(c=>c.measuredHardwareMilliseconds===null));
-  assert.equal(result('p40').deviceKeys,23);assert.equal(result('p40').oneFeedCaps,0);
-  assert.deepEqual(result('cap').wireCaps.map(r=>r.status),['CONFIRMED','HOLD','CONFIRMED','CONFIRMED']);
+  assert.equal(result('p40').deviceKeys,23);assert.equal(result('p40').revokedAfterRestart,23);
+  assert(result('p40').devices.every(d=>d.version===2&&d.oldKeyRejected&&d.currentKeyAccepted));assert.equal(result('p40').oneFeedCaps,0);
+  assert.deepEqual(result('cap').wireCaps.map(r=>r.status),['CONFIRMED','HOLD','CONFIRMED','HOLD','CONFIRMED','CONFIRMED','CONFIRMED']);
   assert(result('cap').wireCaps.every(r=>r.receipts.length===9&&r.physicalWrites===0));
+  const releases=result('cap').wireCaps.filter(batch=>batch.receipts.every(row=>row.requestedW===null));
+  assert.deepEqual(releases.map(batch=>batch.status), ['HOLD','CONFIRMED','CONFIRMED']);
+  assert(releases[1].receipts.every(row=>row.previousW===11700&&row.appliedW===null));
+  assert(releases[2].receipts.every(row=>row.previousW===12200&&row.appliedW===null));
   assert(r.plantExercise&&r.protectionExercise);
   const ownership=result('ownership');
   assert(ownership.stoppedBeforeReadback&&ownership.coordinatorRestartPreservedOwnership);
@@ -66,7 +82,16 @@ async function main(){
   assert.equal(result('power').xs.firstServerAt-result('power').xs.returnAt,120);
   assert.equal(result('power').xs.secondServerAt-result('power').xs.firstServerAt,30);
   assert.equal(result('power').p40.fabricOnUps,false);
-  const meters=result('meters');assert.equal(meters.rows.length,5);
+  const meters=result('meters');assert.equal(meters.rows.length,13);
+  assert.deepEqual(meters.wireHeat.map(x=>x.configVersion),[1,2]);
+  for(const block of meters.wireHeat){
+    assert.equal(block.gateway,'PCP-01');assert.equal(block.rows.length,5);
+    for(const row of block.rows){
+      assert.equal(row.transport,'REAL_LOOPBACK_SOCKET');assert.equal(row.fixtureUnit,2);
+      assert(meters.rows.some(saved=>saved.id===row.id&&saved.quantity===row.quantity&&
+        saved.value===row.value&&saved.observedAt===row.observedAtMs/1000&&saved.configHash===block.configHash));
+    }
+  }
   assert(meters.rows.some(m=>m.id==='HM-FARM'&&m.unit==='kWhth'&&m.source==='PCP-01_FIXTURE'));
   assert(meters.rows.some(m=>m.id==='PM-01'&&m.unit==='kWh'));
   assert(meters.rows.some(m=>m.configuration.version===1)&&meters.rows.some(m=>m.configuration.version===2));

@@ -1,56 +1,58 @@
-# Public sources and Snow Power interoperability
+# What we read on Snow’s websites and how to check it
 
-The 9 December 2026 audit compared the rendered Snow Power manual with the V6.3 article digests, opened the named company and Harvest views, and exported both available public reference boards through the editor. Each accepted source has a locator, response or render status, and SHA-256 in the [source census](snow-v64-source-audit.json). The [block ledger](snow-v64-manual-clauses.json) identifies each visible text block in reading order.
+On 9 December 2026 the team opened the Snow Power manual, the named company and Harvest pages and both public example boards in the editor. It compared each manual article with the previous saved copy. For each page the source list gives its address, the result of opening it and a SHA-256 fingerprint. A second list follows each visible block of the manual in reading order. [Page list](snow-v64-source-audit.json) · [Block-by-block list](snow-v64-manual-clauses.json)
 
-## Reproducibility
+## Check the saved pages or compare them with the live site
 
-Run `node tests/snow-v64-manual-census.js` for offline structure, source and link checks. A live comparison uses `node scripts/snow-v64-manual-census.js` with Playwright and Chromium. Set `CHROMIUM_PATH` for a separately installed browser. The online check iterates every visible article, reconstructs the full displayed text from its nodes, and then checks every article digest, block digest, tag and table coordinate. The checked-in ledger contains fingerprints and analysis only. Negative checks remove a block, remove a prior-cohort membership and corrupt a witness to demonstrate rejection.
-
-The [public model replay workflow](../.github/workflows/snow-v64-public-model.yml) executes the real published solver and compares retained numerical readbacks and circuit frames. Run `node scripts/verify-snow-v64-public-model.js` or add `--module-dir DIRECTORY` to use an offline copy of the pinned modules.
+1. Run `node tests/snow-v64-manual-census.js` offline to check the saved structure, source links and page list. The tests try removing a block, removing its old group link and damaging a test reference. Each change should fail.
+2. With Playwright and Chromium installed, run `node scripts/snow-v64-manual-census.js` for the live manual. Set `CHROMIUM_PATH` when you installed the browser separately. The command reads every visible article and compares the text, each block’s fingerprint, tags, and row and column positions. The repo keeps fingerprints and review notes.
+3. Run `node scripts/verify-snow-v64-public-model.js` to check the published circuit calculation and compare its readings and saved circuit states. Add `--module-dir DIRECTORY` to use an offline copy of the exact model files. [Public model test on GitHub](../.github/workflows/snow-v64-public-model.yml)
 
 ## What was reviewed
 
-| Published surface | Observed extent |
+| Source | What the review reached |
 | --- | --- |
 | English Snow Power manual | 121 of 121 menu entries, 1,999 visible blocks. Every article digest matched the earlier snapshot. |
-| Company, Compute and Harvest | 43 principal English page views, including 10 Harvest articles, plus 28 additional linked English views. The source register identifies the URLs and view parameters. |
+| Company, Compute and Harvest | 43 main English page views, including 10 Harvest articles, plus 28 other linked English views. The source list has the addresses and view settings. |
 | Harvest tours | 8 published tours and all 50 individually rendered stop captions. |
-| Icelandic selection | 69 views requested. 66 returned HTTP 200 with document language Icelandic, one returned HTTP 200 in English and two returned English access pages with HTTP 401. The selected language alone establishes no translation-equivalence claim. |
-| Discovery boundary | The three public hosts did not return a sitemap at `/sitemap.xml`. Signed-in/supplier content, unlinked URLs, arbitrary animated states, unbounded queries and external references remain outside the enumerated public contents. |
+| Icelandic selection | Of 69 requests, 66 opened in Icelandic, one opened in English, and two returned English access pages (HTTP 401). The review records the language it received. |
+| Limits on finding other pages | None of the three public hosts returned a page list at `/sitemap.xml`. The count covers the listed public views. Private or unlinked pages, supplier material, every possible animation state or search, and external references fall outside that list. |
 
-## Manual coverage
+## Where each part of the manual goes
 
-The unit of source review is one heading, visible paragraph, list item, table cell or displayed control. A binding to a test is limited to its named software subclaim. Individual ALARM IDs identify all 42 published alarm groups, with separate meaning and action columns. Row/column order, headings, and explanatory text have their own dispositions.
+Each heading, paragraph, list item, table cell and visible control gets its own entry. An entry can point to a test for a specific behavior. All 42 alarm groups have individual ALARM IDs. The table keeps each alarm’s meaning, its action, the order of cells and the headings.
 
-| Classification | All blocks | Of the 387 previously linked only to their article |
+| What the block contains | All blocks | Of the 387 that previously had only an article link |
 |---|---:|---:|
-| Named tested subclaim | 363 | 227 |
+| A specific behavior checked by a test | 363 | 227 |
 | Further software comparison required | 0 | 0 |
 | Device, system or explanation reference | 502 | 144 |
-| Educational content or upstream editor interaction | 246 | 9 |
+| An explanation or a control in Snow’s editor | 246 | 9 |
 | Human procedure or physical consequence | 54 | 7 |
 | Heading or navigation | 830 | 0 |
 | Disagreement between published passages | 4 | 0 |
 | **Total** | **1,999** | **387** |
 
-The ledger retains the exact membership and locator digest of the 387 originally article-only blocks. All received individual dispositions. Some tested paragraphs additionally carry a residual marker for another statement in the same paragraph. A demonstrated condition can coexist with a need for an independent reference comparison or commissioned evidence. The 42 table explanations retain their meanings as references, and the tested alarm subclaims and table order remain separately mapped.
+The list preserves the identity and original location of all 387 blocks that once had only a link to their article. Each now has its own review. A paragraph can describe a tested behavior and a second claim that needs other evidence. The list records both. All 42 alarm explanations and the order of their table cells remain available alongside links to the behavior tests.
 
-### Scope of the former software validation gaps
+### Seven topics that needed more work
 
-The former open blocks covered seven topics. The public-editor comparison and synthetic traces now exercise the named subclaims for source loading, cable/phase currents, branch faults and selectivity, readback-based branch diagnosis, synchronized server load, ancillary heating and service circuits, and thermal mixing. The [ledger](snow-v64-manual-clauses.json) identifies the scoped witness per block. Rated examples, topology restrictions, unknown sensor values, idealizations and physical limits are retained. These bounded comparisons establish no general proof of equivalence for arbitrary edited circuits.
+The added checks compare the public editor and made-up sensor traces for seven topics. These cover power taken from the supply, cable and phase currents, which breaker opens for a fault, using a reading to find the faulty branch, servers changing load together, extra heating and service circuits, and how heat mixes. Read the named test for the conditions and values it covers. The checks use specific circuit layouts, ratings and assumptions. Changing the board can change the result. [Full mapping](snow-v64-manual-clauses.json)
 
-The different PM-01 trace colors and rack-inlet reference bands each retain both source locators. A second category of manual-to-executable differences includes the 40-foot thermal cap step law, coolant trip boundary and network battery-stop guard. CB-103 also disagrees with the measured editor stages, and the manual and editor use different transformer warning boundaries. Their public-solver and manual interpretations are documented in the [plant](snow-v64-plant.md) and [protection](snow-v64-protection.md) reviews.
+The review keeps both passages when Snow gives different colours for the PM-01 trace or different temperature bands at the rack inlet. It also compares the manual and the running editor where they differ on the 40-foot pod’s heat cap, the coolant trip point, the network battery stop, the CB-103 stages and the transformer warning. [Heat model](snow-v64-plant.md) · [Protection model](snow-v64-protection.md)
 
-## Native boards
+## Open a board exported from Snow Power
 
-The public editor exported `app="snow-silicon"`, version 3. The 40-foot example contained 142 equipment objects, 20 drawing annotations and 299 wires. The XS with the Bambahús contained 111 equipment objects, 18 annotations and 181 wires. All 960 connection endpoints resolved to components and named pins. The parser recognizes all 81 catalog kinds. Each export has its own file digest. Future exports can have a different digest because the file includes a save timestamp.
+Snow’s public editor exported files with `app="snow-silicon"`, version 3. The 40-foot board had 142 pieces of equipment, 20 drawing notes and 299 wires. The XS with Bambahús had 111 pieces, 18 notes and 181 wires. All 960 wire ends matched a part and a named pin. The reader knows all 81 kinds of part. Saving again can change a file’s fingerprint because the file contains the save time.
 
-The company demo accepts a file through **Company platform → Electrical circuit review**. A successful review displays profile and graph counts and lets the user download the original bytes. The authenticated engineering endpoint stores a summary and digest, rejects malformed terminals or unsupported formats, handles repeated imports, and withholds private graph state from its overview. Run `node tests/snow-v64-editor.js` for fixture checks, or pass paths to public exports to exercise those files. The authenticated server and browser checks live in `tests/investor.js` and `tests/browser.js`. The engineering parser establishes format interoperability with current examples. Private as-built drawings, calibrated measurements, installed protective settings and authority to act remain separate.
+1. Open **Company platform → Host and circuit reviews** and choose **Review a Snow Power editor board (.json)**. Select a public board export. Look for its profile and counts. Download the original file from that screen to check it round trips.
+2. Run `node tests/snow-v64-editor.js` for the saved examples, or add public export paths to check your own. The reader rejects missing or invalid terminals and unknown formats. Reimporting the same board is supported.
+3. The signed-in engineering service stores a summary and fingerprint. The overview keeps private circuit details out. Service and browser checks are in `tests/investor.js` and `tests/browser.js`. The examples establish that these files can be read. An installed board, its measurements and accepted protection settings each need site evidence.
 
-## Compute offers and other public views
+## Try the public Compute price estimate
 
-The [public Compute calculator](https://compute.snowpod.eu/) exposes whole-server GPU rental on XS and P40, customer-server hosting by kW, and time or term-based prices. The local **Public compute estimate** on the company page uses the public snapshot dated 9 December 2026. It keeps the three-month prepayment separate from total contract value, shows the on-demand alternative, separates colocation electricity from the base term price and excludes VAT. A free reservation, binding contract, service activation and actual measured usage retain their distinct existing company workflows.
+Snow’s calculator offers a whole GPU server on an XS or P40, or space and electricity for a customer’s own servers, priced by kW. Open **Public compute estimate** on the company page. It uses the 9 December 2026 public prices. Compare three months paid in advance with the whole contract price, then check the on-demand price. Hosting electricity appears separately from the base price. The estimate excludes VAT. A free reservation, a signed contract, starting service and billing measured use each have their own workflow. [Snow Compute](https://compute.snowpod.eu/)
 
-The [browser receipt](../evidence/snow-v64/public-compute-offers.json) covers all 336 legal combinations of pod, product, term and discrete quantity on that date. The receipt binds the displayed values and calculator program digest. Reproduce the public read using `node scripts/snow-v64-compute-offers.js /tmp/new-public-offer-capture.json`. Run `node tests/snow-v64-compute-quote.js` offline to compare this checkout's full matrix. The source snapshot records direct rental enabled in December. Earlier partner-led or proposed offerings remain contextual and do not grant actual rental capacity. The local estimate does not submit anything.
+Run `node tests/snow-v64-compute-quote.js` offline. It checks all 336 combinations of pod, product, term and allowed quantity available on that date. To take a fresh public reading, run `node scripts/snow-v64-compute-offers.js /tmp/new-public-offer-capture.json`. The saved evidence records the displayed values and the calculator program fingerprint. Direct rental was enabled in the December snapshot. Earlier partner-led offers remain in the history. The local estimate just shows prices. [Saved calculator results](../evidence/snow-v64/public-compute-offers.json)
 
-The 10 written Harvest articles carry their existing H000–H009 family links. Linked company, mission and Compute pages retain their applicable requirement families. Career descriptions, applications, team biographies and contact journeys are explicitly identified in the [census](snow-v64-source-audit.json). Rendering an employment application is evidence of public content discovery. It supplies no NOC requirement to reproduce Snow's recruiting operations.
+The ten Harvest articles link to requirement families H000–H009. Company, mission and Compute pages link to the requirements they describe. The review also records careers pages, application forms, team biographies and contact pages. These explain Snow as a company. Rebuilding recruiting is outside the pod control room’s job. [Source list](snow-v64-source-audit.json)

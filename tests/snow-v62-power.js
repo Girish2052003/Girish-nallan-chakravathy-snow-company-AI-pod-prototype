@@ -85,6 +85,30 @@ for(const profile of ['XS','P40']){
   battery=go(battery,14401,'grid',{up:true});assert.equal(snapshot(battery).bmsPower,'MAINS');
   assert.equal(snapshot(battery).running,0); // independent stable-return interval still applies
 }
+// A still-capped server cannot accept a larger job just because a fan or feed recovers.
+for(const reason of ['fan','feed']){
+  let x=go(create(),0,'job',{id:'large',portable:true,checkpoint:true,watts:13000});
+  x=reason==='fan'?go(x,1,'fan',{failed:true}):go(x,1,'feeds',{count:1});
+  assert.equal(x.jobs[0].owner,'THROTTLED');
+  x=go(x,2,'cap-link',{available:false});
+  x=reason==='fan'?go(x,3,'fan',{failed:false}):go(x,3,'feeds',{count:2});
+  x=go(x,303,'clock');
+  assert(x.powerHold);assert.equal(x.jobs[0].owner,'THROTTLED');
+  assert(x.capEvidence.every(row=>row.status==='UNAVAILABLE'));
+  assert.equal(x.nextShedAt,null);
+  // Persist and reopen while a release is outstanding. One failed device stays fenced after the link returns.
+  x=JSON.parse(JSON.stringify(x));
+  x=go(x,304,'cap-fixture',{server:1,fails:true});
+  x=go(x,305,'cap-link',{available:true});
+  assert(!x.powerHold);assert.equal(x.jobs[0].owner,'LOCAL');assert.notEqual(x.jobs[0].server,1);assert.equal(x.servers[0].on,false);
+  x=go(x,306,'cap-fixture',{server:1,fails:false});assert(!x.powerHold);assert.equal(x.jobs[0].owner,'LOCAL');
+}
+let deadline=go(create(),0,'job',{id:'at-deadline',portable:false,checkpoint:false,watts:13000});
+deadline=go(deadline,1,'feeds',{count:1});deadline=go(deadline,2,'feeds',{count:2});
+const lostAtDeadline=go(deadline,302,'cap-link',{available:false});
+assert(lostAtDeadline.powerHold);assert.equal(lostAtDeadline.jobs[0].owner,'THROTTLED');
+const deviceLostAtDeadline=go(deadline,302,'cap-fixture',{server:1,fails:true});
+assert.equal(deviceLostAtDeadline.servers[0].on,false);assert.notEqual(deviceLostAtDeadline.jobs[0].server,1);
 // Exhaustive short faults with boundary clocks; bounded state exploration, not field proof.
 let transitions=0;
 const actions=[{kind:'feeds',count:1},{kind:'feeds',count:2},{kind:'cap-link',available:false},{kind:'cap-link',available:true},{kind:'fan',failed:true},{kind:'trip'},{kind:'clock'}];

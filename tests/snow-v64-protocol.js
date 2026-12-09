@@ -119,6 +119,73 @@ test('one FC04 frame carries every PM-01 quantity with channel, unit and indepen
   });
 });
 
+test('P40 reads heat and electricity as separate Modbus units and keeps bad heat values out', async () => {
+  const heat = {power: 0, energy: 42, flow: 0, supplyTemperature: -10.25, returnTemperature: -12.5};
+  const units = ['kWth', 'kWhth', 'm3/h', 'Cel', 'Cel'];
+  for (const [mode, expected] of Object.entries({ok:'SIMULATED', stale:'STALE', corrupt:'INVALID',
+    invalid:'INVALID', nan:'INVALID', missing:'UNAVAILABLE'})) {
+    await withBench({profile:'P40', podId:'L-02', clock:()=>40000, mode, heatValues:heat}, async bench=>{
+      const [rows, electrical] = await Promise.all([bench.readHeatMeter(), bench.readElectricalMeter()]);
+      assert.deepEqual(rows.map(row=>row.unit), units);
+      for (const [i,row] of rows.entries()) {
+        const quality = mode==='nan' && i>0 ? 'SIMULATED' : expected;
+        assert.equal(row.quality, quality);
+        assert.equal(row.value, quality==='SIMULATED' ? heat[row.quantity] : null);
+        assert.equal(row.transport, 'REAL_LOOPBACK_SOCKET');
+        assert.equal(row.deviceId, 'HM-FARM'); assert.equal(row.podId, 'L-02');
+        assert.equal(row.fixtureUnit, 2); assert.equal(row.fixtureRegister, 2*i);
+      }
+      assert.equal(electrical.length, 11); assert(electrical.every(row=>row.fixtureUnit===1));
+      if (mode==='ok') assert.equal(electrical.find(row=>row.quantity==='energy').value, 4096);
+    });
+  }
+  await withBench({profile:'P40',heatValues:{flow:-1}}, async bench=>{
+    const rows=await bench.readHeatMeter();
+    assert.equal(rows.find(row=>row.quantity==='flow').reason, 'OUT_OF_RANGE');
+    assert.equal(rows.filter(row=>row.usable).length, 4);
+  });
+  await withBench({profile:'XS'}, async bench=>{
+    await assert.rejects(bench.readHeatMeter(), /HM_FARM_REQUIRES_P40/);
+    const net=require('node:net');
+    const {modbusRequest}=require('../runtime/snow-v6/bench');
+    const response=await new Promise((resolve,reject)=>{
+      const socket=net.createConnection({host:'127.0.0.1',port:bench.ports.modbus});
+      const chunks=[];
+      socket.once('connect',()=>socket.end(modbusRequest(10,10,2)));
+      socket.on('data',chunk=>chunks.push(chunk));
+      socket.once('error',reject); socket.once('end',()=>resolve(Buffer.concat(chunks)));
+    });
+    assert.equal(response.length, 0);
+  });
+  await assert.rejects(createTelemetryBench({profile:'XS',heatValues:heat}), /HM_FARM_REQUIRES_P40/);
+  await assert.rejects(createTelemetryBench({profile:'P40',heatValues:{unknown:4}}), /HM_FARM_FIXTURE_VALUES/);
+  await assert.rejects(createTelemetryBench({profile:'P40',podId:null}), /METER_FIXTURE_POD/);
+});
+
+test('the control room keeps typed device history apart from meters and rejects wrong source, quality or time', async()=>{
+  const {instrumentReading}=require('../runtime/snow-v6/telemetry');
+  const {acceptPage,SCHEMA}=require('../runtime/snow-v6/recovery');
+  const {randomUUID}=require('node:crypto'),pod=first.podId;
+  await withBench({podId:pod,redfishIdentity:first,clock:()=>40000,values:{snmp:0,redfish:false}},async bench=>{
+    const values=await bench.readAll();
+    const readings=Object.values(values).map(sample=>instrumentReading(sample,pod));
+    const empty={stream:null,cursor:0,head:0,latest:null,gaps:0,saved:[]};
+    const frame={schema:SCHEMA,mode:'SIMULATION_ONLY',stream:randomUUID(),pod,head:3,
+      events:readings.map((value,i)=>({pod,seq:i+1,at:0,producedAtMs:40000,kind:'instrument',value}))};
+    const accepted=acceptPage(empty,frame,pod,{receivedAt:40010});
+    assert.equal(accepted.saved.length,3); assert.deepEqual(accepted.meters,{});
+    assert.equal(accepted.latest,null); assert.equal(accepted.saved[1].value.value,0);
+    assert.equal(accepted.saved[2].value.value,false); assert(accepted.saved[2].value.usable);
+    for(const edit of [{value:'false'},{unit:'kW'},{podId:'OTHER'},{usable:false},{quality:'UNAVAILABLE'},
+      {receivedAtMs:40001},{observedAtMs:40001},{transportSecurity:'MODBUS_TCP_LOOPBACK_FIXTURE'},
+      {unknownField:true},{value:null,usable:false,quality:'STALE',reason:'OBSERVATION_EXPIRED'}]){
+      const bad=structuredClone(frame);Object.assign(bad.events[2].value,edit);
+      assert.throws(()=>acceptPage(empty,bad,pod,{receivedAt:40010}),/INSTRUMENT/);
+      assert.equal(empty.cursor,0); assert.deepEqual(empty.saved,[]);
+    }
+  });
+});
+
 test('an earlier real HTTPS poll finishing after a newer poll cannot refresh its value', async () => {
   await withBench({redfishIdentity: first, timeoutMs: 2000}, async bench => {
     const original = https.get;

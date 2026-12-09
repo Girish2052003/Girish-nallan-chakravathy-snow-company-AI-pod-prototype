@@ -102,6 +102,16 @@ function testMeterAlarmFleet(){
   assert.deepEqual(view[1].warnings[0].shared,['fibre']);
   assert.equal(view[1].warnings[0].direct,false);
   assert.equal(view[0].local.state,'STALE');assert.equal(view[1].local.ash,false);
+  const notice={id:'road',source:'EXERCISE',siteIds:['B'],affectedDependencies:['access'],issuedAt:0,expiresAt:60};
+  const sites=[{id:'A',dependencies:['access'],ash:null,receivedAt:null},
+    {id:'B',dependencies:['access'],ash:true,receivedAt:35}];
+  const partial=fleetView(sites,[notice],40);
+  assert.deepEqual(partial[0].local,{state:'UNKNOWN',ash:null,observedAt:null});
+  assert.deepEqual(partial[0].warnings,[{notice:'road',source:'EXERCISE',direct:false,shared:['access'],state:'ACTIVE'}]);
+  assert.deepEqual(partial[1].local,{state:'OBSERVED',ash:true,observedAt:35});
+  assert.equal(partial[1].warnings[0].direct,true);
+  assert.equal(fleetView(sites,[notice],60)[1].local.ash,true);
+  assert.throws(()=>fleetView([{...sites[0],ash:false}],[notice],40),/SITE/);
   s=go(s,4,'wan',{fibre:false,cellular:false});
   for(let i=0;i<MAX_OUTBOX+3;i++)s=go(s,5+i,'clock');
   assert.equal(s.outbox.length,MAX_OUTBOX);assert.equal(s.dropped,4);

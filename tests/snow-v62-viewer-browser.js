@@ -76,8 +76,8 @@ async function main(){
       assert((await section('Standby power and local protection').innerText()).includes('Installed alarm priority: unavailable'));
       assert.equal(await intrusion.locator('tbody tr').count(),7);
       await visible(intrusion.getByText('NOC_DIRECT 3; BMS_LOCAL 3',{exact:true}),'separate IDS acknowledgments');
-      assert((await intrusion.innerText()).includes('this does not establish physical carrier diversity'));
-      assert((await intrusion.innerText()).includes('No set, unset, reset or physical operation.'));
+      assert((await intrusion.innerText()).includes('A site test must check whether the two network routes are physically separate.'));
+      assert((await intrusion.innerText()).includes('This reporting test sent no arming, disarming, reset or other equipment command.'));
 
       const readings=section('Fourteen XS sensor tags').locator('tbody tr');
       assert.equal(await readings.count(),14);
@@ -105,9 +105,9 @@ async function main(){
       await visible(page.getByText('MISSING_READING_FOR_CONFIGURATION',{exact:true}).first(),'missing power evidence');
       await visible(page.getByRole('heading',{name:'PUE — unavailable',exact:true}),'unavailable PUE');
       await visible(page.getByText(/MISSING_IT_NETWORK_BOUNDARY/),'missing PUE denominator');
-      await visible(page.getByText('Window-end value — historical, not live',{exact:true}).first(),'historical window-end label');
-      assert((await page.locator('body').innerText()).includes('not a live operational dashboard'));
-      assert((await page.locator('body').innerText()).includes('operator usability acceptance'));
+      await visible(page.getByText('Power at the end of this recorded period',{exact:true}).first(),'historical window-end label');
+      assert((await page.locator('body').innerText()).includes('Opening this report displays the saved results.'));
+      assert((await page.locator('body').innerText()).includes('Operators still need to try the screens, including with assistive tools.'));
 
       assert.equal(await page.locator('script,form,input,button,select,textarea,iframe,object,embed,a[href],link,img,audio,video').count(),0);
       const handlers=await page.locator('*').evaluateAll(nodes=>nodes.flatMap(node=>

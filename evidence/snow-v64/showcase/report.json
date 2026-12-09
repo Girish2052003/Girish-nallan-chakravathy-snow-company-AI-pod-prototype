@@ -116,8 +116,8 @@
               "quantity": "pm01Power",
               "unit": "kW",
               "protocol": "modbus",
-              "podId": null,
-              "deviceId": null,
+              "podId": "XS-01",
+              "deviceId": "PM-01",
               "source": "LOOPBACK_FIXTURE",
               "simulation": true,
               "observedAtMs": 3030001,
@@ -137,8 +137,8 @@
               "quantity": "pduPhaseA",
               "unit": "A",
               "protocol": "snmp",
-              "podId": null,
-              "deviceId": null,
+              "podId": "XS-01",
+              "deviceId": "READONLY-SNMP-PDU",
               "source": "LOOPBACK_FIXTURE",
               "simulation": true,
               "observedAtMs": 3030001,
@@ -182,8 +182,8 @@
               "quantity": "pm01Power",
               "unit": "kW",
               "protocol": "modbus",
-              "podId": null,
-              "deviceId": null,
+              "podId": "XS-01",
+              "deviceId": "PM-01",
               "source": "LOOPBACK_FIXTURE",
               "simulation": true,
               "observedAtMs": 3000000,
@@ -204,8 +204,8 @@
               "quantity": "pduPhaseA",
               "unit": "A",
               "protocol": "snmp",
-              "podId": null,
-              "deviceId": null,
+              "podId": "XS-01",
+              "deviceId": "READONLY-SNMP-PDU",
               "source": "LOOPBACK_FIXTURE",
               "simulation": true,
               "observedAtMs": 3000000,
@@ -251,8 +251,8 @@
               "quantity": "pm01Power",
               "unit": "kW",
               "protocol": "modbus",
-              "podId": null,
-              "deviceId": null,
+              "podId": "XS-01",
+              "deviceId": "PM-01",
               "source": "LOOPBACK_FIXTURE",
               "simulation": true,
               "observedAtMs": 3030001,
@@ -271,8 +271,8 @@
               "quantity": "pduPhaseA",
               "unit": "A",
               "protocol": "snmp",
-              "podId": null,
-              "deviceId": null,
+              "podId": "XS-01",
+              "deviceId": "READONLY-SNMP-PDU",
               "source": "LOOPBACK_FIXTURE",
               "simulation": true,
               "observedAtMs": 3030001,
@@ -314,8 +314,8 @@
               "quantity": "pm01Power",
               "unit": "kW",
               "protocol": "modbus",
-              "podId": null,
-              "deviceId": null,
+              "podId": "XS-01",
+              "deviceId": "PM-01",
               "source": "LOOPBACK_FIXTURE",
               "simulation": true,
               "observedAtMs": 3030001,
@@ -334,8 +334,8 @@
               "quantity": "pduPhaseA",
               "unit": "A",
               "protocol": "snmp",
-              "podId": null,
-              "deviceId": null,
+              "podId": "XS-01",
+              "deviceId": "READONLY-SNMP-PDU",
               "source": "LOOPBACK_FIXTURE",
               "simulation": true,
               "observedAtMs": 3030001,
@@ -373,14 +373,292 @@
             }
           }
         },
+        "nocReadings": [
+          {
+            "scenario": "ok",
+            "sequence": 14,
+            "reading": {
+              "podId": "XS-01",
+              "deviceId": "PM-01",
+              "protocol": "modbus",
+              "quantity": "pm01Power",
+              "unit": "kW",
+              "value": 126,
+              "usable": true,
+              "quality": "SIMULATED",
+              "observedAtMs": 3030001,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "COLLECTOR_RECEIPT",
+              "reason": null,
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "MODBUS_TCP_LOOPBACK_FIXTURE",
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true
+            }
+          },
+          {
+            "scenario": "ok",
+            "sequence": 16,
+            "reading": {
+              "podId": "XS-01",
+              "deviceId": "READONLY-SNMP-PDU",
+              "protocol": "snmp",
+              "quantity": "pduPhaseA",
+              "unit": "A",
+              "value": 25,
+              "usable": true,
+              "quality": "SIMULATED",
+              "observedAtMs": 3030001,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "COLLECTOR_RECEIPT",
+              "reason": null,
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "SNMPv3_AUTHPRIV_SHA256_AES128",
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true
+            }
+          },
+          {
+            "scenario": "ok",
+            "sequence": 18,
+            "reading": {
+              "podId": "XS-01",
+              "deviceId": "bmc-1",
+              "protocol": "redfish",
+              "quantity": "bmcHealth",
+              "unit": "bool",
+              "value": true,
+              "usable": true,
+              "quality": "SIMULATED",
+              "observedAtMs": 3030001,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "COLLECTOR_RECEIPT",
+              "reason": null,
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "REDFISH_MUTUALLY_PINNED_TLS_1_3",
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true
+            }
+          },
+          {
+            "scenario": "stale",
+            "sequence": 20,
+            "reading": {
+              "podId": "XS-01",
+              "deviceId": "PM-01",
+              "protocol": "modbus",
+              "quantity": "pm01Power",
+              "unit": "kW",
+              "value": null,
+              "usable": false,
+              "quality": "STALE",
+              "observedAtMs": 3000000,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "SIMULATED_CAPTURE_TIMESTAMP",
+              "reason": "OBSERVATION_EXPIRED",
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "MODBUS_TCP_LOOPBACK_FIXTURE",
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true
+            }
+          },
+          {
+            "scenario": "stale",
+            "sequence": 22,
+            "reading": {
+              "podId": "XS-01",
+              "deviceId": "READONLY-SNMP-PDU",
+              "protocol": "snmp",
+              "quantity": "pduPhaseA",
+              "unit": "A",
+              "value": null,
+              "usable": false,
+              "quality": "STALE",
+              "observedAtMs": 3000000,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "SIMULATED_CAPTURE_TIMESTAMP",
+              "reason": "OBSERVATION_EXPIRED",
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "SNMPv3_AUTHPRIV_SHA256_AES128",
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true
+            }
+          },
+          {
+            "scenario": "stale",
+            "sequence": 24,
+            "reading": {
+              "podId": "XS-01",
+              "deviceId": "bmc-1",
+              "protocol": "redfish",
+              "quantity": "bmcHealth",
+              "unit": "bool",
+              "value": null,
+              "usable": false,
+              "quality": "STALE",
+              "observedAtMs": 3000000,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "SIMULATED_CAPTURE_TIMESTAMP",
+              "reason": "OBSERVATION_EXPIRED",
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "REDFISH_MUTUALLY_PINNED_TLS_1_3",
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true
+            }
+          },
+          {
+            "scenario": "missing",
+            "sequence": 26,
+            "reading": {
+              "podId": "XS-01",
+              "deviceId": "PM-01",
+              "protocol": "modbus",
+              "quantity": "pm01Power",
+              "unit": "kW",
+              "value": null,
+              "usable": false,
+              "quality": "UNAVAILABLE",
+              "observedAtMs": 3030001,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "COLLECTOR_RECEIPT",
+              "reason": "MISSING_OR_TIMEOUT",
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "MODBUS_TCP_LOOPBACK_FIXTURE",
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true
+            }
+          },
+          {
+            "scenario": "missing",
+            "sequence": 28,
+            "reading": {
+              "podId": "XS-01",
+              "deviceId": "READONLY-SNMP-PDU",
+              "protocol": "snmp",
+              "quantity": "pduPhaseA",
+              "unit": "A",
+              "value": null,
+              "usable": false,
+              "quality": "UNAVAILABLE",
+              "observedAtMs": 3030001,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "COLLECTOR_RECEIPT",
+              "reason": "MISSING_OR_TIMEOUT",
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "SNMPv3_AUTHPRIV_SHA256_AES128",
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true
+            }
+          },
+          {
+            "scenario": "missing",
+            "sequence": 30,
+            "reading": {
+              "podId": "XS-01",
+              "deviceId": "bmc-1",
+              "protocol": "redfish",
+              "quantity": "bmcHealth",
+              "unit": "bool",
+              "value": null,
+              "usable": false,
+              "quality": "UNAVAILABLE",
+              "observedAtMs": 3030001,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "COLLECTOR_RECEIPT",
+              "reason": "MISSING_OR_TIMEOUT",
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "REDFISH_MUTUALLY_PINNED_TLS_1_3",
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true
+            }
+          },
+          {
+            "scenario": "invalid",
+            "sequence": 32,
+            "reading": {
+              "podId": "XS-01",
+              "deviceId": "PM-01",
+              "protocol": "modbus",
+              "quantity": "pm01Power",
+              "unit": "kW",
+              "value": null,
+              "usable": false,
+              "quality": "INVALID",
+              "observedAtMs": 3030001,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "COLLECTOR_RECEIPT",
+              "reason": "MODBUS_CORRELATION_OR_SHAPE",
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "MODBUS_TCP_LOOPBACK_FIXTURE",
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true
+            }
+          },
+          {
+            "scenario": "invalid",
+            "sequence": 34,
+            "reading": {
+              "podId": "XS-01",
+              "deviceId": "READONLY-SNMP-PDU",
+              "protocol": "snmp",
+              "quantity": "pduPhaseA",
+              "unit": "A",
+              "value": null,
+              "usable": false,
+              "quality": "INVALID",
+              "observedAtMs": 3030001,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "COLLECTOR_RECEIPT",
+              "reason": "SNMP_IDENTITY_OR_VALUE",
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "SNMPv3_AUTHPRIV_SHA256_AES128",
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true
+            }
+          },
+          {
+            "scenario": "invalid",
+            "sequence": 36,
+            "reading": {
+              "podId": "XS-01",
+              "deviceId": "bmc-1",
+              "protocol": "redfish",
+              "quantity": "bmcHealth",
+              "unit": "bool",
+              "value": null,
+              "usable": false,
+              "quality": "INVALID",
+              "observedAtMs": 3030001,
+              "receivedAtMs": 3030001,
+              "sequence": 1,
+              "timestampOrigin": "COLLECTOR_RECEIPT",
+              "reason": "REDFISH_IDENTITY_OR_VALUE",
+              "transport": "REAL_LOOPBACK_SOCKET",
+              "transportSecurity": "REDFISH_MUTUALLY_PINNED_TLS_1_3",
+              "source": "LOOPBACK_FIXTURE",
+              "simulation": true
+            }
+          }
+        ],
         "pm01Capture": {
           "fields": [
             {
               "quantity": "power",
               "unit": "kW",
               "protocol": "modbus",
-              "podId": null,
-              "deviceId": null,
+              "podId": "XS-01",
+              "deviceId": "PM-01",
               "source": "LOOPBACK_FIXTURE",
               "simulation": true,
               "observedAtMs": 3030001,
@@ -396,14 +674,15 @@
               "id": "PM-01",
               "channel": null,
               "transport": "REAL_LOOPBACK_SOCKET",
+              "fixtureUnit": 1,
               "fixtureRegister": 0
             },
             {
               "quantity": "energy",
               "unit": "kWh",
               "protocol": "modbus",
-              "podId": null,
-              "deviceId": null,
+              "podId": "XS-01",
+              "deviceId": "PM-01",
               "source": "LOOPBACK_FIXTURE",
               "simulation": true,
               "observedAtMs": 3030001,
@@ -419,14 +698,15 @@
               "id": "PM-01",
               "channel": null,
               "transport": "REAL_LOOPBACK_SOCKET",
+              "fixtureUnit": 1,
               "fixtureRegister": 2
             },
             {
               "quantity": "apparentPower",
               "unit": "kVA",
               "protocol": "modbus",
-              "podId": null,
-              "deviceId": null,
+              "podId": "XS-01",
+              "deviceId": "PM-01",
               "source": "LOOPBACK_FIXTURE",
               "simulation": true,
               "observedAtMs": 3030001,
@@ -442,14 +722,15 @@
               "id": "PM-01",
               "channel": null,
               "transport": "REAL_LOOPBACK_SOCKET",
+              "fixtureUnit": 1,
               "fixtureRegister": 4
             },
             {
               "quantity": "powerFactor",
               "unit": "1",
               "protocol": "modbus",
-              "podId": null,
-              "deviceId": null,
+              "podId": "XS-01",
+              "deviceId": "PM-01",
               "source": "LOOPBACK_FIXTURE",
               "simulation": true,
               "observedAtMs": 3030001,
@@ -465,14 +746,15 @@
               "id": "PM-01",
               "channel": null,
               "transport": "REAL_LOOPBACK_SOCKET",
+              "fixtureUnit": 1,
               "fixtureRegister": 6
             },
             {
               "quantity": "voltage",
               "unit": "V",
               "protocol": "modbus",
-              "podId": null,
-              "deviceId": null,
+              "podId": "XS-01",
+              "deviceId": "PM-01",
               "source": "LOOPBACK_FIXTURE",
               "simulation": true,
               "observedAtMs": 3030001,
@@ -488,14 +770,15 @@
               "id": "PM-01",
               "channel": "L1",
               "transport": "REAL_LOOPBACK_SOCKET",
+              "fixtureUnit": 1,
               "fixtureRegister": 8
             },
             {
               "quantity": "voltage",
               "unit": "V",
               "protocol": "modbus",
-              "podId": null,
-              "deviceId": null,
+              "podId": "XS-01",
+              "deviceId": "PM-01",
               "source": "LOOPBACK_FIXTURE",
               "simulation": true,
               "observedAtMs": 3030001,
@@ -511,14 +794,15 @@
               "id": "PM-01",
               "channel": "L2",
               "transport": "REAL_LOOPBACK_SOCKET",
+              "fixtureUnit": 1,
               "fixtureRegister": 10
             },
             {
               "quantity": "voltage",
               "unit": "V",
               "protocol": "modbus",
-              "podId": null,
-              "deviceId": null,
+              "podId": "XS-01",
+              "deviceId": "PM-01",
               "source": "LOOPBACK_FIXTURE",
               "simulation": true,
               "observedAtMs": 3030001,
@@ -534,14 +818,15 @@
               "id": "PM-01",
               "channel": "L3",
               "transport": "REAL_LOOPBACK_SOCKET",
+              "fixtureUnit": 1,
               "fixtureRegister": 12
             },
             {
               "quantity": "current",
               "unit": "A",
               "protocol": "modbus",
-              "podId": null,
-              "deviceId": null,
+              "podId": "XS-01",
+              "deviceId": "PM-01",
               "source": "LOOPBACK_FIXTURE",
               "simulation": true,
               "observedAtMs": 3030001,
@@ -557,14 +842,15 @@
               "id": "PM-01",
               "channel": "L1",
               "transport": "REAL_LOOPBACK_SOCKET",
+              "fixtureUnit": 1,
               "fixtureRegister": 14
             },
             {
               "quantity": "current",
               "unit": "A",
               "protocol": "modbus",
-              "podId": null,
-              "deviceId": null,
+              "podId": "XS-01",
+              "deviceId": "PM-01",
               "source": "LOOPBACK_FIXTURE",
               "simulation": true,
               "observedAtMs": 3030001,
@@ -580,14 +866,15 @@
               "id": "PM-01",
               "channel": "L2",
               "transport": "REAL_LOOPBACK_SOCKET",
+              "fixtureUnit": 1,
               "fixtureRegister": 16
             },
             {
               "quantity": "current",
               "unit": "A",
               "protocol": "modbus",
-              "podId": null,
-              "deviceId": null,
+              "podId": "XS-01",
+              "deviceId": "PM-01",
               "source": "LOOPBACK_FIXTURE",
               "simulation": true,
               "observedAtMs": 3030001,
@@ -603,14 +890,15 @@
               "id": "PM-01",
               "channel": "L3",
               "transport": "REAL_LOOPBACK_SOCKET",
+              "fixtureUnit": 1,
               "fixtureRegister": 18
             },
             {
               "quantity": "current",
               "unit": "A",
               "protocol": "modbus",
-              "podId": null,
-              "deviceId": null,
+              "podId": "XS-01",
+              "deviceId": "PM-01",
               "source": "LOOPBACK_FIXTURE",
               "simulation": true,
               "observedAtMs": 3030001,
@@ -626,6 +914,7 @@
               "id": "PM-01",
               "channel": "N",
               "transport": "REAL_LOOPBACK_SOCKET",
+              "fixtureUnit": 1,
               "fixtureRegister": 20
             }
           ],
@@ -633,7 +922,7 @@
           "observedAt": 5,
           "receipts": [
             {
-              "sequence": 14,
+              "sequence": 38,
               "quantity": "power",
               "channel": null,
               "value": 126,
@@ -641,7 +930,7 @@
               "configHash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
             },
             {
-              "sequence": 16,
+              "sequence": 40,
               "quantity": "energy",
               "channel": null,
               "value": 4096,
@@ -649,7 +938,7 @@
               "configHash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
             },
             {
-              "sequence": 18,
+              "sequence": 42,
               "quantity": "apparentPower",
               "channel": null,
               "value": 144,
@@ -657,7 +946,7 @@
               "configHash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
             },
             {
-              "sequence": 20,
+              "sequence": 44,
               "quantity": "powerFactor",
               "channel": null,
               "value": 0.875,
@@ -665,7 +954,7 @@
               "configHash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
             },
             {
-              "sequence": 22,
+              "sequence": 46,
               "quantity": "voltage",
               "channel": "L1",
               "value": 230,
@@ -673,7 +962,7 @@
               "configHash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
             },
             {
-              "sequence": 24,
+              "sequence": 48,
               "quantity": "voltage",
               "channel": "L2",
               "value": 231,
@@ -681,7 +970,7 @@
               "configHash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
             },
             {
-              "sequence": 26,
+              "sequence": 50,
               "quantity": "voltage",
               "channel": "L3",
               "value": 229,
@@ -689,7 +978,7 @@
               "configHash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
             },
             {
-              "sequence": 28,
+              "sequence": 52,
               "quantity": "current",
               "channel": "L1",
               "value": 201,
@@ -697,7 +986,7 @@
               "configHash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
             },
             {
-              "sequence": 30,
+              "sequence": 54,
               "quantity": "current",
               "channel": "L2",
               "value": 207,
@@ -705,7 +994,7 @@
               "configHash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
             },
             {
-              "sequence": 32,
+              "sequence": 56,
               "quantity": "current",
               "channel": "L3",
               "value": 209,
@@ -713,7 +1002,7 @@
               "configHash": "69c5e81400d21ddc77347adc81dac3334264b03badb94037097f093411e84091"
             },
             {
-              "sequence": 34,
+              "sequence": 58,
               "quantity": "current",
               "channel": "N",
               "value": 5,
@@ -723,8 +1012,8 @@
           ]
         },
         "redfishResource": "/redfish/v1/Systems/bmc-1",
-        "credential": "6d0b4fb417914bbfd5c663343f36884d9d9ee7315ee365886214608cae35d545",
-        "integratedInto": "PM-01 reading reaches the signed NOC journal; SNMP current enters the XS PDU fixture",
+        "credential": "5e5bfe70226bccf1fcbaaa902cde3394bc72de5271b06574db83aeea1fa12b4f",
+        "integratedInto": "All three device reads reach the signed control-room history with their times and quality. PM-01 also enters the meter history and SNMP current enters the XS power-strip test.",
         "limits": "Fictional register/OID/Redfish mappings; no vendor mapping, field transport or physical sensor credit"
       }
     },
@@ -939,8 +1228,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 366,
-                "elapsedSocketMs": 26,
-                "appliedW": 11700
+                "elapsedSocketMs": 23,
+                "appliedW": 11700,
+                "previousW": null
               },
               {
                 "server": 2,
@@ -948,8 +1238,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 366,
-                "elapsedSocketMs": 28,
-                "appliedW": 11700
+                "elapsedSocketMs": 24,
+                "appliedW": 11700,
+                "previousW": null
               },
               {
                 "server": 3,
@@ -957,8 +1248,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 366,
-                "elapsedSocketMs": 29,
-                "appliedW": 11700
+                "elapsedSocketMs": 26,
+                "appliedW": 11700,
+                "previousW": null
               },
               {
                 "server": 4,
@@ -966,8 +1258,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 366,
-                "elapsedSocketMs": 30,
-                "appliedW": 11700
+                "elapsedSocketMs": 27,
+                "appliedW": 11700,
+                "previousW": null
               },
               {
                 "server": 5,
@@ -975,8 +1268,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 366,
-                "elapsedSocketMs": 31,
-                "appliedW": 11700
+                "elapsedSocketMs": 28,
+                "appliedW": 11700,
+                "previousW": null
               },
               {
                 "server": 6,
@@ -984,8 +1278,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 366,
-                "elapsedSocketMs": 32,
-                "appliedW": 11700
+                "elapsedSocketMs": 30,
+                "appliedW": 11700,
+                "previousW": null
               },
               {
                 "server": 7,
@@ -993,8 +1288,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 366,
-                "elapsedSocketMs": 33,
-                "appliedW": 11700
+                "elapsedSocketMs": 31,
+                "appliedW": 11700,
+                "previousW": null
               },
               {
                 "server": 8,
@@ -1002,8 +1298,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 366,
-                "elapsedSocketMs": 34,
-                "appliedW": 11700
+                "elapsedSocketMs": 32,
+                "appliedW": 11700,
+                "previousW": null
               },
               {
                 "server": 9,
@@ -1011,8 +1308,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 366,
-                "elapsedSocketMs": 35,
-                "appliedW": 11700
+                "elapsedSocketMs": 33,
+                "appliedW": 11700,
+                "previousW": null
               }
             ],
             "switchRequests": 18,
@@ -1135,8 +1433,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 398,
-                "elapsedSocketMs": 19,
-                "appliedW": 11700
+                "elapsedSocketMs": 20,
+                "appliedW": 11700,
+                "previousW": 11700
               },
               {
                 "server": 2,
@@ -1144,8 +1443,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 398,
-                "elapsedSocketMs": 21,
-                "appliedW": 11700
+                "elapsedSocketMs": 22,
+                "appliedW": 11700,
+                "previousW": 11700
               },
               {
                 "server": 3,
@@ -1153,8 +1453,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 398,
-                "elapsedSocketMs": 22,
-                "appliedW": 11700
+                "elapsedSocketMs": 23,
+                "appliedW": 11700,
+                "previousW": 11700
               },
               {
                 "server": 4,
@@ -1162,8 +1463,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 398,
-                "elapsedSocketMs": 23,
-                "appliedW": 11700
+                "elapsedSocketMs": 24,
+                "appliedW": 11700,
+                "previousW": 11700
               },
               {
                 "server": 5,
@@ -1171,8 +1473,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 398,
-                "elapsedSocketMs": 25,
-                "appliedW": 11700
+                "elapsedSocketMs": 27,
+                "appliedW": 11700,
+                "previousW": 11700
               },
               {
                 "server": 6,
@@ -1180,8 +1483,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 398,
-                "elapsedSocketMs": 26,
-                "appliedW": 11700
+                "elapsedSocketMs": 29,
+                "appliedW": 11700,
+                "previousW": 11700
               },
               {
                 "server": 7,
@@ -1189,8 +1493,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 398,
-                "elapsedSocketMs": 27,
-                "appliedW": 11700
+                "elapsedSocketMs": 30,
+                "appliedW": 11700,
+                "previousW": 11700
               },
               {
                 "server": 8,
@@ -1198,8 +1503,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 398,
-                "elapsedSocketMs": 27,
-                "appliedW": 11700
+                "elapsedSocketMs": 30,
+                "appliedW": 11700,
+                "previousW": 11700
               },
               {
                 "server": 9,
@@ -1207,8 +1513,214 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 398,
+                "elapsedSocketMs": 31,
+                "appliedW": 11700,
+                "previousW": 11700
+              }
+            ],
+            "switchRequests": 18,
+            "bmcReads": 9,
+            "deadlineSeconds": 10,
+            "hardwareTimingMeasured": false,
+            "physicalWrites": 0
+          },
+          {
+            "profile": "XS",
+            "route": [
+              "BMS-01",
+              "R1-MGMT",
+              "simulated BMCs"
+            ],
+            "purpose": "LOOPBACK_REDFISH_SHAPED_EXERCISE",
+            "status": "HOLD",
+            "receipts": [
+              {
+                "server": 1,
+                "requestedW": null,
+                "accepted": false,
+                "status": "UNCONFIRMED",
+                "readAt": null,
+                "elapsedSocketMs": null,
+                "appliedW": null
+              },
+              {
+                "server": 2,
+                "requestedW": null,
+                "accepted": false,
+                "status": "UNCONFIRMED",
+                "readAt": null,
+                "elapsedSocketMs": null,
+                "appliedW": null
+              },
+              {
+                "server": 3,
+                "requestedW": null,
+                "accepted": false,
+                "status": "UNCONFIRMED",
+                "readAt": null,
+                "elapsedSocketMs": null,
+                "appliedW": null
+              },
+              {
+                "server": 4,
+                "requestedW": null,
+                "accepted": false,
+                "status": "UNCONFIRMED",
+                "readAt": null,
+                "elapsedSocketMs": null,
+                "appliedW": null
+              },
+              {
+                "server": 5,
+                "requestedW": null,
+                "accepted": false,
+                "status": "UNCONFIRMED",
+                "readAt": null,
+                "elapsedSocketMs": null,
+                "appliedW": null
+              },
+              {
+                "server": 6,
+                "requestedW": null,
+                "accepted": false,
+                "status": "UNCONFIRMED",
+                "readAt": null,
+                "elapsedSocketMs": null,
+                "appliedW": null
+              },
+              {
+                "server": 7,
+                "requestedW": null,
+                "accepted": false,
+                "status": "UNCONFIRMED",
+                "readAt": null,
+                "elapsedSocketMs": null,
+                "appliedW": null
+              },
+              {
+                "server": 8,
+                "requestedW": null,
+                "accepted": false,
+                "status": "UNCONFIRMED",
+                "readAt": null,
+                "elapsedSocketMs": null,
+                "appliedW": null
+              },
+              {
+                "server": 9,
+                "requestedW": null,
+                "accepted": false,
+                "status": "UNCONFIRMED",
+                "readAt": null,
+                "elapsedSocketMs": null,
+                "appliedW": null
+              }
+            ],
+            "switchRequests": 9,
+            "bmcReads": 0,
+            "deadlineSeconds": 10,
+            "hardwareTimingMeasured": false,
+            "physicalWrites": 0
+          },
+          {
+            "profile": "XS",
+            "route": [
+              "BMS-01",
+              "R1-MGMT",
+              "simulated BMCs"
+            ],
+            "purpose": "LOOPBACK_REDFISH_SHAPED_EXERCISE",
+            "status": "CONFIRMED",
+            "receipts": [
+              {
+                "server": 1,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 699,
+                "elapsedSocketMs": 22,
+                "appliedW": null,
+                "previousW": 11700
+              },
+              {
+                "server": 2,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 699,
+                "elapsedSocketMs": 23,
+                "appliedW": null,
+                "previousW": 11700
+              },
+              {
+                "server": 3,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 699,
+                "elapsedSocketMs": 24,
+                "appliedW": null,
+                "previousW": 11700
+              },
+              {
+                "server": 4,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 699,
+                "elapsedSocketMs": 25,
+                "appliedW": null,
+                "previousW": 11700
+              },
+              {
+                "server": 5,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 699,
+                "elapsedSocketMs": 26,
+                "appliedW": null,
+                "previousW": 11700
+              },
+              {
+                "server": 6,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 699,
+                "elapsedSocketMs": 27,
+                "appliedW": null,
+                "previousW": 11700
+              },
+              {
+                "server": 7,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 699,
                 "elapsedSocketMs": 28,
-                "appliedW": 11700
+                "appliedW": null,
+                "previousW": 11700
+              },
+              {
+                "server": 8,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 699,
+                "elapsedSocketMs": 29,
+                "appliedW": null,
+                "previousW": 11700
+              },
+              {
+                "server": 9,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 699,
+                "elapsedSocketMs": 29,
+                "appliedW": null,
+                "previousW": 11700
               }
             ],
             "switchRequests": 18,
@@ -1233,8 +1745,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 700,
-                "elapsedSocketMs": 19,
-                "appliedW": 12200
+                "elapsedSocketMs": 196,
+                "appliedW": 12200,
+                "previousW": null
               },
               {
                 "server": 2,
@@ -1242,8 +1755,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 700,
-                "elapsedSocketMs": 20,
-                "appliedW": 12200
+                "elapsedSocketMs": 197,
+                "appliedW": 12200,
+                "previousW": null
               },
               {
                 "server": 3,
@@ -1251,8 +1765,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 700,
-                "elapsedSocketMs": 21,
-                "appliedW": 12200
+                "elapsedSocketMs": 200,
+                "appliedW": 12200,
+                "previousW": null
               },
               {
                 "server": 4,
@@ -1260,8 +1775,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 700,
-                "elapsedSocketMs": 22,
-                "appliedW": 12200
+                "elapsedSocketMs": 202,
+                "appliedW": 12200,
+                "previousW": null
               },
               {
                 "server": 5,
@@ -1269,8 +1785,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 700,
-                "elapsedSocketMs": 24,
-                "appliedW": 12200
+                "elapsedSocketMs": 203,
+                "appliedW": 12200,
+                "previousW": null
               },
               {
                 "server": 6,
@@ -1278,8 +1795,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 700,
-                "elapsedSocketMs": 25,
-                "appliedW": 12200
+                "elapsedSocketMs": 205,
+                "appliedW": 12200,
+                "previousW": null
               },
               {
                 "server": 7,
@@ -1287,8 +1805,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 700,
-                "elapsedSocketMs": 25,
-                "appliedW": 12200
+                "elapsedSocketMs": 212,
+                "appliedW": 12200,
+                "previousW": null
               },
               {
                 "server": 8,
@@ -1296,8 +1815,9 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 700,
-                "elapsedSocketMs": 26,
-                "appliedW": 12200
+                "elapsedSocketMs": 213,
+                "appliedW": 12200,
+                "previousW": null
               },
               {
                 "server": 9,
@@ -1305,8 +1825,116 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 700,
-                "elapsedSocketMs": 27,
-                "appliedW": 12200
+                "elapsedSocketMs": 214,
+                "appliedW": 12200,
+                "previousW": null
+              }
+            ],
+            "switchRequests": 18,
+            "bmcReads": 9,
+            "deadlineSeconds": 10,
+            "hardwareTimingMeasured": false,
+            "physicalWrites": 0
+          },
+          {
+            "profile": "XS",
+            "route": [
+              "BMS-01",
+              "R1-MGMT",
+              "simulated BMCs"
+            ],
+            "purpose": "LOOPBACK_REDFISH_SHAPED_EXERCISE",
+            "status": "CONFIRMED",
+            "receipts": [
+              {
+                "server": 1,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 701,
+                "elapsedSocketMs": 24,
+                "appliedW": null,
+                "previousW": 12200
+              },
+              {
+                "server": 2,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 701,
+                "elapsedSocketMs": 26,
+                "appliedW": null,
+                "previousW": 12200
+              },
+              {
+                "server": 3,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 701,
+                "elapsedSocketMs": 28,
+                "appliedW": null,
+                "previousW": 12200
+              },
+              {
+                "server": 4,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 701,
+                "elapsedSocketMs": 29,
+                "appliedW": null,
+                "previousW": 12200
+              },
+              {
+                "server": 5,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 701,
+                "elapsedSocketMs": 31,
+                "appliedW": null,
+                "previousW": 12200
+              },
+              {
+                "server": 6,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 701,
+                "elapsedSocketMs": 32,
+                "appliedW": null,
+                "previousW": 12200
+              },
+              {
+                "server": 7,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 701,
+                "elapsedSocketMs": 32,
+                "appliedW": null,
+                "previousW": 12200
+              },
+              {
+                "server": 8,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 701,
+                "elapsedSocketMs": 33,
+                "appliedW": null,
+                "previousW": 12200
+              },
+              {
+                "server": 9,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 701,
+                "elapsedSocketMs": 34,
+                "appliedW": null,
+                "previousW": 12200
               }
             ],
             "switchRequests": 18,
@@ -1360,6 +1988,170 @@
         ],
         "servers": 21,
         "deviceKeys": 23,
+        "devices": [
+          {
+            "id": "router-1",
+            "role": "router",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "switch-1",
+            "role": "switch",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-1",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-2",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-3",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-4",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-5",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-6",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-7",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-8",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-9",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-10",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-11",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-12",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-13",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-14",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-15",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-16",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-17",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-18",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-19",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-20",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          },
+          {
+            "id": "bmc-21",
+            "role": "bmc",
+            "version": 2,
+            "oldKeyRejected": true,
+            "currentKeyAccepted": true
+          }
+        ],
+        "revokedAfterRestart": 23,
         "oneFeedCaps": 0
       }
     },
@@ -1385,7 +2177,7 @@
         "sourceStopReadback": {
           "version": 1,
           "pod_id": "XS-01",
-          "generation": "7294532f-6ff9-48ed-82f5-3727f307e3e4",
+          "generation": "0a1ffb2b-7efc-4aa0-ad51-00c5e12b5b1b",
           "revision": 5,
           "outcome": "APPLIED",
           "applied": []
@@ -1454,7 +2246,7 @@
             "quantity": "energy",
             "source": "MODBUS_FIXTURE",
             "unit": "kWh",
-            "value": 110,
+            "value": 100.5625,
             "observedAt": 1999,
             "quality": "SIMULATED",
             "configVersion": 1,
@@ -1498,7 +2290,7 @@
             "configurationActiveAt": 0,
             "configurationSupersededAt": 2000,
             "counterEpoch": "fixture-meter-1",
-            "sampleId": "pm-e2"
+            "sampleId": "pm-energy-second"
           },
           {
             "id": "PM-01",
@@ -1550,25 +2342,25 @@
             "configurationActiveAt": 0,
             "configurationSupersededAt": 2000,
             "counterEpoch": "fixture-meter-1",
-            "sampleId": "pm-e1"
+            "sampleId": "pm-energy-first"
           },
           {
-            "id": "PM-01",
+            "id": "HM-FARM",
             "profile": "P40",
-            "quantity": "energy",
-            "source": "MODBUS_FIXTURE",
-            "unit": "kWh",
-            "value": 120,
-            "observedAt": 2000,
+            "quantity": "power",
+            "source": "PCP-01_FIXTURE",
+            "unit": "kWth",
+            "value": 180,
+            "observedAt": 1990,
             "quality": "SIMULATED",
-            "configVersion": 2,
-            "configHash": "cb97052b8648c387db9b8b7dc77e708afa4882b07472a360062ddd71f5d71eb5",
+            "configVersion": 1,
+            "configHash": "6208b509a5a56820351d96ccbe0f57085792cd2488a566b0bb972e9d64c084bb",
             "configuration": {
               "profile": "P40",
               "revision": "P-001 Rev B",
-              "version": 2,
+              "version": 1,
               "settings": {
-                "samplePeriodS": 10
+                "samplePeriodS": 5
               },
               "reference": {
                 "mode": "PUBLIC_MANUAL_SIMULATION",
@@ -1597,12 +2389,11 @@
                   "shedSpacingS": 10
                 }
               },
-              "hash": "cb97052b8648c387db9b8b7dc77e708afa4882b07472a360062ddd71f5d71eb5"
+              "hash": "6208b509a5a56820351d96ccbe0f57085792cd2488a566b0bb972e9d64c084bb"
             },
-            "configurationActiveAt": 2000,
-            "configurationSupersededAt": null,
-            "counterEpoch": "fixture-meter-1",
-            "sampleId": "pm-e3"
+            "configurationActiveAt": 0,
+            "configurationSupersededAt": 2000,
+            "sampleId": "hm-power-first"
           },
           {
             "id": "HM-FARM",
@@ -1654,15 +2445,168 @@
             "configurationActiveAt": 0,
             "configurationSupersededAt": 2000,
             "counterEpoch": "fixture-meter-1",
-            "sampleId": "hm-e1"
+            "sampleId": "hm-energy-first"
           },
           {
             "id": "HM-FARM",
             "profile": "P40",
-            "quantity": "energy",
+            "quantity": "flow",
             "source": "PCP-01_FIXTURE",
-            "unit": "kWhth",
-            "value": 520,
+            "unit": "m3/h",
+            "value": 6.199999809265137,
+            "observedAt": 1990,
+            "quality": "SIMULATED",
+            "configVersion": 1,
+            "configHash": "6208b509a5a56820351d96ccbe0f57085792cd2488a566b0bb972e9d64c084bb",
+            "configuration": {
+              "profile": "P40",
+              "revision": "P-001 Rev B",
+              "version": 1,
+              "settings": {
+                "samplePeriodS": 5
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-001 Rev B",
+                  "servers": 21,
+                  "nominalW": 257000,
+                  "heat": "liquid",
+                  "upsFabric": false,
+                  "fixtureMaxJobW": 11000
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "6208b509a5a56820351d96ccbe0f57085792cd2488a566b0bb972e9d64c084bb"
+            },
+            "configurationActiveAt": 0,
+            "configurationSupersededAt": 2000,
+            "sampleId": "hm-flow-first"
+          },
+          {
+            "id": "HM-FARM",
+            "profile": "P40",
+            "quantity": "supplyTemperature",
+            "source": "PCP-01_FIXTURE",
+            "unit": "Cel",
+            "value": 53,
+            "observedAt": 1990,
+            "quality": "SIMULATED",
+            "configVersion": 1,
+            "configHash": "6208b509a5a56820351d96ccbe0f57085792cd2488a566b0bb972e9d64c084bb",
+            "configuration": {
+              "profile": "P40",
+              "revision": "P-001 Rev B",
+              "version": 1,
+              "settings": {
+                "samplePeriodS": 5
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-001 Rev B",
+                  "servers": 21,
+                  "nominalW": 257000,
+                  "heat": "liquid",
+                  "upsFabric": false,
+                  "fixtureMaxJobW": 11000
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "6208b509a5a56820351d96ccbe0f57085792cd2488a566b0bb972e9d64c084bb"
+            },
+            "configurationActiveAt": 0,
+            "configurationSupersededAt": 2000,
+            "sampleId": "hm-supplyTemperature-first"
+          },
+          {
+            "id": "HM-FARM",
+            "profile": "P40",
+            "quantity": "returnTemperature",
+            "source": "PCP-01_FIXTURE",
+            "unit": "Cel",
+            "value": 28,
+            "observedAt": 1990,
+            "quality": "SIMULATED",
+            "configVersion": 1,
+            "configHash": "6208b509a5a56820351d96ccbe0f57085792cd2488a566b0bb972e9d64c084bb",
+            "configuration": {
+              "profile": "P40",
+              "revision": "P-001 Rev B",
+              "version": 1,
+              "settings": {
+                "samplePeriodS": 5
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-001 Rev B",
+                  "servers": 21,
+                  "nominalW": 257000,
+                  "heat": "liquid",
+                  "upsFabric": false,
+                  "fixtureMaxJobW": 11000
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "6208b509a5a56820351d96ccbe0f57085792cd2488a566b0bb972e9d64c084bb"
+            },
+            "configurationActiveAt": 0,
+            "configurationSupersededAt": 2000,
+            "sampleId": "hm-returnTemperature-first"
+          },
+          {
+            "id": "PM-01",
+            "profile": "P40",
+            "quantity": "energy",
+            "source": "MODBUS_FIXTURE",
+            "unit": "kWh",
+            "value": 100.625,
             "observedAt": 2000,
             "quality": "SIMULATED",
             "configVersion": 2,
@@ -1706,7 +2650,263 @@
             "configurationActiveAt": 2000,
             "configurationSupersededAt": null,
             "counterEpoch": "fixture-meter-1",
-            "sampleId": "hm-e2"
+            "sampleId": "pm-energy-third"
+          },
+          {
+            "id": "HM-FARM",
+            "profile": "P40",
+            "quantity": "power",
+            "source": "PCP-01_FIXTURE",
+            "unit": "kWth",
+            "value": 180,
+            "observedAt": 2000,
+            "quality": "SIMULATED",
+            "configVersion": 2,
+            "configHash": "cb97052b8648c387db9b8b7dc77e708afa4882b07472a360062ddd71f5d71eb5",
+            "configuration": {
+              "profile": "P40",
+              "revision": "P-001 Rev B",
+              "version": 2,
+              "settings": {
+                "samplePeriodS": 10
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-001 Rev B",
+                  "servers": 21,
+                  "nominalW": 257000,
+                  "heat": "liquid",
+                  "upsFabric": false,
+                  "fixtureMaxJobW": 11000
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "cb97052b8648c387db9b8b7dc77e708afa4882b07472a360062ddd71f5d71eb5"
+            },
+            "configurationActiveAt": 2000,
+            "configurationSupersededAt": null,
+            "sampleId": "hm-power-third"
+          },
+          {
+            "id": "HM-FARM",
+            "profile": "P40",
+            "quantity": "energy",
+            "source": "PCP-01_FIXTURE",
+            "unit": "kWhth",
+            "value": 500.5,
+            "observedAt": 2000,
+            "quality": "SIMULATED",
+            "configVersion": 2,
+            "configHash": "cb97052b8648c387db9b8b7dc77e708afa4882b07472a360062ddd71f5d71eb5",
+            "configuration": {
+              "profile": "P40",
+              "revision": "P-001 Rev B",
+              "version": 2,
+              "settings": {
+                "samplePeriodS": 10
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-001 Rev B",
+                  "servers": 21,
+                  "nominalW": 257000,
+                  "heat": "liquid",
+                  "upsFabric": false,
+                  "fixtureMaxJobW": 11000
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "cb97052b8648c387db9b8b7dc77e708afa4882b07472a360062ddd71f5d71eb5"
+            },
+            "configurationActiveAt": 2000,
+            "configurationSupersededAt": null,
+            "counterEpoch": "fixture-meter-1",
+            "sampleId": "hm-energy-third"
+          },
+          {
+            "id": "HM-FARM",
+            "profile": "P40",
+            "quantity": "flow",
+            "source": "PCP-01_FIXTURE",
+            "unit": "m3/h",
+            "value": 6.199999809265137,
+            "observedAt": 2000,
+            "quality": "SIMULATED",
+            "configVersion": 2,
+            "configHash": "cb97052b8648c387db9b8b7dc77e708afa4882b07472a360062ddd71f5d71eb5",
+            "configuration": {
+              "profile": "P40",
+              "revision": "P-001 Rev B",
+              "version": 2,
+              "settings": {
+                "samplePeriodS": 10
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-001 Rev B",
+                  "servers": 21,
+                  "nominalW": 257000,
+                  "heat": "liquid",
+                  "upsFabric": false,
+                  "fixtureMaxJobW": 11000
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "cb97052b8648c387db9b8b7dc77e708afa4882b07472a360062ddd71f5d71eb5"
+            },
+            "configurationActiveAt": 2000,
+            "configurationSupersededAt": null,
+            "sampleId": "hm-flow-third"
+          },
+          {
+            "id": "HM-FARM",
+            "profile": "P40",
+            "quantity": "supplyTemperature",
+            "source": "PCP-01_FIXTURE",
+            "unit": "Cel",
+            "value": 53,
+            "observedAt": 2000,
+            "quality": "SIMULATED",
+            "configVersion": 2,
+            "configHash": "cb97052b8648c387db9b8b7dc77e708afa4882b07472a360062ddd71f5d71eb5",
+            "configuration": {
+              "profile": "P40",
+              "revision": "P-001 Rev B",
+              "version": 2,
+              "settings": {
+                "samplePeriodS": 10
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-001 Rev B",
+                  "servers": 21,
+                  "nominalW": 257000,
+                  "heat": "liquid",
+                  "upsFabric": false,
+                  "fixtureMaxJobW": 11000
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "cb97052b8648c387db9b8b7dc77e708afa4882b07472a360062ddd71f5d71eb5"
+            },
+            "configurationActiveAt": 2000,
+            "configurationSupersededAt": null,
+            "sampleId": "hm-supplyTemperature-third"
+          },
+          {
+            "id": "HM-FARM",
+            "profile": "P40",
+            "quantity": "returnTemperature",
+            "source": "PCP-01_FIXTURE",
+            "unit": "Cel",
+            "value": 28,
+            "observedAt": 2000,
+            "quality": "SIMULATED",
+            "configVersion": 2,
+            "configHash": "cb97052b8648c387db9b8b7dc77e708afa4882b07472a360062ddd71f5d71eb5",
+            "configuration": {
+              "profile": "P40",
+              "revision": "P-001 Rev B",
+              "version": 2,
+              "settings": {
+                "samplePeriodS": 10
+              },
+              "reference": {
+                "mode": "PUBLIC_MANUAL_SIMULATION",
+                "modelVersion": "6.2",
+                "meterSchema": "snow-meter-quantities-1",
+                "manualSensorSchema": "snow.xs-manual-sensors.v1",
+                "thermalSchema": "snow.p40-thermal-reference.v1",
+                "profile": {
+                  "revision": "P-001 Rev B",
+                  "servers": 21,
+                  "nominalW": 257000,
+                  "heat": "liquid",
+                  "upsFabric": false,
+                  "fixtureMaxJobW": 11000
+                },
+                "limits": {
+                  "upsEscalationS": 120,
+                  "networkCutS": 480,
+                  "restartDelayS": 120,
+                  "restartSpacingS": 30,
+                  "capDeadlineS": 10,
+                  "capLiftS": 300,
+                  "feedCapW": 11700,
+                  "fanCapW": 12200,
+                  "pduLimitA": 25.6,
+                  "shedSpacingS": 10
+                }
+              },
+              "hash": "cb97052b8648c387db9b8b7dc77e708afa4882b07472a360062ddd71f5d71eb5"
+            },
+            "configurationActiveAt": 2000,
+            "configurationSupersededAt": null,
+            "sampleId": "hm-returnTemperature-third"
           }
         ],
         "intervals": [
@@ -1716,7 +2916,7 @@
             "unit": "kWh",
             "from": 1990,
             "to": 1999,
-            "delta": 10,
+            "delta": 0.5625,
             "counterEpoch": "fixture-meter-1",
             "fromConfig": "6208b509a5a56820351d96ccbe0f57085792cd2488a566b0bb972e9d64c084bb",
             "toConfig": "6208b509a5a56820351d96ccbe0f57085792cd2488a566b0bb972e9d64c084bb",
@@ -1729,7 +2929,7 @@
             "unit": "kWh",
             "from": 1999,
             "to": 2000,
-            "delta": 10,
+            "delta": 0.0625,
             "counterEpoch": "fixture-meter-1",
             "fromConfig": "6208b509a5a56820351d96ccbe0f57085792cd2488a566b0bb972e9d64c084bb",
             "toConfig": "cb97052b8648c387db9b8b7dc77e708afa4882b07472a360062ddd71f5d71eb5",
@@ -1742,12 +2942,272 @@
             "unit": "kWhth",
             "from": 1990,
             "to": 2000,
-            "delta": 20,
+            "delta": 0.5,
             "counterEpoch": "fixture-meter-1",
             "fromConfig": "6208b509a5a56820351d96ccbe0f57085792cd2488a566b0bb972e9d64c084bb",
             "toConfig": "cb97052b8648c387db9b8b7dc77e708afa4882b07472a360062ddd71f5d71eb5",
             "allocation": "CROSSES_CONFIGURATION_NO_SPLIT_ESTIMATED",
             "quality": "SIMULATED"
+          }
+        ],
+        "wireHeat": [
+          {
+            "pod": "L-02",
+            "device": "HM-FARM",
+            "gateway": "PCP-01",
+            "configVersion": 1,
+            "configHash": "6208b509a5a56820351d96ccbe0f57085792cd2488a566b0bb972e9d64c084bb",
+            "rows": [
+              {
+                "quantity": "power",
+                "unit": "kWth",
+                "protocol": "modbus",
+                "podId": "L-02",
+                "deviceId": "HM-FARM",
+                "source": "LOOPBACK_FIXTURE",
+                "simulation": true,
+                "observedAtMs": 1990000,
+                "receivedAtMs": 1990000,
+                "sequence": 2,
+                "timestampOrigin": "COLLECTOR_RECEIPT",
+                "value": 180,
+                "quality": "SIMULATED",
+                "freshness": "FRESH",
+                "usable": true,
+                "reason": null,
+                "ageMs": 0,
+                "id": "HM-FARM",
+                "channel": null,
+                "transport": "REAL_LOOPBACK_SOCKET",
+                "fixtureUnit": 2,
+                "fixtureRegister": 0
+              },
+              {
+                "quantity": "energy",
+                "unit": "kWhth",
+                "protocol": "modbus",
+                "podId": "L-02",
+                "deviceId": "HM-FARM",
+                "source": "LOOPBACK_FIXTURE",
+                "simulation": true,
+                "observedAtMs": 1990000,
+                "receivedAtMs": 1990000,
+                "sequence": 2,
+                "timestampOrigin": "COLLECTOR_RECEIPT",
+                "value": 500,
+                "quality": "SIMULATED",
+                "freshness": "FRESH",
+                "usable": true,
+                "reason": null,
+                "ageMs": 0,
+                "id": "HM-FARM",
+                "channel": null,
+                "transport": "REAL_LOOPBACK_SOCKET",
+                "fixtureUnit": 2,
+                "fixtureRegister": 2
+              },
+              {
+                "quantity": "flow",
+                "unit": "m3/h",
+                "protocol": "modbus",
+                "podId": "L-02",
+                "deviceId": "HM-FARM",
+                "source": "LOOPBACK_FIXTURE",
+                "simulation": true,
+                "observedAtMs": 1990000,
+                "receivedAtMs": 1990000,
+                "sequence": 2,
+                "timestampOrigin": "COLLECTOR_RECEIPT",
+                "value": 6.199999809265137,
+                "quality": "SIMULATED",
+                "freshness": "FRESH",
+                "usable": true,
+                "reason": null,
+                "ageMs": 0,
+                "id": "HM-FARM",
+                "channel": null,
+                "transport": "REAL_LOOPBACK_SOCKET",
+                "fixtureUnit": 2,
+                "fixtureRegister": 4
+              },
+              {
+                "quantity": "supplyTemperature",
+                "unit": "Cel",
+                "protocol": "modbus",
+                "podId": "L-02",
+                "deviceId": "HM-FARM",
+                "source": "LOOPBACK_FIXTURE",
+                "simulation": true,
+                "observedAtMs": 1990000,
+                "receivedAtMs": 1990000,
+                "sequence": 2,
+                "timestampOrigin": "COLLECTOR_RECEIPT",
+                "value": 53,
+                "quality": "SIMULATED",
+                "freshness": "FRESH",
+                "usable": true,
+                "reason": null,
+                "ageMs": 0,
+                "id": "HM-FARM",
+                "channel": null,
+                "transport": "REAL_LOOPBACK_SOCKET",
+                "fixtureUnit": 2,
+                "fixtureRegister": 6
+              },
+              {
+                "quantity": "returnTemperature",
+                "unit": "Cel",
+                "protocol": "modbus",
+                "podId": "L-02",
+                "deviceId": "HM-FARM",
+                "source": "LOOPBACK_FIXTURE",
+                "simulation": true,
+                "observedAtMs": 1990000,
+                "receivedAtMs": 1990000,
+                "sequence": 2,
+                "timestampOrigin": "COLLECTOR_RECEIPT",
+                "value": 28,
+                "quality": "SIMULATED",
+                "freshness": "FRESH",
+                "usable": true,
+                "reason": null,
+                "ageMs": 0,
+                "id": "HM-FARM",
+                "channel": null,
+                "transport": "REAL_LOOPBACK_SOCKET",
+                "fixtureUnit": 2,
+                "fixtureRegister": 8
+              }
+            ]
+          },
+          {
+            "pod": "L-02",
+            "device": "HM-FARM",
+            "gateway": "PCP-01",
+            "configVersion": 2,
+            "configHash": "cb97052b8648c387db9b8b7dc77e708afa4882b07472a360062ddd71f5d71eb5",
+            "rows": [
+              {
+                "quantity": "power",
+                "unit": "kWth",
+                "protocol": "modbus",
+                "podId": "L-02",
+                "deviceId": "HM-FARM",
+                "source": "LOOPBACK_FIXTURE",
+                "simulation": true,
+                "observedAtMs": 2000000,
+                "receivedAtMs": 2000000,
+                "sequence": 2,
+                "timestampOrigin": "COLLECTOR_RECEIPT",
+                "value": 180,
+                "quality": "SIMULATED",
+                "freshness": "FRESH",
+                "usable": true,
+                "reason": null,
+                "ageMs": 0,
+                "id": "HM-FARM",
+                "channel": null,
+                "transport": "REAL_LOOPBACK_SOCKET",
+                "fixtureUnit": 2,
+                "fixtureRegister": 0
+              },
+              {
+                "quantity": "energy",
+                "unit": "kWhth",
+                "protocol": "modbus",
+                "podId": "L-02",
+                "deviceId": "HM-FARM",
+                "source": "LOOPBACK_FIXTURE",
+                "simulation": true,
+                "observedAtMs": 2000000,
+                "receivedAtMs": 2000000,
+                "sequence": 2,
+                "timestampOrigin": "COLLECTOR_RECEIPT",
+                "value": 500.5,
+                "quality": "SIMULATED",
+                "freshness": "FRESH",
+                "usable": true,
+                "reason": null,
+                "ageMs": 0,
+                "id": "HM-FARM",
+                "channel": null,
+                "transport": "REAL_LOOPBACK_SOCKET",
+                "fixtureUnit": 2,
+                "fixtureRegister": 2
+              },
+              {
+                "quantity": "flow",
+                "unit": "m3/h",
+                "protocol": "modbus",
+                "podId": "L-02",
+                "deviceId": "HM-FARM",
+                "source": "LOOPBACK_FIXTURE",
+                "simulation": true,
+                "observedAtMs": 2000000,
+                "receivedAtMs": 2000000,
+                "sequence": 2,
+                "timestampOrigin": "COLLECTOR_RECEIPT",
+                "value": 6.199999809265137,
+                "quality": "SIMULATED",
+                "freshness": "FRESH",
+                "usable": true,
+                "reason": null,
+                "ageMs": 0,
+                "id": "HM-FARM",
+                "channel": null,
+                "transport": "REAL_LOOPBACK_SOCKET",
+                "fixtureUnit": 2,
+                "fixtureRegister": 4
+              },
+              {
+                "quantity": "supplyTemperature",
+                "unit": "Cel",
+                "protocol": "modbus",
+                "podId": "L-02",
+                "deviceId": "HM-FARM",
+                "source": "LOOPBACK_FIXTURE",
+                "simulation": true,
+                "observedAtMs": 2000000,
+                "receivedAtMs": 2000000,
+                "sequence": 2,
+                "timestampOrigin": "COLLECTOR_RECEIPT",
+                "value": 53,
+                "quality": "SIMULATED",
+                "freshness": "FRESH",
+                "usable": true,
+                "reason": null,
+                "ageMs": 0,
+                "id": "HM-FARM",
+                "channel": null,
+                "transport": "REAL_LOOPBACK_SOCKET",
+                "fixtureUnit": 2,
+                "fixtureRegister": 6
+              },
+              {
+                "quantity": "returnTemperature",
+                "unit": "Cel",
+                "protocol": "modbus",
+                "podId": "L-02",
+                "deviceId": "HM-FARM",
+                "source": "LOOPBACK_FIXTURE",
+                "simulation": true,
+                "observedAtMs": 2000000,
+                "receivedAtMs": 2000000,
+                "sequence": 2,
+                "timestampOrigin": "COLLECTOR_RECEIPT",
+                "value": 28,
+                "quality": "SIMULATED",
+                "freshness": "FRESH",
+                "usable": true,
+                "reason": null,
+                "ageMs": 0,
+                "id": "HM-FARM",
+                "channel": null,
+                "transport": "REAL_LOOPBACK_SOCKET",
+                "fixtureUnit": 2,
+                "fixtureRegister": 8
+              }
+            ]
           }
         ],
         "duplicateAcceptedOnce": true,
@@ -2290,6 +3750,442 @@
           "PCP-01 leak indication is supported separately, but its priority is not stated in the public 42-row alarm list.",
           "Sustained-state timers use piecewise-constant fresh samples under the declared fixture maximum-age policy; real sampling/timing must be commissioned."
         ],
+        "nocDelivery": {
+          "scope": "SIGNED_LOOPBACK_ALARM_DELIVERY",
+          "rows": [
+            {
+              "id": "grid-lost",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 1,
+              "raisedAt": 2,
+              "clearAt": 3,
+              "raisedSequence": 2,
+              "clearedSequence": 3
+            },
+            {
+              "id": "incomer-trip",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 1,
+              "raisedAt": 5,
+              "clearAt": 6,
+              "raisedSequence": 5,
+              "clearedSequence": 6
+            },
+            {
+              "id": "inlet-hot",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 1,
+              "raisedAt": 8,
+              "clearAt": 9,
+              "raisedSequence": 8,
+              "clearedSequence": 9
+            },
+            {
+              "id": "inlet-cold",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 1,
+              "raisedAt": 11,
+              "clearAt": 12,
+              "raisedSequence": 11,
+              "clearedSequence": 12
+            },
+            {
+              "id": "sustained-low-air",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 1,
+              "raisedAt": 30,
+              "clearAt": 31,
+              "raisedSequence": 18,
+              "clearedSequence": 20
+            },
+            {
+              "id": "supply-fan-failed",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 1,
+              "raisedAt": 33,
+              "clearAt": 34,
+              "raisedSequence": 22,
+              "clearedSequence": 23
+            },
+            {
+              "id": "feed-lost",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 1,
+              "raisedAt": 36,
+              "clearAt": 37,
+              "raisedSequence": 29,
+              "clearedSequence": 32
+            },
+            {
+              "id": "ups-prolonged",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 1,
+              "raisedAt": 159,
+              "clearAt": 160,
+              "raisedSequence": 41,
+              "clearedSequence": 42
+            },
+            {
+              "id": "ups-output-off",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 1,
+              "raisedAt": 162,
+              "clearAt": 163,
+              "raisedSequence": 44,
+              "clearedSequence": 45
+            },
+            {
+              "id": "server-trip",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 1,
+              "raisedAt": 165,
+              "clearAt": 166,
+              "raisedSequence": 47,
+              "clearedSequence": 48
+            },
+            {
+              "id": "room-hot",
+              "profile": "P40",
+              "pod": "L-02",
+              "priority": 1,
+              "raisedAt": 168,
+              "clearAt": 169,
+              "raisedSequence": 2,
+              "clearedSequence": 3
+            },
+            {
+              "id": "coolant-hot",
+              "profile": "P40",
+              "pod": "L-02",
+              "priority": 1,
+              "raisedAt": 171,
+              "clearAt": 172,
+              "raisedSequence": 5,
+              "clearedSequence": 6
+            },
+            {
+              "id": "coolant-flow-or-level",
+              "profile": "P40",
+              "pod": "L-02",
+              "priority": 1,
+              "raisedAt": 174,
+              "clearAt": 175,
+              "raisedSequence": 10,
+              "clearedSequence": 12
+            },
+            {
+              "id": "glycol-flow",
+              "profile": "P40",
+              "pod": "L-02",
+              "priority": 1,
+              "raisedAt": 177,
+              "clearAt": 178,
+              "raisedSequence": 14,
+              "clearedSequence": 15
+            },
+            {
+              "id": "bms-unavailable",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 1,
+              "raisedAt": 180,
+              "clearAt": 181,
+              "raisedSequence": 50,
+              "clearedSequence": 51
+            },
+            {
+              "id": "transformer-overload",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 1,
+              "raisedAt": 183,
+              "clearAt": 184,
+              "raisedSequence": 53,
+              "clearedSequence": 54
+            },
+            {
+              "id": "no-protective-earth",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 1,
+              "raisedAt": 186,
+              "clearAt": 187,
+              "raisedSequence": 56,
+              "clearedSequence": 57
+            },
+            {
+              "id": "touch-hazard",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 1,
+              "raisedAt": 189,
+              "clearAt": 190,
+              "raisedSequence": 59,
+              "clearedSequence": 60
+            },
+            {
+              "id": "intrusion",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 1,
+              "raisedAt": 192,
+              "clearAt": 193,
+              "raisedSequence": 64,
+              "clearedSequence": 66
+            },
+            {
+              "id": "fire-escalation",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 1,
+              "raisedAt": 195,
+              "clearAt": 196,
+              "raisedSequence": 74,
+              "clearedSequence": 78
+            },
+            {
+              "id": "suppression-depleted",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 1,
+              "raisedAt": 198,
+              "clearAt": 199,
+              "raisedSequence": 80,
+              "clearedSequence": 81
+            },
+            {
+              "id": "branch-trip",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 2,
+              "raisedAt": 201,
+              "clearAt": 202,
+              "raisedSequence": 83,
+              "clearedSequence": 84
+            },
+            {
+              "id": "inlet-warning",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 2,
+              "raisedAt": 204,
+              "clearAt": 205,
+              "raisedSequence": 86,
+              "clearedSequence": 87
+            },
+            {
+              "id": "fan-signal",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 2,
+              "raisedAt": 207,
+              "clearAt": 208,
+              "raisedSequence": 91,
+              "clearedSequence": 93
+            },
+            {
+              "id": "ups-initial",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 2,
+              "raisedAt": 210,
+              "clearAt": 211,
+              "raisedSequence": 95,
+              "clearedSequence": 96
+            },
+            {
+              "id": "ups-bypass",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 2,
+              "raisedAt": 213,
+              "clearAt": 214,
+              "raisedSequence": 98,
+              "clearedSequence": 99
+            },
+            {
+              "id": "server-capped",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 2,
+              "raisedAt": 216,
+              "clearAt": 217,
+              "raisedSequence": 101,
+              "clearedSequence": 102
+            },
+            {
+              "id": "thermal-warning",
+              "profile": "P40",
+              "pod": "L-02",
+              "priority": 2,
+              "raisedAt": 219,
+              "clearAt": 220,
+              "raisedSequence": 21,
+              "clearedSequence": 24
+            },
+            {
+              "id": "liquid-redundancy",
+              "profile": "P40",
+              "pod": "L-02",
+              "priority": 2,
+              "raisedAt": 222,
+              "clearAt": 223,
+              "raisedSequence": 32,
+              "clearedSequence": 36
+            },
+            {
+              "id": "dry-cooler-fault",
+              "profile": "P40",
+              "pod": "L-02",
+              "priority": 2,
+              "raisedAt": 225,
+              "clearAt": 226,
+              "raisedSequence": 40,
+              "clearedSequence": 42
+            },
+            {
+              "id": "pcp-unavailable",
+              "profile": "P40",
+              "pod": "L-02",
+              "priority": 2,
+              "raisedAt": 228,
+              "clearAt": 229,
+              "raisedSequence": 44,
+              "clearedSequence": 45
+            },
+            {
+              "id": "server-single-feed",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 2,
+              "raisedAt": 231,
+              "clearAt": 232,
+              "raisedSequence": 106,
+              "clearedSequence": 107
+            },
+            {
+              "id": "pdu-current",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 2,
+              "raisedAt": 234,
+              "clearAt": 235,
+              "raisedSequence": 109,
+              "clearedSequence": 110
+            },
+            {
+              "id": "blocked-intake",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 2,
+              "raisedAt": 237,
+              "clearAt": 238,
+              "raisedSequence": 112,
+              "clearedSequence": 113
+            },
+            {
+              "id": "ash-mode",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 2,
+              "raisedAt": 240,
+              "clearAt": 241,
+              "raisedSequence": 115,
+              "clearedSequence": 116
+            },
+            {
+              "id": "controller-battery",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 2,
+              "raisedAt": 243,
+              "clearAt": 244,
+              "raisedSequence": 120,
+              "clearedSequence": 122
+            },
+            {
+              "id": "transformer-warning",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 2,
+              "raisedAt": 246,
+              "clearAt": 247,
+              "raisedSequence": 124,
+              "clearedSequence": 125
+            },
+            {
+              "id": "fire-panel-absent",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 2,
+              "raisedAt": 249,
+              "clearAt": 250,
+              "raisedSequence": 127,
+              "clearedSequence": 128
+            },
+            {
+              "id": "smoke-prealarm",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 2,
+              "raisedAt": 252,
+              "clearAt": 253,
+              "raisedSequence": 130,
+              "clearedSequence": 131
+            },
+            {
+              "id": "storm",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 3,
+              "raisedAt": 255,
+              "clearAt": 256,
+              "raisedSequence": 133,
+              "clearedSequence": 134
+            },
+            {
+              "id": "cellular",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 3,
+              "raisedAt": 258,
+              "clearAt": 259,
+              "raisedSequence": 138,
+              "clearedSequence": 140
+            },
+            {
+              "id": "source-offline",
+              "profile": "XS",
+              "pod": "XS-01",
+              "priority": 3,
+              "raisedAt": 261,
+              "clearAt": 262,
+              "raisedSequence": 142,
+              "clearedSequence": 143
+            },
+            {
+              "id": "irc-unavailable",
+              "profile": "P40",
+              "pod": "L-02",
+              "priority": 1,
+              "raisedAt": 264,
+              "clearAt": 265,
+              "raisedSequence": 51,
+              "clearedSequence": 53
+            }
+          ],
+          "fieldAccepted": false
+        },
         "integratedHotAlarm": {
           "id": "inlet-hot",
           "priority": 1,
@@ -4598,7 +6494,7 @@
         "reporterRestoreDeduplicated": true,
         "inputReceipt": {
           "pod": "XS-01",
-          "seq": 14,
+          "seq": 38,
           "sampleId": "pm-power-from-modbus"
         },
         "operatorUiAndFieldSamplingVerified": false
@@ -5054,7 +6950,7 @@
       "hardware": "STILL_OPEN",
       "cluster": "STILL_OPEN",
       "remaining": [
-        "Authorized disposable Kubernetes cluster and real namespace-isolated execution, restart, policy and persistence evidence."
+        "This local run uses processes on one computer. See the separate Kubernetes run for its network, restart and storage checks. Site acceptance still needs independent hosts."
       ]
     }
   ],
@@ -7713,7 +9609,7 @@
     ],
     "sourceLocalAsh": true,
     "sourceNocQuality": "FIXTURE",
-    "meterRows": 5,
+    "meterRows": 13,
     "alarmRows": 42,
     "supplementalAlarms": 1,
     "ownershipReservations": [

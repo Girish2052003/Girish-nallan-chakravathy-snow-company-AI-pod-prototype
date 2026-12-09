@@ -1,15 +1,22 @@
-# Three-node workload ownership exercise
+# Prove a job has only one owner during an outage
 
-The fixture runs the repository's NOC, XS and P40 StatefulSets with separate local-path volumes. It pins the three services to three different kind nodes on one disposable GitHub runner. It uses the same pinned Node image, Kubernetes version, Calico policy, TLS peers, signed reporting and CPU worker as the original one-node exercise.
+This test answers a question a dashboard alone cannot settle. If the XS stops answering, can another pod wrongly start the same job? The test takes one worker offline while the control room and the 40 ft pod keep running.
 
-Start with one reporting XS and one NOC. The check scales up P40, records its acknowledged source and both workers' placement, then pauses the verified XS kind node. Kubernetes must report its heartbeat as unknown while the other two nodes stay ready. P40 must keep sending fresh observations while a placement request waits beyond the fixture's CPU lease. The NOC must keep both XS reservations. Any destination grant or CPU execution during that interval fails the check.
+## Run and read the full cluster test
 
-After the node resumes, the original XS process must report its stop before P40 receives the portable job and reproduces the source's CPU result. The subsequent XS pod replacement must recover its telemetry identity from its volume. Its new CPU boot must receive a denial while the old pinned reservation remains recorded.
+1. Follow the [main test instructions](../../README.md) to start the checks on GitHub. Open the [three-node workflow](../../.github/workflows/snow-v64-cluster.yml) to see how this test runs.
+2. In its saved results, find the node and pod placement. XS, P40 and the network operations centre (NOC) each run on a different Kubernetes node. A node is a machine as seen by Kubernetes. Here all three are virtual nodes on one GitHub runner. Each service also has separate storage.
+3. Watch the XS heartbeat go unknown when the test pauses its node. The other two stay ready. P40's position in the list of signed reports keeps moving. The centre must keep both XS jobs reserved, even after its permission to run them expires. Any early job grant or CPU run fails this check.
+4. When XS comes back, find its stop receipt **before** the grant to P40. P40 must produce the matching CPU result. Replacing the XS process must restore its reporting identity from disk. Its newly started worker must be refused while the old worker still owns the job tied to XS.
 
-The [workflow](../../.github/workflows/snow-v64-cluster.yml) runs the OS-process regression and the isolated cluster exercise. Its artifact contains node and pod placement, heartbeat status during the suspension, cursor movement, exact ordered transfer events, matching workload digest, cold-boot denial, fixture versions and source hashes. A local process replay is available with Node 24, OpenSSL and a POSIX host:
+The result includes the order of these events, matched result fingerprints, refusal on fresh startup, versions and source file fingerprints. The test reuses the same Node image, Kubernetes version, Calico network rules and signed TLS connections as the [single-node test](../snow-v62/README.md).
+
+## Repeat the local part
+
+Use Node 24, OpenSSL and a POSIX host such as Linux. Run this check from the project folder.
 
 ```sh
 node --no-warnings tests/snow-v64-node-loss.js
 ```
 
-The local regression uses three real processes, TLS, SQLite and real CPU work. Two negative evidence controls require the acceptance checks to reject an invented early grant and a missing source readback. The cluster exercise requires three real logical Kubernetes nodes. Both fixtures share a single underlying host and clock. Physical host-loss recovery, geographic failure domains, shared-storage failover, GPU checkpoints, production key custody and any policy for releasing an unreachable previous owner remain separate acceptance items.
+This smaller test uses three actual processes, TLS, SQLite and real CPU work. Two deliberately bad results must fail the checks. One grants a job too early. The other omits a stop receipt. The cluster run above adds a real Kubernetes node pause. Both exercises share one physical host and clock. Separate hosts, geographic outages, shared storage recovery, GPU checkpoints, production keys and permission to release an unreachable owner still need separate tests.

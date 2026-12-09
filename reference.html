@@ -4,13 +4,13 @@
 <script defer src="model/editor-observations.js"></script><script defer src="reference.js"></script></head>
 <body><a class="skip" href="#source">Skip to equipment</a>
 <header><a href="index.html">Snow Nexus / Fleet operations</a><h1>Pod parts</h1>
-<p>Inspect component readings captured from Snow’s public simulator. The time shown is the model clock.</p></header>
+<p>Choose a circuit, then a part. The table shows what Snow’s public simulator recorded for that part at the displayed time.</p></header>
 <main><section><label for="source">Published circuit</label>
 <select id="source"><option value="xs">XS · warm air</option><option value="xs-bambahus">XS · Bambahús</option><option value="p40">40 ft · liquid cooling</option></select>
-<label for="local-frame">Or open a local editor observation file</label><input id="local-frame" type="file" accept=".json,application/json">
+<label for="local-frame">Or open a saved readings file from your computer</label><input id="local-frame" type="file" accept=".json,application/json">
 <p role="status" id="status">Loading equipment…</p>
 <label for="filter">Find a tag, device type or reading</label><input id="filter" type="search" placeholder="AT-101, B200, CDU…">
 <label for="part">Component</label><select id="part"></select></section>
 <section aria-labelledby="selected"><h2 id="selected">Component readings</h2><p id="identity"></p>
-<table><thead><tr><th scope="col">Editor field</th><th scope="col">Captured value</th></tr></thead><tbody id="values"></tbody></table>
+<table><thead><tr><th scope="col">Editor field</th><th scope="col">Recorded value</th></tr></thead><tbody id="values"></tbody></table>
 <p id="empty"></p></section></main></body></html>

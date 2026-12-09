@@ -55,22 +55,33 @@ function observeSourceTrace(frames,config=options) {
     } else readySince=null;
     const position=f.mode==='AUTO'?autoPosition:f.mode;
     const normalKW=f.farmBoard===undefined?f.demandKW:farmCapacity(f.farmBoard);
+    const generatorRatingKW=config.generatorKVA*0.8;
+    const generatorSelected=position==='EMERGENCY'&&f.backup==='GENERATOR'&&running;
+    const generatorLoadKW=generatorSelected?Math.min(f.demandKW,generatorRatingKW):0;
+    const fuelPerSecond=(0.25+0.75*generatorLoadKW/generatorRatingKW)/(8*3600);
+    const runningFraction=running?Math.min(1,fuel/fuelPerSecond):0;
     let source='NONE',available=0;
     if(!known || (position==='NORMAL' && f.normalLive===true && normalKW===null))source='UNKNOWN';
     else if(position==='NORMAL' && f.normalLive) {source='NORMAL';available=normalKW;}
     else if(position==='EMERGENCY' && emergencyLive) {
-      source=f.backup;available=source==='GENERATOR'?config.generatorKVA*0.8:
+      source=f.backup;available=source==='GENERATOR'?generatorLoadKW*runningFraction:
         Math.min(config.batteryKW,soc*config.batteryKWh*3600);
     }
     const served=source==='UNKNOWN'?null:Math.min(f.demandKW,available);
     const possibleBatteryDelivery=source==='UNKNOWN' && position==='EMERGENCY' && f.backup==='BATTERY' && island;
     if(possibleBatteryDelivery){batteryEnergyUncertain=true;soc=Math.max(0,soc-Math.min(config.batteryKW,f.demandKW)/(3600*config.batteryKWh));}
     if(source==='BATTERY')soc=Math.max(0,soc-served/(3600*config.batteryKWh));
-    if(f.batteryMode==='STANDBY'||batteryForcedStandby)soc=Math.min(1,soc+0.2/3600);
-    const possibleGenLoad=source==='UNKNOWN' && position==='EMERGENCY' && f.backup==='GENERATOR' && running;
-    if(possibleGenLoad)fuelUncertain=true;
-    const generatorKW=source==='GENERATOR'?served:possibleGenLoad?Math.min(f.demandKW,config.generatorKVA*0.8):0;
-    if(running)fuel=Math.max(0,fuel-(0.25+0.75*generatorKW/(0.8*config.generatorKVA))/(8*3600));
+    if(f.batteryMode==='STANDBY'||batteryForcedStandby) {
+      // Credit the fixture's standby charge only on a confirmed normal supply.
+      if(source==='UNKNOWN'&&position==='NORMAL'&&f.normalLive!==false&&soc<1)batteryEnergyUncertain=true;
+      if(source==='NORMAL'&&f.parallelObserved===false) {
+        const headroomKW=f.farmBoard===undefined?Infinity:Math.max(0,available-served);
+        const chargeKW=Math.min(0.2*config.batteryKWh,config.batteryKW,headroomKW);
+        soc=Math.min(1,soc+chargeKW/(3600*config.batteryKWh));
+      }
+    }
+    if(source==='UNKNOWN'&&generatorSelected)fuelUncertain=true;
+    if(running)fuel=Math.max(0,fuel-fuelPerSecond);
     readings.push({at,source,position,servedKW:served,unservedKW:served===null?null:f.demandKW-served,
       startContact:requestStart,generatorRunning:running,generatorTrip:trip,batteryForcedStandby,batterySOC:soc,fuel,batteryEnergyUncertain,fuelUncertain});
   }

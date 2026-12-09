@@ -190,7 +190,9 @@ function openEdge({filename,pod='XS-01',profile='XS',privateKey:secret,nocPublic
   let closed=false,busy=false;
   const read=()=>{if(closed)throw Error('EDGE_CLOSED');return db.read();};
   function apply(event){
-    const old=read(),producedAtMs=sourceClock(old,clock),next=applyFixture(old,event);
+    const old=read(),producedAtMs=sourceClock(old,clock);
+    if(event?.kind==='instrument'&&event.reading?.receivedAtMs>producedAtMs)throw Error('INSTRUMENT_RECEIPT');
+    const next=applyFixture(old,event);
     const generated=[...next.model.noc.receipts,...next.model.outbox].filter(r=>r.seq>old.model.seq)
       .sort((a,b)=>a.seq-b.seq).map(r=>({...r,producedAtMs}));
     const rows=[...old.queue,...generated],overflow=Math.max(0,rows.length-MAX_QUEUE);

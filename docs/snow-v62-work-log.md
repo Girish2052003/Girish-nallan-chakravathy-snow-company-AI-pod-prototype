@@ -1,5 +1,7 @@
 # V6.2 requirement completion work log
 
+This diary follows V6.2 from the first check to the GitHub run. Use it to trace a change or an old test result. To test the software yourself, follow the [main guide](../README.md).
+
 Status: user-authorized GitHub publication continuation as of 8 December 2026; simulation and isolated CI only. Production/physical operation and contact with Tim remain outside scope.
 
 ## Baseline and integration

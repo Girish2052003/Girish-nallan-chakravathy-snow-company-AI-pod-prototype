@@ -1,36 +1,30 @@
-# Reading one input register over Modbus/TCP
+# See a gateway read a meter
 
-In the distributed demo, each gateway reads its synthetic grid frequency from a small local Modbus/TCP peripheral. A TCP request, response, decoder and gateway telemetry sample run on each sampling cycle. The peripheral binds an operating-system-assigned port at 127.0.0.1. The private register map below belongs solely to this fixture.
+Five little meter programs stand in for the five farms. On every sampling cycle, each gateway sends a real TCP request to its meter on this computer and waits for a reply. Modbus is the message format they use. The meter addresses belong to the demo.
 
-Run the distributed demo from the repository root with `node runtime/demo.js`. Look for `grid_frequency` under the gateway's point readings. It reads **49.9 Hz** with quality **SIMULATED**. Standalone browser simulation has no gateway TCP process. For independent repeatable wire checks run `node tests/modbus.js`.
+1. From the main project folder, run `node runtime/demo.js`.
+2. Open the printed address. Look for `grid_frequency` under a gateway's sensor readings. Expect **49.9 Hz** with quality **SIMULATED**. Hz means cycles per second.
+3. Type `quit` in the launch terminal. Run `node tests/modbus.js` to check normal, late and broken replies. Opening the dashboard HTML on its own runs the browser model. The launcher is needed for the real TCP exchange.
 
-| Field | Bench v1 value |
-|---|---|
-| Operation | Function 04, read one input register |
-| Register map | Unit ID 1, zero-based protocol address 0, quantity 1 |
-| Representation | One unsigned 16-bit big-endian word, 0.1 Hz per count |
-| Normal reading | Raw value 499 gives 49.9 Hz |
-| Transport | One loopback TCP connection per read; no external host, serial port or field-device configuration |
-| Deadline | 500 ms for connection and complete reply |
-| Output | `{quantity: "grid_frequency", unit: "Hz", value: 49.9, quality: "SIMULATED"}` |
+## Where does 49.9 come from?
 
-## Wire example
+The gateway asks meter number 1 for one input register (a numbered slot that holds a value). It uses function 04 and address 0. The value comes back as an unsigned 16-bit whole number. Its first byte holds the higher part of the number. The scale is 0.1 Hz per count. The raw reading **499 × 0.1** gives **49.9 Hz**.
 
-For transaction ID `0x1234`, a successful request and reply contain these bytes, shown in hexadecimal.
+The meter uses a free port at `127.0.0.1`, the address of this same computer. Each read gets one TCP connection and a 500 ms deadline for both connecting and receiving the full reply. The result is `{quantity: "grid_frequency", unit: "Hz", value: 49.9, quality: "SIMULATED"}`.
 
-| Message | Transaction | Protocol | Length | Unit | Function | Remaining data |
+## Check the bytes
+
+For request ID `0x1234`, the messages look like this. Each pair of hex digits is one byte.
+
+| Message | Request ID | Protocol | Length | Meter | Function | Remaining bytes |
 |---|---|---|---|---|---|---|
-| Request | 12 34 | 00 00 | 00 06 | 01 | 04 | 00 00 (offset) 00 01 (count) |
-| Reply | 12 34 | 00 00 | 00 05 | 01 | 04 | 02 (bytes) 01 F3 (499) |
+| Request | 12 34 | 00 00 | 00 06 | 01 | 04 | 00 00 (start address) 00 01 (count) |
+| Reply | 12 34 | 00 00 | 00 05 | 01 | 04 | 02 (number of data bytes) 01 F3 (499) |
 
-The length counts all remaining bytes including the unit identifier. The reader assembles fragmented replies and checks the transaction, protocol, length, unit, function and byte count. A transport failure, deadline or device exception yields a null value with quality `UNAVAILABLE`. Malformed or truncated frames produce `INVALID`. A missing response never turns into 0 Hz or reuses a prior good reading.
+Length counts the bytes from the meter ID onward. The reader can put a reply back together when it arrives in pieces. It checks the ID, protocol, length, meter number, function and byte count. If the meter returns an error, the link fails or time runs out, the value is `null` and quality is `UNAVAILABLE`. Bad or cut-short data gives `INVALID`. A timeout cannot turn into a false 0 Hz or an old good reading.
 
-The unit, offset, scale and value were selected for exercising the software. There is no vendor register map behind them. The emulator accepts the one documented read. Its resources hold synthetic telemetry and expose no actuator operations. Classic Modbus/TCP on loopback has no per-peer authentication in this bench. The gateway separately authenticates its telemetry submission to the fleet service.
+## What was measured?
 
-The protocol reference is Modbus Application Protocol V1.1b3, section 6.4, together with the header and framing description in the Modbus Messaging on TCP/IP Implementation Guide v1.0b. [Modbus Organization specifications](https://www.modbus.org/modbus-specifications)
+On 29 November 2026 all five gateways reported 49.9 Hz with simulated quality through the fleet API on Node 24.22.3. Tests use an independently prepared byte sequence and a temporary TCP program. They check scaling, split replies, every field above, missing and extra bytes, device errors, reads at the same time, a broken connection, timeout and shutdown. This bench tests the R02 meter path and its R11 trip to the centre.
 
-## Evidence boundary
-
-This bench supplies runtime evidence for R02 (normalized device readings) and exercises the R11 telemetry path through the distributed demo. On 29 November 2026 the normal launcher and its five gateway processes returned 49.9 Hz with simulated quality for all five pods through the fleet API on Node 24.22.3.
-
-The wire tests use an independent byte vector and a disposable TCP peer for fault cases. They cover raw-value scaling, fragmented replies, transaction, protocol, length, unit, function and byte-count mismatches, extra or missing bytes, device exception, parallel reads, transport failure, deadline and closure. This checks one function, quantity, register and synthetic peripheral. A field pilot would require an approved meter model and read map, verified scaling, quality/time semantics, access controls, and comparison with a calibrated instrument under the site owner's authority.
+The demo meter accepts this one read. Classic Modbus/TCP here has no per-device identity check. The gateway separately proves its identity when sending readings to the centre. The [engineering meter guide](snow-v64-device-reads.md) covers the protected profile and its eleven electrical channels. Real meters need a supplier's address map, verified scale and clock, approved access and comparison with a calibrated meter. [Modbus specifications, function 04 in section 6.4 and TCP/IP message header](https://www.modbus.org/modbus-specifications)

@@ -1,4 +1,7 @@
 # Snow Nexus V6.1 | recovery and acceptance
+
+Read this version to see what happened when a pod lost its link or restarted. A saved message has a number, so the control room can ask for the next one it needs. For the current end-to-end test, use the [main guide](../README.md).
+
 **Simulation only.** Follows V6 at 8097a48. V5 production-style policies and old demo commands are unchanged. This work does not connect to Snow equipment, modify plant settings, operate a carrier link, or claim production acceptance.
 
 ## Closed at the local verification level

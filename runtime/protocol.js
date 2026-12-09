@@ -39,7 +39,7 @@ function canonical(value) {
   return value;
 }
 
-function digest(frame) {
+function frameDigest(frame) {
   return createHash('sha256').update(JSON.stringify(canonical(frame))).digest('hex');
 }
 
@@ -87,7 +87,7 @@ function validateFrame(frame, identity, now) {
       if (def.critical) failed = true;
     }
   }
-  return {observed, sent, failed, hash:digest(frame)};
+  return {observed, sent, failed, hash:frameDigest(frame)};
 }
 
-module.exports = {validateFrame, ProtocolError, requireThat};
+module.exports = {validateFrame, frameDigest, ProtocolError, requireThat};

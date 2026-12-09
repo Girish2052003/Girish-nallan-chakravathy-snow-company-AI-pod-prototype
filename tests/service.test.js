@@ -35,6 +35,54 @@ async function setup(t, options = {}) {
     restart:async () => { await service.close(); service = await startFleet(config); }};
 }
 
+test('a saved report survives a wrong receipt, a lost reply and restarts of both ends', async t => {
+  const centre = await setup(t);
+  const {Gateway} = require('../runtime/edge');
+  const other = (await centre.send(centre.frame('L-02'))).data;
+  let reply = 'other', workPolls = 0, acceptedReceipt;
+  const makeEdge = () => new Gateway({
+    podId:'XS-01', stateDir:join(centre.dir,'edge'), url:centre.url,
+    now:() => Date.parse(centre.frame().observed_at_utc),
+    worker:{protect(){}, async sync(){workPolls++;}, snapshot(){return {};}},
+    post:async frame => {
+      const result = await centre.send(frame);
+      assert.equal(result.status,200);
+      if (result.data.status === 'ACCEPTED') acceptedReceipt = result.data;
+      if (reply === 'other') return other;
+      if (reply === 'wrong-id') return {...result.data,message_id:other.message_id};
+      if (reply === 'wrong-content') return {...result.data,frame_sha256:other.frame_sha256};
+      if (reply === 'old-format') return {status:result.data.status,sequence:frame.sequence};
+      if (reply === 'bad-mailbox') return {...result.data,cabinet_warnings:[
+        {id:123,pod_id:'XS-01',summary:'Test notice'}, {id:124,pod_id:'L-02',summary:'Wrong pod'}
+      ]};
+      if (reply === 'lost') throw Error('Reply lost after the centre saved the report');
+      return result.data;
+    }
+  });
+  const first = makeEdge();
+  const saved = first.capture();
+  for (reply of ['other','wrong-id','wrong-content','old-format','bad-mailbox','lost']) {
+    await first.drain();
+    assert.equal(first.snapshot().pending,1,reply);
+    assert.deepEqual(first.state.pending[0],saved,reply);
+    assert.deepEqual(first.snapshot().cabinetWarnings,[],reply);
+    assert.equal(workPolls,0);
+  }
+  assert.equal(acceptedReceipt.sequence,other.sequence);
+  assert.notEqual(acceptedReceipt.message_id,other.message_id);
+  await centre.restart();
+  const restarted = makeEdge();
+  assert.deepEqual(restarted.state.pending,[saved]);
+  reply = 'correct';
+  await restarted.drain();
+  assert.equal(restarted.snapshot().pending,0);
+  assert.equal(restarted.lastReceipt.status,'DUPLICATE');
+  assert.equal(restarted.lastReceipt.received_at_utc,acceptedReceipt.received_at_utc);
+  assert.equal(workPolls,1);
+  const receipts = (await centre.fleet()).receipts.filter(row=>row.pod_id==='XS-01');
+  assert.deepEqual(receipts.map(row=>row.message_id),[saved.message_id]);
+});
+
 test('unknown startup, authenticated profile frames and distinct observed/received timestamps', async t => {
   const c = await setup(t);
   const initial = await c.fleet();

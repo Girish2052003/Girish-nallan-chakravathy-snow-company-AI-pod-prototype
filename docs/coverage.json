@@ -40,6 +40,7 @@
       "implementation": [
         "runtime/devices.js",
         "runtime/connectors.js",
+        "runtime/sensor-inventory.js",
         "runtime/modbus.js",
         "schemas/telemetry-1.0.json",
         "docs/points.json"
@@ -50,7 +51,7 @@
         "tests/service.test.js",
         "tests/points.test.js"
       ],
-      "evidence_scope": "Every declared synthetic signal, unit, owner and adapter maps in both directions to the executable profiles; additional planned field interfaces have named acceptance criteria.",
+      "evidence_scope": "The fixed profiles cover every named point, unit, owner and adapter. The offline inventory accepts new device IDs from an edited approval file, decodes local sample frames for seven supported readers, and lists missing, unknown or conflicting devices.",
       "open_obligation": "Obtain signed device inventory, OEM registers and protocols; commission calibration and approved read-only drivers.",
       "gate": "G0/G4",
       "status": "partial-demonstrated-simulation"

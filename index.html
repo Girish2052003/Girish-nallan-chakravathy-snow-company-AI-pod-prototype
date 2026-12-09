@@ -19,9 +19,9 @@
         <span class="brand">Snow Nexus</span>
         <nav aria-label="Dashboard sections">
           <a href="#fleet">Fleet</a>
-          <a href="#telemetry">Telemetry</a>
+          <a href="#telemetry">Pod readings</a>
           <a href="#hazards">Hazards</a>
-          <a href="#ledger">Ledger</a>
+          <a href="#ledger">Decisions</a>
           <a href="evidence/snow-v64/showcase/report.html">Engineering report</a>
           <a href="operator.html">Operator replay</a>
           <a href="reference.html">Pod parts</a>
@@ -34,11 +34,11 @@
         <div>
           <p class="label">Independent engineering prototype</p>
           <h1>Fleet operations</h1>
-          <p>Coordinate compute and greenhouse heat across five simulated Icelandic pods.</p>
+          <p>See which of the five test pods can run jobs and how much heat each greenhouse receives.</p>
         </div>
         <div class="connection">
           <strong id="mode" role="status">Connecting…</strong>
-          <span id="clock">Waiting for a snapshot</span>
+          <span id="clock">Waiting for the latest pod report</span>
         </div>
       </header>
       <noscript>Enable JavaScript to inspect the fleet and run the scenarios.</noscript>
@@ -47,7 +47,7 @@
         <div class="heading">
           <div>
             <h2 id="exercise-heading">Scenario controls</h2>
-            <p>Inject a simulated event. Changes appear in the fleet and decision ledger.</p>
+            <p>Choose Cold front, then check which pods gain jobs. Try a severe volcanic event and check which pods stop taking work. The Decision ledger below records each move.</p>
           </div>
         </div>
         <div id="controls">
@@ -68,17 +68,17 @@
               <button data-action="backup">Farm backup unavailable</button>
               <button data-action="sensor">Critical sensor invalid</button>
               <button data-action="fibre1">One fibre path down</button>
-              <button data-action="uplink">Constrain fibre bandwidth</button>
+              <button data-action="uplink">Reduce fibre speed</button>
               <button data-action="trench">Shared trench cut</button>
               <button data-action="road">Road closure</button>
               <button data-action="clear_hazard">Clear hazard exercise</button>
               <button data-action="reopen_road">Reopen exercise road</button>
-              <button data-action="grid">Shared grid curtailment</button>
-              <button data-action="substation">Substation constraint</button>
-              <button data-action="transmission">Transmission constraint</button>
+              <button data-action="grid">Reduce shared grid power</button>
+              <button data-action="substation">Limit substation power</button>
+              <button data-action="transmission">Limit power on the main line</button>
               <button data-action="night">Night demand</button>
-              <button data-action="training">Tightly coupled training</button>
-              <button data-action="central">Central partition</button>
+              <button data-action="training">Training that must run together</button>
+              <button data-action="central">Disconnect the control room</button>
               <button data-action="test">Run model checks</button>
             </div>
           </details>
@@ -95,7 +95,7 @@
         <div class="heading">
           <div>
             <h2 id="fleet-heading">Fleet overview</h2>
-            <p>Power, recovered heat and compute allocation at the current model step.</p>
+            <p>For each pod, compare its power use, jobs it can move and heat it sends to the farm.</p>
           </div>
         </div>
         <div id="stats" class="stats"></div>
@@ -119,7 +119,7 @@
         <div class="heading">
           <div>
             <h2 id="telemetry-heading">Pod inspection</h2>
-            <p>Compare the model’s allocation with the selected gateway’s reported state.</p>
+            <p>Select a pod. Compare the planned jobs with the jobs its gateway (the pod’s local controller) says it is running.</p>
           </div>
           <label class="picker">
             Inspect pod
@@ -128,8 +128,7 @@
         </div>
         <div id="gateway-controls" hidden>
           <p class="note">
-            Exercise the selected synthetic gateway. Its local alarm stays latched after a sensor repair
-            until reviewed at the gateway console.
+            Try a sensor fault, then repair it. The pod keeps the alarm on hold until someone reviews it in the gateway terminal.
           </p>
           <div class="buttons">
             <button data-gateway="fault">Fault gateway sensor</button>
@@ -145,11 +144,11 @@
             <div id="pod-detail"></div>
           </article>
           <article>
-            <h3>Gateway telemetry</h3>
+            <h3>Gateway readings</h3>
             <p class="note" id="gateway-description"></p>
             <div id="sensor-summary"></div>
             <details id="all-sensors">
-              <summary>All registered signals</summary>
+              <summary>All sensor and device readings</summary>
               <div class="table-wrap" id="sensor-data"></div>
             </details>
           </article>
@@ -159,7 +158,7 @@
         <div class="heading">
           <div>
             <h2 id="hazard-heading">Hazards &amp; infrastructure</h2>
-            <p>Exercise conditions, source advisories and shared electrical limits.</p>
+            <p>Compare the practice event with the volcano notices. Check which pods share a power line or fibre route.</p>
           </div>
         </div>
         <div class="columns">
@@ -186,7 +185,7 @@
         <div class="heading">
           <div>
             <h2 id="warnings-heading">Warning inbox</h2>
-            <p>Acknowledgement records operator awareness. Protective holds require a separate review.</p>
+            <p>Acknowledge a warning to record who saw it. The pod stays on hold until its own review.</p>
           </div>
         </div>
         <p id="warning-count" class="note" role="status"></p>
@@ -201,7 +200,7 @@
         <div class="heading">
           <div>
             <h2 id="ledger-heading">Decision ledger</h2>
-            <p>Model steps track scenario time. Gateway observations and receipt times use UTC.</p>
+            <p>Model steps use the exercise clock. The gateway shows when it took a reading and when the control room received it. Both times use UTC.</p>
           </div>
         </div>
         <div class="columns">
@@ -227,8 +226,7 @@
     <footer>
       <div class="shell">
         <strong>Simulation only.</strong>
-        Sites, sensor samples, actuator feedback and jobs are synthetic. Official volcanic advisories,
-        when enabled, are read-only.
+        The sites, jobs and device readings on this page are simulated. The optional official feed reads volcanic notices.
         <a href="PLAN.md">Engineering plan</a>
         ·
         <a href="README.md">Demo guide</a>

@@ -1,24 +1,7 @@
 name: Snow public educational model replay
 on:
+  workflow_call:
   workflow_dispatch:
-  pull_request:
-    branches: [main]
-    paths:
-      - '.github/workflows/snow-v64-public-model.yml'
-      - 'scripts/*snow-v64*'
-      - 'evidence/snow-v64/**'
-      - 'runtime/snow-v6/**'
-      - 'model/snow-power.js'
-      - 'tests/snow-v64-*.js'
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/snow-v64-public-model.yml'
-      - 'scripts/*snow-v64*'
-      - 'evidence/snow-v64/**'
-      - 'runtime/snow-v6/**'
-      - 'model/snow-power.js'
-      - 'tests/snow-v64-*.js'
 
 permissions:
   contents: read

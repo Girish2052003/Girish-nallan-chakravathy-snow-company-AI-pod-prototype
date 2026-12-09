@@ -1,6 +1,8 @@
 # Snow Nexus V6.2 — preserved runbook and acceptance
 
-The current implementation follow-up is documented in [V6.3 review](snow-v63-review.md), [current runbook](snow-v63-runbook.md) and [fresh evidence](../evidence/snow-v63/README.md). Historical acceptance numbers below retain their original source identity.
+Use this page to repeat a V6.2 test or check how the recorded totals were counted. To try the whole system in the latest version, start with the [main guide](../README.md).
+
+The next release after V6.2 is documented in [V6.3 review](snow-v63-review.md), [V6.3 test steps](snow-v63-runbook.md) and [V6.3 results](../evidence/snow-v63/README.md). Historical acceptance numbers below retain their original source identity.
 
 **Verified in simulation, actual Chromium rendering and the scoped one-node isolated Kubernetes fixture. No physical or production acceptance.** The accepted [43/0/0 software result](../evidence/snow-v62/accepted-20261208/software/manifest.json) and [cluster result](../evidence/snow-v62/accepted-20261208/cluster/ci-result.json) share tested commit `1881911b60a15efc381a5fbc44b9ec186b601cf5`, tree `f40ebfc23ffb17b81347b8a266f8a2f5351fd379`. See [publication results](snow-v62-publication-results.md) and the [combined 171-row matrix](../evidence/snow-v62/accepted-20261208/source-to-test-matrix.md). V5 remains present, and the recovered V6/V6.1 source was integrated before these changes. Earlier records keep their original timestamps, source identities and outcomes.
 

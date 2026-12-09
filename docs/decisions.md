@@ -1,27 +1,27 @@
-# Architecture decisions and pilot acceptance
+# Why the system works this way
 
-| Decision | Reason | Observable consequence |
+| Decision | Why | How to see it |
 |---|---|---|
-| Use one local central service and five separate gateway processes | A grower needs a local alarm even when the central link drops. A browser-only simulation cannot exercise that path. | Each child has its own local state, identity and queue. An operator can disconnect a single child and continue inspecting its local console. |
-| Give the scheduler authority over synthetic compute assignments | Electrical protection, farm heat and emergency response each have different owners. | The only executable fleet workset contains synthetic job identifiers. A trip immediately clears the local workset. Farm thermostat request and readback originate in the local emulator. |
-| Separate proposed allocation, applied work and last-known acknowledgement | A new plan has no power to stop a disconnected machine. | A previous edge keeps its central reservation through uncertain delivery. A destination waits for a matching release readback. The worker also expires its local authorisation. |
-| Use sequential SQLite transactions and a single active central writer | The interview demo must work offline and reproduce failure ordering. | Restart replays the central journal. A second database writer cannot claim leadership. Replicated quorum and inter-region failover need their own tests. |
-| Give each hazard product a specific role | A volcano's status, an ash advisory and a civil protection order have different meanings and geography. | Public advisory ingestion is read-only. A separate, labelled exercise joins a polygon to fictional farms, lines and access roads. An aviation colour cannot trip a farm or clear a hold. |
-| Treat the XS plume and the water loop as different farm interfaces | The XS greenhouse intercepts part of a hot-air plume. The larger pod transfers heat into a farm-owned loop. | Distinct inventories, transfer caps, optional water store, farm backup, heat spill and unmet demand are visible. Field heat calibration remains open. |
-| Scope transport and compute eligibility to identities | A farm does not acquire rights to customers' data by heating with their servers. | Pod credentials, job ownership, server dedication, allowed execution countries and whole-server fitting are separate constraints. Job IDs alone cross the simulated gateway. |
+| Run one fleet service and five separate gateways. | A farm needs its alarm if the link fails. | Disconnect a gateway and read its own console. It keeps its identity, state and queue. |
+| Let the scheduler ask a pod to run test jobs. | The grower owns farm heat. Local equipment owns protection. | A local trip clears the jobs. The local thermostat reports both the heat it asked for and the reply. |
+| Record requested work, applied work and the last reply separately. | After a link breaks the old machine may still be running. | Its reservation stays in place. The next machine waits for a release receipt. The old permission also has a time limit. |
+| Give the central SQLite database one writer. | Two leaders could give away the same resource. | A second writer is refused. A restart reads the saved journal. See the [later recovery check](architecture-v5.md) for a stopped child on one machine. |
+| Keep volcano status, aviation notices and civil orders separate. | They apply to different places and people. | Look up a public notice. In a separate drill, see which farms, power lines and roads a test area covers. An aviation colour alone cannot clear a hold or stop a farm. |
+| Model air and water heat separately. | The small greenhouse catches part of the warm air. The larger pod feeds a farm water loop. | Compare heat delivered, spilled heat, the optional tank, backup and unmet demand for each pod. |
+| Check identity and job rights at each step. | A farm can receive heat while a customer's data stays private. | Check who owns the server, where a job may run and whether it fits. The gateway gets test job IDs. |
 
 ## Before a real farm can be connected
 
-Each row has a named accepting party and a document or measurement that can actually close it. Snow can supply a redacted reference or a private evidence location. Keep the public repository free of customer data, contact lists and site secrets.
+A gate is a check someone must sign. Use a private reference for site documents and contact details. An engineer can repeat the software checks here. A grower and qualified site owners must check their actual farm.
 
-| Gate | Accepting party | Evidence needed and acceptance exercise |
+| Gate | Who signs | What they need to check |
 |---|---|---|
-| G0. Configuration | Snow design owner + grower | Revisioned SNW-P001/P002 and GRH-001, bill of materials, site and sink survey, choice of XS energy profile, signed signal inventory. Each production signal has an equipment owner, units, address, calibration, validity interval and commissioning record. |
-| G1. Electricity and fibre | Utility + electrical engineer + carriers | Single-line and transformer data, farm base-load trace, ancestor limits and reserves, diversity of fibre routes, common ducts and backup bandwidth. Compare admission decisions with actual limits under one correlated cut. |
-| G2. Software | Integration + independent verification engineer | Reproduce the offline checks and the browser walk-through. Retain failures and versioned build provenance. This repository can provide software evidence at this gate. |
-| G3. Metering and heat transfer | Thermal engineer + grower | Calibrated independent flow, temperatures and heat meter or suitable air-side measurements; assess wind, solar gain, capture, dry cooler and backup. Compare measured heat delivered to predicted heat through a cold start, a no-demand interval and a pod outage. |
-| G4. Read-only bench and HIL | Controls owner + safety engineer | Verify actual PLC/BMS protocols, scan cadence, watchdogs, offline operation, alarm polarity, readback, recovery and latched interlocks on an isolated rig. Establish numeric limits through approved designs. |
-| G5. Hazards and access | Icelandic operations lead + site owner | Official geographic coverage with validity, surveyed asset routes, authorization and local contact responsibilities. Rehearse loss of roads, hot water, fibre and grid together. Record actual farmer and operator alarm delivery and acknowledgement. |
-| G6. Commercial and security boundaries | Tenant + security owner + Snow | Signed scheduling rights, compute/data/checkpoint locations, response times, checkpoint recovery and stop authority; PKI/RBAC, audit retention, encrypted restore, independent isolation and identity-revocation tests. |
-| G7. Operational readiness | Reliability + site engineering | Independent failover/restore, long outage soak, degraded operator and grower drills, staffing and spares. Measure safe operating limits and response times on approved equipment. |
-| G8. Release | Snow + qualified site and engineering owners | Record accepted hazards, remaining risks, deployment scope, rollback trigger and named authority for restoration. Keep software release approval separate from permission to energise equipment. |
+| G0. Site and parts | Snow design owner and grower | Dated SNW-P001/P002 and GRH-001 designs, a parts list, a site and heat survey, and the agreed XS power profile. Record the owner, unit, address, calibration date and useful life of each signal. |
+| G1. Electricity and fibre | Utility, electrical engineer and carriers | Site wiring, transformer limits, usual farm load, spare power and each shared limit. Survey both fibre routes and shared ducts. Check what still fits after one fault hits shared equipment. |
+| G2. Software | Integration engineer and independent tester | Repeat the offline and browser checks. Save the build, commands and results, including failures. |
+| G3. Heat meters | Thermal engineer and grower | Check flow and temperatures or air-side measurements using calibrated instruments. Compare predicted and delivered heat at startup, when the farm needs no heat and during an outage. Include wind, sunlight, backup and unused heat. |
+| G4. Device bench | Controls owner and safety engineer | On an approved isolated rig, check device messages, sample times, local timeouts, offline operation, alarm meaning, feedback and holds. Obtain limits from approved designs. |
+| G5. Hazards and access | Iceland operations lead and site owner | Confirm official map dates, site and route locations, contacts and duties. Rehearse losing roads, hot water, fibre and grid together. Check that the grower and operator received and acknowledged the warning. |
+| G6. Customers and access | Tenant, security owner and Snow | Check signed job rights, where data and saved jobs may go, response times and who may stop a job. Test identity removal, isolation and encrypted restore. Agree how long records are kept. |
+| G7. Farm operations | Reliability team and site engineers | Rehearse failover, recovery and a long outage with the grower and operator. Check staffing, spare parts and response times on approved equipment. |
+| G8. Release | Snow and the qualified site and engineering owners | Set the allowed scope, remaining risks, conditions for rollback and who may restore service. Record separate approval to energise equipment. |

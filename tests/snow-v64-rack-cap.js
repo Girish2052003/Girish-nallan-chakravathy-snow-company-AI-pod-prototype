@@ -13,7 +13,7 @@ async function run(){
       assert.equal(receiptStatus(body,id,request,limit,start,readAt)==='CONFIRMED',expected);
       cases++;
     }
-  for(const w of [limit,LIMITS.fanCapW]){
+  for(const w of [limit,LIMITS.fanCapW,null]){
     const all=await exerciseRackCap({at:start,limit:w,devices:{1:{delay:10}}});
     assert.equal(all.status,'CONFIRMED');assert.equal(all.receipts[0].readAt,130);
     assert(all.receipts.every(row=>row.appliedW===w&&row.elapsedSocketMs!==null));assert.equal(all.hardwareTimingMeasured,false);

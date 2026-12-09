@@ -23,7 +23,7 @@ const {fixtureSnapshot}=require('../hazards');
 const {NOMINAL,ALARM_CASES}=require('./review-demo-fixtures');
 const {TAGS}=require('./manual-sensors');
 const {alarmHeader,createAlarmReporter,fromMeterReceipt,powerWindow,pue}=require('./reporting');
-const {exerciseRackCap}=require('./rack-cap-fixture');
+const {openRackCapFixture}=require('./rack-cap-fixture');
 const {runIntrusionDemo}=require('./intrusion-demo');
 
 const VERIFIED='VERIFIED_IN_SIMULATION';
@@ -71,7 +71,7 @@ function exerciseAlarmCatalog(){
 
 async function runDemo({progress=()=>{},protectedSnmp=false}={}){
   const directory=fs.mkdtempSync(path.join(os.tmpdir(),'snow-v62-review-demo-'));
-  let wall=3000000,noc,authority,coordinator;
+  let wall=3000000,noc,authority,coordinator,rackBench;
   const clock=()=>wall;
   const signing=key();
   const report={version:'6.2',implementationRelease:'6.4',mode:'SIMULATION_ONLY',result:VERIFIED,
@@ -145,6 +145,27 @@ async function runDemo({progress=()=>{},protectedSnmp=false}={}){
     }
     assert.equal(new Set(devices.map(x=>x.fingerprint)).size,count+2);return devices;
   }
+  function rotateAndRevoke(pod,devices){
+    const identities=[];
+    for(const device of devices){
+      const next=key(),challenge=authority.rotationChallenge(pod,device.id,next.publicKey);
+      authority.rotateSigned(pod,device.id,challenge,sign(challenge,device.pair),sign(challenge,next));
+      const oldProof=authority.challenge(pod,device.id);
+      assert(!authority.authenticate(pod,device.id,oldProof,sign(oldProof,device.pair)));
+      const currentProof=authority.challenge(pod,device.id);
+      assert(authority.authenticate(pod,device.id,currentProof,sign(currentProof,next)));
+      device.pair=next;identities.push({id:device.id,role:device.role,version:authority.inspect(pod,device.id).version,
+        oldKeyRejected:true,currentKeyAccepted:true});
+    }
+    for(const device of devices){
+      const challenge=authority.revocationChallenge(pod,device.id);
+      authority.revokeSigned(pod,device.id,challenge,sign(challenge,device.pair));
+    }
+    authority.close();authority=controller({stateFile:path.join(directory,'identity.sqlite'),clock,keyTtlMs:1000000});
+    for(const device of devices){assert(authority.inspect(pod,device.id).revoked);
+      assert.throws(()=>authority.challenge(pod,device.id),/DEVICE/);}
+    return identities;
+  }
   async function seedObservations(site,time){
     for(const [point,value] of Object.entries(NOMINAL))if(alarmInput.POINTS[point].profiles.includes(site.profile))
       await at(site,time,'observation',{point,value,observedAt:time,quality:'SIMULATED'});
@@ -208,7 +229,7 @@ async function runDemo({progress=()=>{},protectedSnmp=false}={}){
       edgeHasListener:false,fieldVpnVerified:false});
 
     progress('Read synthetic Modbus, SNMP and Redfish endpoints');
-    const protocols={};
+    const protocols={},nocReadings=[];
     const bmc=xsDevices.find(device=>device.id==='bmc-1');
     const redfishIdentity=issueRedfishFixtureIdentities([bmc.id],{authority,podId:xs.pod,
       enrolledKeys:{[bmc.id]:bmc.pair.privateKey}})[bmc.id];
@@ -216,7 +237,7 @@ async function runDemo({progress=()=>{},protectedSnmp=false}={}){
     const captureAt=state(xs).at,captureConfig=structuredClone(xs.stage.model.config);
     let electricalBlock;
     for(const mode of ['ok','stale','missing','invalid']){
-      const fixture=await createTelemetryBench({clock,mode,redfishIdentity,snmpSecurity:protectedSnmp?'authPriv':'v2c',
+      const fixture=await createTelemetryBench({clock,mode,profile:xs.profile,podId:xs.pod,redfishIdentity,snmpSecurity:protectedSnmp?'authPriv':'v2c',
         timeoutMs:mode==='missing'?100:1000});
       let value;
       try{
@@ -228,6 +249,20 @@ async function runDemo({progress=()=>{},protectedSnmp=false}={}){
         if(mode!=='ok')assert.equal(row.value,null);
       }
       protocols[mode]=value;
+      const before=noc.snapshot(xs.pod).cursor;
+      for(const reading of Object.values(value))await at(xs,5,'instrument',{reading});
+      if(mode==='missing'){
+        await xs.reporter.sync({dropAck:true});
+        xs.reporter.close();reopen(xs);
+      }
+      await drain(xs);
+      const received=noc.snapshot(xs.pod).saved.filter(r=>r.seq>before&&r.kind==='instrument');
+      assert.equal(received.length,3);
+      for(const [index,row] of received.entries()){
+        const observed=Object.values(value)[index];
+        for(const [field,actual] of Object.entries(row.value))assert.deepEqual(actual,observed[field]);
+        nocReadings.push({scenario:mode,sequence:row.seq,reading:row.value});
+      }
     }
     assert.equal(protocols.ok.pm01Power.value,126);assert.equal(protocols.ok.pduPhaseA.value,25);
     assert.equal(protocols.ok.bmcHealth.value,true);
@@ -249,29 +284,12 @@ async function runDemo({progress=()=>{},protectedSnmp=false}={}){
     assert.equal(blockReceipts.length,electricalBlock.length);
     assert(blockReceipts.every(r=>r.value.configHash===cfg1.hash&&r.value.observedAt===captureAt));
     pass('telemetry','All three actual loopback protocol reads have usable and unusable results',{
-      modes:protocols,pm01Capture:{fields:electricalBlock,sourceConfigHash:cfg1.hash,observedAt:captureAt,
+      modes:protocols,nocReadings,pm01Capture:{fields:electricalBlock,sourceConfigHash:cfg1.hash,observedAt:captureAt,
         receipts:blockReceipts.map(r=>({sequence:r.seq,quantity:r.value.quantity,channel:r.value.channel??null,
-          value:r.value.value,unit:r.value.unit,configHash:r.value.configHash}))},redfishResource:'/redfish/v1/Systems/'+bmc.id,credential:authority.inspect(xs.pod,bmc.id).fingerprint,integratedInto:'PM-01 reading reaches the signed NOC journal; SNMP current enters the XS PDU fixture',
+          value:r.value.value,unit:r.value.unit,configHash:r.value.configHash}))},redfishResource:'/redfish/v1/Systems/'+bmc.id,credential:authority.inspect(xs.pod,bmc.id).fingerprint,integratedInto:'All three device reads reach the signed control-room history with their times and quality. PM-01 also enters the meter history and SNMP current enters the XS power-strip test.',
       limits:'Fictional register/OID/Redfish mappings; no vendor mapping, field transport or physical sensor credit'});
 
-    const identities=[];
-    for(const device of xsDevices){
-      const next=key(),challenge=authority.rotationChallenge(xs.pod,device.id,next.publicKey);
-      authority.rotateSigned(xs.pod,device.id,challenge,sign(challenge,device.pair),sign(challenge,next));
-      const oldProof=authority.challenge(xs.pod,device.id);
-      assert(!authority.authenticate(xs.pod,device.id,oldProof,sign(oldProof,device.pair)));
-      const currentProof=authority.challenge(xs.pod,device.id);
-      assert(authority.authenticate(xs.pod,device.id,currentProof,sign(currentProof,next)));
-      device.pair=next;identities.push({id:device.id,role:device.role,version:authority.inspect(xs.pod,device.id).version,
-        oldKeyRejected:true,currentKeyAccepted:true});
-    }
-    for(const device of xsDevices){
-      const challenge=authority.revocationChallenge(xs.pod,device.id);
-      authority.revokeSigned(xs.pod,device.id,challenge,sign(challenge,device.pair));
-    }
-    authority.close();authority=controller({stateFile:path.join(directory,'identity.sqlite'),clock,keyTtlMs:1000000});
-    for(const device of xsDevices){assert(authority.inspect(xs.pod,device.id).revoked);
-      assert.throws(()=>authority.challenge(xs.pod,device.id),/DEVICE/);}
+    const identities=rotateAndRevoke(xs.pod,xsDevices);
     pass('identity','Separate router, switch and nine BMC keys enroll, rotate and revoke durably',{
       devices:identities,revokedAfterRestart:xsDevices.length,
       boundary:'Device identities are a local authority exercise. The separate pod-reporting keys and workset credentials remain runtime fixtures, not a field PKI deployment.'});
@@ -284,11 +302,12 @@ async function runDemo({progress=()=>{},protectedSnmp=false}={}){
     await at(xs,125,'clock');assert.equal(state(xs).running,1);
     await at(xs,365,'clock');assert.equal(state(xs).running,9);await xs.worker.sync();
     progress('Connect XS power constraints to running CPU worksets');
+    rackBench=await openRackCapFixture();
     const wireCaps=[];
     async function applyWireCap(time,limit,switchUp) {
       // Prevent work admission while awaiting independent per-device GETs.
       await at(xs,time,'cap-link',{available:false});
-      const result=await exerciseRackCap({at:time,limit,switchUp});
+      const result=await rackBench.apply({at:time,limit,switchUp});
       wireCaps.push(result);
       await at(xs,time,'cap-link',{available:result.status==='CONFIRMED'});
       return result;
@@ -314,10 +333,16 @@ async function runDemo({progress=()=>{},protectedSnmp=false}={}){
     await applyWireCap(398,LIMITS.feedCapW,true);await at(xs,399,'feeds',{count:2});
     await at(xs,698,'clock');assert(state(xs).servers.filter(x=>x.on).every(x=>x.capW===11700));
     assert.equal(xs.stage.model.capRequest.watts,11700);
-    await at(xs,699,'clock');assert.equal(state(xs).servers[0].capW,null);
+    await at(xs,698,'cap-link',{available:false});
+    await applyWireCap(699,null,false);
+    assert(state(xs).powerHold&&state(xs).jobs.every(job=>job.owner!=='LOCAL'));
+    await applyWireCap(699,null,true);
+    assert.equal(state(xs).servers[0].capW,null);assert.equal(state(xs).powerHold,false);
     await at(xs,700,'cap-link',{available:false});await at(xs,700,'fan',{failed:true});
     await applyWireCap(700,LIMITS.fanCapW,true);assert.equal(state(xs).servers[0].capW,12200);
-    await at(xs,701,'fan',{failed:false});await xs.worker.sync();await drain(xs);
+    await at(xs,700,'cap-link',{available:false});
+    await at(xs,701,'fan',{failed:false});assert(state(xs).powerHold);
+    await applyWireCap(701,null,true);await xs.worker.sync();await drain(xs);
     assert.deepEqual(xs.worker.snapshot().worker.work,['J-CAP','J-PINNED','J-PORTABLE']);
     pass('cap','XS cap, failed reachability, current-driven priority shedding and recovery',{
       perServerCapEvidence:caps,wireCaps,shed,fanCapW:12200,feedRestoreAt:399,capLiftAt:699,
@@ -333,6 +358,7 @@ async function runDemo({progress=()=>{},protectedSnmp=false}={}){
     await drain(large);capture('P40 added; single-feed exception',large);
     pass('p40','Second edge has 21 servers, 21 independent BMC keys and no single-feed cap',{
       activePods:sites.map(s=>s.pod),servers:state(large).running,deviceKeys:largeDevices.length,
+      devices:rotateAndRevoke(large.pod,largeDevices),revokedAfterRestart:largeDevices.length,
       oneFeedCaps:state(large).servers.filter(x=>x.capW!==null).length});
 
     progress('Prove ownership remains reserved until the source has stopped and acknowledged');
@@ -393,25 +419,56 @@ async function runDemo({progress=()=>{},protectedSnmp=false}={}){
       timingBasis:'SIMULATED_SECONDS',physicalUpsAutonomyMeasured:false});
 
     progress('Carry electrical and thermal readings through configuration changes and restart');
-    const old=large.stage.model.config;
-    await at(large,2000,'config',{version:2,settings:{samplePeriodS:10}});const current=large.stage.model.config;
-    const meter=(id,sampleId,observedAt,value,cfg,arrival=2001)=>({kind:'meter',at:arrival,id,sampleId,quantity:'energy',
-      unit:id==='PM-01'?'kWh':'kWhth',observedAt,value,configVersion:cfg.version,configHash:cfg.hash});
-    const readings=[meter('PM-01','pm-e2',1999,110,old),meter('PM-01','pm-e1',1990,100,old),
-      meter('PM-01','pm-e3',2000,120,current),meter('HM-FARM','hm-e1',1990,500,old),
-      meter('HM-FARM','hm-e2',2000,520,current)];
+    // Capture the active definition and meter time at the edge, before delivery.
+    // The test sends the older readings later to exercise the actual journal.
+    const wireHeat=[];
+    async function readMeters(suffix,electricalKWh,heatKWh){
+      const config=structuredClone(large.stage.model.config);
+      const fixture=await createTelemetryBench({profile:'P40',podId:large.pod,clock:()=>state(large).at*1000,
+        electricalValues:{energy:electricalKWh},heatValues:{energy:heatKWh??0}});
+      try{
+        const electrical=(await fixture.readElectricalMeter()).find(r=>r.quantity==='energy');
+        const readings=[electrical];
+        if(heatKWh!==undefined){
+          const rows=await fixture.readHeatMeter();
+          readings.push(...rows);
+          wireHeat.push({pod:large.pod,device:'HM-FARM',gateway:'PCP-01',configVersion:config.version,
+            configHash:config.hash,rows});
+        }
+        return readings.map(row=>{
+          assert(row.usable&&row.transport==='REAL_LOOPBACK_SOCKET'&&row.podId===large.pod);
+          const prefix=row.id==='PM-01'?'pm':'hm';
+          return {kind:'meter',at:2001,id:row.id,sampleId:prefix+'-'+row.quantity+'-'+suffix,quantity:row.quantity,
+            unit:row.unit,value:row.value,observedAt:row.observedAtMs/1000,configVersion:config.version,configHash:config.hash};
+        });
+      }finally{await fixture.close();}
+    }
+    await at(large,1990,'clock');
+    const firstCapture=await readMeters('first',100,500);
+    await at(large,1999,'clock');
+    const secondCapture=await readMeters('second',100.5625);
+    await at(large,2000,'config',{version:2,settings:{samplePeriodS:10}});
+    const current=large.stage.model.config;
+    const finalCapture=await readMeters('third',100.625,500.5);
+    const readings=[...secondCapture,...firstCapture,...finalCapture];
     for(const event of readings)await apply(large,event);
     await apply(large,{...readings[0],at:2002});
     assert.throws(()=>large.reporter.apply({...readings[0],at:2003,value:111}),/SAMPLE_CONFLICT/);
     assert.throws(()=>large.reporter.apply({...readings[0],at:2003,configHash:current.hash}),/METER_CONFIGURATION/);
     await large.reporter.sync({dropAck:true});large.reporter.close();reopen(large);await drain(large);
     const meterRows=noc.snapshot(large.pod).saved.filter(r=>r.kind==='meter');
-    assert.equal(meterRows.length,5);assert.equal(new Set(meterRows.map(r=>r.value.sampleId)).size,5);
+    assert.equal(meterRows.length,readings.length);
+    assert.equal(new Set(meterRows.map(r=>r.value.sampleId)).size,readings.length);
+    for(const sample of readings){
+      const receipt=meterRows.find(r=>r.value.sampleId===sample.sampleId)?.value;
+      assert(receipt&&receipt.value===sample.value&&receipt.configHash===sample.configHash&&
+        receipt.unit===sample.unit&&receipt.quantity===sample.quantity&&receipt.observedAt===sample.observedAt);
+    }
     assert(meterRows.every(r=>r.value.configuration.hash===r.value.configHash));
     const intervals=energyIntervals(meterRows);
     assert(intervals.some(r=>r.allocation==='CROSSES_CONFIGURATION_NO_SPLIT_ESTIMATED'));
     pass('meters','PM-01 and HM-FARM energy retain capture configuration through late, duplicate and restart paths',{
-      rows:meterRows.map(r=>r.value),intervals,duplicateAcceptedOnce:true,conflictingDuplicateRejected:true,
+      rows:meterRows.map(r=>r.value),intervals,wireHeat,duplicateAcceptedOnce:true,conflictingDuplicateRejected:true,
       wrongConfigurationRejected:true,thermalGateway:'PCP-01_FIXTURE',hardwareMetersMeasured:false});
 
     progress('Derive alarms from observations and retain unknown input states');
@@ -444,6 +501,7 @@ async function runDemo({progress=()=>{},protectedSnmp=false}={}){
     await at(large,2025,'observation',{point:'ircs_running',value:3,observedAt:2025,quality:'SIMULATED'});
     await drain(xs);await drain(large);
     const alarmChecks=exerciseAlarmCatalog();
+    if(protectedSnmp) alarmChecks.nocDelivery=await require('./alarm-delivery').runAlarmDelivery();
     pass('alarms','Every source table row executes plus numeric timing, injected labels and unknown safety hold',{
       ...alarmChecks,integratedHotAlarm:active.find(a=>a.id==='inlet-hot'),
       injectedAlarm:active.find(a=>a.id==='branch-trip'),unknownExample:unknown,
@@ -560,7 +618,7 @@ async function runDemo({progress=()=>{},protectedSnmp=false}={}){
         ['Local PM10 thresholds and controls, surveyed hazard geometry/shared routes, authorized local recovery and notification receipts.']],
       ['T09','Pod/NOC placement, offline operation and durable reconnect',['wan','ownership'],
         {repository:'deploy/snow-v61/fixture.yaml'},
-        ['Authorized disposable Kubernetes cluster and real namespace-isolated execution, restart, policy and persistence evidence.']]
+        ['This local run uses processes on one computer. See the separate Kubernetes run for its network, restart and storage checks. Site acceptance still needs independent hosts.']]
     ];
     report.requirements=requirements.map(([id,title,checks,source,remaining])=>({id,title,status:VERIFIED,
       checks,source,hardware:'STILL_OPEN',cluster:id==='T09'?'STILL_OPEN':'NOT_CLAIMED',remaining}));
@@ -575,7 +633,7 @@ async function runDemo({progress=()=>{},protectedSnmp=false}={}){
     return report;
   }finally{
     for(const site of sites)await site.worker?.close();
-    await coordinator?.close();
+    await rackBench?.close();await coordinator?.close();
     for(const site of sites)site.reporter.close();
     authority?.close();await noc?.close();fs.rmSync(directory,{recursive:true,force:true});
     report.cleanup={temporaryStateRemoved:!fs.existsSync(directory),privateKeysExported:false};

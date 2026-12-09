@@ -5,6 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const {PODS, devicesFor, alarmReason} = require("./devices");
 const {readFixture} = require("./connectors");
+const {frameDigest} = require("./protocol");
 
 const MAX_PENDING = 24;
 
@@ -208,14 +209,17 @@ class Gateway {
       while (state.online && state.pending.length) {
         const frame = state.pending[0];
         const receipt = await this.post(frame);
-        if (receipt.sequence !== frame.sequence || !["ACCEPTED", "DUPLICATE"].includes(receipt.status)) {
+        if (receipt?.sequence !== frame.sequence || receipt.message_id !== frame.message_id ||
+            receipt.frame_sha256 !== frameDigest(frame) || !["ACCEPTED", "DUPLICATE"].includes(receipt.status)) {
           throw new Error("Unexpected telemetry receipt");
         }
+        const notices = receipt.cabinet_warnings === undefined ? [] : receipt.cabinet_warnings;
+        if (!Array.isArray(notices) || notices.length > 32 || notices.some(item => !item ||
+            item.pod_id !== this.pod.id || !Number.isSafeInteger(item.id) || item.id <= 0 ||
+            typeof item.summary !== 'string')) throw new Error("Unexpected cabinet notice");
         const acknowledged = new Set(frame.payload.cabinet_warning_receipts || []);
         for (const item of state.cabinetWarnings) if (acknowledged.has(item.id)) item.reported=true;
-        for (const item of receipt.cabinet_warnings || []) {
-          if (item.pod_id !== this.pod.id || !Number.isSafeInteger(item.id) || item.id<=0 ||
-              typeof item.summary !== 'string') throw new Error("Unexpected cabinet notice");
+        for (const item of notices) {
           if (!state.cabinetWarnings.some(w=>w.id===item.id)) state.cabinetWarnings.push({...item,reported:false});
         }
         // The centre retains history; the cabinet keeps the most recent delivered items and every pending receipt.

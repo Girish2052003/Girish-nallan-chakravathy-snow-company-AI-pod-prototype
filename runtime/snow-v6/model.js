@@ -3,6 +3,7 @@ const {createHash}=require('node:crypto');
 const {catalog,derived,alarms}=require('./alarms');
 const alarmInputs=require('./alarm-observations');
 const meterSchema=require('./meter-schema');
+const {instrumentReading}=require('./telemetry');
 const manualSensors=require('./manual-sensors');
 const thermalReference=require('./thermal-reference');
 const PROFILES=Object.freeze({
@@ -31,7 +32,7 @@ function create(profile='XS',pod='XS-01'){
   const cfg=config(profile,1,{samplePeriodS:5});
   const s={profile,pod,now:0,downAt:null,latestReturn:null,feedLostAt:null,bothAt:null,fanFailed:false,
     feeds:2,fibre:true,cellular:true,trip:false,ash:false,transport:'FIBRE',servers:Array.from({length:PROFILES[profile].servers},(_,i)=>({id:i+1,on:true,capW:null,capFault:false,priority:i+1})),
-    capAvailable:true,capRequest:null,capEvidence:[],pduReadings:[],nextShedAt:null,shed:[],feedShed:[],powerEvents:[],powerHold:false,
+    capAvailable:true,pendingCapRelease:false,capRequest:null,capEvidence:[],pduReadings:[],nextShedAt:null,shed:[],feedShed:[],powerEvents:[],powerHold:false,
     intakeBlockedHold:false,
     alarmObservations:null,manualSensors:null,observationHold:false,observationHoldLatched:false,
     restartBlockedAt:null,restartDelayedS:0,restartHold:false,
@@ -78,6 +79,12 @@ function refresh(s){
   const single=s.profile==='XS'&&s.feeds===1;
   const retained=s.profile==='XS'&&s.bothAt!==null&&s.now-s.bothAt<LIMITS.capLiftS;
   const cap=single||retained?LIMITS.feedCapW:(s.profile==='XS'&&s.fanFailed?LIMITS.fanCapW:null);
+  // A past limit can still apply at a server after the reason for it clears.
+  // An old checkpoint with a lost management link cannot prove the last setting.
+  s.pendingCapRelease??=s.profile==='XS'&&(s.capRequest?.watts!=null||!s.capAvailable);
+  if(cap!==null)s.pendingCapRelease=true;
+  const waitingForRelease=cap===null&&s.pendingCapRelease&&(!s.capAvailable||s.servers.some(x=>x.capFault));
+  if(cap===null&&!waitingForRelease)s.pendingCapRelease=false;
   if((s.capRequest?.watts??null)!==cap||s.capRequest?.available!==s.capAvailable){
     s.capRequest={watts:cap,at:s.now,available:s.capAvailable};
     s.capEvidence=s.servers.map(x=>({server:x.id,requestedW:cap,requestedAt:s.now,
@@ -85,10 +92,12 @@ function refresh(s){
       readbackAt:s.capAvailable&&!x.capFault?s.now:null,
       elapsedSimSeconds:s.capAvailable&&!x.capFault?0:null,
       measuredHardwareMilliseconds:null,basis:'SIMULATED_READBACK',
-      status:cap===null?'NO_CAP_REQUESTED':s.capAvailable&&!x.capFault?'APPLIED_SIMULATED':'UNAVAILABLE'}));
+      status:cap===null?(waitingForRelease&&(!s.capAvailable||x.capFault)?'UNAVAILABLE':'NO_CAP_REQUESTED'):
+        s.capAvailable&&!x.capFault?'APPLIED_SIMULATED':'UNAVAILABLE'}));
   }
-  s.powerHold=cap!==null&&!s.capAvailable;
-  if(s.powerHold){
+  const missingCap=cap!==null&&!s.capAvailable;
+  s.powerHold=missingCap||(waitingForRelease&&!s.capAvailable);
+  if(missingCap){
     if(s.nextShedAt===null)s.nextShedAt=s.now+LIMITS.shedSpacingS;
     if(s.now>=s.nextShedAt){
       // Input is a read-only, explicitly synthetic PDU sample. No inferred current
@@ -113,7 +122,7 @@ function refresh(s){
       s.nextShedAt=s.now+LIMITS.shedSpacingS;
     }
   }else s.nextShedAt=null;
-  if(s.downAt===null&&s.feeds===2&&s.bothAt!==null&&s.now-s.bothAt>=LIMITS.capLiftS&&s.capAvailable&&!s.fanFailed){
+  if(s.downAt===null&&s.feeds===2&&s.bothAt!==null&&s.now-s.bothAt>=LIMITS.capLiftS&&s.capAvailable&&!waitingForRelease&&!s.fanFailed){
     const recoverable=new Set(s.feedShed||[]);
     s.shed=s.shed.filter(id=>!recoverable.has(id));s.feedShed=[];
     // Consume this completed episode; it must never become reusable authority.
@@ -122,7 +131,7 @@ function refresh(s){
   for(const x of s.servers){
     const ready=s.latestReturn===null||!s.restartHold&&s.now>=s.latestReturn+s.restartDelayedS+LIMITS.restartDelayS+(x.id-1)*LIMITS.restartSpacingS;
     const ashReady=s.ashRecovery.restartAt===null || s.now>=s.ashRecovery.restartAt+LIMITS.restartDelayS+(x.id-1)*LIMITS.restartSpacingS;
-    x.on=!s.ashRecovery.held&&ashReady&&!s.trip&&!s.intakeBlockedHold&&s.downAt===null&&s.feeds>0&&ready&&!s.shed.includes(x.id)&&!(cap!==null&&x.capFault);
+    x.on=!s.ashRecovery.held&&ashReady&&!s.trip&&!s.intakeBlockedHold&&s.downAt===null&&s.feeds>0&&ready&&!s.shed.includes(x.id)&&!(x.capFault&&(cap!==null||waitingForRelease));
     x.capW=x.on&&s.capAvailable?cap:null;
   }
 }
@@ -205,7 +214,9 @@ function step(state,event){
     s.now=at;refresh(s);place(s);publish(s);
   }
   s.now=event.at;
-  refresh(s);
+  // A link or device failure at the release deadline takes effect before the
+  // new limit can be treated as confirmed. Events at earlier times ran above.
+  if(event.kind!=='cap-link'&&event.kind!=='cap-fixture')refresh(s);
   const wasConnected=s.transport!=='DOWN';
   switch(event.kind){
     case 'clock':break;
@@ -290,6 +301,7 @@ function step(state,event){
       if(!wasConnected||s.trip||event.version!==s.config.version+1||s.configHistory.length>=256)throw Error('CONFIG_AUTHORITY_OR_ORDER');
       s.config=config(s.profile,event.version,event.settings);
       s.configHistory.push({activeAt:s.now,definition:s.config});break;}
+    case 'instrument':record(s,'instrument',instrumentReading(event.reading,s.pod));break;
     case 'meter':{
       const quantity=event.quantity??'power';
       const measurement=meterSchema.descriptor(event.id,s.profile,quantity,event.channel),unit=measurement?.unit;

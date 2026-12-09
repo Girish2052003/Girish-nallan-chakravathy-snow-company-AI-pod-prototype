@@ -1,5 +1,7 @@
 # Snow Nexus — V6.3 spec-to-code review
 
+This review connects each request to the code, the test and the work that still needed a site visit. Start with Tim’s nine questions below. For the steps to run the whole current system, open the [main guide](../README.md).
+
 This follow-up continues merged V6.2 main `45df256c1427130ce4446b53dde4bcd06ab8cf06`. It preserves V5 and the recovered V6/V6.1 work. The previous 43-command acceptance is historical evidence; changed code requires the fresh acceptance records linked from the [current evidence index](../evidence/snow-v63/README.md).
 
 ## Tim's nine outcomes
@@ -90,4 +92,4 @@ The signed page schema remains `snow-signed-push-1`; a separate `snow-signed-fro
 
 The team route and Heat tour source-access gaps are now closed. The [subsequent V6.4 audit](snow-v64-source-and-editor.md) checked the public native v3 format and both supplied reference layouts. Installed and future variants still need their own evidence. No complete recursive sitemap, translations, every animated/canvas state, arbitrary map query or every external bibliography source is claimed as read.
 
-The user explicitly authorized repository publication and merge to main on8December2026 without another confirmation. That authorization does not change the exclusions on contacting Tim, production deployment, real alerts, physical writes or remote safety resets.
+The user explicitly authorized repository publication and merge to main on 8 December 2026 without another confirmation. That authorization does not change the exclusions on contacting Tim, production deployment, real alerts, physical writes or remote safety resets.
