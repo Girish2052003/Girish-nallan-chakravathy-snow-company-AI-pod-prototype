@@ -1,0 +1,248 @@
+{
+  "schema": "snow.software-obligations/1",
+  "baseline": "docs/snow-v62-requirements.json",
+  "groups": [
+    {
+      "id": "uplink",
+      "extends": [
+        "T01",
+        "W01",
+        "A05",
+        "R10",
+        "R11",
+        "R14",
+        "U03"
+      ],
+      "tests": [
+        "tests/snow-v64-cellular.js"
+      ],
+      "demonstratedObligation": "Use a bounded 4G batch, preserve already-signed pages across failover and restart, replay all priority history.",
+      "remainingBoundary": "Actual carrier performance, private VPN endpoints and named independent fibre routes."
+    },
+    {
+      "id": "oob",
+      "extends": [
+        "T01",
+        "W02",
+        "R11",
+        "R16"
+      ],
+      "tests": [
+        "tests/snow-v64-protocol.js",
+        "tests/snow-v64-cellular.js"
+      ],
+      "demonstratedObligation": "Bind collector and BMC peers and separate reporting authority. The isolated network workflow additionally tests management and tenant separation.",
+      "remainingBoundary": "Site VLAN assignment, production transport and operational credentials."
+    },
+    {
+      "id": "device-reads",
+      "extends": [
+        "T02",
+        "T03",
+        "T07",
+        "W03",
+        "W04",
+        "W11",
+        "W18",
+        "R02",
+        "R11",
+        "U04",
+        "U07",
+        "TIM-PARTS"
+      ],
+      "tests": [
+        "tests/snow-v64-protocol.js"
+      ],
+      "demonstratedObligation": "Collect register, SNMPv3 authPriv and mutually authenticated Redfish readings from loopback devices. Scope and revoke a BMC identity. Preserve capture quality.",
+      "remainingBoundary": "OEM maps, calibrated values, commissioned gateway, signed provisioning root and per-device support."
+    },
+    {
+      "id": "xs-caps",
+      "extends": [
+        "T06",
+        "W05",
+        "W06",
+        "W07",
+        "W08",
+        "R03",
+        "R04",
+        "U06"
+      ],
+      "tests": [
+        "tests/snow-v64-rack-cap.js",
+        "tests/snow-v64-protocol.js"
+      ],
+      "demonstratedObligation": "Send cap requests through a simulated management switch to nine in-memory BMCs. Read each applied cap independently against the common deadline. Withhold work when the switch or readback fails.",
+      "remainingBoundary": "The local socket and virtual plant clocks cannot measure OEM power limits or real hardware timing."
+    },
+    {
+      "id": "ash",
+      "extends": [
+        "T08",
+        "W16",
+        "W18",
+        "R03",
+        "R08",
+        "R09",
+        "R13",
+        "A09",
+        "U05"
+      ],
+      "tests": [
+        "tests/snow-v64-ash-review.js"
+      ],
+      "demonstratedObligation": "Require fresh, continuous AT-101 captures. Stop XS compute during ash and after WAN recovery. Require clear local evidence and review, then stage the return.",
+      "remainingBoundary": "Approved PM10 instruments and operational thresholds, real air movement and authorized alert delivery."
+    },
+    {
+      "id": "standby",
+      "extends": [
+        "T04",
+        "T05",
+        "W09",
+        "W10",
+        "W11",
+        "W12",
+        "W15",
+        "W26",
+        "W27",
+        "W28",
+        "W30",
+        "W34",
+        "R03",
+        "R12"
+      ],
+      "tests": [
+        "tests/snow-v64-protection.js"
+      ],
+      "demonstratedObligation": "Compare independent battery states, detector combinations, leak observations, local protective sequences, upstream live circuits and commissioning evidence under fixture clocks.",
+      "remainingBoundary": "Qualified electrical/fire commissioning, installed battery/valve performance, signed operating procedures."
+    },
+    {
+      "id": "hydronics",
+      "extends": [
+        "W17",
+        "W19",
+        "W20",
+        "W21",
+        "W22",
+        "W23",
+        "W24",
+        "A01",
+        "A08",
+        "H002",
+        "H004",
+        "R01",
+        "R07",
+        "R17",
+        "U04"
+      ],
+      "tests": [
+        "tests/snow-v64-plant.js"
+      ],
+      "demonstratedObligation": "Exercise damper and temperature timing, extraction, independent farm circulation, two-CDU delivery/rejection and energy conservation. Manual and editor variants remain named separately.",
+      "remainingBoundary": "Real mechanical movement, exchanger performance, piping, room capture, backup heat, OEM acceptance."
+    },
+    {
+      "id": "security-panel",
+      "extends": [
+        "T04",
+        "W13",
+        "W34",
+        "W35",
+        "R12",
+        "R13"
+      ],
+      "tests": [
+        "tests/snow-v64-intrusion-mode.js"
+      ],
+      "demonstratedObligation": "An authenticated, scoped simulator set/unset command receives a panel receipt. The two reporting paths remain independent and the BMS retains its safety latch.",
+      "remainingBoundary": "Actual panel authorization, alarm routing, protection and operating policy."
+    },
+    {
+      "id": "mobility",
+      "extends": [
+        "T05",
+        "T09",
+        "A03",
+        "R06",
+        "R14",
+        "U06"
+      ],
+      "tests": [
+        "tests/snow-v64-checkpoint.js",
+        "tests/snow-v64-node-loss.js"
+      ],
+      "demonstratedObligation": "Transfer a job-specific CPU checkpoint only with valid authorization, stop evidence and destination grant. Resume the suffix and match uninterrupted execution. Hold uncertain owners during process and logical-node failure.",
+      "remainingBoundary": "Tenant checkpoint compatibility, provider integration, real GPU and distinct physical-host recovery."
+    },
+    {
+      "id": "operator",
+      "extends": [
+        "W25",
+        "W29",
+        "T04",
+        "T07",
+        "R15",
+        "R19",
+        "C14"
+      ],
+      "tests": [
+        "tests/snow-v64-viewer.js",
+        "tests/snow-v64-viewer-browser.js"
+      ],
+      "demonstratedObligation": "Two synchronized operator charts expose real fixture timestamps, source identity, limits, time-weighted aggregates, alarm lifecycle and unknown data.",
+      "remainingBoundary": "Human task trials, assistive technology coverage and operator acceptance."
+    },
+    {
+      "id": "public-editor",
+      "extends": [
+        "C13",
+        "W31",
+        "W32",
+        "W33",
+        "TIM-PARTS",
+        "TIM-PROFILE",
+        "U02",
+        "U03",
+        "U07"
+      ],
+      "tests": [
+        "tests/snow-v64-editor.js",
+        "tests/snow-v64-frame-browser.js"
+      ],
+      "demonstratedObligation": "Import the public v3 circuit format, inspect component observations and a verified public reference board for each pod family.",
+      "remainingBoundary": "Public editor compatibility is scoped to the recorded revision. Installed drawings, site private schemas and as-built wiring remain external."
+    },
+    {
+      "id": "corpus",
+      "extends": [
+        "CUR02",
+        "U08",
+        "U11",
+        "U12",
+        "TIM-READ-FIRST",
+        "H006"
+      ],
+      "tests": [
+        "tests/snow-v64-manual-census.js"
+      ],
+      "demonstratedObligation": "Account for the public manual text blocks and explicitly distinguish action references, inconsistencies and tested subclaims.",
+      "remainingBoundary": "Article mapping and text hashes alone do not prove execution of every statement."
+    },
+    {
+      "id": "sink-study",
+      "extends": [
+        "SNOW-THERMOCHEMICAL",
+        "SNOW-AGRI-COMPUTE",
+        "R07",
+        "A08"
+      ],
+      "tests": [
+        "tests/snow-v64-sink.js"
+      ],
+      "demonstratedObligation": "Compare an optional parameterized storage case against no storage under the same heat and demand inputs.",
+      "remainingBoundary": "No material, actual reaction or farm installation has been specified."
+    }
+  ]
+}

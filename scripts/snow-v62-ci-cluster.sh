@@ -22,7 +22,12 @@ mkdir -m 700 "$private/bin"
 export PATH="$private/bin:$PATH"
 export KUBECONFIG="$private/kubeconfig"
 cluster=snow-v62-ci
-context=kind-snow-v62-ci
+case "${2:-}" in
+  '') ;;
+  --multi-node) cluster=snow-v64-ci ;;
+  *) echo 'Unknown cluster exercise' >&2; exit 2 ;;
+esac
+context="kind-$cluster"
 kind_version=v0.33.0
 kind_sha=aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d
 kubectl_version=v1.35.8
@@ -78,7 +83,7 @@ if(fs.existsSync(acceptanceFile))acceptance=JSON.parse(fs.readFileSync(acceptanc
 const passed=Number(code)===0&&sourceUnchanged&&acceptance?.status==='PASSED';
 const files=fs.readdirSync(out,{recursive:true,withFileTypes:true}).filter(x=>x.isFile())
   .map(x=>path.relative(out,path.join(x.parentPath,x.name))).sort();
-fs.writeFileSync(path.join(out,'ci-result.json'),JSON.stringify({schema:'snow-v62-isolated-ci-1',
+fs.writeFileSync(path.join(out,'ci-result.json'),JSON.stringify({schema:context==='kind-snow-v64-ci'?'snow-v64-logical-nodes-ci-1':'snow-v62-isolated-ci-1',
   context,startedAt,completedAt:new Date().toISOString(),commit:initial.commit,tree:initial.tree,
   githubRunId:process.env.GITHUB_RUN_ID,githubRunAttempt:process.env.GITHUB_RUN_ATTEMPT,
   status:passed?'PASSED':'FAILED',commandExitCode:Number(code),exitCode:passed?0:Number(code)||1,sourceUnchanged,sourceChanges:changes,
@@ -109,6 +114,12 @@ networking:
 nodes:
   - role: control-plane
 YAML
+if [[ "$cluster" == snow-v64-ci ]]; then
+  cat >> "$out/kind.yaml" <<'YAML'
+  - role: worker
+  - role: worker
+YAML
+fi
 download(){
   local url="$1" file="$2" expected="$3"
   run curl --fail --location --retry 3 --connect-timeout 10 --max-time 180 "$url" --output "$file"
@@ -143,4 +154,8 @@ storage_default="$(run kubectl --context "$context" get storageclass standard -o
 [[ "$storage_default" == true ]] || { echo 'A default kind StorageClass is required.' >&2; exit 2; }
 run kind load docker-image snow-v62:local --name "$cluster"
 run node runtime/snow-v6/deployment-config.js "$private/credentials"
-run bash deploy/snow-v62/check-cluster.sh "$context" "$private/credentials/secrets.json" "$out/acceptance"
+if [[ "$cluster" == snow-v64-ci ]]; then
+  run node deploy/snow-v64/check-cluster.js "$context" "$private/credentials/secrets.json" "$out/acceptance"
+else
+  run bash deploy/snow-v62/check-cluster.sh "$context" "$private/credentials/secrets.json" "$out/acceptance"
+fi

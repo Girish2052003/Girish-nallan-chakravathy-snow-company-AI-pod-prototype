@@ -7,9 +7,10 @@ async function runUI(N,mount,checks){
   replaceChildren(...children){this.children=children;this.textContent="";}
   addEventListener(type,handler){this.events[type]=handler;}
   async click(action){if(this.events.click)await this.events.click({target:{closest:()=>action?{dataset:{action}}:null}});}
+  removeAttribute(name){delete this[name];}
   flat(){return [this.textContent,...this.children.map(x=>x.flat())].join(" ");}
  }
- const ids=["company-message","company-stats","model-table","offer-table","reservation-table","usage-table","review-table","audit-table","sector","catalog-table","actions","reserve","approve","meter","budget","host","circuit","checks","checks-result","fleet-read","fleet-status","fleet-table"];
+ const ids=["company-message","company-stats","model-table","offer-table","reservation-table","usage-table","review-table","audit-table","sector","catalog-table","actions","reserve","approve","meter","budget","host","circuit","native-circuit","native-download","checks","checks-result","fleet-read","fleet-status","fleet-table"];
  const dom=Object.fromEntries(ids.map(id=>[id,new FakeNode(id)]));
  const doc={getElementById:id=>{if(!dom[id])throw Error("Missing DOM ID "+id);return dom[id];},createElement:tag=>new FakeNode(tag)};
  const calls=[];let failed=false;const fetcher=async(path,options)=>{calls.push({path,method:options.method});if(failed)throw Error("fixture offline");return {ok:true,json:async()=>({mode:"distributed-simulation",pods:[{id:"XS-FIXTURE",status:"HEALTHY",edgeHealth:"UP",power:35,trip:false}]})};};

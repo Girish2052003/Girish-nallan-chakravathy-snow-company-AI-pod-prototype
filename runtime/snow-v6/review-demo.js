@@ -12,7 +12,7 @@ const {create,snapshot,LIMITS}=require('./model');
 const {applyFixture}=require('./recovery');
 const {startNoc,openEdge}=require('./push-sync');
 const {controller}=require('./identity');
-const {bench}=require('./bench');
+const {createTelemetryBench,issueRedfishFixtureIdentities}=require('./bench');
 const {openCoordinator,createLocalEdge,fixtureIdentity}=require('./workload-bridge');
 const {energyIntervals}=require('./validation');
 const alarmInput=require('./alarm-observations');
@@ -23,6 +23,7 @@ const {fixtureSnapshot}=require('../hazards');
 const {NOMINAL,ALARM_CASES}=require('./review-demo-fixtures');
 const {TAGS}=require('./manual-sensors');
 const {alarmHeader,createAlarmReporter,fromMeterReceipt,powerWindow,pue}=require('./reporting');
+const {exerciseRackCap}=require('./rack-cap-fixture');
 const {runIntrusionDemo}=require('./intrusion-demo');
 
 const VERIFIED='VERIFIED_IN_SIMULATION';
@@ -68,7 +69,7 @@ function exerciseAlarmCatalog(){
     openObligations:alarmInput.OPEN_OBLIGATIONS};
 }
 
-async function runDemo({progress=()=>{}}={}){
+async function runDemo({progress=()=>{},protectedSnmp=false}={}){
   const directory=fs.mkdtempSync(path.join(os.tmpdir(),'snow-v62-review-demo-'));
   let wall=3000000,noc,authority,coordinator;
   const clock=()=>wall;
@@ -169,7 +170,11 @@ async function runDemo({progress=()=>{}}={}){
 
     progress('Exercise outbound WAN failover and durable reconnect');
     await at(xs,1,'wan',{fibre:false,cellular:true});
-    const cellular=(await drain(xs)).find(r=>r.path==='4G');assert(cellular);
+    for(let i=0;i<4;i++)await at(xs,1,'clock');
+    const cellular=await xs.reporter.sync(),duringCatchup=noc.snapshot(xs.pod);
+    assert.equal(cellular.records,xs.reporter.snapshot().newPageRecordLimits['4G']);
+    assert.equal(duringCatchup.quality,'CATCHING_UP');assert(duringCatchup.sequenceLag>0);
+    await drain(xs);
     assert.equal(cellular.trafficClass,'STATUS_ALARM_METER_TELEMETRY');
     assert.equal(noc.snapshot(xs.pod).snapshot.transport,'4G');capture('fibre cut; telemetry over simulated 4G',xs);
     const last=noc.snapshot(xs.pod);
@@ -194,14 +199,28 @@ async function runDemo({progress=()=>{}}={}){
     await drain(xs);assert.equal(noc.snapshot(xs.pod).quality,'FIXTURE');
     assert.equal(noc.snapshot(xs.pod).snapshot.transport,'FIBRE');
     pass('wan','Fibre to 4G to total loss to fibre; offline state and signed restart replay',{
-      cellular,offline,restart:'COMPONENT_REOPEN_SAME_SQLITE',sameOriginAfterRestart:true,
+      cellular,cellularBudget:{newPageLimits:xs.reporter.snapshot().newPageRecordLimits,
+        firstDelivery:duringCatchup.lastDelivery,firstSequenceLag:duringCatchup.sequenceLag,qualityDuringCatchup:duringCatchup.quality},
+      offline,restart:'COMPONENT_REOPEN_SAME_SQLITE',sameOriginAfterRestart:true,
       replayDidNotDuplicate:true,finalCursor:noc.snapshot(xs.pod).cursor,finalHead:noc.snapshot(xs.pod).head,
       edgeHasListener:false,fieldVpnVerified:false});
 
     progress('Read synthetic Modbus, SNMP and Redfish endpoints');
     const protocols={};
+    const bmc=xsDevices.find(device=>device.id==='bmc-1');
+    const redfishIdentity=issueRedfishFixtureIdentities([bmc.id],{authority,podId:xs.pod,
+      enrolledKeys:{[bmc.id]:bmc.pair.privateKey}})[bmc.id];
+    await at(xs,5,'clock');
+    const captureAt=state(xs).at,captureConfig=structuredClone(xs.stage.model.config);
+    let electricalBlock;
     for(const mode of ['ok','stale','missing','invalid']){
-      const value=await bench(mode,{clock,timeoutMs:100,modes:{modbus:mode,snmp:mode,redfish:mode}});
+      const fixture=await createTelemetryBench({clock,mode,redfishIdentity,snmpSecurity:protectedSnmp?'authPriv':'v2c',
+        timeoutMs:mode==='missing'?100:1000});
+      let value;
+      try{
+        value=await fixture.readAll();
+        if(mode==='ok')electricalBlock=await fixture.readElectricalMeter();
+      }finally{await fixture.close();}
       for(const row of Object.values(value)){
         assert.equal(row.transport,'REAL_LOOPBACK_SOCKET');assert.equal(row.usable,mode==='ok');
         if(mode!=='ok')assert.equal(row.value,null);
@@ -210,16 +229,27 @@ async function runDemo({progress=()=>{}}={}){
     }
     assert.equal(protocols.ok.pm01Power.value,126);assert.equal(protocols.ok.pduPhaseA.value,25);
     assert.equal(protocols.ok.bmcHealth.value,true);
-    const cfg1=xs.stage.model.config;
-    await at(xs,5,'meter',{id:'PM-01',sampleId:'pm-power-from-modbus',quantity:'power',unit:'kW',
-      value:protocols.ok.pm01Power.value,observedAt:5,configVersion:cfg1.version,configHash:cfg1.hash});
+    const cfg1=captureConfig;
+    const blockIds=new Set();
+    for(const reading of electricalBlock){
+      assert(reading.usable);
+      const sampleId=reading.quantity==='power'?'pm-power-from-modbus':'pm-block-'+reading.quantity+(reading.channel??'');
+      blockIds.add(sampleId);
+      await at(xs,5,'meter',{id:'PM-01',sampleId,quantity:reading.quantity,channel:reading.channel,unit:reading.unit,
+        value:reading.value,observedAt:captureAt,configVersion:cfg1.version,configHash:cfg1.hash});
+    }
     await at(xs,5,'pdu-observation',{id:'READONLY-SNMP-PDU',servers:[1,2,3],
       currentA:protocols.ok.pduPhaseA.value,quality:'SIMULATED',observedAt:5});
     await drain(xs);
     const powerReceipt=noc.snapshot(xs.pod).saved.find(r=>r.kind==='meter'&&r.value.sampleId==='pm-power-from-modbus');
     assert(powerReceipt);
+    const blockReceipts=noc.snapshot(xs.pod).saved.filter(r=>r.kind==='meter'&&blockIds.has(r.value.sampleId));
+    assert.equal(blockReceipts.length,electricalBlock.length);
+    assert(blockReceipts.every(r=>r.value.configHash===cfg1.hash&&r.value.observedAt===captureAt));
     pass('telemetry','All three actual loopback protocol reads have usable and unusable results',{
-      modes:protocols,integratedInto:'PM-01 reading reaches the signed NOC journal; SNMP current enters the XS PDU fixture',
+      modes:protocols,pm01Capture:{fields:electricalBlock,sourceConfigHash:cfg1.hash,observedAt:captureAt,
+        receipts:blockReceipts.map(r=>({sequence:r.seq,quantity:r.value.quantity,channel:r.value.channel??null,
+          value:r.value.value,unit:r.value.unit,configHash:r.value.configHash}))},redfishResource:'/redfish/v1/Systems/'+bmc.id,credential:authority.inspect(xs.pod,bmc.id).fingerprint,integratedInto:'PM-01 reading reaches the signed NOC journal; SNMP current enters the XS PDU fixture',
       limits:'Fictional register/OID/Redfish mappings; no vendor mapping, field transport or physical sensor credit'});
 
     const identities=[];
@@ -244,50 +274,68 @@ async function runDemo({progress=()=>{}}={}){
       devices:identities,revokedAfterRestart:xsDevices.length,
       boundary:'Device identities are a local authority exercise. The separate pod-reporting keys and workset credentials remain runtime fixtures, not a field PKI deployment.'});
 
+    // Recover locally from the earlier offline ash exercise. Reconnection
+    // delivered the queued telemetry, and could not release a CPU job.
+    assert.equal(state(xs).running,0);
+    await at(xs,5,'ash',{active:false});assert.equal(state(xs).running,0);
+    await at(xs,5,'ash-review');await at(xs,124,'clock');assert.equal(state(xs).running,0);
+    await at(xs,125,'clock');assert.equal(state(xs).running,1);
+    await at(xs,365,'clock');assert.equal(state(xs).running,9);await xs.worker.sync();
     progress('Connect XS power constraints to running CPU worksets');
-    await at(xs,6,'feeds',{count:1});await xs.worker.sync();
+    const wireCaps=[];
+    async function applyWireCap(time,limit,switchUp) {
+      // Prevent work admission while awaiting independent per-device GETs.
+      await at(xs,time,'cap-link',{available:false});
+      const result=await exerciseRackCap({at:time,limit,switchUp});
+      wireCaps.push(result);
+      await at(xs,time,'cap-link',{available:result.status==='CONFIRMED'});
+      return result;
+    }
+    await at(xs,366,'cap-link',{available:false});await at(xs,366,'feeds',{count:1});
+    await applyWireCap(366,LIMITS.feedCapW,true);await xs.worker.sync();
     assert.equal(state(xs).servers[0].capW,11700);
     assert.deepEqual(xs.worker.snapshot().worker.work,['J-PINNED','J-PORTABLE']);
     const caps=state(xs).capEvidence;
     assert(caps.every(x=>x.elapsedSimSeconds<=10&&x.measuredHardwareMilliseconds===null&&x.basis==='SIMULATED_READBACK'));
-    await at(xs,7,'cap-link',{available:false});
-    await at(xs,7,'server-priority',{server:1,priority:100});
-    await at(xs,7,'server-priority',{server:2,priority:10});
-    await at(xs,7,'server-priority',{server:3,priority:1});
-    await at(xs,7,'pdu-observation',{id:'OVERLOAD-FIXTURE',servers:[1,2,3],currentA:25.61,quality:'SIMULATED',observedAt:7});
+    await applyWireCap(367,LIMITS.feedCapW,false);
+    await at(xs,367,'server-priority',{server:1,priority:100});
+    await at(xs,367,'server-priority',{server:2,priority:10});
+    await at(xs,367,'server-priority',{server:3,priority:1});
+    await at(xs,367,'pdu-observation',{id:'OVERLOAD-FIXTURE',servers:[1,2,3],currentA:25.61,quality:'SIMULATED',observedAt:367});
     assert.equal(xs.worker.snapshot().worker.execution.activeLease,null);await xs.worker.sync();
-    await at(xs,16,'clock');assert.equal(state(xs).powerEvents.length,0);
-    await at(xs,17,'clock');await at(xs,27,'clock');
-    assert.deepEqual(state(xs).powerEvents.map(x=>[x.at,x.server]),[[17,3],[27,2]]);
-    await at(xs,28,'pdu-observation',{id:'OVERLOAD-FIXTURE',servers:[1,2,3],currentA:24,quality:'SIMULATED',observedAt:28});
-    await at(xs,37,'clock');assert.equal(state(xs).powerEvents.length,2);
+    await at(xs,376,'clock');assert.equal(state(xs).powerEvents.length,0);
+    await at(xs,377,'clock');await at(xs,387,'clock');
+    assert.deepEqual(state(xs).powerEvents.map(x=>[x.at,x.server]),[[377,3],[387,2]]);
+    await at(xs,388,'pdu-observation',{id:'OVERLOAD-FIXTURE',servers:[1,2,3],currentA:24,quality:'SIMULATED',observedAt:388});
+    await at(xs,397,'clock');assert.equal(state(xs).powerEvents.length,2);
     const shed=state(xs).powerEvents;
-    await at(xs,38,'cap-link',{available:true});await at(xs,39,'feeds',{count:2});
-    await at(xs,338,'clock');assert(state(xs).servers.filter(x=>x.on).every(x=>x.capW===11700));
+    await applyWireCap(398,LIMITS.feedCapW,true);await at(xs,399,'feeds',{count:2});
+    await at(xs,698,'clock');assert(state(xs).servers.filter(x=>x.on).every(x=>x.capW===11700));
     assert.equal(xs.stage.model.capRequest.watts,11700);
-    await at(xs,339,'clock');assert.equal(state(xs).servers[0].capW,null);
-    await at(xs,340,'fan',{failed:true});assert.equal(state(xs).servers[0].capW,12200);
-    await at(xs,341,'fan',{failed:false});await xs.worker.sync();await drain(xs);
+    await at(xs,699,'clock');assert.equal(state(xs).servers[0].capW,null);
+    await at(xs,700,'cap-link',{available:false});await at(xs,700,'fan',{failed:true});
+    await applyWireCap(700,LIMITS.fanCapW,true);assert.equal(state(xs).servers[0].capW,12200);
+    await at(xs,701,'fan',{failed:false});await xs.worker.sync();await drain(xs);
     assert.deepEqual(xs.worker.snapshot().worker.work,['J-CAP','J-PINNED','J-PORTABLE']);
     pass('cap','XS cap, failed reachability, current-driven priority shedding and recovery',{
-      perServerCapEvidence:caps,shed,fanCapW:12200,feedRestoreAt:39,capLiftAt:339,
+      perServerCapEvidence:caps,wireCaps,shed,fanCapW:12200,feedRestoreAt:399,capLiftAt:699,
       hardwareReadbackMeasured:false,cpuJobsAfterRecovery:xs.worker.snapshot().worker.work});
 
     phase(2,'Add the second site with the 40 ft profile',['XS-01','L-02']);
-    const large=await addSite('L-02','P40',341),largeDevices=enrollSite('L-02','P40',21);
-    await at(large,341,'job',{id:'J-PORTABLE',watts:9000,portable:true,checkpoint:true});
+    const large=await addSite('L-02','P40',701),largeDevices=enrollSite('L-02','P40',21);
+    await at(large,701,'job',{id:'J-PORTABLE',watts:9000,portable:true,checkpoint:true});
     large.worker=createLocalEdge({site:settings.sites[1],identity:settings.identities[1],model:large.stage.model});
     large.worker.connect(coordinator.url);await large.worker.sync();
     assert.deepEqual(large.worker.snapshot().worker.work,[]);
-    await at(large,341,'feeds',{count:1});assert(state(large).servers.every(x=>x.capW===null&&x.on));
+    await at(large,701,'feeds',{count:1});assert(state(large).servers.every(x=>x.capW===null&&x.on));
     await drain(large);capture('P40 added; single-feed exception',large);
     pass('p40','Second edge has 21 servers, 21 independent BMC keys and no single-feed cap',{
       activePods:sites.map(s=>s.pod),servers:state(large).running,deviceKeys:largeDevices.length,
       oneFeedCaps:state(large).servers.filter(x=>x.capW!==null).length});
 
     progress('Prove ownership remains reserved until the source has stopped and acknowledged');
-    xs.worker.setOnline(false);await at(xs,342,'wan',{fibre:false,cellular:false});
-    await at(xs,342,'grid',{up:false});
+    xs.worker.setOnline(false);await at(xs,702,'wan',{fibre:false,cellular:false});
+    await at(xs,702,'grid',{up:false});
     assert.equal(state(xs).running,0);assert.equal(state(xs).management,true);assert.equal(state(xs).fabric,true);
     assert.equal(xs.worker.snapshot().worker.execution.activeLease,null);
     assert.equal(xs.worker.snapshot().worker.execution.terminationPending,false);
@@ -300,13 +348,13 @@ async function runDemo({progress=()=>{}}={}){
     xs.worker.connect(coordinator.url);large.worker.connect(coordinator.url);
     assert.deepEqual(coordinator.snapshot().reservations,reserved);
     await large.worker.sync();assert.deepEqual(large.worker.snapshot().worker.work,[]);
-    await at(xs,461,'clock');assert(state(xs).alarms.some(a=>a.id==='ups-initial'));
+    await at(xs,821,'clock');assert(state(xs).alarms.some(a=>a.id==='ups-initial'));
     capture('XS first 119 seconds on UPS',xs);
-    await at(xs,462,'clock');assert(state(xs).alarms.some(a=>a.id==='ups-prolonged'));
+    await at(xs,822,'clock');assert(state(xs).alarms.some(a=>a.id==='ups-prolonged'));
     capture('XS 120 seconds on UPS',xs);
-    await at(xs,821,'clock');assert(state(xs).management);
-    await at(xs,822,'clock');assert.equal(state(xs).management,false);capture('XS 480 seconds; network shuts down',xs);
-    await at(xs,850,'grid',{up:true});await at(xs,851,'wan',{fibre:true,cellular:true});
+    await at(xs,1181,'clock');assert(state(xs).management);
+    await at(xs,1182,'clock');assert.equal(state(xs).management,false);capture('XS 480 seconds; network shuts down',xs);
+    await at(xs,1210,'grid',{up:true});await at(xs,1211,'wan',{fibre:true,cellular:true});
     xs.worker.setOnline(true);await xs.worker.sync();
     const release=xs.worker.snapshot().history.filter(e=>e.kind==='ACK_AFTER_CPU_STOP').at(-1);
     assert.equal(release.execution.activeLease,null);assert.equal(release.execution.terminationPending,false);
@@ -316,11 +364,11 @@ async function runDemo({progress=()=>{}}={}){
     assert.equal(destinationCpu.jobs,1);assert.equal(destinationCpu.results[0].job,'J-PORTABLE');
     // These local model release records are emitted only after the actual source
     // worker's stop readback was accepted. They do not release bridge reservations.
-    for(const id of ['J-CAP','J-PINNED','J-PORTABLE'])await at(xs,852,'release',{id,fixtureStopReceipt:true});
-    await at(xs,969,'clock');assert.equal(state(xs).running,0);
-    await at(xs,970,'clock');assert.equal(state(xs).running,1);
-    await at(xs,1000,'clock');assert.equal(state(xs).running,2);
-    await at(xs,1210,'clock');assert.equal(state(xs).running,9);await xs.worker.sync();await drain(xs);
+    for(const id of ['J-CAP','J-PINNED','J-PORTABLE'])await at(xs,1212,'release',{id,fixtureStopReceipt:true});
+    await at(xs,1329,'clock');assert.equal(state(xs).running,0);
+    await at(xs,1330,'clock');assert.equal(state(xs).running,1);
+    await at(xs,1360,'clock');assert.equal(state(xs).running,2);
+    await at(xs,1570,'clock');assert.equal(state(xs).running,9);await xs.worker.sync();await drain(xs);
     assert.deepEqual(xs.worker.snapshot().worker.work,['J-CAP','J-PINNED']);
     const owners=coordinator.snapshot().reservations.flatMap(r=>r.jobs);assert.equal(owners.length,new Set(owners).size);
     pass('ownership','A disconnected source cannot lose ownership; only accepted stop readback enables destination',{
@@ -338,7 +386,7 @@ async function runDemo({progress=()=>{}}={}){
     await at(large,1950,'clock');assert.equal(state(large).running,21);
     await at(large,1951,'feeds',{count:2});await drain(large);
     pass('power','Grid, UPS alarm boundaries, profile-specific fabric and staggered restart execute',{
-      xs:{lossAt:342,p2UntilExclusive:462,p1At:462,networkOffAt:822,returnAt:850,firstServerAt:970,secondServerAt:1000,allServersAt:1210},
+      xs:{lossAt:702,p2UntilExclusive:822,p1At:822,networkOffAt:1182,returnAt:1210,firstServerAt:1330,secondServerAt:1360,allServersAt:1570},
       p40:{lossAt:1220,upsManagement:true,fabricOnUps:false,returnAt:1230,firstServerAt:1350,allServersAt:1950},
       timingBasis:'SIMULATED_SECONDS',physicalUpsAutonomyMeasured:false});
 
@@ -419,7 +467,7 @@ async function runDemo({progress=()=>{}}={}){
     assert.equal(advisory.local.ashMode,true);assert.deepEqual(state(xs),before);
     pass('advisory','Local ash, shared dependencies and unavailable external streams remain distinct',{
       shared,expired,advisory,localControlUnchanged:true,
-      geometryVerified:false,pm10EntryThreshold:'OPEN_PRIVATE_SPECIFICATION_REQUIRED'});
+      geometryVerified:false,pm10EditorReference:require('./ash-reference').POLICY,installedPolicy:'OPEN_APPROVED_SITE_SPECIFICATION_REQUIRED'});
 
     progress('Carry all fourteen XS sensor tags through the same local and NOC path');
     const sensorValues={'TT-101':5,'MT-101':50,'AT-101':8,'PDT-102':100,'PDT-101':50,
@@ -481,6 +529,10 @@ async function runDemo({progress=()=>{}}={}){
 
     progress('Verify independent IDS reporting to the NOC and BMS');
     const intrusion=await runIntrusionDemo();
+    report.hypotheticalStorage=require('./sink-study').runSinkStudy();
+    report.checkpointTransfer=await require('./checkpoint-demo').runCheckpointDemo();
+    report.plantExercise=require('./plant-observer').runPlantExercise();
+    report.protectionExercise=require('./protection-observer').protectionDemo();
     pass('intrusion','W35: independent IDS-to-NOC and IDS-to-BMS delivery, with local hold and durable replay',intrusion);
     report.scope.assumptions.push('The IDS subsection is a separate bounded XS-01 reporting exercise with its own fixture clock and recipients; its captured times are not merged into the plant timeline.');
 
@@ -524,6 +576,6 @@ async function runDemo({progress=()=>{}}={}){
     report.cleanup={temporaryStateRemoved:!fs.existsSync(directory),privateKeysExported:false};
   }
 }
-if(require.main===module)runDemo({progress:s=>console.error('DEMO '+s)})
+if(require.main===module)runDemo({protectedSnmp:process.argv.includes('--protected'),progress:s=>console.error('DEMO '+s)})
   .then(report=>console.log(JSON.stringify(report,null,2)),e=>{console.error(e);process.exitCode=1;});
 module.exports={runDemo,exerciseAlarmCatalog};

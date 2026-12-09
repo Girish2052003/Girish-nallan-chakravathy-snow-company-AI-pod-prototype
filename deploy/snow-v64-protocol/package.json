@@ -1,0 +1,8 @@
+{
+  "name": "snow-nexus-snmpv3-loopback-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "net-snmp": "3.29.3"
+  }
+}

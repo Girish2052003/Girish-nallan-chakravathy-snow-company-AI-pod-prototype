@@ -15,7 +15,7 @@ const {createWarnings} = require('./warnings');
 const ROOT = join(__dirname,'..');
 const STATIC = new Set(['/index.html','/engine.js','/model/scheduling.js','/model/exposure.js','/model/network.js','/dashboard.js','/dashboard.css','/README.md','/PLAN.md',
   '/docs/wire.md','/docs/source-register.md','/docs/progress.md','/AGENTS.md',
-  '/company.html','/company-ui.js','/model/company.js','/tests/company.js','/docs/company-platform.md','/docs/company-coverage.md']);
+  '/reference.html','/reference.js','/model/editor-observations.js','/operator.html','/operator.js','/operator.css','/company.html','/company-ui.js','/model/snow-power.js','/model/company.js','/tests/company.js','/docs/company-platform.md','/docs/company-coverage.md']);
 const MIME = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.md':'text/plain'};
 const MAX_BODY = 65536;
 
@@ -79,6 +79,7 @@ async function startFleetCore({port=0, stateDir=join(tmpdir(),'snow-nexus-fleet'
   const snapshot = () => ({...state.fleet(),warnings:warnings.snapshot(),advisories:advisories.snapshot(),dispatch:dispatch.snapshot(),
     gatewayControls:typeof onGatewayAction === 'function'});
   let fatal = false, closing = false, activePoll;
+  let operatorTrends;
   function refreshAdvisories() {
     if (closing) return Promise.resolve();
     if (!activePoll) {
@@ -119,6 +120,17 @@ async function startFleetCore({port=0, stateDir=join(tmpdir(),'snow-nexus-fleet'
         return;
       }
       if (fatal) throw new ProtocolError(503,'Storage error; restart to replay durable state');
+      if (req.method === 'GET' && path === '/api/editor-observations') {
+        const {layouts,checked}=require('../model/editor-observations');
+        const layout=url.searchParams.get('layout');
+        requireThat(Object.hasOwn(layouts,layout),'Unknown public editor layout',400);
+        const file=join(ROOT,'evidence','snow-v64','editor-frames',layout+'.json');
+        return writeJson(res,200,checked(JSON.parse(await readFile(file,'utf8')),layouts[layout]));
+      }
+      if (req.method === 'GET' && path === '/api/operator-trends') {
+        operatorTrends ??= require('./snow-v6/operator-trend').buildOperatorTrends();
+        return writeJson(res,200,operatorTrends);
+      }
       if (req.method === 'GET' && path === '/api/fleet') {
         state.expire();
         return writeJson(res,200,snapshot());

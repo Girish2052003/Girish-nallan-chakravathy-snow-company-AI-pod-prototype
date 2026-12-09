@@ -5,7 +5,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const {createHash}=require('node:crypto');
 const {TAGS}=require('./manual-sensors');
-const {PRIORITIES,alarmHeader:deriveAlarmHeader}=require('./reporting');
+const {PRIORITIES,alarmHeader:deriveAlarmHeader,pue:derivePue}=require('./reporting');
 const {descriptor,validValue}=require('./meter-schema');
 const MAX_BYTES=4*1024*1024;
 const QUALITY=new Set(['GOOD','SIMULATED','MISSING','UNAVAILABLE','INVALID','STALE','SUSPECT']);
@@ -45,9 +45,9 @@ function alarmHeader(h){
     {quality:h.observationQuality});}catch{throw Error('VIEWER_ALARM_HEADER');}
   requireThat(expected.status===h.status&&expected.uncertain===h.uncertain,'ALARM_STATUS');
 }
-function windowReport(w){
+function windowReport(w,kind='FACILITY_TOTAL'){
   requireThat(object(w)&&w.schema==='snow.power-window/1'&&w.mode==='SIMULATION_ONLY'&&object(w.boundary)&&
-    text(w.boundary.pod)&&w.boundary.device==='PM-01'&&w.boundary.kind==='FACILITY_TOTAL'&&w.boundary.unit==='kW'&&
+    text(w.boundary.pod)&&text(w.boundary.device)&&(kind==='IT_NETWORK'?w.boundary.device!=='PM-01':w.boundary.device==='PM-01')&&w.boundary.kind===kind&&w.boundary.unit==='kW'&&
     time(w.from)&&time(w.to)&&w.to>w.from&&time(w.asOf)&&w.asOf>=w.to&&w.evaluatedAt===w.to&&
     typeof w.complete==='boolean'&&array(w.segments,4096)&&array(w.gaps,8192)&&array(w.configurationWindows,256)&&
     object(w.policy)&&text(w.policy.interpolation)&&text(w.policy.basis)&&time(w.policy.maxHoldS)&&
@@ -78,6 +78,8 @@ function windowReport(w){
     c.from<=s.from&&c.to>=s.to),'WINDOW_CONFIGURATION');
   const covered=w.segments.reduce((sum,s)=>sum+s.seconds,0),kwSeconds=w.segments.reduce((sum,s)=>sum+s.seconds*s.powerKW,0);
   const same=(a,b)=>a===b||number(a)&&number(b)&&Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(b));
+  const powers=w.segments.map(s=>s.powerKW);
+  requireThat(same(w.minimumKW,powers.length?Math.min(...powers):null)&&same(w.maximumKW,powers.length?Math.max(...powers):null),'WINDOW_EXTREMA');
   requireThat(number(kwSeconds)&&covered===w.coveredSeconds&&same(w.partialEnergyKWh,kwSeconds/3600)&&
     same(w.meanCoveredKW,covered?kwSeconds/covered:null)&&(!w.complete||same(w.meanKW,kwSeconds/w.spanSeconds)&&same(w.energyKWh,kwSeconds/3600)),'WINDOW_ACCOUNTING');
   requireThat(['GOOD','SIMULATED'].includes(w.windowEndQuality)?number(w.windowEndKW):w.windowEndKW===null,'WINDOW_END_QUALITY');
@@ -128,9 +130,10 @@ function validateReport(r){
       [null,1,2,3].includes(e.priorityBefore)&&[null,1,2,3].includes(e.priorityAfter),'LIFECYCLE_EVENT');
   }
   alarmHeader(reporting.unknownHeader);windowReport(reporting.facility);windowReport(reporting.incomplete);
-  requireThat(object(reporting.pue)&&reporting.pue.mode==='SIMULATION_ONLY'&&reporting.pue.value===null&&
-    reporting.pue.reason==='MISSING_IT_NETWORK_BOUNDARY'&&number(reporting.pue.minimumItKW)&&reporting.pue.minimumItKW>=0&&
-    text(reporting.pue.policy),'PUE_SCOPE');
+  if(reporting.itNetwork)windowReport(reporting.itNetwork,'IT_NETWORK');
+  requireThat(object(reporting.pue)&&number(reporting.pue.minimumItKW)&&reporting.pue.minimumItKW>=0,'PUE_SCOPE');
+  const expectedPue=derivePue({facility:reporting.facility,itNetwork:reporting.itNetwork??null,minimumItKW:reporting.pue.minimumItKW});
+  requireThat(Object.keys(expectedPue).every(key=>reporting.pue[key]===expectedPue[key]),'PUE_SCOPE');
   requireThat(array(meters.rows,1024)&&array(meters.intervals,1024),'METERS');
   for(const m of meters.rows){
     const d=descriptor(m?.id,m?.profile,m?.quantity,m?.channel);
@@ -170,6 +173,7 @@ function alarmPanel(h,title){
   const unknown=h.unknown.map(a=>a.id);
   return `<article class="panel"><div class="panel-heading"><h3>${escape(title)}</h3><span class="status ${h.status.toLowerCase()}">${escape(h.status)}</span></div>
     <p class="muted">${escape(h.pod)} · supplied fixture snapshot at ${seconds(h.at)} · observation quality ${escape(h.observationQuality)} · ${h.uncertain?'uncertain evidence':'known evidence in this snapshot'} · protective hold ${h.protectiveHold?'present':'absent'}</p>
+    <p>Alarm counts: P1 ${h.counts.P1}, P2 ${h.counts.P2}, P3 ${h.counts.P3}.</p>
     ${table(['Priority','Alarm','Evidence basis'],h.alarms.map(a=>[priority(a.priority),escape(a.id),escape(a.basis)]),'No active alarms in this supplied snapshot')}
     ${unknown.length?paragraph('Unknown alarm groups: '+unknown.join(', ')):paragraph('No unknown alarm group listed in this snapshot.')}</article>`;
 }
@@ -196,6 +200,74 @@ function windowPanel(w,title,id){
   ${table(['Configuration window','Version','Full configuration hash'],w.configurationWindows.map(c=>[
     seconds(c.from)+' → '+seconds(c.to),escape(c.version),hash(c.hash)]))}
   <p class="muted">${escape(w.policy.interpolation)}; maximum hold ${seconds(w.policy.maxHoldS)}. ${escape(w.policy.basis)}. A plotted segment is a declared interpolation of fixture evidence; it is not an extra measured sample.</p></article>`;
+}
+function exercisePanels(report,checks){
+  const sections=[];
+  const verifiedFixture=(o,scope)=>object(o)&&o.scope===scope&&o.fieldAccepted===false&&o.physicalWrites===0;
+  const quantity=v=>number(v)&&v>=0;
+  const tri=v=>v===null||typeof v==='boolean';
+  const displayBool=v=>v===null?'Unknown':v?'Yes':'No';
+  if(Object.hasOwn(report,'plantExercise')){
+    const exercise=report.plantExercise,scope='READ_ONLY_SYNTHETIC_PLANT';
+    requireThat(verifiedFixture(exercise,scope)&&object(exercise.phases),'PLANT_SCOPE');
+    const p=exercise.phases,base=p.farmFirst,stop=p.farmPumpStopped,dry=p.dryPathLost;
+    requireThat([base,stop,dry].every(x=>verifiedFixture(x,scope)&&x.profile==='P40'&&object(x.balance)&&
+      ['cropKW','pipeLossKW','backupKW','dryRejectedKW','unremovedRoomKW','unremovedLiquidKW'].every(k=>quantity(x.balance[k]))),'PLANT_BALANCE');
+    requireThat([p.extractorOn,p.extractorOff].every(x=>verifiedFixture(x,scope)&&x.profile==='XS'&&x.heatMedium==='AIR'&&quantity(x.capture?.deliveredKW)),'PLANT_CAPTURE');
+    const damper=p.damperAtDeadline,closure=damper?.episodes?.[0];
+    requireThat(verifiedFixture(damper,scope)&&object(closure)&&time(closure.firstDemandAt)&&time(closure.firstClosedAt)&&
+      closure.firstClosedAt>=closure.firstDemandAt&&text(closure.closure),'PLANT_DAMPER');
+    sections.push(`<section><h2>Farm heat and local plant observations</h2><p>Generated thermal readbacks. Loss of farm circulation changes the useful heat and backup balance.</p>
+    ${table(['P40 fixture','Crop heat (kWth)','Pipe loss (kWth)','Backup (kWth)','Dry rejection (kWth)','Unremoved liquid heat (kWth)'],
+      [['Farm circulation available',base],['Farm pump stopped',stop],['Dry rejection path lost',dry]].map(([label,row])=>
+        [label,...['cropKW','pipeLossKW','backupKW','dryRejectedKW','unremovedLiquidKW'].map(k=>value(row.balance[k]))]))}
+    <p>XS exhaust heat delivered with the extractor running: ${value(p.extractorOn.capture.deliveredKW)} kWth. With the extractor stopped: ${value(p.extractorOff.capture.deliveredKW)} kWth.</p>
+    <p>Local damper exercise: demand at ${seconds(closure.firstDemandAt)}, first closure at ${seconds(closure.firstClosedAt)}. Readback: ${escape(closure.closure)}. Physical damper response still requires an installed measurement.</p></section>`);
+  }
+  if(Object.hasOwn(report,'protectionExercise')){
+    const e=report.protectionExercise;
+    requireThat(verifiedFixture(e,'PUBLIC_EDITOR_SIMULATION_ONLY')&&array(e.supply)&&array(e.fire)&&array(e.leaks)&&array(e.network)&&
+      e.commissioning?.fieldAccepted===false&&e.commissioning?.energisationAuthorized===false,'PROTECTION_SCOPE');
+    const power=e.supply.at(-1),fire=e.fire.at(-1),leak=e.leaks.at(-1),network=e.network.at(-1);
+    requireThat([power,fire,leak,network].every(row=>object(row)&&time(row.at))&&object(power.devices)&&
+      ['bms','facp','intrusion','exitLight'].every(id=>object(power.devices[id])&&tri(power.devices[id].alive)),'PROTECTION_SUPPLY');
+    const outcome=v=>['MATCH','UNKNOWN','DISAGREEMENT'].includes(v);
+    requireThat(tri(fire.expected?.gasReleased)&&outcome(fire.checks?.gasReleased)&&outcome(network.agreementWhenEditorRequiresStop)&&
+      tri(network.observedNetworkDown)&&array(leak.lostLitres,2)&&leak.lostLitres.length===2&&leak.lostLitres.every(quantity)&&
+      leak.lostLitres[0]<=leak.lostLitres[1]&&array(leak.indicators)&&leak.indicators.every(i=>i.fieldPriority===null),'PROTECTION_OBSERVATIONS');
+    sections.push(`<section><h2>Standby power and local protection</h2><p>Simulated independent supplies at ${seconds(power.at)}.</p>
+    ${table(['Circuit','Available in fixture'],[['bms','BMS controller'],['facp','Fire panel'],['intrusion','Intrusion panel'],['exitLight','Exit lighting']].map(([key,title])=>
+      [title,displayBool(power.devices[key].alive)]))}
+    ${table(['Observed condition','Time','Fixture result'],[
+      ['Local fire-panel feedback',seconds(fire.at),'Release expected: '+displayBool(fire.expected.gasReleased)+'. Feedback comparison: '+escape(fire.checks.gasReleased)],
+      ['Network availability',seconds(network.at),'Network down: '+displayBool(network.observedNetworkDown)+'. Feedback comparison: '+escape(network.agreementWhenEditorRequiresStop)],
+      ['Coolant leak',seconds(leak.at),'Accumulated loss: '+value(leak.lostLitres[0])+'–'+value(leak.lostLitres[1])+' L. Installed alarm priority: unavailable.']])}
+    <p>Commissioning remains open. This record grants no authority to energise or reset equipment.</p></section>`);
+  }
+  const cap=checks.get('cap')?.evidence;
+  if(cap&&Object.hasOwn(cap,'wireCaps')){
+    requireThat(array(cap.wireCaps,128)&&cap.wireCaps.length>0&&cap.hardwareReadbackMeasured===false,'RACK_CAP_SCOPE');
+    const rows=cap.wireCaps.map(r=>{
+      requireThat(r?.profile==='XS'&&r.purpose==='LOOPBACK_REDFISH_SHAPED_EXERCISE'&&r.physicalWrites===0&&r.hardwareTimingMeasured===false&&
+        time(r.deadlineSeconds)&&array(r.receipts,9)&&r.receipts.length===9&&['HOLD','CONFIRMED'].includes(r.status),'RACK_CAP_SCOPE');
+      const ids=new Set();
+      for(const row of r.receipts){
+        requireThat(Number.isInteger(row.server)&&row.server>=1&&row.server<=9&&!ids.has(row.server)&&quantity(row.requestedW)&&
+          ['CONFIRMED','UNCONFIRMED'].includes(row.status)&&typeof row.accepted==='boolean','RACK_CAP_RECEIPT');
+        ids.add(row.server);
+        requireThat(row.status==='CONFIRMED'?row.accepted&&row.appliedW===row.requestedW&&time(row.readAt)&&quantity(row.elapsedSocketMs):
+          row.appliedW===null&&row.readAt===null&&row.elapsedSocketMs===null,'RACK_CAP_RECEIPT');
+      }
+      const confirmed=r.receipts.filter(row=>row.status==='CONFIRMED').length;
+      requireThat((r.status==='CONFIRMED')===(confirmed===9)&&r.receipts.every(row=>row.requestedW===r.receipts[0].requestedW),'RACK_CAP_COUNTS');
+      return [value(r.receipts[0].requestedW)+' W',value(r.receipts.filter(row=>row.accepted).length),value(confirmed)+' / 9',
+        value(r.deadlineSeconds)+' simulated seconds',escape(r.status)];
+    });
+    sections.push(`<section><h2>XS server cap readbacks</h2><p>Each row records a loopback management-switch and server exercise. Acceptance requires a separate device readback.</p>
+    ${table(['Requested per server','Requests accepted','Confirmed readbacks','Device deadline','Rack result'],rows)}
+    <p>Hardware response time remains unmeasured.</p></section>`);
+  }
+  return sections.join('\n');
 }
 function renderReport(report){
   const encoded=JSON.stringify(report);requireThat(Buffer.byteLength(encoded??'')<=MAX_BYTES,'SIZE');
@@ -240,8 +312,9 @@ ${table(['Meter / site','Capture interval','Counter delta','Allocation'],meters.
 <p class="muted">A counter interval spanning configurations is retained as a whole; no unmeasured split is invented. Arrival timestamps are not present in the displayed meter-value array and are not reconstructed here.</p></section>
 <section><h2>Historical accounting windows</h2><p>Blue shows PM-01 facility power; hatching marks missing evidence. A value at the end of a historical window is not a present-time reading. No IT, cooling or heat-power series is fabricated.</p>
 ${windowPanel(reporting.facility,'Complete historical window','complete')}${windowPanel(reporting.incomplete,'Long window with gaps','gaps')}
-<article class="panel"><h3>PUE — unavailable</h3><p>${escape(reporting.pue.reason)}. No independently supplied IT-plus-network denominator exists in this report.</p><p class="muted">The supplied minimum IT load is ${escape(reporting.pue.minimumItKW)} kW and is explicitly ${escape(reporting.pue.policy)}; it is not a published Snow threshold.</p></article></section>
+<article class="panel"><h3>PUE — ${reporting.pue.value===null?'unavailable':escape(reporting.pue.value)}</h3><p>${reporting.pue.value===null?escape(reporting.pue.reason):'Facility electrical energy divided by independently supplied IT and network energy over the same complete window.'}</p><p class="muted">The supplied minimum IT load is ${escape(reporting.pue.minimumItKW)} kW and is explicitly ${escape(reporting.pue.policy)}; it is not a published Snow threshold.</p></article></section>
 <section><h2>Captured configuration definitions</h2><p>These are the full definitions attached to the sensor and meter captures shown above. A hash binds the fixture definition; it does not certify installed hardware.</p>${[...configs.values()].map(c=>`<article class="panel"><h3>${escape(c.profile)} · version ${c.version} · ${escape(c.revision)}</h3><pre>${escape(JSON.stringify(c,null,2))}</pre></article>`).join('')}</section>
+${exercisePanels(report,checks)}
 <section><h2>Execution and evidence boundaries</h2>${table(['Phase','Active pods','Logical NOC count'],report.phases.map(p=>[escape(p.title),escape(p.activePods.join(', ')),escape(p.nocCount)]))}
 ${table(['Executed check','Result'],report.checks.map(c=>[escape(c.id)+' · '+escape(c.title),'Verified in simulation']))}
 <div class="columns"><article class="panel"><h3>Actual local software operations</h3>${list(report.scope.real)}</article><article class="panel"><h3>Simulated inputs and timing</h3>${list(report.scope.simulated)}</article></div>

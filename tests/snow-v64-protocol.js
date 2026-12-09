@@ -1,0 +1,179 @@
+'use strict';
+
+const assert = require('node:assert/strict');
+const https = require('node:https');
+const {test} = require('node:test');
+const {createTelemetryBench, issueRedfishFixtureIdentities, DEFINITIONS} = require('../runtime/snow-v6/bench');
+const {readSystemHealth} = require('../runtime/snow-v6/redfish-transport');
+const {createNormalizer} = require('../runtime/snow-v6/telemetry');
+const ids = issueRedfishFixtureIdentities(['XS-01-BMC-01', 'XS-01-BMC-02']);
+const first = ids['XS-01-BMC-01'], second = ids['XS-01-BMC-02'];
+
+async function withBench(options, task) {
+  const bench = await createTelemetryBench({timeoutMs: options.mode === 'missing' || options.snmpCredentialCase ? 200 : 1000, ...options});
+  try { await task(bench); } finally { await bench.close(); }
+}
+
+function status(port, identity, method, resource) {
+  return new Promise((resolve, reject) => {
+    const req = https.request({host: '127.0.0.1', port, path: resource, method,
+      ...identity.client, rejectUnauthorized: true, minVersion: 'TLSv1.3', maxVersion: 'TLSv1.3',
+      agent: false, signal: AbortSignal.timeout(1000)}, res => { res.resume(); resolve(res.statusCode); });
+    req.on('error', reject); req.end();
+  });
+}
+
+test('Modbus, authenticated private SNMPv3 and mutually pinned Redfish preserve the six fixture qualities', async () => {
+  for (const [mode, expected] of Object.entries({ok: 'SIMULATED', missing: 'UNAVAILABLE', invalid: 'INVALID',
+    nan: 'INVALID', corrupt: 'INVALID', stale: 'STALE'})) {
+    await withBench({mode, redfishIdentity: first, snmpSecurity: 'authPriv', clock: () => 40000}, async bench => {
+      const r = await bench.readAll();
+      assert.equal(r.bmcHealth.podId, first.podId); assert.equal(r.bmcHealth.deviceId, first.systemId);
+      assert.equal(r.bmcHealth.transportSecurity, 'REDFISH_MUTUALLY_PINNED_TLS_1_3');
+      assert.equal(r.pduPhaseA.transportSecurity, 'SNMPv3_AUTHPRIV_SHA256_AES128');
+      for (const [name, result] of Object.entries(r)) {
+        assert.equal(result.quality, expected, mode + '/' + name);
+        assert.equal(result.value, mode === 'ok' ? {pm01Power: 126, bmcHealth: true, pduPhaseA: 25}[name] : null);
+      }
+    });
+  }
+});
+
+test('same-CA peers still require separate collector, BMC leaf and ComputerSystem bindings', async () => {
+  await withBench({redfishIdentity: first}, async bench => {
+    const port = bench.ports.redfish;
+    const red = (system, client) => readSystemHealth(port, system, client, 500);
+    assert.deepEqual(await red(first.systemId, first.client), {quality: 'SIMULATED', value: true});
+    assert.equal((await red(first.systemId, {...first.client, peer: second.client.peer})).quality, 'UNAVAILABLE');
+    assert.equal((await red(first.systemId, {...second.client, peer: first.client.peer})).quality, 'UNAVAILABLE');
+    assert.equal((await red(second.systemId, first.client)).quality, 'UNAVAILABLE');
+    assert.equal((await red(first.systemId, {...first.client, key: undefined, cert: undefined})).quality, 'UNAVAILABLE');
+    let checks = 0;
+    const revokedDuringRead = {...first.client, enrolled(key) {
+      return first.client.enrolled(key) && ++checks === 1;
+    }};
+    assert.equal((await red(first.systemId, revokedDuringRead)).quality, 'UNAVAILABLE');
+    assert.equal(checks, 2);
+    const resource = '/redfish/v1/Systems/' + first.systemId;
+    assert.equal(await status(port, second, 'GET', resource), 403);
+    assert.equal(await status(port, first, 'GET', resource), 200);
+    assert.equal(await status(port, first, 'PATCH', resource), 405);
+    assert.equal(await status(port, first, 'POST', resource + '/Actions/ComputerSystem.Reset'), 405);
+  });
+  await withBench({redfishIdentity: first, values: {redfish: false}}, async bench => {
+    const critical = await bench.readProtocol('redfish');
+    assert.equal(critical.value, false);
+    assert.equal(critical.usable, true);
+  });
+});
+
+test('actual BMC TLS public key must still be enrolled for this pod and health scope on every read', async () => {
+  const {controller} = require('../runtime/snow-v6/identity');
+  const {sign, generateKeyPairSync} = require('node:crypto');
+  for (const change of ['revoke', 'rotate', 'expiry', 'clockRollback']) {
+    let now = 100000;
+    const authority = controller({requireSignedEnrollment: true, clock: () => now, keyTtlMs: 2000});
+    try {
+      authority.approvePod('xs-test', 'XS');
+      const sys = 'server-one';
+      const identity = issueRedfishFixtureIdentities([sys], {authority, podId: 'xs-test'})[sys];
+      await withBench({redfishIdentity: identity}, async bench => {
+        assert((await bench.readProtocol('redfish')).usable);
+        if (change === 'revoke') {
+          const challenge = authority.revocationChallenge('xs-test', sys);
+          authority.revokeSigned('xs-test', sys, challenge, sign(null, Buffer.from(challenge), identity.server.key));
+        } else if (change === 'rotate') {
+          const next = generateKeyPairSync('ed25519'), challenge = authority.rotationChallenge('xs-test', sys, next.publicKey);
+          authority.rotateSigned('xs-test', sys, challenge, sign(null, Buffer.from(challenge), identity.server.key),
+            sign(null, Buffer.from(challenge), next.privateKey));
+        } else if (change === 'expiry') now += 2000;
+        else now -= 1;
+        const old = await bench.readProtocol('redfish');
+        assert.equal(old.quality, 'UNAVAILABLE', change); assert.equal(old.value, null);
+      });
+    } finally { authority.close(); }
+  }
+});
+
+test('one FC04 frame carries every PM-01 quantity with channel, unit and independent quality', async () => {
+  const values = {power: 120, energy: 16000, apparentPower: 125, powerFactor: -0.5,
+    'voltage.L1': 210, 'voltage.L2': 221, 'voltage.L3': 232,
+    'current.L1': 1, 'current.L2': 2, 'current.L3': 3, 'current.N': 0};
+  for (const mode of ['ok', 'stale', 'nan', 'invalid', 'corrupt', 'missing']) {
+    await withBench({mode, clock: () => 40000, electricalValues: values}, async bench => {
+      const rows = await bench.readElectricalMeter();
+      assert.equal(rows.length, 11);assert.equal(new Set(rows.map(r => r.sequence)).size, 1);
+      assert.equal(new Set(rows.map(r => r.receivedAtMs)).size, 1);
+      for (const row of rows) {
+        const name = [row.quantity, row.channel].filter(Boolean).join('.');
+        const expected = mode === 'ok' || mode === 'nan' && row.quantity !== 'power' ? 'SIMULATED'
+          : mode === 'stale' ? 'STALE' : mode === 'missing' ? 'UNAVAILABLE' : 'INVALID';
+        assert.equal(row.quality, expected);assert.equal(row.value, expected === 'SIMULATED' ? values[name] : null);
+      }
+    });
+  }
+  await withBench({electricalValues: {powerFactor: 1.25}}, async bench => {
+    const rows = await bench.readElectricalMeter();
+    assert.equal(rows.find(r => r.quantity === 'powerFactor').reason, 'OUT_OF_RANGE');
+    assert.equal(rows.filter(r => r.usable).length, 10);
+  });
+});
+
+test('an earlier real HTTPS poll finishing after a newer poll cannot refresh its value', async () => {
+  await withBench({redfishIdentity: first, timeoutMs: 2000}, async bench => {
+    const original = https.get;
+    let resumeFirst;
+    let observed;
+    const firstResponse = new Promise(resolve => { observed = resolve; });
+    https.get = function (options, callback) {
+      // Hold the first real IncomingMessage before attaching the collector's
+      // handlers. Both reads still traverse the actual TLS listener and pins.
+      https.get = original;
+      return original.call(this, options, response => {
+        resumeFirst = () => callback(response);
+        observed();
+      });
+    };
+    const earlier = bench.readProtocol('redfish');
+    try {
+      await firstResponse;
+      const newer = await bench.readProtocol('redfish');
+      assert.equal(newer.sequence, 2); assert(newer.usable);
+      resumeFirst(); resumeFirst = null;
+      const previous = await earlier;
+      assert.equal(previous.sequence, 1); assert.equal(previous.reason, 'OUT_OF_ORDER');
+      assert.equal(previous.value, null);
+    } finally { https.get = original; resumeFirst?.(); await earlier; }
+  });
+});
+
+test('SNMPv3 denies unknown users, wrong per-user keys and requests without encryption; current of zero stays usable', async () => {
+  for (const snmpCredentialCase of ['wrongUser', 'wrongAuth', 'wrongPrivacy', 'noPrivacy']) {
+    await withBench({snmpSecurity: 'authPriv', snmpCredentialCase}, async bench => {
+      const current = await bench.readProtocol('snmp');
+      assert.equal(current.quality, 'UNAVAILABLE', snmpCredentialCase);
+      assert.equal(current.value, null);
+    });
+  }
+  await withBench({snmpSecurity: 'authPriv', values: {snmp: 0}}, async bench => {
+    const sample = await bench.readProtocol('snmp');
+    assert.equal(sample.value, 0); assert(sample.usable);
+  });
+  for(const snmpSecurity of [null, 'automatic-downgrade']) {
+    await assert.rejects(() => createTelemetryBench({snmpSecurity}), /SNMP_SECURITY_PROFILE/);
+  }
+  await assert.rejects(() => createTelemetryBench({redfishIdentity: null}), /REDFISH_IDENTITY/);
+});
+
+test('null time, null sequence, unknown provenance and absent source capture never become fresh', () => {
+  for (const def of DEFINITIONS) {
+    const raw = {quality: 'SIMULATED', quantity: def.quantity, unit: def.unit, value: def.type === 'boolean' ? true : 25};
+    const normal = createNormalizer({clock: () => 1000});
+    for (const meta of [{receivedAtMs: null}, {observedAtMs: null}, {sequence: null}, {timestampOrigin: null},
+      {timestampOrigin: 'UNTRACEABLE'}, {timestampOrigin: 'SIMULATED_CAPTURE_TIMESTAMP'}]) {
+      const result = normal.normalize(def, raw, meta);
+      assert.equal(result.reason, 'INVALID_METADATA'); assert.equal(result.value, null); assert(!result.usable);
+    }
+    assert(normal.normalize(def, raw, {}).usable);
+  }
+});

@@ -81,6 +81,7 @@ async function run() {
 
     demo = await launch({ port: 0, intervalMs: 500 });
     await page.setViewportSize({ width: 1300, height: 900 });
+    await require('./snow-v64-editor').browser(page, demo.url);
     await page.goto(demo.url);
     await textIncludes('#mode', 'Distributed simulation');
     await page.waitForFunction(

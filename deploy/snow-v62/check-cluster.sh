@@ -110,7 +110,23 @@ console.log('PASS replacement NOC retained exact projection and owner reservatio
 JS
 n label pod snow-v62-xs-0 fixture-wan=enabled
 expect snow-v62-noc-0 's.sources["XS-01"].quality==="FIXTURE"&&s.sources["XS-01"].snapshot.localAsh===true' "$scratch/restored-noc.json"
+expect snow-v62-xs-0 's.reporting.local.localAsh===true&&s.reporting.local.running===0&&s.workload.worker.execution.activeLease===null' "$scratch/reconnected-ash-hold.json"
+# Apply local fixture observations through the existing file queue. Each receipt
+# must correspond to this exact request before the next request can be issued.
+xs_event(){
+  local body="$1" condition="$2" target="$3" request
+  request="$(n exec snow-v62-xs-0 -- node runtime/snow-v6/deployment-process.js command /state "$body")"
+  [[ "$request" =~ ^[0-9a-f]{8}-[0-9a-f-]{27}$ ]] || return 1
+  expect snow-v62-xs-0 "s.lastCommand?.id==='$request'&&s.lastCommand.ok&&($condition)" "$target"
+}
+xs_event '{"action":"event","event":{"kind":"ash","active":false}}' 's.reporting.local.running===0&&s.workload.worker.execution.activeLease===null' "$scratch/ash-clear-still-held.json"
+xs_event '{"action":"event","event":{"kind":"ash-review"}}' 's.reporting.local.running===0&&s.workload.worker.execution.activeLease===null' "$scratch/ash-reviewed.json"
+review_tick="$(node -p "require(process.argv[1]).reporting.local.ashRecovery.restartAt" "$scratch/ash-reviewed.json")"
+[[ "$review_tick" =~ ^[0-9]+$ ]]
+xs_event "$(printf '{"action":"event","event":{"kind":"clock","at":%d}}' "$((review_tick+120))")" 's.reporting.local.running===1' "$scratch/ash-first-server.json"
+xs_event "$(printf '{"action":"event","event":{"kind":"clock","at":%d}}' "$((review_tick+150))")" 's.reporting.local.running===2' "$scratch/ash-second-server.json"
 expect snow-v62-xs-0 's.workload.worker.execution.activeLease?.jobs.length===2' "$scratch/restored-xs.json"
+echo 'PASS local ash remains protective after WAN return; observed clear and local review precede staged server and real CPU recovery'
 n scale statefulset/snow-v62-p40 --replicas=1
 n rollout status statefulset/snow-v62-p40 --timeout=150s
 expect snow-v62-noc-0 's.sources["P40-02"].cursor>0&&s.sources["P40-02"].snapshot.running===21' "$scratch/second-site.json"
@@ -124,7 +140,11 @@ assert(s.workload.reservations.find(r=>r.pod==='P40-02').jobs.includes('J-KUBE-M
 assert(s.workload.reservations.find(r=>r.pod==='XS-01').jobs.includes('J-KUBE-PIN'));
 console.log('PASS second P40 CPU execution after exclusive source release; pinned ownership remains at XS');
 JS
-read_state snow-v62-xs-0 > "$scratch/old-xs.json"
+# Stop the old CPU locally under a fresh ash signal while the node is
+# isolated. The pending pinned reservation still belongs to the old boot.
+n label pod snow-v62-xs-0 fixture-wan-
+expect snow-v62-xs-0 's.lastWorkloadError!==null&&s.workload.worker.execution.activeLease===null' "$scratch/cold-isolated-xs.json"
+xs_event '{"action":"event","event":{"kind":"ash","active":true}}' 's.reporting.local.localAsh===true&&s.reporting.local.running===0&&s.workload.worker.execution.activeLease===null' "$scratch/old-xs.json"
 replace snow-v62-xs-0
 expect snow-v62-xs-0 's.lastWorkloadError==="OBSERVATION_REJECTED_409"&&s.workload.worker.execution.activeLease===null' "$scratch/new-xs.json"
 node - "$scratch/old-xs.json" "$scratch/new-xs.json" <<'JS'

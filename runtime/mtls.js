@@ -13,7 +13,7 @@ const MAX_BODY = 65536;
 const TLS13 = {minVersion:'TLSv1.3', maxVersion:'TLSv1.3'};
 
 // The ephemeral directory is private even while OpenSSL creates its key files.
-function issueIdentities(clientNames=PODS.map(p=>p.id), serverNames=['nexus-server']) {
+function issueIdentities(clientNames=PODS.map(p=>p.id), serverNames=['nexus-server'], {ed25519Leaves=false,serverKeys={}}={}) {
   if(!Array.isArray(clientNames)||!Array.isArray(serverNames)||!clientNames.length||!serverNames.length||clientNames.length+serverNames.length>64||new Set([...clientNames,...serverNames]).size!==clientNames.length+serverNames.length||![...clientNames,...serverNames].every(n=>typeof n==='string'&&/^[A-Za-z0-9][A-Za-z0-9-]{0,60}$/.test(n)))throw Error('Invalid demo certificate names');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'snow-sim-pki-'));
   try {
@@ -28,7 +28,14 @@ function issueIdentities(clientNames=PODS.map(p=>p.id), serverNames=['nexus-serv
       '-addext','keyUsage=critical,keyCertSign,cRLSign']);
     const ca = read('ca.pem');
     function issue(name, serial, extensions) {
-      run(['req','-new','-sha256',...keyOptions,'-keyout',name+'.key','-out',name+'.csr','-subj','/CN='+name]);
+      let requestKey=[...(ed25519Leaves?['-newkey','ed25519','-nodes']:keyOptions),'-keyout',name+'.key'];
+      if(serverNames.includes(name)&&Object.hasOwn(serverKeys,name)){
+        const key=serverKeys[name];
+        if(key?.type!=='private'||key.asymmetricKeyType!=='ed25519')throw Error('Expected fixture Ed25519 device key');
+        fs.writeFileSync(path.join(dir,name+'.key'),key.export({type:'pkcs8',format:'pem'}),{mode:0o600});
+        requestKey=['-key',name+'.key'];
+      }
+      run(['req','-new','-sha256',...requestKey,'-out',name+'.csr','-subj','/CN='+name]);
       fs.writeFileSync(path.join(dir,'leaf.ext'), [
         'basicConstraints=critical,CA:FALSE','keyUsage=critical,digitalSignature',...extensions,''
       ].join('\n'), {mode:0o600});

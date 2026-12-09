@@ -26,6 +26,7 @@ function testTiming(){
     s=go(s,4,'wan',{fibre:true,cellular:true});
     assert.equal(s.outbox.length,0);assert.equal(s.noc.last.localAsh,true);
     assert.deepEqual(s.noc.receipts.map(e=>e.seq),[1,2,3,4,5]);
+    if(p==='XS'){assert.equal(count(s),0);s=go(s,4,'ash',{active:false});s=go(s,4,'ash-review');}
     s=go(s,5,'grid',{up:false});
     assert.equal(count(s),0);assert.equal(s.management,true);
     assert.equal(s.fabric,p==='XS');assert.equal(s.bmsPower,'BATTERY');

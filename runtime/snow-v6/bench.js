@@ -1,10 +1,14 @@
 'use strict';
 // Actual socket reads of synthetic devices. No endpoint can be configured outside
 // loopback; no physical write client exists. Addresses/OIDs/fields are fixtures,
-// NOT Snow/vendor device maps. SNMPv2c/HTTP below are NOT secure field transports.
+// not Snow/vendor device maps. Select the authPriv and mutually pinned TLS profiles
+// for protected fixtures. The existing v2c/HTTP profile remains loopback-only.
 const net=require('node:net'),http=require('node:http'),udp=require('node:dgram');
 const {randomInt,randomUUID}=require('node:crypto');
 const {createNormalizer}=require('./telemetry');
+const {ELECTRICAL}=require('./meter-schema');
+const {createSnmpV3Fixture}=require('./snmpv3-transport');
+const {issueRedfishFixtureIdentities,readOnlyServer,readSystemHealth}=require('./redfish-transport');
 const HOST='127.0.0.1',OID=Buffer.from('2b0601040181fd590100','hex'),COMMUNITY=Buffer.from('fixture-only');
 const DEFINITIONS=Object.freeze([
   // Bounds describe this synthetic import-meter/current fixture, not protection
@@ -22,21 +26,37 @@ function snmpPacket(id,response,value=25,invalidValue=false){
     join(response?0xa2:0xa0,integer(id),integer(0),integer(0),
       join(0x30,join(0x30,tlv(6,OID),response?(invalidValue?tlv(4,Buffer.from('NaN')):integer(value)):tlv(5,Buffer.alloc(0))))));
 }
-function modbusRequest(id){
-  const b=Buffer.alloc(12);b.writeUInt16BE(id,0);b.writeUInt16BE(6,4);b[6]=1;b[7]=4;b.writeUInt16BE(2,10);return b;
+// One fictional, contiguous FC04 block. Both read shapes begin at address zero.
+// Units and channels reuse the meter contract. Addresses are simulator-only.
+const pm01Fields=Object.entries(ELECTRICAL).flatMap(([quantity,definition])=>
+  (definition.channels??[null]).map(channel=>({quantity,channel,key:[quantity,channel].filter(Boolean).join('.'),definition})));
+const defaultElectrical={energy:4096,apparentPower:144,powerFactor:0.875,
+  'voltage.L1':230,'voltage.L2':231,'voltage.L3':229,
+  'current.L1':201,'current.L2':207,'current.L3':209,'current.N':5};
+function modbusRequest(id,registers=2){
+  const b=Buffer.alloc(12);b.writeUInt16BE(id,0);b.writeUInt16BE(6,4);b[6]=1;b[7]=4;b.writeUInt16BE(registers,10);return b;
 }
-function modbusResponse(id,value){
-  const b=Buffer.alloc(13);b.writeUInt16BE(id,0);b.writeUInt16BE(7,4);b[6]=1;b[7]=4;b[8]=4;b.writeFloatBE(value,9);return b;
+function modbusResponse(id,floats){
+  const bytes=4*floats.length,b=Buffer.alloc(9+bytes);b.writeUInt16BE(id,0);b.writeUInt16BE(3+bytes,4);
+  b[6]=1;b[7]=4;b[8]=bytes;floats.forEach((v,i)=>b.writeFloatBE(v,9+4*i));return b;
 }
 async function createTelemetryBench(options={}){
   if(options.host!==undefined&&options.host!==HOST)throw Error('LOOPBACK_ONLY');
+  const snmpSecurity=Object.hasOwn(options,'snmpSecurity')?options.snmpSecurity:'v2c';
+  if(Object.hasOwn(options,'redfishIdentity')&&(!options.redfishIdentity?.server||!options.redfishIdentity?.client))throw Error('REDFISH_IDENTITY');
+  if(!['v2c','authPriv'].includes(snmpSecurity))throw Error('SNMP_SECURITY_PROFILE');
+  if(options.snmpCredentialCase!==undefined&&snmpSecurity!=='authPriv')throw Error('SNMP_CREDENTIAL_CASE');
   const timeout=options.timeoutMs??150,clock=options.clock??Date.now,staleMs=options.staleMs??30000;
   if(!Number.isSafeInteger(timeout)||timeout<10||timeout>2000)throw Error('BENCH_TIMEOUT');
   const modes=Object.fromEntries(DEFINITIONS.map(d=>[d.protocol,options.modes?.[d.protocol]??options.mode??'ok']));
   if(Object.values(modes).some(m=>!MODES.includes(m)))throw Error('BENCH_MODE');
   const values={modbus:126,snmp:25,redfish:true,...options.values};
   if(!Number.isFinite(values.modbus)||!Number.isInteger(values.snmp)||values.snmp<0||values.snmp>127||typeof values.redfish!=='boolean')throw Error('BENCH_VALUES');
+  const electrical={...defaultElectrical,power:values.modbus,...options.electricalValues};
+  if(Object.keys(electrical).length!==pm01Fields.length||
+    pm01Fields.some(f=>!Number.isFinite(electrical[f.key])||!Number.isFinite(Math.fround(electrical[f.key]))))throw Error('PM01_FIXTURE_VALUES');
   const normalizer=createNormalizer({clock,staleMs}),sequence={modbus:0,snmp:0,redfish:0};
+  let v3;
   const tcpSockets=new Set(),webSockets=new Set(),snmpRequests=new Map();
   let closed=false;
   const tcp=net.createServer(socket=>{
@@ -45,10 +65,13 @@ async function createTelemetryBench(options={}){
     socket.on('data',chunk=>{
       if(sent||buffer.length+chunk.length>12)return socket.destroy();
       buffer=Buffer.concat([buffer,chunk]);if(buffer.length<12)return;
-      // Only a two-register FC04 read of fictional address zero is supported.
-      if(buffer.readUInt16BE(2)!==0||buffer.readUInt16BE(4)!==6||buffer[6]!==1||buffer[7]!==4||buffer.readUInt16BE(8)!==0||buffer.readUInt16BE(10)!==2)return socket.destroy();
+      const registers=buffer.readUInt16BE(10);
+      if(buffer.readUInt16BE(2)!==0||buffer.readUInt16BE(4)!==6||buffer[6]!==1||buffer[7]!==4||
+        buffer.readUInt16BE(8)!==0||![2,2*pm01Fields.length].includes(registers))return socket.destroy();
       sent=true;const m=modes.modbus;if(m==='missing')return;
-      const tx=buffer.readUInt16BE(0),reply=modbusResponse(m==='corrupt'?(tx+1)&65535:tx,m==='nan'?NaN:values.modbus);
+      const tx=buffer.readUInt16BE(0),floats=pm01Fields.slice(0,registers/2).map(f=>electrical[f.key]);
+      if(m==='nan')floats[0]=NaN;
+      const reply=modbusResponse(m==='corrupt'?(tx+1)&65535:tx,floats);
       if(m==='invalid')reply[8]=3;socket.end(reply);
     });
   });
@@ -62,7 +85,8 @@ async function createTelemetryBench(options={}){
     if(m==='invalid'){reply=Buffer.from(reply);reply[1]--;}
     datagram.send(reply,src.port,HOST,()=>{});
   });
-  const web=http.createServer((req,res)=>{
+  const redfish=options.redfishIdentity;
+  const web=redfish ? readOnlyServer(redfish,modes.redfish,values.redfish) : http.createServer((req,res)=>{
     if(req.method!=='GET'||req.headers.host!==HOST+':'+web.address().port){res.writeHead(405);return res.end();}
     if(req.url!=='/redfish/v1/Systems/bmcHealth'){res.writeHead(404);return res.end();}
     const m=modes.redfish;if(m==='missing')return;
@@ -77,28 +101,53 @@ async function createTelemetryBench(options={}){
   const bind=s=>new Promise((resolve,reject)=>{s.once('error',reject);s.bind(0,HOST,()=>{s.off('error',reject);resolve(s.address().port);});});
   const shutdownUDP=s=>new Promise(resolve=>{try{s.close(resolve);}catch{resolve();}});
   const shutdownTCP=(s,sockets)=>new Promise(resolve=>{if(!s.listening)return resolve();s.close(resolve);for(const socket of sockets)socket.destroy();});
-  async function close(){if(!closed){closed=true;await Promise.all([shutdownTCP(tcp,tcpSockets),shutdownTCP(web,webSockets),shutdownUDP(datagram)]);}}
+  async function close(){if(!closed){closed=true;await Promise.all([shutdownTCP(tcp,tcpSockets),shutdownTCP(web,webSockets),v3?v3.close():shutdownUDP(datagram)]);}}
   let ports;
-  try{ports={modbus:await listen(tcp),snmp:await bind(datagram),redfish:await listen(web)};}catch(e){await close();throw e;}
-  function readModbus(def){
+  try{
+    if(snmpSecurity==='authPriv')v3=await createSnmpV3Fixture(values.snmp,modes.snmp,timeout,options.snmpCredentialCase);
+    ports={modbus:await listen(tcp),snmp:v3?v3.port:await bind(datagram),redfish:await listen(web)};
+  }catch(e){await close();throw e;}
+  function readModbusFrame(count){
+    const bytes=4*count;
     return new Promise(resolve=>{
       const tx=randomInt(0,65536),socket=net.createConnection({host:HOST,port:ports.modbus});let buffer=Buffer.alloc(0),done=false;
-      const timer=setTimeout(()=>finish(sample(def,'UNAVAILABLE')),timeout);
+      const timer=setTimeout(()=>finish({quality:'UNAVAILABLE'}),timeout);
       function finish(v){if(done)return;done=true;clearTimeout(timer);socket.destroy();resolve(v);}
-      socket.once('connect',()=>socket.write(modbusRequest(tx)));
+      socket.once('connect',()=>socket.write(modbusRequest(tx,2*count)));
       socket.on('data',chunk=>{
-        if(buffer.length+chunk.length>13)return finish(sample(def,'INVALID',null,'MODBUS_LENGTH'));
+        if(buffer.length+chunk.length>9+bytes)return finish({quality:'INVALID',reason:'MODBUS_LENGTH'});
         buffer=Buffer.concat([buffer,chunk]);if(buffer.length<6)return;
-        if(buffer.readUInt16BE(4)!==7)return finish(sample(def,'INVALID',null,'MODBUS_LENGTH'));
-        if(buffer.length<13)return;
-        if(buffer.readUInt16BE(0)!==tx||buffer.readUInt16BE(2)!==0||buffer[6]!==1||buffer[7]!==4||buffer[8]!==4)return finish(sample(def,'INVALID',null,'MODBUS_CORRELATION_OR_SHAPE'));
-        finish(sample(def,'SIMULATED',buffer.readFloatBE(9)));
+        if(buffer.readUInt16BE(4)!==3+bytes)return finish({quality:'INVALID',reason:'MODBUS_LENGTH'});
+        if(buffer.length<9+bytes)return;
+        if(buffer.readUInt16BE(0)!==tx||buffer.readUInt16BE(2)!==0||buffer[6]!==1||buffer[7]!==4||buffer[8]!==bytes)return finish({quality:'INVALID',reason:'MODBUS_CORRELATION_OR_SHAPE'});
+        finish({quality:'SIMULATED',values:Array.from({length:count},(_,i)=>buffer.readFloatBE(9+4*i))});
       });
-      socket.on('error',()=>finish(sample(def,'UNAVAILABLE')));
-      socket.on('close',()=>finish(sample(def,buffer.length?'INVALID':'UNAVAILABLE')));
+      socket.on('error',()=>finish({quality:'UNAVAILABLE'}));
+      socket.on('close',()=>finish({quality:buffer.length?'INVALID':'UNAVAILABLE'}));
+    });
+  }
+  async function readModbus(def){
+    const frame=await readModbusFrame(1);
+    return sample(def,frame.quality,frame.values?.[0],frame.reason);
+  }
+  async function readElectricalMeter(){
+    if(closed)throw Error('BENCH_CLOSED');
+    const order=++sequence.modbus;
+    const frame=await readModbusFrame(pm01Fields.length),receivedAtMs=clock(),stale=modes.modbus==='stale';
+    const meta={sequence:order,receivedAtMs,observedAtMs:stale?receivedAtMs-staleMs-1:receivedAtMs,
+      timestampOrigin:stale?'SIMULATED_CAPTURE_TIMESTAMP':'COLLECTOR_RECEIPT'};
+    return pm01Fields.map((f,i)=>{
+      const def={...f.definition,type:'number',protocol:'modbus',quantity:f.key};
+      const raw=sample(def,frame.quality,frame.values?.[i],frame.reason);
+      return {...normalizer.normalize(def,raw,meta),id:'PM-01',quantity:f.quantity,channel:f.channel,
+        transport:'REAL_LOOPBACK_SOCKET',fixtureRegister:2*i};
     });
   }
   async function readSnmp(def){
+    if(v3){
+      const raw=await v3.read();
+      return sample(def,raw.quality,raw.value,raw.reason);
+    }
     const client=udp.createSocket('udp4');let clientPort;
     try{
       clientPort=await bind(client);
@@ -118,6 +167,10 @@ async function createTelemetryBench(options={}){
     }finally{if(clientPort)snmpRequests.delete(clientPort);await shutdownUDP(client);}
   }
   async function readRedfish(def){
+    if(redfish){
+      const raw=await readSystemHealth(ports.redfish,redfish.systemId,redfish.client,timeout);
+      return sample(def,raw.quality,raw.value,raw.reason);
+    }
     const correlation=randomUUID();
     try{
       const response=await fetch('http://'+HOST+':'+ports.redfish+'/redfish/v1/Systems/bmcHealth',{
@@ -126,21 +179,26 @@ async function createTelemetryBench(options={}){
       if(response.headers.get('x-fixture-request-id')!==correlation||!/^application\/json/i.test(response.headers.get('content-type')||''))return sample(def,'INVALID',null,'REDFISH_CORRELATION_OR_TYPE');
       let size=0;const chunks=[];for await(const chunk of response.body){size+=chunk.length;if(size>4096)return sample(def,'INVALID',null,'REDFISH_LENGTH');chunks.push(Buffer.from(chunk));}
       let body;try{body=JSON.parse(Buffer.concat(chunks).toString('utf8'));}catch{return sample(def,'INVALID',null,'REDFISH_JSON');}
-      if(body.Id!==def.quantity||!['OK','Warning','Critical'].includes(body.Status?.Health))return sample(def,'INVALID',null,'REDFISH_IDENTITY_OR_VALUE');
+      if(body?.Id!==def.quantity||!['OK','Warning','Critical'].includes(body.Status?.Health))return sample(def,'INVALID',null,'REDFISH_IDENTITY_OR_VALUE');
       return sample(def,'SIMULATED',body.Status.Health==='OK');
     }catch{return sample(def,'UNAVAILABLE');}
   }
   const readers={modbus:readModbus,snmp:readSnmp,redfish:readRedfish};
+  const security={modbus:'MODBUS_TCP_LOOPBACK_FIXTURE',
+    snmp:v3?'SNMPv3_AUTHPRIV_SHA256_AES128':'SNMPv2c_FIXTURE_NOT_SECURE_FIELD_TRANSPORT',
+    redfish:redfish?'REDFISH_MUTUALLY_PINNED_TLS_1_3':'HTTP_LOOPBACK_FIXTURE_NOT_FIELD_TLS'};
   async function readProtocol(protocol){
     if(closed)throw Error('BENCH_CLOSED');
-    const def=DEFINITIONS.find(d=>d.protocol===protocol);if(!def)throw Error('BENCH_PROTOCOL');
+    const definition=DEFINITIONS.find(d=>d.protocol===protocol);if(!definition)throw Error('BENCH_PROTOCOL');
+    const def=protocol==='redfish'&&redfish?{...definition,podId:redfish.podId,deviceId:redfish.systemId}:definition;
+    const requestSequence=++sequence[protocol];
     const raw=await readers[protocol](def),receivedAtMs=clock(),stale=modes[protocol]==='stale';
-    const result=normalizer.normalize(def,raw,{sequence:++sequence[protocol],receivedAtMs,observedAtMs:stale?receivedAtMs-staleMs-1:receivedAtMs,
+    const result=normalizer.normalize(def,raw,{sequence:requestSequence,receivedAtMs,observedAtMs:stale?receivedAtMs-staleMs-1:receivedAtMs,
       timestampOrigin:stale?'SIMULATED_CAPTURE_TIMESTAMP':'COLLECTOR_RECEIPT'});
-    return {...result,transport:'REAL_LOOPBACK_SOCKET',
-      transportSecurity:protocol==='snmp'?'SNMPv2c_FIXTURE_NOT_SECURE_FIELD_TRANSPORT':protocol==='redfish'?'HTTP_LOOPBACK_FIXTURE_NOT_FIELD_TLS':'MODBUS_TCP_LOOPBACK_FIXTURE'};
+    return {...result,transport:'REAL_LOOPBACK_SOCKET',transportSecurity:security[protocol],
+      ...(protocol==='redfish'&&redfish?{fixtureSystem:redfish.systemId}:{})};
   }
-  return {host:HOST,ports,definitions:DEFINITIONS,readProtocol,
+  return {host:HOST,ports,definitions:DEFINITIONS,readProtocol,readElectricalMeter,
     async readAll(){const result=await Promise.all(DEFINITIONS.map(d=>readProtocol(d.protocol)));return Object.fromEntries(result.map(r=>[r.quantity,r]));},
     close};
 }
@@ -156,5 +214,20 @@ async function snmpFixture(mode='ok',options={}){
   const fixture=await createTelemetryBench({...options,mode});
   try{return await fixture.readProtocol('snmp');}finally{await fixture.close();}
 }
-if(require.main===module)bench().then(x=>console.log(JSON.stringify(x,null,2)),e=>{console.error(e);process.exitCode=1;});
-module.exports={bench,snmpFixture,createTelemetryBench,DEFINITIONS,modbusRequest,snmpPacket};
+if(require.main===module){
+  async function main(){
+    const args=process.argv.slice(2);
+    if(args.length>1||args.length===1&&args[0]!=='--protected')throw Error('Usage: node runtime/snow-v6/bench.js [--protected]');
+    const options={};
+    if(args.length){
+      options.redfishIdentity=issueRedfishFixtureIdentities(['XS-01-BMC-01'],{podId:'XS-01'})['XS-01-BMC-01'];
+      options.snmpSecurity='authPriv';
+      options.timeoutMs=1000;
+    }
+    const results=await bench('ok',options);
+    console.log(JSON.stringify(results,null,2));
+    if(Object.values(results).some(r=>!r.usable))process.exitCode=1;
+  }
+  main().catch(error=>{console.error(error.message);process.exitCode=1;});
+}
+module.exports={bench,snmpFixture,issueRedfishFixtureIdentities,createTelemetryBench,DEFINITIONS,modbusRequest,snmpPacket};
