@@ -5,7 +5,7 @@ On 9 December 2026 the team opened the Snow Power manual, the named company and 
 ## Check the saved pages or compare them with the live site
 
 1. Run `node tests/snow-v64-manual-census.js` offline to check the saved structure, source links and page list. The tests try removing a block, removing its old group link and damaging a test reference. Each change should fail.
-2. With Playwright and Chromium installed, run `node scripts/snow-v64-manual-census.js` for the live manual. Set `CHROMIUM_PATH` when you installed the browser separately. The command reads every visible article and compares the text, each block’s fingerprint, tags, and row and column positions. The repo keeps fingerprints and review notes.
+2. With curl, Playwright and Chromium installed, run `node scripts/snow-v64-manual-census.js` for the live manual. Set `CHROMIUM_PATH` when you installed the browser separately. The command fetches current public files over HTTPS and renders them in Chromium. A denied read or missing file stops the check. It reads every visible article and compares the text, each block’s fingerprint, tags, and row and column positions. The repo keeps fingerprints and review notes.
 3. Run `node scripts/verify-snow-v64-public-model.js` to check the published circuit calculation and compare its readings and saved circuit states. Add `--module-dir DIRECTORY` to use an offline copy of the exact model files. [Public model test on GitHub](../.github/workflows/snow-v64-public-model.yml)
 
 ## What was reviewed

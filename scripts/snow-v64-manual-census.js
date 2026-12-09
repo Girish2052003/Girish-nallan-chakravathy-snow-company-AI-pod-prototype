@@ -1,6 +1,6 @@
 'use strict';
 
-const {chromium} = require('playwright');
+const {withPublicPage} = require('./snow-v64-public-page');
 const {verify,checkRendered} = require('../tests/snow-v64-manual-census');
 const rootURL='https://power.snowpod.eu/';
 
@@ -34,21 +34,16 @@ const capture = () => {
 
 async function verifyPublicManual() {
   verify();
-  const options = {headless:true, args:['--no-sandbox','--disable-dev-shm-usage']};
-  if(process.env.CHROMIUM_PATH) options.executablePath=process.env.CHROMIUM_PATH;
-  if(process.env.HTTPS_PROXY) options.proxy={server:process.env.HTTPS_PROXY};
-  const browser=await chromium.launch(options);
-  try {
-    const page=await browser.newPage({ignoreHTTPSErrors:process.env.SNOW_CENSUS_PROXY_TLS==='1'});
-    await page.goto(rootURL,{waitUntil:'domcontentloaded'});
+  await withPublicPage(rootURL, url => !url.pathname.startsWith('/cdn-cgi/') && /\.(?:js|css)$/.test(url.pathname), async page => {
+    // Open the field manual after the page initializes its overlay. Reset pod
+    // is a different button and changes the board.
+    await page.locator('#wiki-overlay').waitFor({state:'attached', timeout:60000});
+    if (!await page.locator('#wiki-overlay').isVisible()) await page.locator('#btn-wiki').click();
+    await page.locator('#wiki-content h2').waitFor();
     await page.locator('.wiki-nav-item').first().waitFor({state:'attached'});
-    const title=page.locator('#wiki-content h2');
-    if(!await title.isVisible())await page.locator('#btn-manual').evaluate(button=>button.click());
-    if(!await title.isVisible())await page.keyboard.press('Tab');
-    await title.waitFor();
-    const visible=await page.evaluate(capture);
+    const visible = await page.evaluate(capture);
     checkRendered(visible);
-    console.log('PASS current public manual matches reviewed article and block hashes; '+visible.length+' articles');
-  } finally {await browser.close();}
+    console.log('PASS current public manual matches reviewed article and block hashes; '+visible.length+' articles, '+visible.reduce((n,a)=>n+a.blocks.length,0)+' blocks');
+  });
 }
 if(require.main===module)verifyPublicManual().catch(e=>{console.error(e.message);process.exitCode=1;});

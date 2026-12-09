@@ -73,7 +73,7 @@ Open the local address the terminal prints. Wait for five `Gateway … started; 
 | Do this in order | What you should see |
 |---|---|
 | Click **Cold front** in the browser. | Check the eastern water pod, L-03. It needs more heat. The message shows its job count before and after. That count can stay the same if jobs already have a place there. |
-| Click **Severe volcanic event**. Scroll to **Warning inbox**. Click **Acknowledge** in a **Fleet operator** row. | XS-04 and L-05 go on hold. Look for **Gateway received** on a farm cabinet row. That means the pod got the warning. The operator’s click records who saw it. |
+| Click **Severe volcanic event**. Scroll to **Warning inbox**. Click **Acknowledge** in a **Fleet operator** row. | XS-04 and L-05 go on hold. Look for **Gateway received** on a farm cabinet row. That means the pod got the warning. The click records when the local operator marked it as seen. |
 | Click **Restore simulated inputs**, then **Simulated recovery review**. | Restoring the inputs clears the danger. The two pods stay on hold until the review. |
 | Type `offline L-03`, then `fault L-03`, then `status L-03`. | The pod reports its cooling fault locally, holds work and keeps reports in its outbox. The centre still has its last reply. |
 | Type `online L-03`, then `status L-03`. Next type `repair L-03` and `review L-03`. Once the dashboard shows a healthy gateway for L-03, click **Simulated recovery review** again. | `pending` falls to zero as the centre confirms the saved reports. Repair leaves `localHold` true. The terminal review clears the pod’s hold. The final click clears the centre’s hold. |

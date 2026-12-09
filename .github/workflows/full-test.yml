@@ -61,8 +61,9 @@ jobs:
         shell: bash
       - name: Compare every public price choice
         if: ${{ !cancelled() }}
+        shell: bash
         run: |
-          node scripts/snow-v64-compute-offers.js "$RUNNER_TEMP/snow-public-checks/prices.json"
+          node scripts/snow-v64-compute-offers.js "$RUNNER_TEMP/snow-public-checks/prices.json" 2>&1 | tee "$RUNNER_TEMP/snow-public-checks/prices.log"
           node - "$RUNNER_TEMP/snow-public-checks/prices.json" <<'JS'
           const assert = require('node:assert/strict');
           const current = require(process.argv[2]);
