@@ -1,0 +1,27 @@
+{
+  "scope": "Read-only operator replay against the English Snow Power manual; both pod profiles, generated instrument channels, historical fixture time in seconds.",
+  "sources": [
+    {"url": "https://power.snowpod.eu/pod/manual/start.js", "articles": ["start-console", "start-trend"]},
+    {"url": "https://power.snowpod.eu/pod/manual/field.js", "articles": ["field-alarms"]},
+    {"url": "https://power.snowpod.eu/pod/manual/path.js", "articles": ["path-07-racks"]},
+    {"url": "https://power.snowpod.eu/pod/manual/pod40.js", "articles": ["p40-01-liquid"]},
+    {"url": "https://power.snowpod.eu/pod/catalog.js", "section": "B200L fixture full-load reference"}
+  ],
+  "existingRequirement": "W25",
+  "entry": "/operator.html",
+  "readApi": "GET /api/operator-trends",
+  "contracts": [
+    {"id":"OP1","subject":"Pod, weather, electrical meter, IT/network, PUE and counted priority status at one capture","code":"profileHistory, selectInstant","negative":"Unknown or inconsistent boundaries and insufficient IT cannot produce numeric PUE."},
+    {"id":"OP2","subject":"Priority-sorted source alarms with text, shape and number; reading priority reflects its own active clause","code":"profileHistory, gauge","negative":"An unrelated active P40 thermal clause cannot flag the other measured temperature."},
+    {"id":"OP3","subject":"Power, cooling, delivered heat and temperature histories, 2/10/60 minute windows and same-instant readout","code":"powerWindow, chart, selectWindow, selectInstant, onPoint","negative":"Missing captures break traces; keyboard movement and both plot cursors address the same stored capture."},
+    {"id":"OP4","subject":"Time-integrated energy, mean, covered extrema, instantaneous and window PUE","code":"powerWindow, pue, instantRatio, statistics, validateReport","negative":"Incomplete windows expose partial energy and withhold the full mean/energy. Tampered report extrema/ratios are rejected."},
+    {"id":"OP5","subject":"Transformer headroom in kW and pod-specific thermal bounds; recent analogue history","code":"profileHistory, gauge, sparkline","negative":"Missing power factor withholds kW rating. Sensor gaps interrupt three-minute traces."},
+    {"id":"OP6","subject":"Electrical/thermal path document groups, each server's load and both feeds, events on the time axis and list","code":"inspection, selectInstant, chart, eventList","negative":"Upstream measurements without a capture display as unavailable. Clearance does not silently release a local hold."}
+  ],
+  "conflict": "The catalog's short PM-01 part description calls the meter trace red; the dedicated trend article specifies a blue utility line. The operator replay follows the chart-specific description.",
+  "rackInletBands": "The trend references 18–27 °C recommended, while field-numbers lists a 15–27 °C band. The trend labels use start-trend. Neither constitutes an approved site setpoint.",
+  "quality": "Fixture observations are generated independently of the fleet's live gateways and explicitly labeled. Chart values and tests do not attest a physical meter. The read-only static report can accept separately supplied IT evidence; missing denominator remains unavailable.",
+  "checks":["tests/snow-v64-viewer.js","tests/snow-v64-viewer-browser.js","tests/snow-v62-viewer.js","tests/snow-v62-viewer-browser.js"],
+  "fieldAccepted": false,
+  "unverified":["Actual site data, calibration and source-authoritative measurement allocation","Human operator and assistive-technology trials","Deployment on production control-room equipment"]
+}

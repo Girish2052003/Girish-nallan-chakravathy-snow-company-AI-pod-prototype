@@ -1,3 +1,7 @@
+# V6.4 engineering handoff
+
+Follow the [acceptance guide](snow-v64-acceptance.md) to reproduce the electrical-design walkthrough and cross-site exercises. Work from a dated source locator in the [manual index](snow-v64-manual-clauses.json) or a normalized [requirement](snow-v62-requirements.json). Check the [evidence map](snow-v64-evidence-map.json) for the executable behavior and the remaining input. Use the raw current workflow artifacts when assigning a result. The commissioning register identifies who can close each field obligation.
+
 # V6.3 acceptance, 9 December 2026
 
 The [matched software and cluster evidence](../evidence/snow-v63/accepted-47967393207/README.md) closes the earlier browser shutdown regression. All 47 commands passed, including three Chromium entry points. The separate disposable cluster passed. The [resolved matrix](../evidence/snow-v63/accepted-47967393207/source-to-test-matrix.md) is the current handoff for prototype coverage and open field work. Earlier entries below preserve their original results.

@@ -52,7 +52,7 @@ async function start({configFile,stateDir}){
       adapter.setBlocked(value.blocked);return save();
     }
     if(role==='edge'&&value.action==='event'){
-      if(!['clock','wan','ash','grid','feeds','fan','cap-link','trip'].includes(value.event?.kind))throw Error('LOCAL_EXERCISE_EVENT_ONLY');
+      if(!['clock','wan','ash','ash-review','grid','feeds','fan','cap-link','trip'].includes(value.event?.kind))throw Error('LOCAL_EXERCISE_EVENT_ONLY');
       const current=reporter.modelState(),at=value.event.at??current.now+1;
       if(!Number.isSafeInteger(at)||at<current.now||at>current.now+1000)throw Error('BOUNDED_EXERCISE_TIME');
       reporter.apply({...value.event,at});await worker.observe(reporter.modelState());return save();

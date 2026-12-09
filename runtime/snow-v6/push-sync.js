@@ -139,6 +139,7 @@ async function startNoc({filename,privateKey:secret,host=HOST,port=0,clock=Date.
     const state=structuredClone(db.read()),target=state.sources[msg.pod];
     state.lastNocClockMs=receivedAt;
     target.projection=next;target.lastPath=frontier.path;
+    target.lastDelivery={createdOn:msg.path,carriedOn:frontier.path,records:msg.page.events.length};
     target.frontier={...frontier,receivedAtMs:receivedAt};
     target.deliveries=[...(target.deliveries||[]),{sequence:frontier.deliverySequence,hash:f.hash,packet:receipt}].slice(-RECEIPTS);
     if(!known)target.receipts=[...target.receipts,{hash:requestHash,requestId:msg.requestId,packet:pageReceipt}].slice(-RECEIPTS);
@@ -159,6 +160,7 @@ async function startNoc({filename,privateKey:secret,host=HOST,port=0,clock=Date.
       clockHighWaterMs:clockHighWater,
       snapshotReceivedAt:p.snapshotReceivedAt,lastKnownPath:s.lastPath,pathBasis:'SIMULATED_LINK_STATE',
       snapshot:p.latest,saved:p.saved,acceptedPages:s.receipts.length,mode:'SIMULATION_ONLY',
+      lastDelivery:s.lastDelivery??null,sequenceLag:s.frontier?Math.max(0,s.frontier.head-p.cursor):null,
       freshness:s.frontier?{schema:FRONTIER_SCHEMA,deliverySequence:s.frontier.deliverySequence,head:s.frontier.head,
         stateSequence:s.frontier.stateSequence,stateProducedAtMs:s.frontier.stateProducedAtMs,
         sentAtMs:s.frontier.sentAtMs,receivedAtMs:s.frontier.receivedAtMs,basis:'SHARED_NONREGRESSING_FIXTURE_CLOCKS'}:null});
@@ -177,9 +179,10 @@ async function startNoc({filename,privateKey:secret,host=HOST,port=0,clock=Date.
   return {url:'http://'+HOST+':'+server.address().port+'/report',bootId,addSource,snapshot,
     async close(){if(!closed){closed=true;await new Promise(resolve=>{server.close(resolve);for(const socket of sockets)socket.destroy();});db.close();}}};
 }
-function openEdge({filename,pod='XS-01',profile='XS',privateKey:secret,nocPublicKey,nocUrl,clock=Date.now,origin}){
+function openEdge({filename,pod='XS-01',profile='XS',privateKey:secret,nocPublicKey,nocUrl,clock=Date.now,origin,cellularPageRecords=2}){
   if(!podOk(pod)||!['XS','P40'].includes(profile)||typeof clock!=='function')throw Error('EDGE_OPTIONS');
   if(origin!==undefined&&!uuid(origin))throw Error('SOURCE_ORIGIN');
+  if(!Number.isInteger(cellularPageRecords)||cellularPageRecords<1||cellularPageRecords>PAGE)throw Error('CELLULAR_PAGE_RECORDS');
   const url=endpoint(nocUrl),key=privateKey(secret),nocKey=publicKey(nocPublicKey),bootId=randomUUID();
   const owner=JSON.stringify({schema:PUSH_SCHEMA,role:'edge',pod,profile,identity:hash(encodeKey(key)),noc:hash(encodeKey(nocKey))});
   const db=openStore(filename,owner,{schema:PUSH_SCHEMA,origin:origin??randomUUID(),index:0,model:create(profile,pod),cursor:0,queue:[],pending:null,outboxEvictions:0});
@@ -198,7 +201,10 @@ function openEdge({filename,pod='XS-01',profile='XS',privateKey:secret,nocPublic
   function prepare(){
     const state=read();if(state.model.transport==='DOWN')return null;
     if(state.pending)return state.pending.packet;
-    const events=state.queue.filter(r=>r.seq>state.cursor).slice(0,PAGE);
+    // Budget newly constructed pages by record count. Preserve an outstanding
+    // signed page byte-for-byte across a link change until its ACK arrives.
+    const limit=state.model.transport==='4G'?cellularPageRecords:PAGE;
+    const events=state.queue.filter(r=>r.seq>state.cursor).slice(0,limit);
     if(!events.length)return null;
     let packet;
     do{
@@ -248,12 +254,14 @@ function openEdge({filename,pod='XS-01',profile='XS',privateKey:secret,nocPublic
       if(current.cursor!==msg.from||current.pending?.packet.payload!==packet.payload)throw Error('EDGE_CURSOR_CHANGED');
       const next={...current,cursor:ack.cursor,pending:null,queue:current.queue.filter(r=>r.seq>ack.cursor)};
       db.write(next);
-      return {sent:true,acknowledged:true,cursor:next.cursor,remaining:next.queue.length,path:frontier.path,trafficClass:frontier.trafficClass};
+      return {sent:true,acknowledged:true,cursor:next.cursor,remaining:next.queue.length,path:frontier.path,
+        trafficClass:frontier.trafficClass,records:msg.page.events.length,pageCreatedOn:msg.path};
     }finally{busy=false;}
   }
   function snapshot(){
     const s=read();return structuredClone({pod,profile,origin:s.origin,bootId,local:plantSnapshot(s.model),cursor:s.cursor,
-      queued:s.queue.length,pending:Boolean(s.pending),outboxEvictions:s.outboxEvictions,mode:'SIMULATION_ONLY'});
+      queued:s.queue.length,pending:Boolean(s.pending),outboxEvictions:s.outboxEvictions,mode:'SIMULATION_ONLY',
+      newPageRecordLimits:{FIBRE:PAGE,'4G':cellularPageRecords}});
   }
   return {origin:db.read().origin,bootId,apply,sync,snapshot,
     modelState(){return structuredClone(read().model);},

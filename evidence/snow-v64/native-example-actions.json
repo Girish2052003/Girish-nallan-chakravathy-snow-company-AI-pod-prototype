@@ -1,0 +1,5 @@
+[
+  {"atMs":1000,"action":"click","id":"B1"},
+  {"atMs":2000,"action":"click","id":"B1"},
+  {"atMs":2250,"action":"weather","preset":"ash"}
+]

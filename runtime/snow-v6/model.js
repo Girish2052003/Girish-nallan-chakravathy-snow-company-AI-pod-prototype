@@ -13,6 +13,7 @@ const LIMITS=Object.freeze({upsEscalationS:120,networkCutS:480,restartDelayS:120
 const MAX_OUTBOX=128;
 // Conservative local workload latch, preserving V5 protection semantics. These
 // are simulator stop rules, not new CTL priorities or permission to operate plant.
+const ashReference=require('./ash-reference');
 const LATCHING_INDICATIONS=new Set(['fire-escalation','touch-hazard','no-protective-earth','intrusion',
   'server-trip','incomer-trip','sustained-low-air','supply-fan-failed','inlet-hot','inlet-cold',
   'room-hot','coolant-hot','coolant-flow-or-level','glycol-flow','blocked-intake']);
@@ -39,6 +40,14 @@ function create(profile='XS',pod='XS-01'){
   refresh(s);return s;
 }
 function refresh(s){
+  // Upgrade old edge checkpoints without reinterpreting their signed history.
+  s.reportedAsh ??= s.ash;
+  s.ashRecovery ??= {held:false,restartAt:null};
+  s.ash = s.reportedAsh || s.pm10Reference?.active === true || s.panelAsh === true;
+  if(s.profile==='XS' && s.ash) {
+    s.ashRecovery.held=true;
+    s.ashRecovery.restartAt=null;
+  }
   let observedHold=false;
   if(s.alarmObservations){
     const evaluated=alarmInputs.evaluate(s.alarmObservations,s.now,s.profile);
@@ -55,7 +64,7 @@ function refresh(s){
     if(tagged.alarms.some(a=>a.id==='blocked-intake')){s.intakeBlockedHold=true;s.observationHoldLatched=true;}
     observedHold=observedHold||tagged.holdsWork;
   }
-  s.observationHold=s.observationHoldLatched||observedHold;
+  s.observationHold=s.observationHoldLatched||observedHold||s.ashRecovery.held;
   if(s.latestReturn!==null){
     if(s.restartHold&&s.restartBlockedAt===null)s.restartBlockedAt=s.now;
     if(!s.restartHold&&s.restartBlockedAt!==null){s.restartDelayedS+=s.now-s.restartBlockedAt;s.restartBlockedAt=null;}
@@ -112,7 +121,8 @@ function refresh(s){
   }
   for(const x of s.servers){
     const ready=s.latestReturn===null||!s.restartHold&&s.now>=s.latestReturn+s.restartDelayedS+LIMITS.restartDelayS+(x.id-1)*LIMITS.restartSpacingS;
-    x.on=!s.trip&&!s.intakeBlockedHold&&s.downAt===null&&s.feeds>0&&ready&&!s.shed.includes(x.id)&&!(cap!==null&&x.capFault);
+    const ashReady=s.ashRecovery.restartAt===null || s.now>=s.ashRecovery.restartAt+LIMITS.restartDelayS+(x.id-1)*LIMITS.restartSpacingS;
+    x.on=!s.ashRecovery.held&&ashReady&&!s.trip&&!s.intakeBlockedHold&&s.downAt===null&&s.feeds>0&&ready&&!s.shed.includes(x.id)&&!(cap!==null&&x.capFault);
     x.capW=x.on&&s.capAvailable?cap:null;
   }
 }
@@ -139,6 +149,7 @@ function snapshot(s){
   return {profile:s.profile,revision:PROFILES[s.profile].revision,at:s.now,pod:s.pod,
     transport:s.transport,management:s.management,bmsPower:s.bmsPower,fabric:s.fabric,
     intactFeeds:s.feeds,running:s.servers.filter(x=>x.on).length,servers:structuredClone(s.servers),
+    ...(s.ashRecovery ? {ashRecovery:structuredClone(s.ashRecovery)} : {}),
     localAsh:s.ash,intake:s.intake,trip:s.trip,gridAvailable:s.downAt===null,alarms:alarms(s),configHash:s.config.hash,
     configuration:structuredClone(s.config),configurationActiveAt:s.configHistory.at(-1).activeAt,
     powerHold:s.powerHold,capEvidence:structuredClone(s.capEvidence),powerEvents:structuredClone(s.powerEvents),
@@ -177,6 +188,7 @@ function step(state,event){
   const due=new Set();
   if(s.downAt!==null) for(const d of [LIMITS.upsEscalationS,LIMITS.networkCutS,14400]) due.add(s.downAt+d);
   if(s.latestReturn!==null&&!s.restartHold) for(const x of s.servers) due.add(s.latestReturn+s.restartDelayedS+LIMITS.restartDelayS+(x.id-1)*LIMITS.restartSpacingS);
+  if(s.ashRecovery?.restartAt!=null)for(const x of s.servers)due.add(s.ashRecovery.restartAt+LIMITS.restartDelayS+(x.id-1)*LIMITS.restartSpacingS);
   if(s.bothAt!==null) due.add(s.bothAt+LIMITS.capLiftS);
   if(s.alarmObservations){
     for(const r of Object.values(s.alarmObservations.points))due.add(r.observedAt+s.alarmObservations.maxAgeS+1);
@@ -241,20 +253,35 @@ function step(state,event){
       const server=s.servers.find(x=>x.id===event.server);if(!server)throw Error('SERVER');
       server.capFault=bool(event.fails);s.capRequest=null;break;}
     case 'observation':
-      s.alarmObservations=alarmInputs.observe(s.alarmObservations||alarmInputs.initial(s.profile),event,s.profile);break;
+      s.alarmObservations=alarmInputs.observe(s.alarmObservations||alarmInputs.initial(s.profile),event,s.profile);
+      if(event.point==='ash_mode'){
+        const point=s.alarmObservations.points.ash_mode;
+        if(point && ['GOOD','SIMULATED'].includes(point.quality) && event.at-point.observedAt<=s.alarmObservations.maxAgeS)
+          s.panelAsh=point.value;
+      }
+      break;
     case 'sensor-frame':{
       if(s.profile!=='XS')throw Error('SENSOR_PROFILE');
       const entry=s.configHistory.find(c=>c.definition.version===event.configVersion);
       const next=entry&&s.configHistory[s.configHistory.indexOf(entry)+1];
       if(!entry||event.configHash!==entry.definition.hash||event.observedAt<entry.activeAt||
         next&&event.observedAt>next.activeAt)throw Error('SENSOR_CONFIGURATION');
-      s.manualSensors=manualSensors.capture(s.manualSensors||manualSensors.initial(s.profile),event);break;
+      s.manualSensors=manualSensors.capture(s.manualSensors||manualSensors.initial(s.profile),event);
+      s.pm10Reference=ashReference.capture(s.pm10Reference,s.manualSensors.points['AT-101'],event.at);break;
     }
     case 'trip':
       s.trip=true;
       for(const j of s.jobs) if(j.owner==='LOCAL'){j.owner='UNCERTAIN';j.server=null;}
       break; // No remote or automatic reset in this model.
-    case 'ash': s.ash=bool(event.active);break; // Local BMS observation, not an actuator.
+    case 'ash-review': {
+      const panel=s.alarmObservations?.points.ash_mode;
+      const panelClear=!panel || (['SIMULATED','GOOD'].includes(panel.quality) && panel.value===false && s.now-panel.observedAt<=s.alarmObservations.maxAgeS);
+      if(s.profile!=='XS'||s.ash||!s.ashRecovery.held||s.trip||s.downAt!==null||s.feeds===0||
+          s.observationHoldLatched||!panelClear||!ashReference.clearanceCurrent(s.pm10Reference,s.now)||
+          (s.pm10Reference && s.pm10Reference.config!==s.config.hash))throw Error('ASH_REVIEW_DENIED');
+      s.ashRecovery={held:false,restartAt:s.now};break;
+    }
+    case 'ash': s.reportedAsh=bool(event.active);break; // Local BMS observation, not an actuator.
     case 'alarm':{
       if(!Object.hasOwn(catalog,event.id)||derived.has(event.id)||![s.profile,'both'].includes(catalog[event.id].profile))throw Error('ALARM');
       const set=new Set(s.observed);if(bool(event.active))set.add(event.id);else set.delete(event.id);

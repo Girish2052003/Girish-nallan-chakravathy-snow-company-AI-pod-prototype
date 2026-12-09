@@ -21,6 +21,7 @@ const {createComputeExecutor} = require('../workset-compute');
 const {checkPlacement} = require('../../model/scheduling');
 const {snapshot:plantSnapshot, PROFILES} = require('./model');
 const validation = require('./validation');
+const {checkpointExchange, leaseLimit} = require('./checkpoint');
 
 const HOST = '127.0.0.1';
 const MAX_BODY = 128 * 1024;
@@ -73,8 +74,9 @@ function validateSnapshot(s, site) {
   }
   return s;
 }
+function ashBlocks(s) {return s.profile==='XS' && (s.localAsh || s.ashRecovery?.held);}
 function permittedJobs(s) {
-  return new Set(!s || s.trip || !s.management || s.powerHold || s.observationHold || s.observationHoldLatched ? [] :
+  return new Set(!s || ashBlocks(s) || s.trip || !s.management || s.powerHold || s.observationHold || s.observationHoldLatched ? [] :
     s.jobs.filter(j=>j.owner==='LOCAL').map(j=>j.id));
 }
 function policy(job, site) {
@@ -176,6 +178,22 @@ async function openCoordinator({filename,sites,identities,port=0,clock=Date.now}
         'BRIDGE_SIGNATURE',403);
       return {pod,boot};
     }
+    const privateCheckpoint = checkpointExchange(db, q => {
+      const job = jobs().find(j => j.id === q.job);
+      requireThat(job?.portable && job.checkpoint && job.tenant === q.tenant &&
+        job.allowedPods.includes(q.source) && job.allowedPods.includes(q.destination) &&
+        policy(job, siteMap.get(q.source)).ok && policy(job, siteMap.get(q.destination)).ok,
+        'CHECKPOINT_JOB_POLICY');
+      current(q.pod, q.boot, recordClock());
+      const row = db.prepare('SELECT * FROM dispatch_edges WHERE pod=?').get(q.pod);
+      const local = JSON.parse(session(q.pod).body);
+      requireThat(job.desired === q.pod && row?.generation === q.generation && row.rev === q.revision &&
+        row.pending === null && row.last_result === 'APPLIED' && JSON.parse(row.applied).includes(q.job) &&
+        local.transport !== 'DOWN' && permittedJobs(local).has(q.job), 'CHECKPOINT_CURRENT_OWNER');
+      const latestOffer = db.prepare(`SELECT body FROM bridge_audit WHERE kind='WORKSET_OFFER'
+        AND json_extract(body,'$.pod')=? ORDER BY seq DESC LIMIT 1`).get(q.pod);
+      leaseLimit(db, q, latestOffer && JSON.parse(latestOffer.body));
+    }, pod => trusted.get(pod)?.key);
     server = http.createServer(async(req,res)=>{
       const send = (status,value)=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(value));};
       try {
@@ -225,7 +243,7 @@ async function openCoordinator({filename,sites,identities,port=0,clock=Date.now}
         const now=recordClock();current(pod,boot,now);
         if (req.method==='GET' && req.url==='/api/dispatch') {
           const offer = dispatch.offer(pod,fleet(now));
-          audit('WORKSET_OFFER',{pod,generation:offer.generation,revision:offer.revision,work:offer.work});
+          audit('WORKSET_OFFER',{pod,generation:offer.generation,revision:offer.revision,work:offer.work,boot,expiresAt:offer.expires_at});
           return send(200,offer);
         }
         if (req.method==='POST' && req.url==='/api/result') {
@@ -243,6 +261,7 @@ async function openCoordinator({filename,sites,identities,port=0,clock=Date.now}
     let closed;
     return {
       url:'http://'+HOST+':'+server.address().port,
+      privateCheckpoint,
       registerJob(job) {
         requireThat(job && typeof job.id==='string' && JOB.test(job.id) && siteMap.has(job.originPod) &&
           typeof job.portable==='boolean' && typeof job.checkpoint==='boolean' &&
@@ -285,16 +304,16 @@ async function openCoordinator({filename,sites,identities,port=0,clock=Date.now}
   } catch(e) { server?.close();db.close();throw e; }
 }
 
-function createLocalEdge({site,identity,model}) {
+function createLocalEdge({site,identity,model,executionFactory=createComputeExecutor}) {
   requireThat(identity?.pod===site.pod,'EDGE_IDENTITY');
   let local = validateSnapshot(plantSnapshot(model),site), online=true, url=null,
     sequence=0, pendingObservation=null, offerWork=[], syncing=false, closed=false;
   const boot = crypto.randomUUID();
-  const execution = createComputeExecutor();
+  const execution = executionFactory({boot,site});
   const history=[];
   function localHold() {
     const allowed = permittedJobs(local);
-    return closed || !online || local.transport==='DOWN' || local.trip || !local.management ||
+    return closed || !online || ashBlocks(local) || local.transport==='DOWN' || local.trip || !local.management ||
       local.powerHold || local.observationHold || local.observationHoldLatched ||
       offerWork.some(j=>!allowed.has(j));
   }
@@ -348,7 +367,7 @@ function createLocalEdge({site,identity,model}) {
       requireThat(next.at>=local.at,'LOCAL_CLOCK');
       local=structuredClone(next);
       const allowed=permittedJobs(local),current=worker.snapshot();
-      if (local.trip || !local.management || local.powerHold || local.observationHold ||
+      if (ashBlocks(local) || local.trip || !local.management || local.powerHold || local.observationHold ||
           local.observationHoldLatched || current.work.some(id=>!allowed.has(id))) {
         worker.protect();
         await execution.stop();

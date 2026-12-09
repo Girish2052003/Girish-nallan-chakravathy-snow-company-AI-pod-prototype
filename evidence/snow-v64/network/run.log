@@ -1,0 +1,34 @@
+{"scope":"ISOLATED_NETWORK_FIXTURE","peer":"10.64.110.2","pod":"XS-NETWORK","profile":"XS","revision":"P-002 Rev D","reportedServers":9,"captureTime":0,"physicalWrites":0}
+{"scope":"ISOLATED_NETWORK_FIXTURE","peer":"10.77.0.2","pod":"XS-NETWORK","profile":"XS","revision":"P-002 Rev D","reportedServers":9,"captureTime":0,"physicalWrites":0}
+PASS enrolled Redfish mTLS application read SIMULATED
+PASS enrolled Redfish mTLS application read SIMULATED
+PASS enrolled Redfish mTLS application read UNAVAILABLE
+{"scope":"ISOLATED_NETWORK_FIXTURE","peer":"10.77.0.2","pod":"XS-NETWORK","profile":"XS","revision":"P-002 Rev D","reportedServers":9,"captureTime":0,"physicalWrites":0}
+PASS endpoint route: 198.18.255.2 via 198.18.10.2 dev fibre src 198.18.255.1 uid 0 
+    cache 
+PASS enrolled Redfish mTLS application read SIMULATED
+PASS enrolled Redfish mTLS application read SIMULATED
+PASS management VLAN outage independently removes real authenticated BMC readback
+PASS endpoint route: 198.18.255.2 via 198.18.10.2 dev fibre src 198.18.255.1 uid 0 
+    cache 
+{"scope":"ISOLATED_NETWORK_FIXTURE","peer":"10.64.110.2","pod":"XS-NETWORK","profile":"XS","revision":"P-002 Rev D","reportedServers":9,"captureTime":0,"physicalWrites":0}
+PASS actual WireGuard handshake and OOB read through the preferred fibre path
+PASS blocked tenant -> 10.77.0.2 (curl exit 28)
+PASS blocked tenant -> 10.64.110.2 (curl exit 28)
+PASS blocked noc -> 10.64.110.2 (curl exit 28)
+PASS endpoint route: 198.18.255.2 via 198.18.20.2 dev cellular src 198.18.255.1 uid 0 
+    cache 
+{"scope":"ISOLATED_NETWORK_FIXTURE","peer":"10.64.110.2","pod":"XS-NETWORK","profile":"XS","revision":"P-002 Rev D","reportedServers":9,"captureTime":0,"physicalWrites":0}
+PASS fibre loss selected separate cellular underlay and delivered the same application read
+PASS blocked bms -> 10.77.0.2 (curl exit 28)
+{"scope":"ISOLATED_NETWORK_FIXTURE","peer":"10.77.0.2","pod":"XS-NETWORK","profile":"XS","revision":"P-002 Rev D","reportedServers":9,"captureTime":0,"physicalWrites":0}
+{"scope":"ISOLATED_NETWORK_FIXTURE","peer":"10.64.110.2","pod":"XS-NETWORK","profile":"XS","revision":"P-002 Rev D","reportedServers":9,"captureTime":0,"physicalWrites":0}
+PASS endpoint route: 198.18.255.2 via 198.18.20.2 dev cellular src 198.18.255.1 uid 0 
+    cache 
+{"scope":"ISOLATED_NETWORK_FIXTURE","peer":"10.64.110.2","pod":"XS-NETWORK","profile":"XS","revision":"P-002 Rev D","reportedServers":9,"captureTime":0,"physicalWrites":0}
+PASS endpoint route: 198.18.255.2 via 198.18.10.2 dev fibre src 198.18.255.1 uid 0 
+    cache 
+{"scope":"ISOLATED_NETWORK_FIXTURE","peer":"10.64.110.2","pod":"XS-NETWORK","profile":"XS","revision":"P-002 Rev D","reportedServers":9,"captureTime":0,"physicalWrites":0}
+PASS blocked tenant -> 10.77.0.2 (curl exit 28)
+PASS restored tunnel readback, preferred path and tenant isolation
+RESULT=PASSED scope=ISOLATED_LINUX_NETWORK synthetic_pod=XS-NETWORK hardware=false

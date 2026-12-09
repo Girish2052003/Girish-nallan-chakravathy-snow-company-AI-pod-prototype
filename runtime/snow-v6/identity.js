@@ -217,6 +217,13 @@ function controller(clock=Date.now,options={}){
       if(!m||!proof(payload,m.d.key,signature))throw Error('REVOKE_PROOF');
       m.d.revoked=true;delete state.challenges[pod+'/'+id];return describe(pod,id);
     });},
+    // The TLS handshake provides proof of possession. Check its actual public
+    // key against the issued, unexpired, unrevoked identity on every read.
+    acceptsPeer(pod,id,role,scope,key){
+      const at=time(),d=state.devices[pod+'/'+id];
+      return Boolean(d&&!d.revoked&&d.role===role&&at>=d.issuedAt&&at<d.expiresAt&&
+        d.scopes.includes(scope)&&d.fingerprint===publicRecord(key).fingerprint);
+    },
     inspect(pod,id){time();return describe(pod,id);},
     close(){if(!closed){db?.close();closed=true;}}
   };

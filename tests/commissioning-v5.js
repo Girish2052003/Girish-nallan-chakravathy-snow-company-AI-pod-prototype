@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),crypto=require('node:crypto');
 const C=require('../runtime/commissioning');
+require('./snow-v64-editor').contracts();
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'nexus-dossier-v5-'));
 try{
  const now=Date.now(),date=n=>new Date(n).toISOString(),sha=b=>crypto.createHash('sha256').update(b).digest('hex');

@@ -1,0 +1,2878 @@
+{
+  "schema": "snow.public-source-audit/1",
+  "reviewDateHelsinki": "2026-12-09",
+  "comparedWith": "docs/snow-v63-source-review.json at 7128eca814858cad1d43f4378aff80aee70ffaef",
+  "method": "Public GET and isolated Chromium sessions. The hashes bind UTF-8 innerText of each rendered view or the original bytes of each named editor source/export. Raw source bodies and example board files stay outside Git.",
+  "manual": {
+    "url": "https://power.snowpod.eu/",
+    "items": 121,
+    "matchingPreviousTextHashes": 121,
+    "rows": [
+      {
+        "id": "start-here",
+        "characters": 2167,
+        "sha256": "89036b55184083ef0ba634de4901700199e16359e8c2d314c251696f3cde145d",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W31",
+          "W32"
+        ]
+      },
+      {
+        "id": "start-controls",
+        "characters": 1574,
+        "sha256": "d8feab44e8f1d310dd01072cb62b12519d4909abe0c063fe7bde000e3deb4eee",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W31"
+        ]
+      },
+      {
+        "id": "start-wires",
+        "characters": 2462,
+        "sha256": "28d64ddcfb3e2153111de36307ff6d5edf00003ab199355b6ee67594448e9ffc",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W31",
+          "W29",
+          "W32"
+        ]
+      },
+      {
+        "id": "start-console",
+        "characters": 3638,
+        "sha256": "5d7349d8f3ce2c407877e8fbd6b65df2770da3bc4a86eba70c3d85c4cb4cb907",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W25",
+          "W31"
+        ]
+      },
+      {
+        "id": "start-trend",
+        "characters": 2537,
+        "sha256": "3e9a8a95d88fc784058ae87490a6bc6c5411f8a9931290eb86343c92d7a5414b",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W25",
+          "W31"
+        ]
+      },
+      {
+        "id": "path-01-station",
+        "characters": 1475,
+        "sha256": "de17bedd937598a2fd689dd823756d77880388f687e7fcb00ac4776d98a43470",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W29",
+          "W32"
+        ]
+      },
+      {
+        "id": "path-02-grid",
+        "characters": 1312,
+        "sha256": "9bf1a117289a538a7c1878da1ab82cc015bb1454185e485283377fbf3f990774",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W29",
+          "A04"
+        ]
+      },
+      {
+        "id": "path-03-kiosk",
+        "characters": 1820,
+        "sha256": "7e68b4da833f48614ccb664aa15f6bb674a54ea0ee0208fcaecaa643a9391b1c",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W28",
+          "W29"
+        ]
+      },
+      {
+        "id": "path-04-cable-earth",
+        "characters": 2408,
+        "sha256": "bf95180a196f2d8eaac6e50afa4bbe0a3951969f35eb741d66c77a53c30e4543",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W28",
+          "W29"
+        ]
+      },
+      {
+        "id": "path-05-msb",
+        "characters": 1832,
+        "sha256": "b32ec491b877bd58bcf9211b8789b34c5d7b4fa52ccc6e91a843cb6eadc5fa4f",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W03",
+          "W28",
+          "W29"
+        ]
+      },
+      {
+        "id": "path-06-busways",
+        "characters": 1926,
+        "sha256": "0d7aad4d5da70263cf538ec9b953f5778f0cfe0f8405e7327198c646180bda74",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W05",
+          "W07",
+          "W29"
+        ]
+      },
+      {
+        "id": "path-07-racks",
+        "characters": 1599,
+        "sha256": "49801e02b1a3674772d14adea41f365d3ad3c5ab9ba91bcb9e7e079abf1ab3ee",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W02",
+          "W05",
+          "W07",
+          "W08"
+        ]
+      },
+      {
+        "id": "path-08-ups",
+        "characters": 1827,
+        "sha256": "c3abd06c1832cb29ab90fedfd4908830590d9df6133141fc07877c28e692bec1",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W09",
+          "W10",
+          "W11",
+          "W12",
+          "W27"
+        ]
+      },
+      {
+        "id": "path-09-air",
+        "characters": 1986,
+        "sha256": "2b6def894b1ce5e26266815310a0396f195155850913c5c03157d74ca917a224",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W06",
+          "W13",
+          "W16",
+          "W17",
+          "W18"
+        ]
+      },
+      {
+        "id": "path-10-bms",
+        "characters": 1629,
+        "sha256": "2ece4f0d085d9fb69a7b8e3219ad464f36c80ee73d6b2bf7223086653ebc9c16",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W01",
+          "W02",
+          "W05",
+          "W06",
+          "W07",
+          "W08",
+          "W09",
+          "W10",
+          "W12",
+          "W16",
+          "W18"
+        ]
+      },
+      {
+        "id": "path-11-fire",
+        "characters": 2288,
+        "sha256": "62cc9efd485e0bb8a9af4ebe86110606c3e0a065e340dc4ecb96d5d4c663c352",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W26",
+          "W27"
+        ]
+      },
+      {
+        "id": "path-12-people",
+        "characters": 1381,
+        "sha256": "9798c73900db17db89066ae224c876ba5e85480697de0306f2d08718beb5994b",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W28",
+          "W34"
+        ]
+      },
+      {
+        "id": "path-13-other-sources",
+        "characters": 1420,
+        "sha256": "039bcdef94601d5d6314d7c90faf3e8d0c21c845c3c32a39df6a5e431229e696",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W33"
+        ]
+      },
+      {
+        "id": "p40-01-liquid",
+        "characters": 1662,
+        "sha256": "465d8840bf6d235f04d77e4cc2b142feaca6ccc6093d01e6915e1868674568ed",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W08",
+          "W19",
+          "W22",
+          "W23",
+          "W29"
+        ]
+      },
+      {
+        "id": "p40-02-cdus",
+        "characters": 1830,
+        "sha256": "8bb2165f165f11f430770a1e63783a3ae0379b11bd8e3537f4d6ff4d68f071e6",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W19",
+          "W20"
+        ]
+      },
+      {
+        "id": "p40-03-hveragerdi",
+        "characters": 1663,
+        "sha256": "d1b0a25f7c394a2774f6b36e085c00e960e7d1350294174af1ca95c8d32bcf93",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W04",
+          "W20"
+        ]
+      },
+      {
+        "id": "p40-04-glycol",
+        "characters": 1718,
+        "sha256": "59289c800c459577a0affb0596c94b2fb154ca5a2d0425aac6995dfd0ae57e58",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W21",
+          "W22"
+        ]
+      },
+      {
+        "id": "p40-05-air",
+        "characters": 1456,
+        "sha256": "8ee3dcb666be8011b34816f8088a88817a5b68e09d0b9a7aa33cd43987f117bb",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W14",
+          "W23"
+        ]
+      },
+      {
+        "id": "p40-06-leaks",
+        "characters": 1194,
+        "sha256": "31265dc6a9866e2c913e519afb1d93f960919214ce3118c110eca4d8eb23bc97",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W15"
+        ]
+      },
+      {
+        "id": "heat-bambahus",
+        "characters": 1232,
+        "sha256": "cdcb008340c704e209d3bc56daa86f3fa9c792fc7159a9af1f8415981edfd1b6",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W24",
+          "H004"
+        ]
+      },
+      {
+        "id": "field-energise",
+        "characters": 1992,
+        "sha256": "3c4314b8d869e64093e33c01b8a21c0c57c0a22f57eedbd8bff8ccf3d2caeee7",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W29",
+          "W30"
+        ]
+      },
+      {
+        "id": "field-alarms",
+        "characters": 4796,
+        "sha256": "560a8cd99785d337055afed335ac8c285de1e936643cc4a424eec42dd0a97046",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W13",
+          "W25"
+        ]
+      },
+      {
+        "id": "field-faults",
+        "characters": 1709,
+        "sha256": "51f7ddc23c5d6e7bbdf6fd5476fa90f499adcf10e7725ee51ad2613d7fa67ab4",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W13",
+          "W30"
+        ]
+      },
+      {
+        "id": "field-earthing",
+        "characters": 1209,
+        "sha256": "5782bc7ab8611363a6eb9027585bd73158d7768089d526a960d1c99ccade9f80",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W28",
+          "W30"
+        ]
+      },
+      {
+        "id": "field-epo-test",
+        "characters": 1716,
+        "sha256": "26c6c43075eb1c234b3c0f7780ea0221b28debbcd4ae7415e14288eceb831dfc",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W26",
+          "W27",
+          "W30"
+        ]
+      },
+      {
+        "id": "field-numbers",
+        "characters": 1428,
+        "sha256": "562623b2bf2034b395d22a436b38c1784874d0f5003e0933a662319a04c39656",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W03",
+          "W05",
+          "W06",
+          "W07",
+          "W09",
+          "W10",
+          "W11",
+          "W13",
+          "W18",
+          "W29"
+        ]
+      },
+      {
+        "id": "phys-why-high-voltage",
+        "characters": 700,
+        "sha256": "763f7396bd35e4c6d8fa9244f38326ae83a65bdc86f71d3c0f9ac01c170ee517",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W32"
+        ]
+      },
+      {
+        "id": "phys-three-phase",
+        "characters": 1053,
+        "sha256": "2d4f20e35b4a223d4c16bcbbf6fa5d588b0081983ec43eb9a5f84065c98c675f",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W32"
+        ]
+      },
+      {
+        "id": "phys-kw-kva",
+        "characters": 615,
+        "sha256": "a7a9d01ddf7b35dfa0446276994f8766280685e193ad3c71d96674b8da101901",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W32"
+        ]
+      },
+      {
+        "id": "phys-volt-drop",
+        "characters": 608,
+        "sha256": "b64e0bd5648104004e74edb0998674eb41aabdb28d9ecb12e3273f8b8077324c",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W32"
+        ]
+      },
+      {
+        "id": "phys-fault-current",
+        "characters": 976,
+        "sha256": "9c19fa90c37c7f7029b6f3dd9cffa3bf1eb1282d8cc43707487dd485faeae141",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W32",
+          "W28"
+        ]
+      },
+      {
+        "id": "phys-selectivity",
+        "characters": 845,
+        "sha256": "5a4e4b2e62d148b76bbcc12df9a4e2db4722ef216d5ecffcb76e197c07e718a2",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W32",
+          "W28"
+        ]
+      },
+      {
+        "id": "phys-earthing",
+        "characters": 1214,
+        "sha256": "8a54bc2af20c2dad715be02a74d9c9f65df8efbb2d418a63b0cce36d9b9eebe2",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W32",
+          "W28"
+        ]
+      },
+      {
+        "id": "phys-rcd",
+        "characters": 899,
+        "sha256": "71eef19fc762b5de119211537873abd0e723b4a80aba6c0f0be23c9426e38499",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W32",
+          "W28"
+        ]
+      },
+      {
+        "id": "phys-derating",
+        "characters": 774,
+        "sha256": "ca7a0aa6dc77a27fc35d37f1fb2f037f36ab26c04f788e620065f7871be3be81",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W32",
+          "W28"
+        ]
+      },
+      {
+        "id": "part-plant_geo",
+        "characters": 502,
+        "sha256": "45a3e34994d7016f6edf79fedc239ce5b12eee7eb0bb84e3b92399605b40326b",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W29",
+          "W32"
+        ]
+      },
+      {
+        "id": "part-plant_hydro",
+        "characters": 485,
+        "sha256": "ec371fcd11738da2d9a597a59fc23fab07d91070228d5dd9a473dea99a5db1ed",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W29",
+          "W32"
+        ]
+      },
+      {
+        "id": "part-line_hv",
+        "characters": 452,
+        "sha256": "77ce664dcc856b46bd5ab5e90279223e383d4297960c0336e80a43bdf3c2f45b",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W29",
+          "W32"
+        ]
+      },
+      {
+        "id": "part-substation",
+        "characters": 493,
+        "sha256": "d530c3c420e1b601d2f1a8c71ff929661827185f638d1bed7268f04e46ec63bb",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W29",
+          "W32"
+        ]
+      },
+      {
+        "id": "part-line_mv",
+        "characters": 474,
+        "sha256": "4f012f3438c6edff01efdfc8713d894564e2382b40a2cab8aff326e549f3d60b",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W29",
+          "W32"
+        ]
+      },
+      {
+        "id": "part-farm_db",
+        "characters": 611,
+        "sha256": "336bda9345decfc6be1fdd9ef0c8a19eea3e596d83eacd450e96e668b2405ac4",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W33"
+        ]
+      },
+      {
+        "id": "part-gen_dsl",
+        "characters": 648,
+        "sha256": "a11e70f7e716727c66a2447fe3581e703ba9d237ca29e869d16661b32300b049",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W33"
+        ]
+      },
+      {
+        "id": "part-bess",
+        "characters": 615,
+        "sha256": "8f205321e08352de4914c11c6eb1668144297dc33d7f96dd8759f6e9238703f1",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W33"
+        ]
+      },
+      {
+        "id": "part-ats",
+        "characters": 644,
+        "sha256": "a1ebce4735ec5a0bd94d645ee36d19f710cc2eecf299ce591b1d6d885da0750e",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W33"
+        ]
+      },
+      {
+        "id": "part-rmu",
+        "characters": 471,
+        "sha256": "b4f7f55f93ff4780fe55090c36442f831dfdbb99aaf0de147613689ad3e6c808",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W29",
+          "W32"
+        ]
+      },
+      {
+        "id": "part-tx",
+        "characters": 1013,
+        "sha256": "85c478e6236416f9e75eaf85acc9b057e007667408affab0c88c632706bc974f",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W29",
+          "W32"
+        ]
+      },
+      {
+        "id": "part-lv_fs",
+        "characters": 702,
+        "sha256": "c67eae801f76b5fd39a5674e5376cd08a2c753fb4fc5a6b8ab277669e3cb4deb",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W29",
+          "W32"
+        ]
+      },
+      {
+        "id": "part-cable_lv",
+        "characters": 553,
+        "sha256": "fd9b796610080e87724476d202ecf0c63b57d0723c1f8be51212061108c6c749",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W29",
+          "W32"
+        ]
+      },
+      {
+        "id": "part-earth",
+        "characters": 664,
+        "sha256": "f8634fbd4a65587e9d8184bf9acade16227292d75b90f995a8cbb860a60b0fee",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W28",
+          "W29"
+        ]
+      },
+      {
+        "id": "part-cable_al",
+        "characters": 554,
+        "sha256": "5154570656a04f4400cc34ddb5980bf4852b567932770e58c865b8db9e815ed2",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W29",
+          "W32"
+        ]
+      },
+      {
+        "id": "part-mccb",
+        "characters": 1143,
+        "sha256": "ab1adebe56669583e1a8e4981f8dc2d0c108e64b24008a5fa1337528347f2f1f",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W28",
+          "W29"
+        ]
+      },
+      {
+        "id": "part-meter",
+        "characters": 652,
+        "sha256": "bd58e3c529f1da6a418e3136c0044a6ee26c3a026588f3b5f058bab52b362b67",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W03"
+        ]
+      },
+      {
+        "id": "part-spd",
+        "characters": 405,
+        "sha256": "ce6b31589205298cdd76908fa2c80d7a3e3e3bd2c4be6acc32bb72398128edad",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W28",
+          "W29"
+        ]
+      },
+      {
+        "id": "part-busbar",
+        "characters": 833,
+        "sha256": "502f944e480b6693d57bc8559d7dc197e2560a790ac632cc949331425678cafa",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W29",
+          "W32"
+        ]
+      },
+      {
+        "id": "part-mcb4",
+        "characters": 473,
+        "sha256": "f415cac07ad0a2f19d08b4b7d34a79f9c1fa91af57de7648373b52acbaf77e83",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W28",
+          "W29"
+        ]
+      },
+      {
+        "id": "part-mcb1",
+        "characters": 559,
+        "sha256": "62808ee615b5d9fe4b4f13ed6adc869e6e4b8c4083a5c4af0b8d2b3e57075a21",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W28",
+          "W29"
+        ]
+      },
+      {
+        "id": "part-met",
+        "characters": 438,
+        "sha256": "b14f7692dc767ab4818bb7ef044820f6e32869bb1eefe0d82ced7104c9f74773",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W28",
+          "W29"
+        ]
+      },
+      {
+        "id": "part-cable_fdr",
+        "characters": 507,
+        "sha256": "80021a67979991f012001f2ea1cff1a8cba1d5e12d55a291d4330fd3cf632867",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W29",
+          "W32"
+        ]
+      },
+      {
+        "id": "part-acb",
+        "characters": 524,
+        "sha256": "b2fa6c5e55f3b733e5ec4cbbf34985772d373e627e79c3cdff662966a0a22e0c",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W28",
+          "W29"
+        ]
+      },
+      {
+        "id": "part-ups",
+        "characters": 1108,
+        "sha256": "2113f68f396a76f210e278c9b273a52689fe7be354785feb444c14f4bca9193d",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W09",
+          "W10",
+          "W11"
+        ]
+      },
+      {
+        "id": "part-db_ups",
+        "characters": 422,
+        "sha256": "2e4d6b65342d6c1dd004b4da1532736b975171c64d575c52411d939ac5041dcb",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W09",
+          "W10",
+          "W11"
+        ]
+      },
+      {
+        "id": "part-db_f",
+        "characters": 694,
+        "sha256": "9c5991c2fb211dfb90770fa2466253d8aace4336e64476da07c52024b4e6e00d",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W17",
+          "W18",
+          "W34"
+        ]
+      },
+      {
+        "id": "part-cb103",
+        "characters": 527,
+        "sha256": "08e8fea2b2094a61f5f157aa8b4381187a42b59b1936b99bf0e00ff6eaa33b1f",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W17",
+          "W18",
+          "W34"
+        ]
+      },
+      {
+        "id": "part-htr131",
+        "characters": 478,
+        "sha256": "4c088740b4d540ec486c2563a35563d3b9419b5f93832e6fa66d7564f01cc9b1",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W17",
+          "W18",
+          "W34"
+        ]
+      },
+      {
+        "id": "part-tf01",
+        "characters": 459,
+        "sha256": "26488b0ec4af73e5c0d95be6d769464434fd1162efa6c0f2caeded7bab7593e0",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W17",
+          "W18",
+          "W34"
+        ]
+      },
+      {
+        "id": "part-epo",
+        "characters": 712,
+        "sha256": "5de12b3f4f7906602d1f9dc081a46851ae54bcf18427ca50faa9889cd396363e",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W27"
+        ]
+      },
+      {
+        "id": "part-bms",
+        "characters": 963,
+        "sha256": "6119fb10deb09533143450bdb5df999c55df65ca5cfee8b242d524fbdebe5815",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W01",
+          "W02",
+          "W05",
+          "W06",
+          "W07",
+          "W08",
+          "W09",
+          "W10",
+          "W12",
+          "W16",
+          "W18"
+        ]
+      },
+      {
+        "id": "part-facp",
+        "characters": 1072,
+        "sha256": "d51a957b9dfa88fc1d69724c64202213e8f231a47dc536fa1968ad36017c1899",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W26",
+          "W27",
+          "W34"
+        ]
+      },
+      {
+        "id": "part-ig55",
+        "characters": 596,
+        "sha256": "0edca54a25f08ee4e655966a8f1684a31ee3add5df053df3ec7473470b9f6a34",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W26",
+          "W27",
+          "W34"
+        ]
+      },
+      {
+        "id": "part-asd",
+        "characters": 540,
+        "sha256": "67d32ac7c53181d14e1ee5e5d93afb150277d2033cad6951861b1de29fc9e1b4",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W26",
+          "W27",
+          "W34"
+        ]
+      },
+      {
+        "id": "part-busway",
+        "characters": 795,
+        "sha256": "d195a0a667d52c801f30875317f1ae7a7594ea94b67429c1adec1fe47f7d02d2",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W29",
+          "W32"
+        ]
+      },
+      {
+        "id": "part-tapoff",
+        "characters": 890,
+        "sha256": "cf20085f23710eab2d40d3c1e8d668dc73298ef0cd5942e012c4eacf15a95dd6",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W29",
+          "W32"
+        ]
+      },
+      {
+        "id": "part-pdu",
+        "characters": 1281,
+        "sha256": "728061d257062a9e0fdd80a3688cc86a5a4c4c294b7aa42a3fc37db45b91a8da",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W05",
+          "W07",
+          "W29"
+        ]
+      },
+      {
+        "id": "part-b200",
+        "characters": 1097,
+        "sha256": "c40e58e2ca0540bbeba3f804565e09a6563204d7a974b28ac9b9060713fe53ff",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W05",
+          "W06",
+          "W07",
+          "W09",
+          "W29"
+        ]
+      },
+      {
+        "id": "part-sn5600",
+        "characters": 415,
+        "sha256": "aac5769e52dcad0abcd13e25bb3c0f04f0b6e76f01e8c6217a1148dcc841d8af",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W01",
+          "W02",
+          "W11"
+        ]
+      },
+      {
+        "id": "part-storage",
+        "characters": 427,
+        "sha256": "b9e05b3f83396ac80a28e2275c91c3d566408ee3c4082612168a43ca6270bc9b",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W01",
+          "W02",
+          "W11"
+        ]
+      },
+      {
+        "id": "part-mgmt_sw",
+        "characters": 437,
+        "sha256": "fcaf8b05b3dbfacc1565d0159211608fcae0ba5d9a73c49e9a9c130aae0d170e",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W01",
+          "W02",
+          "W11"
+        ]
+      },
+      {
+        "id": "part-router",
+        "characters": 393,
+        "sha256": "64272f52a99830ca20fbe8193e7d46f7ee8d1a0a10742ca9926305feee0a439f",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W01",
+          "W02",
+          "W11"
+        ]
+      },
+      {
+        "id": "part-r1pdu",
+        "characters": 495,
+        "sha256": "5fe4dc7c3769db71338ffefa78b56f4f3edb2e075fbe62f8509b6aa3fde462bc",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W09",
+          "W10",
+          "W11"
+        ]
+      },
+      {
+        "id": "part-fibre",
+        "characters": 398,
+        "sha256": "b70ca5731125f83c0152463e1ab581e57722ca6c2ceca5c3d0a5af653bf6f66a",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W01",
+          "W02",
+          "W11"
+        ]
+      },
+      {
+        "id": "part-odf",
+        "characters": 470,
+        "sha256": "67430699af5dbbc327745b9c72ea77936ba189fc910effcaec7ac1d7e99668f9",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W01",
+          "W02",
+          "W11"
+        ]
+      },
+      {
+        "id": "part-htr103",
+        "characters": 694,
+        "sha256": "7f2b865e4682429e8fa54f43c400c372393657416e4a04b79e91881fa75e190d",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W17",
+          "W18",
+          "W34"
+        ]
+      },
+      {
+        "id": "part-md01",
+        "characters": 483,
+        "sha256": "87b3962e6033056431ebde149ea214fc439fd40e8c3d536af7fec8584c7c0d25",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W06",
+          "W16",
+          "W17"
+        ]
+      },
+      {
+        "id": "part-md02",
+        "characters": 674,
+        "sha256": "1a2a875c61a0256cac65869d590171b8e4023ab0454d65bbb1c7efeacfdc36fb",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W06",
+          "W16",
+          "W17"
+        ]
+      },
+      {
+        "id": "part-md04",
+        "characters": 566,
+        "sha256": "c513df4d2555f6c298bffd5648da967e0ac90289462be1a6d29bc368bc2f96da",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W06",
+          "W16",
+          "W17"
+        ]
+      },
+      {
+        "id": "part-fan",
+        "characters": 827,
+        "sha256": "5c2cfd7037c3436d6e5512c25d128831ad19f74eeecc7ae62e5ad40a6a311c21",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W06",
+          "W16",
+          "W17"
+        ]
+      },
+      {
+        "id": "part-sensor",
+        "characters": 1132,
+        "sha256": "7b15fcbc4dfc0fbf0e5043ef4c62a30ac1553196f8e6ed4bf43e4fc08e159423",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W18"
+        ]
+      },
+      {
+        "id": "part-busway8",
+        "characters": 671,
+        "sha256": "f037b4feb27e087fd6d6b3b3bf127d569520a749f8405bc5660f3596d2e628f7",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W29",
+          "W32"
+        ]
+      },
+      {
+        "id": "part-b200l",
+        "characters": 1100,
+        "sha256": "cb8f4691060a1824f5f621e64f11e5b3e3af8836188249979ea444fc1f902b73",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W08",
+          "W22",
+          "W23"
+        ]
+      },
+      {
+        "id": "part-cdm",
+        "characters": 660,
+        "sha256": "d9064dfed7ea483f8cb97585535a0aabeea380d8bfa1908dd47d71ec126c5749",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W15",
+          "W19",
+          "W20",
+          "W22"
+        ]
+      },
+      {
+        "id": "part-irc",
+        "characters": 806,
+        "sha256": "7a5a5145da2dff6f8ee89130b3f2945aa6cba142b146f574b3a6e026a94f9829",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W14",
+          "W23"
+        ]
+      },
+      {
+        "id": "part-r1pdu3",
+        "characters": 625,
+        "sha256": "1c31fdc7df03597f4e5304f0ee84e54d48c6d6457d196e5f1cf818320190536c",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W01",
+          "W02",
+          "W11"
+        ]
+      },
+      {
+        "id": "part-sse_t8264",
+        "characters": 514,
+        "sha256": "5a7fa9b4002097c4eb3caee0f9f4328d6fde3e490444cb016f41b8ba48064b65",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W01",
+          "W02",
+          "W11"
+        ]
+      },
+      {
+        "id": "part-asg_storage",
+        "characters": 483,
+        "sha256": "e6d976c6892ce3992c789cb6c23b22e7603bbfc193a3c593ae065c7a674a2f03",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W01",
+          "W02",
+          "W11"
+        ]
+      },
+      {
+        "id": "part-tcs_main",
+        "characters": 746,
+        "sha256": "ca203aaaaae99a4604aeea40f8f05194f3672051954936baa81fec0c85e655b4",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W15",
+          "W19",
+          "W20",
+          "W22"
+        ]
+      },
+      {
+        "id": "part-cdu_farm",
+        "characters": 999,
+        "sha256": "83c24ff207a9ba0d807aab08d0d40c8dbfebe69c604a3fee10ad86a1dfb69cf3",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W15",
+          "W19",
+          "W20",
+          "W22"
+        ]
+      },
+      {
+        "id": "part-cdu_gly",
+        "characters": 668,
+        "sha256": "f77af1e95f61e6f564f4145a1bd342eafd7858db097910b4c6cc18177b38437c",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W15",
+          "W19",
+          "W20",
+          "W22"
+        ]
+      },
+      {
+        "id": "part-pcp01",
+        "characters": 522,
+        "sha256": "c5e90355593da419cc0beaa7f211fbc1d9be02e81299a6d17dc4774073411628",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W04",
+          "W15"
+        ]
+      },
+      {
+        "id": "part-leak",
+        "characters": 595,
+        "sha256": "bec926c4473bd17aa8d905bfbd8f060e700d48c3fc9a0e8e8a47d9b64543f05d",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W04",
+          "W15"
+        ]
+      },
+      {
+        "id": "part-heatmeter",
+        "characters": 488,
+        "sha256": "c8d7f2be551ad33d632c4bda58d6f0d19b936712c9cc071de42949b7900ab391",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W04"
+        ]
+      },
+      {
+        "id": "part-gly_main",
+        "characters": 525,
+        "sha256": "3b06a607b22f8fa1c9185a993f65b2ea640ad061f81ce47a9f3ef2be856b3c12",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W19",
+          "W21",
+          "W22"
+        ]
+      },
+      {
+        "id": "part-hm01",
+        "characters": 663,
+        "sha256": "455cb9da22af0f0748d73b8821c50af1ec2c57d096d586dc6e4ad399afa827a4",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W19",
+          "W21",
+          "W22"
+        ]
+      },
+      {
+        "id": "part-dc01",
+        "characters": 884,
+        "sha256": "1a25e8a17a83261d98062ceabdfc51761aed90513c28d99c1209d1ea5295167a",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W19",
+          "W21",
+          "W22"
+        ]
+      },
+      {
+        "id": "part-farm_pipe",
+        "characters": 553,
+        "sha256": "9524ec9722f04ee62de7815d5d337d8a3142159983d6f0dc902a57341a99e487",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W20"
+        ]
+      },
+      {
+        "id": "part-gh_water",
+        "characters": 1168,
+        "sha256": "5aa4d6d042c831b760ce3d2d2267cb75e56a070117f83413237d0d0af20ff3b2",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W20"
+        ]
+      },
+      {
+        "id": "part-bambahus",
+        "characters": 666,
+        "sha256": "20d562d5908f31ab060d7accad194307c5452f91c2dc36aed8bc8ef15f9aec07",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W24"
+        ]
+      },
+      {
+        "id": "part-batten",
+        "characters": 501,
+        "sha256": "543ebdba601a57857a5083c753e5b5233ba08401ccef02bd93144e9d71a98a99",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W34"
+        ]
+      },
+      {
+        "id": "part-emlum",
+        "characters": 453,
+        "sha256": "49e934ca126251a571384777f531ef66db0aaf667923d6d7ee8c79fe44dc6628",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W34"
+        ]
+      },
+      {
+        "id": "part-socket",
+        "characters": 757,
+        "sha256": "21ef24b89e31fb16660fb391c3cbc6c8059d2bf73b6e1ad885a685fa88f0029c",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W34"
+        ]
+      },
+      {
+        "id": "part-sd",
+        "characters": 482,
+        "sha256": "f7d1c828cc9e6bbc2aad6413e70d3ce4ec9fc7683dcb0b7842f65ad9ecd6ade4",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W26",
+          "W27",
+          "W34"
+        ]
+      },
+      {
+        "id": "part-sounder",
+        "characters": 450,
+        "sha256": "ea95c955b9268342183032a78a04a734b7a02cad24d667d66e24c24fbf259860",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W26",
+          "W27",
+          "W34"
+        ]
+      },
+      {
+        "id": "part-fbs",
+        "characters": 624,
+        "sha256": "fef1897d56416d8de73e8e34c1c93bfa8a5c22e663b54ffe4549dd7604f5056b",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W26",
+          "W27",
+          "W34"
+        ]
+      },
+      {
+        "id": "part-door",
+        "characters": 458,
+        "sha256": "9d256a8640104119196ffc2424bb783731b958cee4f18781aa2f42df45459d2e",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W26",
+          "W27",
+          "W34"
+        ]
+      },
+      {
+        "id": "part-ids",
+        "characters": 550,
+        "sha256": "88533b963d21ed2bd53cd8c8e8fac6cf63565dbc8c9388f9cb3b6309fea638dc",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W34",
+          "W35"
+        ]
+      },
+      {
+        "id": "part-pir",
+        "characters": 359,
+        "sha256": "fc74918d36fa9717bc7032f87a9f355dd7371f069f124976d6663f3d7f151955",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W34"
+        ]
+      },
+      {
+        "id": "part-fault",
+        "characters": 1000,
+        "sha256": "779b4a74ed14d8a8b89420146f372a0c680445559260e818d8019dc214431da9",
+        "previousTextMatches": true,
+        "requirementIds": [
+          "W30",
+          "W31"
+        ]
+      }
+    ]
+  },
+  "primaryEnglishViews": [
+    {
+      "url": "https://compute.snowpod.eu/",
+      "view": null,
+      "http": 200,
+      "characters": 755,
+      "sha256": "444d2336fb50cfa6a69f55a7585e45cd5f8fe062cc57bb3198c4f55d6bcfa4d1",
+      "previousTextMatches": false,
+      "scopeClassification": "COMPUTE_OFFER_WORKFLOWS",
+      "candidateRequirementIds": [
+        "C02",
+        "C03",
+        "C05"
+      ]
+    },
+    {
+      "url": "https://compute.snowpod.eu/",
+      "view": "How it works",
+      "http": 200,
+      "characters": 1927,
+      "sha256": "0a8206fabf45c2ad0cd083c407c71148a1a12bda1740c287ed210413307cbb09",
+      "previousTextMatches": false,
+      "scopeClassification": "COMPUTE_OFFER_WORKFLOWS",
+      "candidateRequirementIds": [
+        "C02",
+        "C03",
+        "C05"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/",
+      "view": null,
+      "http": 200,
+      "characters": 688,
+      "sha256": "a99959c73735d6701c012fb0d8174d45c692a046f90ac086b34f102e7afb32aa",
+      "previousTextMatches": false,
+      "scopeClassification": "MISSION_AND_DISCOVERY",
+      "candidateRequirementIds": [
+        "R01",
+        "R04",
+        "R17"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/about/",
+      "view": null,
+      "http": 200,
+      "characters": 2525,
+      "sha256": "e04b2a4a8b8648472975a390680db856ac7ced5dc9dd21aa57be7d4300469cba",
+      "previousTextMatches": false,
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/about/aditya-samant/",
+      "view": null,
+      "http": 200,
+      "characters": 413,
+      "sha256": "1a4d1bb88c42ea19695642260303a926696186314ab00b53697132019db49dc8",
+      "previousTextMatches": true,
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/about/asdis-agla-brynjolfsdottir/",
+      "view": null,
+      "http": 200,
+      "characters": 1597,
+      "sha256": "f7a1065aa93b51f8ae48d2ccea5cd4c1a35c74e85c033c1e259fa982608c6d2b",
+      "previousTextMatches": null,
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/about/girish-nallan-chakravathy/",
+      "view": null,
+      "http": 200,
+      "characters": 919,
+      "sha256": "c890e5f0892e2b08715e8356ea17599137e4db544e5b7542af010974fe8f9611",
+      "previousTextMatches": true,
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/about/sara-romac/",
+      "view": null,
+      "http": 200,
+      "characters": 827,
+      "sha256": "80eae537be4492825eea0258497b6df66e8928be91ac7c16f74157d1e8af4d1b",
+      "previousTextMatches": true,
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/about/simon-allen/",
+      "view": null,
+      "http": 200,
+      "characters": 1337,
+      "sha256": "2f4a7ea220860b12ce995ddc72adebcaf98d0ae3f0cc396006b0a6c75c60b5cc",
+      "previousTextMatches": true,
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/about/tshimega-molefe/",
+      "view": null,
+      "http": 200,
+      "characters": 213,
+      "sha256": "1598b670189345d6c996fddbba614796f7af8fe026596645ba8bac8dc6fbc498",
+      "previousTextMatches": true,
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/blog/",
+      "view": null,
+      "http": 200,
+      "characters": 2360,
+      "sha256": "d39ed87ab93aa6cf713b8ea8774ba63d47a0608f91a53154e1b2dfdbb910c65b",
+      "previousTextMatches": null,
+      "scopeClassification": "ARTICLE_DISCOVERY_INDEX"
+    },
+    {
+      "url": "https://snowpod.eu/blog/african-solarpunk/",
+      "view": null,
+      "http": 200,
+      "characters": 31276,
+      "sha256": "ab67d2605f91ccfb1403648fe4078441032d7f0b761e0ada25966323c8fb51da",
+      "previousTextMatches": true,
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H000"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/blog/agriculture-intelligence-xs/",
+      "view": null,
+      "http": 200,
+      "characters": 2116,
+      "sha256": "f0e58aecd9b456e0ce0e02f9b9be74219fae0b2fb0db87ee8551196493f10b5d",
+      "previousTextMatches": false,
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H003"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/blog/agriculture-intelligence/",
+      "view": null,
+      "http": 200,
+      "characters": 4009,
+      "sha256": "0ef7f5f8f112be8e3b98af54ed22d5ef03f11d5d0ecb6a8f367dbe98ac6e4d16",
+      "previousTextMatches": false,
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H002"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/blog/applied-ai-in-a-vet-clinic/",
+      "view": null,
+      "http": 200,
+      "characters": 9395,
+      "sha256": "73fcdf3a1574dd215be490024d45d64630b9e3bdf83faaaabee46b856eac357a",
+      "previousTextMatches": true,
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H009"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/blog/applied-ai-to-africas-mines/",
+      "view": null,
+      "http": 200,
+      "characters": 44569,
+      "sha256": "e9443e76581fdf8ea8e9734a842c2af2d626707bdd28ce1568774f12f72dd3fb",
+      "previousTextMatches": true,
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H008"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/blog/applied-robotics/",
+      "view": null,
+      "http": 200,
+      "characters": 6333,
+      "sha256": "0975b2d8754b325e90c4b0f4b7d48a31673917ca3b3e74a20a131355d199e57c",
+      "previousTextMatches": false,
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H007"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/blog/icelandic-solarpunk/",
+      "view": null,
+      "http": 200,
+      "characters": 8326,
+      "sha256": "69a68da60e7b8c03166f3bcadd1732214455e994b55ddcd574b740a759b95796",
+      "previousTextMatches": false,
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H005"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+      "view": null,
+      "http": 200,
+      "characters": 11988,
+      "sha256": "1d974cfc04659e421073d64a9d85bdc347d262f683ca13473fa02ba6f7cb94ad",
+      "previousTextMatches": true,
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H006"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/blog/the-bambahus/",
+      "view": null,
+      "http": 200,
+      "characters": 9331,
+      "sha256": "b509f919e3faad6d0c90fe66d6e34a07b98d0eec186401413a2d1dfe9b834e9e",
+      "previousTextMatches": false,
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H004"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/blog/you-are-the-oil/",
+      "view": null,
+      "http": 200,
+      "characters": 37789,
+      "sha256": "70843678c0bb2bfbc96ea778f44075e21adf8cb702353f2173c5271be370d1d5",
+      "previousTextMatches": true,
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H001"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/careers/",
+      "view": null,
+      "http": 200,
+      "characters": 4117,
+      "sha256": "26bc899ed399d46dfdfa937773c012bfd22fae49e38465c177f49b31b88244b6",
+      "previousTextMatches": true,
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=clinical-lead",
+      "view": null,
+      "http": 200,
+      "characters": 1646,
+      "sha256": "f064ac5fb73b3688bbe0617168227282103da4b0d79aa81751265845fd8f2f28",
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=compute-sales-lead",
+      "view": null,
+      "http": 200,
+      "characters": 1271,
+      "sha256": "b5129117b897f323fd63927aa95a052283db28dc1f98215727f496d671f9c25e",
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=controls-engineer",
+      "view": null,
+      "http": 200,
+      "characters": 1868,
+      "sha256": "f6068de536fcc6d84e6a82b9a4f35a319a5312e26e74daf6bcae02d5df464bed",
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=data-centre-technician",
+      "view": null,
+      "http": 200,
+      "characters": 1420,
+      "sha256": "1aaf73ed42b3712a09e012ab82d4c3e92076b2d2a5acfa942fe191c7a4397232",
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=electrical-engineer",
+      "view": null,
+      "http": 200,
+      "characters": 1436,
+      "sha256": "10e6d2e4b0c70c9f1ff752e3963b22a3babbffb365ac5f70ec9a9136f0467e2c",
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=farm-partnerships-lead",
+      "view": null,
+      "http": 200,
+      "characters": 1321,
+      "sha256": "b70e9bcf0fe7473246e70f4a35594c0bd289ab26fa332d45c1eedb869f95128d",
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=finance-and-procurement",
+      "view": null,
+      "http": 200,
+      "characters": 1239,
+      "sha256": "b846d93218a88b700d8e43d44170bbc8ea5dfadffca0be266f3774e48b13f35e",
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=fish-processing-engineer",
+      "view": null,
+      "http": 200,
+      "characters": 1795,
+      "sha256": "e7a19106e860e324305bf8f8c8692847a88a4b2a2144bfe6ccc59a84a90edb01",
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=gpu-platform-engineer",
+      "view": null,
+      "http": 200,
+      "characters": 1338,
+      "sha256": "5908e175392b9f63838319648f5861afb945195fba13bbd580fe575d79e149ee",
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=heat-and-water-engineer",
+      "view": null,
+      "http": 200,
+      "characters": 1534,
+      "sha256": "9c5dfe1a55ef80b9de9ba7443e045b814d263857c503c7a46d227130570eeea4",
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=industry-partnerships-lead",
+      "view": null,
+      "http": 200,
+      "characters": 1426,
+      "sha256": "f988344178e71b78e47f8074af48b57953c670b021155997b7378dd14bf0fd86",
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=machine-learning-engineer",
+      "view": null,
+      "http": 200,
+      "characters": 1582,
+      "sha256": "340cffe0bbf10acc8a8e3d0b837d7a1c370a921e8998b243cd6d9628b036dab5",
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=mining-engineer",
+      "view": null,
+      "http": 200,
+      "characters": 2356,
+      "sha256": "e1800ba8696f46f1465fe6f64527862c8c4d6a052d3552d776b226e6c723774d",
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=network-engineer",
+      "view": null,
+      "http": 200,
+      "characters": 1316,
+      "sha256": "1e2dfa444fc30803ed7a98f1549cf5e56710da42e1f9568e4a38739c324af16d",
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=people-coordinator",
+      "view": null,
+      "http": 200,
+      "characters": 1678,
+      "sha256": "bc75b22311c5c6eb52a1ea209efae32e986d1a2eb9f8ffb05503fdd50acdc24e",
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=pod-site-lead",
+      "view": null,
+      "http": 200,
+      "characters": 1541,
+      "sha256": "cbaf9a1eff86c9490e685e0c5d1f1f5e5bbfe1293555dc30044faf705053b1a3",
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=robotics-engineer",
+      "view": null,
+      "http": 200,
+      "characters": 1737,
+      "sha256": "fc6f456c8b4d215eb0e52c7c4202485ed2299023d459337f77b9a4e1fd56ba04",
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=security-and-compliance-lead",
+      "view": null,
+      "http": 200,
+      "characters": 1330,
+      "sha256": "2496f8ae072be9e313fc3b52995235652eab5d3b54e5ab6763e3f128968956cb",
+      "previousTextMatches": true,
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/contact/",
+      "view": null,
+      "http": 200,
+      "characters": 646,
+      "sha256": "f74030b8cb9d1276830fa73ebf407c9fdc99857c4a05d995da9160965b6704f9",
+      "previousTextMatches": true,
+      "scopeClassification": "CONTACT_OR_INTAKE_CONTEXT",
+      "candidateRequirementIds": [
+        "C01"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/specifications/",
+      "view": null,
+      "http": 401,
+      "characters": 563,
+      "sha256": "de107f64ac939f51f3b055c59c56df747dee6a7a32e74be234c6b6456b181a8d",
+      "previousTextMatches": true,
+      "scopeClassification": "ACCESS_CONTROLLED",
+      "candidateRequirementIds": [
+        "R20",
+        "CUR10"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/team/",
+      "view": null,
+      "http": 200,
+      "characters": 774,
+      "sha256": "04c7488bcc1dc701957dd42a0109746311b1b44919222df62147b3998c8c3b00",
+      "previousTextMatches": false,
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
+    }
+  ],
+  "tourCaptionViews": [
+    {
+      "id": "money",
+      "title": "Where your $20 goes",
+      "stageCount": 8,
+      "orderedCaptionSha256": [
+        "76a6fd060bde41a857881bdb47411123315e4dbcdd0975abd79d21a5b1a26118",
+        "1b00e249b6591e3c99bac7ded78ceacc8bad99a92b38790a897ed23a6cc6dcad",
+        "1d7e792dbcdb23e1b62da892bf7cfe457468f0a66617f8541b869d905dffbba7",
+        "58a9264284243468cb161ea9880128e91220950345b4f2523569ae4a8f709cdf",
+        "a838bba94a368379115ee9f1d30e94ee2c4d2f9b05c0de9b7026db377eb14bb0",
+        "2cbbe6ae32e9ebec8892ca23320c875370b2bdaa6c10adcb4624b2a6399a66fc",
+        "48c7d11583a214aeba04f62cc984d281e52db3f2e7a4d88c297ddc62fe221cd2",
+        "0c279685e8547e8c4822b2f98e18ff2c4d2ec208060fef53a6a278dd6d696d10"
+      ]
+    },
+    {
+      "id": "copper",
+      "title": "Copper’s long way round",
+      "stageCount": 4,
+      "orderedCaptionSha256": [
+        "5371540a8b75a749d56dd79da62e58a51990682015f031089e1d8e7461bcb43e",
+        "bf13ab831403192bd7278b4cad1c23be3e4333ad2f234f914a433076cbac721b",
+        "9f95a013797ae29b40b8351d9c80b44037fca87eb9db221bca4023a4ece854b9",
+        "a559929d3622383f51e824ad88e576e2f991979e7af192d7a7f3aad07ab7620f"
+      ]
+    },
+    {
+      "id": "redsea",
+      "title": "When the Red Sea closes",
+      "stageCount": 4,
+      "orderedCaptionSha256": [
+        "6e6952d6ad63813aa47e26a4b9c2d1c113704f3903b839e16ca3ec59d9b46c67",
+        "599fad53b5875c121e35b03ef856d69e23e96c7603ff71d90eb7719387af415f",
+        "6d6678e9f837cc6b2513a33063fd9593b809fad57936587b098582a5a9208130",
+        "76a14b9a4d82b01be85b918e8e2c09cbb43e62233c5f310852916f31f9c837cf"
+      ]
+    },
+    {
+      "id": "chip",
+      "title": "A chip’s journey",
+      "stageCount": 7,
+      "orderedCaptionSha256": [
+        "fd87fee4d1a3494e9aff24955ecc85320bca3d6745f302d088acda0fb309d22e",
+        "16f3c5161161784e837a2e884e5282c85c23704fdd136ff936b967a0e2418b23",
+        "c75aafd36f61e0943cfaef4e0de00a6002c326cc611a214b7214ccac05fb48a4",
+        "996e472e3ce2c9d2b68fd3ae98a6d08e8cabd82579fc546952242b86cfc71e30",
+        "1a3974b315f648fc9362cb761e12b68931c8c7c9b27aab024f8ac182abc12ee9",
+        "10a9b3df6cae19d2d538ff964ec8501dec42d85c9f2d2a68be34f4fe4811404d",
+        "b5413c5df27b960cfb59e720e9c861421d1025878a0f121187fb7b639af8c2d6"
+      ]
+    },
+    {
+      "id": "choke",
+      "title": "The narrow places",
+      "stageCount": 8,
+      "orderedCaptionSha256": [
+        "b03836d388aecea9495f4d3110c57f5747b51491d1da291719ff3be994446738",
+        "c3a5588b848f9892ae6e3e23a6eb8a900149c93a8677a34fd6f7b6c854eda332",
+        "2083f99b7c9a93e3f334b70a8695d497ddfe843378dfb1487d30611c28aa9ef7",
+        "8841f48fe8f01727843679c48cb49f936069d387a0c3e114061c35ee6fb0641d",
+        "970685baac758c17dfe0276bdf9cd6249d4f01da64887895c1ea819133934b0d",
+        "a4d469336d70717b671ca80702a9ce4e26678ebf2f2377a1290a4aa95c12431b",
+        "c41848cc70c5fbf260306707b909d9a3ec0ac0775f957e540cad6dad49e2c61d",
+        "242d5372805cc3ad1a6066108e4105781dab4530755ab95ca6c2a287d2e9673e"
+      ]
+    },
+    {
+      "id": "iceland",
+      "title": "Iceland: power, metal and data",
+      "stageCount": 7,
+      "orderedCaptionSha256": [
+        "e8696ee897fdc83e2ab354ef7fc77754b71b5dac187924181d0620d8b50354a3",
+        "6af3392a31280aa941e5f7dc2d70100627bf5b6916a7f16f588c6a2b124f8b83",
+        "bb3abd341467646d88d6d6866d96677cb1481e163628f85893df199c5b4f5c3e",
+        "28332215b4e8735f811a857c351e72af2df382d5efeb12561c9c365657c1a350",
+        "e5646a33df4c7c7cca3e1acbed5bb8a611dcf531186e18712e487eb81f256feb",
+        "aca0d48da11099b0aeacc9b4ee12d356dec3d8e9ac285f1c5aebd8ac584e1cb9",
+        "3bcdbc9491067a3430d53ba662e6baebc70d2361e5292dab4860646ed904f1ce"
+      ]
+    },
+    {
+      "id": "heat",
+      "title": "The heat we throw away",
+      "stageCount": 6,
+      "orderedCaptionSha256": [
+        "a7593cfc517eaaba7d8e13f153dbe45d4eb98248825f38b4f937ab7cea6c7baa",
+        "0f142752db8fc430ba5731a5a12ffafda38e735e77c874a9cc933fa875b2cd75",
+        "c783070ab86b884a8764a89d0e86935002caea781373dab04f67d93c4819d08f",
+        "91469f80523faa8fe521154a00eef5ff7245b2dcf85269333d64eb238a20ce12",
+        "d328841712019f009d4d19bb1548f4cfd3d19837017e8189315249e63d856b39",
+        "b96d10365200276c56049291c600f611dfa6aa89fae80da5b9763e95b83608ed"
+      ]
+    },
+    {
+      "id": "capetown",
+      "title": "Where Africa’s cloud comes ashore",
+      "stageCount": 6,
+      "orderedCaptionSha256": [
+        "50c4fbb1fb33aac48a1c47b36221150c27b85c2f145003903eedb887da76c32f",
+        "982049c6e2a08e0c55ebfc2180291955fb9e61c68644f91d2eed3193f871df6c",
+        "2c6f54a21a4204bdce48f6577bafbb5e821d4260e8a5f39804dcf70ff412f021",
+        "15dac6a4d58786035ee44c05b7a5e013c2e62a93619db95adaa3a3d34e7ba7d9",
+        "b371ba2739336c84e2fd1c215a8d0a89a1d166e831b70a53d1e6a23dea34e59b",
+        "b6bcf2aee2eee13bf1cd2fd16a24e72ae4464e099f3f21318767bc11eb3dc6f9"
+      ]
+    }
+  ],
+  "additionalEnglishViews": [
+    {
+      "url": "https://compute.snowpod.eu/",
+      "finalUrl": "https://compute.snowpod.eu/",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 2929,
+      "sha256": "d515eefc8a138584bbcf397d18c90260ca0194c095451c16f88a2b14bada0e01",
+      "scopeClassification": "COMPUTE_OFFER_WORKFLOWS",
+      "candidateRequirementIds": [
+        "C02",
+        "C03",
+        "C05"
+      ]
+    },
+    {
+      "url": "https://compute.snowpod.eu/about/",
+      "finalUrl": "https://snowpod.eu/about/",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 2525,
+      "sha256": "e04b2a4a8b8648472975a390680db856ac7ced5dc9dd21aa57be7d4300469cba",
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
+    },
+    {
+      "url": "https://compute.snowpod.eu/blog/",
+      "finalUrl": "https://snowpod.eu/blog/",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 2360,
+      "sha256": "d39ed87ab93aa6cf713b8ea8774ba63d47a0608f91a53154e1b2dfdbb910c65b",
+      "scopeClassification": "ARTICLE_DISCOVERY_INDEX"
+    },
+    {
+      "url": "https://compute.snowpod.eu/contact/",
+      "finalUrl": "https://snowpod.eu/contact/",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 646,
+      "sha256": "f74030b8cb9d1276830fa73ebf407c9fdc99857c4a05d995da9160965b6704f9",
+      "scopeClassification": "CONTACT_OR_INTAKE_CONTEXT",
+      "candidateRequirementIds": [
+        "C01"
+      ]
+    },
+    {
+      "url": "https://compute.snowpod.eu/specifications/",
+      "finalUrl": "https://snowpod.eu/specifications/",
+      "htmlLang": "en",
+      "http": 401,
+      "characters": 563,
+      "sha256": "de107f64ac939f51f3b055c59c56df747dee6a7a32e74be234c6b6456b181a8d",
+      "scopeClassification": "ACCESS_CONTROLLED",
+      "candidateRequirementIds": [
+        "R20",
+        "CUR10"
+      ]
+    },
+    {
+      "url": "https://power.snowpod.eu/snow.html",
+      "finalUrl": "https://snowpod.eu/",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 688,
+      "sha256": "a99959c73735d6701c012fb0d8174d45c692a046f90ac086b34f102e7afb32aa",
+      "scopeClassification": "MISSION_AND_DISCOVERY",
+      "candidateRequirementIds": [
+        "R01",
+        "R04",
+        "R17"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/",
+      "finalUrl": "https://snowpod.eu/careers/apply/",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 757,
+      "sha256": "d0d684c9d536ca6f8881328955d6bcc32e51e82dd5bb5a751b6b04248fb530d3",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=clinical-lead",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=clinical-lead",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 860,
+      "sha256": "6e0799f55ca3fcf56c4644a01220d5282d09e3cff10f393d5e9fe3f7dafa66ae",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=compute-sales-lead",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=compute-sales-lead",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 800,
+      "sha256": "aeef53768b7b0587a4d48d3860ab8cae53b17f2ea20be62e70e220058c73003d",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=controls-engineer",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=controls-engineer",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 838,
+      "sha256": "3500ac6bf35d634eda6f8c20a5a23bda3846593b6f6fd511c6b91e2383138bf7",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=data-centre-technician",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=data-centre-technician",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 817,
+      "sha256": "532cc8615acbf2ccc20cb00d11a3bf80f0514964bbd634c955572f90f2fe1f71",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=electrical-engineer",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=electrical-engineer",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 818,
+      "sha256": "b7557589e5d8d794ba1ef736b6b63ed727d82107b74e0398e37220094b5bd40b",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=farm-partnerships-lead",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=farm-partnerships-lead",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 807,
+      "sha256": "bd0685fe5303238f61665453dd167b02d3772df214b01899f3fb52aa40c5c307",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=finance-and-procurement",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=finance-and-procurement",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 810,
+      "sha256": "fbb74d36e0757bd4eafd8bb7d52b995f30176f938852a2e2431e462b74d7d95d",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=fish-processing-engineer",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=fish-processing-engineer",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 902,
+      "sha256": "eaf9b1bfab3f61de839d16ee491e5e47435906c60be82f0cc5af9b850650f57c",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=gpu-platform-engineer",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=gpu-platform-engineer",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 812,
+      "sha256": "84c2157097edce5220f0a5fbf6ef2d9b2f78f0b49e26447de5fe8eec46fe6f75",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=heat-and-water-engineer",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=heat-and-water-engineer",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 846,
+      "sha256": "e707922193ec499f1a2cf5d6364bb9d1f92b31fbf8d1fc9a24a5d5ed7a81e068",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=industry-partnerships-lead",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=industry-partnerships-lead",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 855,
+      "sha256": "277ff7905d9a67ba2309a28541d13ce2be3bcd0f36c66d48d3b619885c1f2d20",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=machine-learning-engineer",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=machine-learning-engineer",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 836,
+      "sha256": "987edbf98c2e80355593218d81fe3d30e0ebd24fdd24ab70f3f7f16da26f2df7",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=mining-engineer",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=mining-engineer",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 887,
+      "sha256": "4d2ee1206b6b3485c6198a24429ad4fb6546d6250b5d29d8f48d45a521f6f95d",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=network-engineer",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=network-engineer",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 793,
+      "sha256": "174518ff4bc0d1e3e089b3db9398a63b2160e23e1bc24518dd8f4b17cacf8745",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=people-coordinator",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=people-coordinator",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 810,
+      "sha256": "6190c40a3f520998857c8f47ff164d0b3b7f84c2094f7e5640db84319e28a4ca",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=pod-site-lead",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=pod-site-lead",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 787,
+      "sha256": "a6bed336793337ed82d47c1b6f2f111c62a952cd31f665d185067a650fb1a51a",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=robotics-engineer",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=robotics-engineer",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 857,
+      "sha256": "4d9b5026dfc5caf80eccad8add7def526c9a45189c63784779511f1b564cfea5",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=security-and-compliance-lead",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=security-and-compliance-lead",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 842,
+      "sha256": "c0d1df64d78c55590c7a0995f82ee979f204cecb37a99f68cc569086c4aaa18c",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/compute/",
+      "finalUrl": "https://compute.snowpod.eu/",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 755,
+      "sha256": "444d2336fb50cfa6a69f55a7585e45cd5f8fe062cc57bb3198c4f55d6bcfa4d1",
+      "scopeClassification": "COMPUTE_OFFER_WORKFLOWS",
+      "candidateRequirementIds": [
+        "C02",
+        "C03",
+        "C05"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/contact/?topic=student",
+      "finalUrl": "https://snowpod.eu/contact/?topic=student",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 658,
+      "sha256": "c7a913d35bbeca600a91f12212e9df95107b80f2e92d275ee99cd0a7eaa3a718",
+      "scopeClassification": "CONTACT_OR_INTAKE_CONTEXT",
+      "candidateRequirementIds": [
+        "C01"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/specifications/privacy/",
+      "finalUrl": "https://snowpod.eu/specifications/privacy/",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 4966,
+      "sha256": "a34fe2d342f92c3c9c6e30d5546fe558818928d4d42574ef84263122dd426bba",
+      "scopeClassification": "PRIVACY_AND_DATA_HANDLING_CONTEXT",
+      "candidateRequirementIds": [
+        "C06",
+        "R16"
+      ]
+    }
+  ],
+  "requestedIcelandicViews": [
+    {
+      "url": "https://compute.snowpod.eu/",
+      "finalUrl": "https://compute.snowpod.eu/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 846,
+      "sha256": "c6fd320705f79f6321c9367745a2f4906d00a0412432e28678a948f25213cfd6",
+      "scopeClassification": "COMPUTE_OFFER_WORKFLOWS",
+      "candidateRequirementIds": [
+        "C02",
+        "C03",
+        "C05"
+      ]
+    },
+    {
+      "url": "https://compute.snowpod.eu/about/",
+      "finalUrl": "https://snowpod.eu/about/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 2767,
+      "sha256": "31cf814fcbfbf1eb0b441356e620f9d9f73be9f6cf2f16d601b6f5320502c271",
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
+    },
+    {
+      "url": "https://compute.snowpod.eu/blog/",
+      "finalUrl": "https://snowpod.eu/blog/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 2463,
+      "sha256": "9ed3d3239c70b8385d9c4765726ba41ca4ce491ef36442026b477b4307f56970",
+      "scopeClassification": "ARTICLE_DISCOVERY_INDEX"
+    },
+    {
+      "url": "https://compute.snowpod.eu/contact/",
+      "finalUrl": "https://snowpod.eu/contact/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 705,
+      "sha256": "e5977e7e10851ac13175c39b9ff78b5088843cf734df12ec0ba4ed23cdde7274",
+      "scopeClassification": "CONTACT_OR_INTAKE_CONTEXT",
+      "candidateRequirementIds": [
+        "C01"
+      ]
+    },
+    {
+      "url": "https://compute.snowpod.eu/specifications/",
+      "finalUrl": "https://snowpod.eu/specifications/",
+      "htmlLang": "en",
+      "http": 401,
+      "characters": 563,
+      "sha256": "de107f64ac939f51f3b055c59c56df747dee6a7a32e74be234c6b6456b181a8d",
+      "scopeClassification": "ACCESS_CONTROLLED",
+      "candidateRequirementIds": [
+        "R20",
+        "CUR10"
+      ]
+    },
+    {
+      "url": "https://power.snowpod.eu/snow.html",
+      "finalUrl": "https://snowpod.eu/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 706,
+      "sha256": "819acba77ecf3188bf7eb8a62033a7849d5683e8eceea09fd31794d8546872b8",
+      "scopeClassification": "MISSION_AND_DISCOVERY",
+      "candidateRequirementIds": [
+        "R01",
+        "R04",
+        "R17"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/",
+      "finalUrl": "https://snowpod.eu/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 706,
+      "sha256": "819acba77ecf3188bf7eb8a62033a7849d5683e8eceea09fd31794d8546872b8",
+      "scopeClassification": "MISSION_AND_DISCOVERY",
+      "candidateRequirementIds": [
+        "R01",
+        "R04",
+        "R17"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/about/",
+      "finalUrl": "https://snowpod.eu/about/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 2767,
+      "sha256": "31cf814fcbfbf1eb0b441356e620f9d9f73be9f6cf2f16d601b6f5320502c271",
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/about/aditya-samant/",
+      "finalUrl": "https://snowpod.eu/about/aditya-samant/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 394,
+      "sha256": "1f85626cc8bed4e3032f1051b7cf5d97012c8b11d57d06d4b4f427a688633237",
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/about/asdis-agla-brynjolfsdottir/",
+      "finalUrl": "https://snowpod.eu/about/asdis-agla-brynjolfsdottir/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 1527,
+      "sha256": "d8b454cc173fab8757a9a5d94a4a11ff8ce6650eb59ea1bddabde0f7e5a238cb",
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/about/girish-nallan-chakravathy/",
+      "finalUrl": "https://snowpod.eu/about/girish-nallan-chakravathy/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 915,
+      "sha256": "00c9d722f988770f288a0762de29480370698eacd8d2fa247806ef3b02f5f132",
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/about/sara-romac/",
+      "finalUrl": "https://snowpod.eu/about/sara-romac/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 833,
+      "sha256": "a455048a0cab820678e6b37cff6f6ceb2a217c530238ae985b83f3a616cd31ee",
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/about/simon-allen/",
+      "finalUrl": "https://snowpod.eu/about/simon-allen/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 1342,
+      "sha256": "ddd8d0e3896c22792b24603b9a3e8d3a04c4c8c6cc1ad91a8ef1fa55a7341f80",
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/about/tshimega-molefe/",
+      "finalUrl": "https://snowpod.eu/about/tshimega-molefe/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 225,
+      "sha256": "6978972fbe8e57e7e3daa3b49b43e7445bdb746bad41cadd78e562c9fe9e85af",
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/blog/",
+      "finalUrl": "https://snowpod.eu/blog/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 2463,
+      "sha256": "9ed3d3239c70b8385d9c4765726ba41ca4ce491ef36442026b477b4307f56970",
+      "scopeClassification": "ARTICLE_DISCOVERY_INDEX"
+    },
+    {
+      "url": "https://snowpod.eu/blog/african-solarpunk/",
+      "finalUrl": "https://snowpod.eu/blog/african-solarpunk/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 31324,
+      "sha256": "1384b7c42ef25e2ea810c6bf34b12541de68cefeda35fcbd66e60ba4918659c4",
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H000"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/blog/agriculture-intelligence-xs/",
+      "finalUrl": "https://snowpod.eu/blog/agriculture-intelligence-xs/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 2164,
+      "sha256": "e8e9947a3d13daf1b39892b3efd2c9369bf3434e6fe0ff627943adffddc2709c",
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H003"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/blog/agriculture-intelligence/",
+      "finalUrl": "https://snowpod.eu/blog/agriculture-intelligence/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 4027,
+      "sha256": "1134c27ee334ad09d237c30fc0c1f97fcfe8cf857bd54e1caf20d38467ebaa11",
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H002"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/blog/applied-ai-in-a-vet-clinic/",
+      "finalUrl": "https://snowpod.eu/blog/applied-ai-in-a-vet-clinic/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 10366,
+      "sha256": "0d81964278e9f8404a143b0190e8f16c9456709d7970d9645df26521b4ca587b",
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H009"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/blog/applied-ai-to-africas-mines/",
+      "finalUrl": "https://snowpod.eu/blog/applied-ai-to-africas-mines/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 44989,
+      "sha256": "6ed7c95ff9902ab5e5ecbe89cacf5eb4dc15a0addbb1fb2e1c014ee0065f33ff",
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H008"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/blog/applied-robotics/",
+      "finalUrl": "https://snowpod.eu/blog/applied-robotics/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 6490,
+      "sha256": "da231ace941bc8b41abff7b8a009441e35fbd91d6e3dfd795c513c793628d0a5",
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H007"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/blog/icelandic-solarpunk/",
+      "finalUrl": "https://snowpod.eu/blog/icelandic-solarpunk/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 8900,
+      "sha256": "99eb65b385f6dc58eb93fd4966077841437a99d95f6b9890c9bc54f68785a1fa",
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H005"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+      "finalUrl": "https://snowpod.eu/blog/lessons-from-life-on-earth/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 12086,
+      "sha256": "7dbf653a1ec745449a6e4ccca509adeff3ac04bf2f43c0edb41be13d78a99112",
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H006"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/blog/the-bambahus/",
+      "finalUrl": "https://snowpod.eu/blog/the-bambahus/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 9079,
+      "sha256": "ac078821ff7f21d3f76e870b533760f04ae95191a61294825bbd3ad1279309b5",
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H004"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/blog/you-are-the-oil/",
+      "finalUrl": "https://snowpod.eu/blog/you-are-the-oil/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 38228,
+      "sha256": "775cef6ad5c8cc22a674812b4824315b674dca6683c9a74a037d633f90e00467",
+      "scopeClassification": "ARTICLE_REQUIREMENT_FAMILY",
+      "candidateRequirementIds": [
+        "H001"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/careers/",
+      "finalUrl": "https://snowpod.eu/careers/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 4758,
+      "sha256": "a97d745f3470fc7187dbc5741b2d6f94f1edc6a4b33d5ae3b865ae6f307812b2",
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/",
+      "finalUrl": "https://snowpod.eu/careers/apply/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 831,
+      "sha256": "0c520e8bac8082790681ea41a5a6c40ad609f16070693e3dd98c52d24d393756",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=clinical-lead",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=clinical-lead",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 1009,
+      "sha256": "e32f75b78a36b52848f0f6ecc9d35b101c7853d240c2e985238a95585d2b1bc5",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=compute-sales-lead",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=compute-sales-lead",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 896,
+      "sha256": "11549f62e64e982f6663d7b2827a280d143dc94ce5265e91270ccf2b9732e5eb",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=controls-engineer",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=controls-engineer",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 932,
+      "sha256": "2815ffc4f0041a67e5edf425b4f5107f5deaed08759de3ce88a4696e0a269c45",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=data-centre-technician",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=data-centre-technician",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 909,
+      "sha256": "f81604f350446791f8b8255de4bbc579148af4f5c75951babcb1857e42e3c650",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=electrical-engineer",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=electrical-engineer",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 904,
+      "sha256": "52ed39cd793e25a3bf5adde50064dbe7d2b012cfeddfaaf731b59dc5742afad9",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=farm-partnerships-lead",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=farm-partnerships-lead",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 881,
+      "sha256": "40b2645ad48d7da754b4e928c2f85e1d63d8ec3fc7ae07f65287de48c146f528",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=finance-and-procurement",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=finance-and-procurement",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 941,
+      "sha256": "9601cf27675855e6b52ae7fc4742fee530ddd93b5ac981397e8323c35f42537c",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=fish-processing-engineer",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=fish-processing-engineer",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 995,
+      "sha256": "e76c1e33ccf5cc9a8b25088ea206a382af0630d6a3ecc0c2f0830c5cde44807d",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=gpu-platform-engineer",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=gpu-platform-engineer",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 917,
+      "sha256": "517ed87e8002f3493692952047b9e3eac0464a267a37b3627c506aede300b9dc",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=heat-and-water-engineer",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=heat-and-water-engineer",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 937,
+      "sha256": "25e8db9ef27fbc9ea38102b37bd06268dd1eca997a5192f0c193639663f8bc8b",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=industry-partnerships-lead",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=industry-partnerships-lead",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 968,
+      "sha256": "310d70b87c66d00fbbddc165ef556e2eece2a9a11c718f88960a42505c65e508",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=machine-learning-engineer",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=machine-learning-engineer",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 913,
+      "sha256": "6593f0fab77dec01b43fb69e413b68cef3993e67adaba5a258aa7e97f14e5e3d",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=mining-engineer",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=mining-engineer",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 1040,
+      "sha256": "ad65eeb82ab6b0bb1f1719fa2608b8565d7d4ed75eb9722239a5a8e3df21ca24",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=network-engineer",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=network-engineer",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 882,
+      "sha256": "ed3e4c78d7be6b3d7d5d4dbaa3f451160c75ec2ca22c8250c020951e1f17ba8c",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=people-coordinator",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=people-coordinator",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 903,
+      "sha256": "6296fe5edbf06292eb10f1ef4e99d39dba54b2b2dd80db47cf42f96569f70572",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=pod-site-lead",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=pod-site-lead",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 903,
+      "sha256": "e65b464083d3ebe84ca30b5f5f22ff5266dd8e30a099d29bf54b4fd816d8e396",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=robotics-engineer",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=robotics-engineer",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 976,
+      "sha256": "962f8004befff6690574b5f8d0b377dde374c6f1679e1a5399c0c3f6b803c6e0",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/apply/?r=security-and-compliance-lead",
+      "finalUrl": "https://snowpod.eu/careers/apply/?r=security-and-compliance-lead",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 939,
+      "sha256": "e3fedd8aa4ea40a7c9a39a2d4c19791836709fcec4cc6bb8b7cc8b18bd7f4787",
+      "scopeClassification": "RECRUITMENT_APPLICATION_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=clinical-lead",
+      "finalUrl": "https://snowpod.eu/careers/role/?r=clinical-lead",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 1836,
+      "sha256": "a0ebd9b59d543823fa65ec9040d12c3ef050c3171e258e5adc17692f283aaf44",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=compute-sales-lead",
+      "finalUrl": "https://snowpod.eu/careers/role/?r=compute-sales-lead",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 1422,
+      "sha256": "713ffeccf09beb7f97cc19788f39cc02584c42bf737c8a9d7752e11aba93e849",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=controls-engineer",
+      "finalUrl": "https://snowpod.eu/careers/role/?r=controls-engineer",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 1904,
+      "sha256": "566fd5d351f0bfe27fa9bf82fdb4a8a4b5ad4ad632f7a22254a35cc64044b0a1",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=data-centre-technician",
+      "finalUrl": "https://snowpod.eu/careers/role/?r=data-centre-technician",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 1558,
+      "sha256": "f216459c1b0a214d6180becba1fc265caac8b6113d58c40519ed995414af03be",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=electrical-engineer",
+      "finalUrl": "https://snowpod.eu/careers/role/?r=electrical-engineer",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 1453,
+      "sha256": "2d8c35dea260532d2f2566eecf14f6904f5581ecfbe3cc945d0bd8653f0d14df",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=farm-partnerships-lead",
+      "finalUrl": "https://snowpod.eu/careers/role/?r=farm-partnerships-lead",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 1423,
+      "sha256": "19ac980cad979a73d38d6532e6ad78131e55ae23a3465f042cc8b8dba8e75ee2",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=finance-and-procurement",
+      "finalUrl": "https://snowpod.eu/careers/role/?r=finance-and-procurement",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 1394,
+      "sha256": "6c43ad6aa07824d19eb9f3cd247a4aac4e93578093fa19dcc6b2844cd244e113",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=fish-processing-engineer",
+      "finalUrl": "https://snowpod.eu/careers/role/?r=fish-processing-engineer",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 1909,
+      "sha256": "457d67a1be9a6adccc1e165a636804db5e1e4f36f89c3d1fb01ee68b2583d7c9",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=gpu-platform-engineer",
+      "finalUrl": "https://snowpod.eu/careers/role/?r=gpu-platform-engineer",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 1471,
+      "sha256": "a3e56e4dea6bc5ba5a5e36a57f3fd9cd11330e3753d94699df86b11aec3bd48e",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=heat-and-water-engineer",
+      "finalUrl": "https://snowpod.eu/careers/role/?r=heat-and-water-engineer",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 1590,
+      "sha256": "e8f14f79e319df4f13411c7790750962a45582fbf4840fae5d99f16506db4a15",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=industry-partnerships-lead",
+      "finalUrl": "https://snowpod.eu/careers/role/?r=industry-partnerships-lead",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 1593,
+      "sha256": "c09a0424da661e7b3c1f1ca2803843c765ef94f54b07cc543eb116d076dc0c49",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=machine-learning-engineer",
+      "finalUrl": "https://snowpod.eu/careers/role/?r=machine-learning-engineer",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 1691,
+      "sha256": "01eb6252f8634d4301f5695194d88318e8fe5c56cef300c876d94ba320beaf83",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=mining-engineer",
+      "finalUrl": "https://snowpod.eu/careers/role/?r=mining-engineer",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 2604,
+      "sha256": "4ee1ce3953da557c8cff42fbaaca0b440b90d4a39bf9c9e9efddd8a9d013de2e",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=network-engineer",
+      "finalUrl": "https://snowpod.eu/careers/role/?r=network-engineer",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 1425,
+      "sha256": "69267d23ae478434fd5ea10815bae79ee28ca3c55a8b888d9fd04228d670f902",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=people-coordinator",
+      "finalUrl": "https://snowpod.eu/careers/role/?r=people-coordinator",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 1808,
+      "sha256": "0a2ca74f4a3fb3788ced3ca581432aa37da476d79fb11986a10c231422ba0c81",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=pod-site-lead",
+      "finalUrl": "https://snowpod.eu/careers/role/?r=pod-site-lead",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 1671,
+      "sha256": "76a28a8f2066a56ca97f2cf58a2de546d3114eedb5ae00a0695fb5e3673cfd86",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=robotics-engineer",
+      "finalUrl": "https://snowpod.eu/careers/role/?r=robotics-engineer",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 1859,
+      "sha256": "97b5afc7a4b6cb6eada0681f4b47c039b61f2172536103404b7899d649296fcf",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/careers/role/?r=security-and-compliance-lead",
+      "finalUrl": "https://snowpod.eu/careers/role/?r=security-and-compliance-lead",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 1442,
+      "sha256": "5a756d5a2d5aec5f81a0a02e3461f54a02e10e484e063e625da880fbfc544849",
+      "scopeClassification": "STAFF_ROLE_BACKGROUND"
+    },
+    {
+      "url": "https://snowpod.eu/compute/",
+      "finalUrl": "https://compute.snowpod.eu/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 846,
+      "sha256": "c6fd320705f79f6321c9367745a2f4906d00a0412432e28678a948f25213cfd6",
+      "scopeClassification": "COMPUTE_OFFER_WORKFLOWS",
+      "candidateRequirementIds": [
+        "C02",
+        "C03",
+        "C05"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/contact/",
+      "finalUrl": "https://snowpod.eu/contact/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 705,
+      "sha256": "e5977e7e10851ac13175c39b9ff78b5088843cf734df12ec0ba4ed23cdde7274",
+      "scopeClassification": "CONTACT_OR_INTAKE_CONTEXT",
+      "candidateRequirementIds": [
+        "C01"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/contact/?topic=student",
+      "finalUrl": "https://snowpod.eu/contact/?topic=student",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 714,
+      "sha256": "c1a35bfaff6f31c85ff4c76889d092775f2eed8bb8195bb829677b2bc5a7e1e9",
+      "scopeClassification": "CONTACT_OR_INTAKE_CONTEXT",
+      "candidateRequirementIds": [
+        "C01"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/specifications/",
+      "finalUrl": "https://snowpod.eu/specifications/",
+      "htmlLang": "en",
+      "http": 401,
+      "characters": 563,
+      "sha256": "de107f64ac939f51f3b055c59c56df747dee6a7a32e74be234c6b6456b181a8d",
+      "scopeClassification": "ACCESS_CONTROLLED",
+      "candidateRequirementIds": [
+        "R20",
+        "CUR10"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/specifications/privacy/",
+      "finalUrl": "https://snowpod.eu/specifications/privacy/",
+      "htmlLang": "en",
+      "http": 200,
+      "characters": 4966,
+      "sha256": "a34fe2d342f92c3c9c6e30d5546fe558818928d4d42574ef84263122dd426bba",
+      "scopeClassification": "PRIVACY_AND_DATA_HANDLING_CONTEXT",
+      "candidateRequirementIds": [
+        "C06",
+        "R16"
+      ]
+    },
+    {
+      "url": "https://snowpod.eu/team/",
+      "finalUrl": "https://snowpod.eu/team/",
+      "htmlLang": "is",
+      "http": 200,
+      "characters": 853,
+      "sha256": "b5c445df03fac20f4b9f4b9a67324b2e86544c90bbde58823243e4f7d74b9687",
+      "scopeClassification": "CORPORATE_AND_TEAM_BACKGROUND"
+    }
+  ],
+  "catalog": {
+    "kinds": 81,
+    "sha256OfSortedPins": "42c16662b75cc84c62240a01d7e15e1f70f9233df3766549d0ad0b4c7db239cb"
+  },
+  "editorAssets": {
+    "https://power.snowpod.eu/persistence.js": "9dced8b0bf8dc5990b9e9955be3f7db26fdc7c6628f7998a4fb4cf94b60e50b6",
+    "https://power.snowpod.eu/pod/catalog.js": "b40948425cfacfaf456491d0e121b6ca97e81da1fe01844d298125932ba3f1f5",
+    "https://power.snowpod.eu/pod/wire.js": "ab047d03e824461ed69bdce2dce10db567d3d15dd17f74c493cfa550230c5492",
+    "https://power.snowpod.eu/pod/part.js": "2677d5476dfcaa344034dfaa1fb97052386dbf1e4d4846469731bffc7a60e810",
+    "https://power.snowpod.eu/components/Wire.js": "a404b30810e0f1de85ddff36bcdfb1b7f22769cfef291c076da9e9d748e7110c",
+    "https://power.snowpod.eu/pod/manual/index.js": "ae20dfde4968fa45c3718a1ef4a83fc46e19e699444bfbe86c7a2996c211ab0a",
+    "https://power.snowpod.eu/pod/manual/panel.js": "1b291851d8af0a77e95a3352e6c8689590743b6312a34e862fef27d80a75ff0a"
+  },
+  "actualNativeSamples": [
+    {
+      "profile": "40",
+      "app": "snow-silicon",
+      "schema": 3,
+      "captureTimeFromEditor": "2026-12-09T18:32:56.112Z",
+      "sha256": "8fd3c58c8576a50cb31e12b79b3a871fc7c7bb29066af2328be56959da49e886",
+      "bytes": 94650,
+      "parts": 142,
+      "annotations": 20,
+      "wires": 299,
+      "endpointReferencesResolved": 598
+    },
+    {
+      "profile": "xs",
+      "app": "snow-silicon",
+      "schema": 3,
+      "captureTimeFromEditor": "2026-12-09T18:32:57.220Z",
+      "sha256": "96a683d2b75050a704533ae9a74acc7f1a56a157f1b54aef9e39f93f75de000d",
+      "bytes": 63373,
+      "parts": 111,
+      "annotations": 18,
+      "wires": 181,
+      "endpointReferencesResolved": 362
+    }
+  ],
+  "discovery": {
+    "sitemapXmlHTTP": {
+      "snowpod.eu": 404,
+      "compute.snowpod.eu": 404,
+      "power.snowpod.eu": 404
+    },
+    "addedEnglishProfile": "https://snowpod.eu/about/asdis-agla-brynjolfsdottir/",
+    "profileRelevance": "People operations background. No pod control requirement identified in this page.",
+    "indices": "All IDs in the current Snow Power manual navigation, all ten Harvest article links, team/career links from the public indices, all eight visible guided tours. Additional English views cover linked application forms, access/privacy notices, public editor attribution, redirects and expanded compute FAQs. No contact or form submission."
+  },
+  "limitations": [
+    "401 responses are supplier access pages; no private engineering contents were inspected.",
+    "The locale column records the language actually served. Some localized pages present English source text. Locale capture is not bilingual equivalence certification.",
+    "Visible text can change with UI mode, selected offer, rendering time and editorial revisions. A false previousTextMatches is a changed snapshot, not by itself a detected technical requirement change.",
+    "Arbitrary map/canvas combinations, every clock frame, third-party links, signed-in accounts and unlinked pages are outside this finite inventory. Public topology review does not certify a private installed board or the correctness of its wiring/settings."
+  ],
+  "commercialEvidence": {
+    "renderedOfferChoices": 336,
+    "proof": "evidence/snow-v64/public-compute-offers.json",
+    "requirementIds": [
+      "C02",
+      "C03",
+      "C05"
+    ],
+    "status": "Public rate snapshot and whole-server/colocation choices are reproducible. Existing runtime retains independent contractual, budget and availability controls."
+  },
+  "viewInterpretation": "View-level candidate requirements identify relevant register entries. Recruitment, contact forms, branding and corporate biographies provide context. Translation fingerprints do not independently establish sentence-level equivalence. The commercial price matrix has a separate differential receipt."
+}

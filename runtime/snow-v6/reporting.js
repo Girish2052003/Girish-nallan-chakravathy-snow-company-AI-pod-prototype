@@ -1,4 +1,5 @@
 'use strict';
+const {compareAlarmRows,compareSimultaneousEvents,manualReference}=require('./alarm-order');
 
 // Read-only presentation/accounting helpers for the public Snow Power manual's
 // start-console and start-trend articles (reviewed 2026-12-07). These functions
@@ -41,8 +42,8 @@ function alarmInput(snapshot,quality){
   if(unclassified&&(!idOk(unclassified.id)||!['ACTIVE','INACTIVE','UNKNOWN'].includes(unclassified.status)||unclassified.priority!==null||
     unclassified.uncertain!==undefined&&typeof unclassified.uncertain!=='boolean'))throw Error('REPORT_UNCLASSIFIED');
   return {pod:snapshot.pod,profile:snapshot.profile,at:snapshot.at,quality,
-    alarms:alarms.sort((a,b)=>a.priority-b.priority||a.id.localeCompare(b.id)),
-    unknown:unknown.sort((a,b)=>a.id.localeCompare(b.id)),unclassified:clone(unclassified),
+    alarms:alarms.sort(compareAlarmRows),
+    unknown:unknown.sort(compareAlarmRows),unclassified:clone(unclassified),
     protectiveHold:!!(snapshot.observationHold||snapshot.observationHoldLatched||snapshot.powerHold||snapshot.restartHold)};
 }
 function headerFor(v){
@@ -53,8 +54,8 @@ function headerFor(v){
   const status=counts.P1?'Fault':counts.P2?'Degraded':uncertain?'Unknown':v.protectiveHold||v.unclassified?.status==='ACTIVE'?'Degraded':'Normal';
   return {pod:v.pod,profile:v.profile,at:v.at,status,counts,uncertain,observationQuality:v.quality,
     protectiveHold:v.protectiveHold,unknown:clone(v.unknown),unclassified:clone(v.unclassified),
-    alarms:v.alarms.map(a=>({...a,symbol:PRIORITIES[a.priority],priorityText:PRIORITIES[a.priority].text})),
-    mode:'SIMULATION_ONLY',source:{url:'https://power.snowpod.eu/',articles:['start-console','start-trend']}};
+    alarms:v.alarms.map(a=>({...a,manualReference:manualReference(a.id),symbol:PRIORITIES[a.priority],priorityText:PRIORITIES[a.priority].text})),
+    mode:'SIMULATION_ONLY',source:{url:'https://power.snowpod.eu/',articles:['field-alarms','start-console','start-trend']}};
 }
 function alarmHeader(snapshot,{quality='FRESH'}={}){return headerFor(alarmInput(snapshot,quality));}
 function grouped(alarms){
@@ -82,7 +83,11 @@ function createAlarmReporter({state}={}){
     !a.alarmIds.length||a.alarmIds.length>64||new Set(a.alarmIds).size!==a.alarmIds.length||a.alarmIds.some(x=>!idOk(x)||family(x)!==id))throw Error('REPORT_STATE');
   return {
     observe(snapshot,{quality='FRESH',sequence=null}={}){
-      const v=alarmInput(snapshot,quality),encoded=digest(v);
+      const v=alarmInput(snapshot,quality);
+      // The persisted schema-1 snapshot hash predates CTL table sorting.
+      // Keep that canonical encoding so an unchanged replay still deduplicates.
+      const encoded=digest({...v,alarms:[...v.alarms].sort((a,b)=>a.priority-b.priority||a.id.localeCompare(b.id)),
+        unknown:[...v.unknown].sort((a,b)=>a.id.localeCompare(b.id))});
       if(sequence!==null&&(!Number.isSafeInteger(sequence)||sequence<1))throw Error('REPORT_SEQUENCE');
       if(saved.lastSequence!==null&&sequence===null)throw Error('REPORT_SEQUENCE_REQUIRED');
       if(saved.pod!==null&&(saved.pod!==v.pod||saved.profile!==v.profile))throw Error('REPORT_IDENTITY');
@@ -92,7 +97,7 @@ function createAlarmReporter({state}={}){
       const current=grouped(v.alarms),unknown=new Set(v.unknown.map(a=>family(a.id))),next=Object.create(null),events=[];
       const emit=(kind,a,old=null)=>events.push({at:v.at,pod:v.pod,kind,id:a.id,alarmIds:[...a.alarmIds],
         priorityBefore:old?.priority??null,priorityAfter:kind==='CLEARED'?null:a.priority,
-        stageBefore:old?.stage??null,stageAfter:kind==='CLEARED'?null:a.stage,basis:a.basis,
+        manualReference:manualReference(a.alarmIds[0]),stageBefore:old?.stage??null,stageAfter:kind==='CLEARED'?null:a.stage,basis:a.basis,
         symbol:kind==='CLEARED'?CLEARED:PRIORITIES[a.priority],mode:'SIMULATION_ONLY'});
       for(const [id,a] of Object.entries(current)){
         const old=saved.active[id];next[id]={...a};
@@ -124,7 +129,7 @@ function createAlarmReporter({state}={}){
       }
       if(Object.keys(next).length>64)throw Error('REPORT_ALARM_LIMIT');
       saved={schema:ALARM_SCHEMA,pod:v.pod,profile:v.profile,lastAt:v.at,lastSequence:sequence,lastHash:encoded,active:next};
-      return {header:headerFor(v),events,duplicate:false};
+      return {header:headerFor(v),events:events.sort(compareSimultaneousEvents),duplicate:false};
     },
     snapshot(){return clone(saved);}
   };

@@ -1,0 +1,52 @@
+{
+  "schema": "snow.v64-isolated-network-evidence/1",
+  "exercise": "Synthetic Linux network with enrolled BMC and separate OOB/tenant traffic",
+  "runId": 48379282104,
+  "attempt": 1,
+  "jobId": 148572528064,
+  "pullRequest": 7,
+  "event": "pull_request",
+  "gitHubHead": "6f74302eff25db269de23245e0e88ab32488e218",
+  "testedCommit": "b1a2792b58d9ea1053ab1258febc10b4fb02bced",
+  "testedTree": "a261698a106c4b03a2d62db5f59599f2ebdb5025",
+  "status": "PASSED",
+  "hardwareTested": false,
+  "archive": {
+    "artifactId": 16320369589,
+    "name": "snow-network-48379282104-1",
+    "size": 1002,
+    "sha256": "4902191a7d518f8950b75a287f1e0f6352c34f44722a5a2d8e17bf16ecc5ee2b",
+    "members": {
+      "commit.txt": {
+        "size": 41,
+        "sha256": "02a6fefc9fe86690a4e9cf1b02860102b8b9d15b9d9351ae6a4278334e03149a"
+      },
+      "run.log": {
+        "size": 2935,
+        "sha256": "a4a6501136f7d61baa7e456bb86b359a36b0676706f0457e3bb8169d81a65461"
+      },
+      "tree.txt": {
+        "size": 41,
+        "sha256": "ab0e2b0e1a218b2c2d28e883cae5cf94bd2c6d806b7cfd7bb65b5190c5f13736"
+      }
+    }
+  },
+  "sourceSha256": {
+    ".github/workflows/snow-v64-network.yml": "a357653b8c1431794129c0319290ba350a684f580f65b853aef53c04b009e80c",
+    "deploy/snow-v64-network/check.sh": "27fc65d780aa0931a4f316f0cfd13dd9c1c74c9a62095e5cb8a29133a4e6899f",
+    "deploy/snow-v64-network/management.js": "b431ff288ed244342dd6a6691661442c3d347eadc53ee0c7354417ac8fdb0885",
+    "deploy/snow-v64-network/probe.js": "281a8b3b2726c9ee0dbc30989d93a04b0b4664401bedbdd1568cf92e49c37ecb",
+    "runtime/devices.js": "ef63395091b0b5815486943aafca3cbc9e5e5950288a588ae83e67af05d2e662",
+    "runtime/mtls.js": "fdddf15d48f5bb6313a1ddd7c7806273ddd93cf8765b0c7eb7d676d1d0967ef0",
+    "runtime/snow-v6/alarm-observations.js": "1faba2240168f35a8f71049ee8908c3faf70a14cd85eeb83d05a3ee9635acd43",
+    "runtime/snow-v6/alarms.js": "b5bba78481f31bba7d0875418c5f8ea469e7dd61ad3b6416f2de25a8a12b686e",
+    "runtime/snow-v6/ash-reference.js": "54cfca098f69b4c3c3d98fd1182647ba4cb241a71c1dd41be7259d6fbca327fb",
+    "runtime/snow-v6/identity.js": "ab8d5fbca742bda3814172618773fdec564659f464e0a815c198ce406923a835",
+    "runtime/snow-v6/manual-sensors.js": "d40637b3de9e0c9acdb1de7593b87452ac8743c16e5dab3bc38df1855b613a41",
+    "runtime/snow-v6/meter-schema.js": "68936a8f96bb6d06e702b72e79e6ed8c411911cb0c10380e9b7ac141b94c4210",
+    "runtime/snow-v6/model.js": "7c188b84c506c973137e3873fa48b6da91d0529e5dda7df41c161b2ee653ed6b",
+    "runtime/snow-v6/redfish-transport.js": "fb2109704eb6dac2ea2169ca820eb2a4db948d580dec2a51eb12cf24c5bc6943",
+    "runtime/snow-v6/thermal-reference.js": "c8da664a5097631dd0793acb7ed41ada59a014bd5baad674bdf1c34e3538ce8b"
+  },
+  "sourceInventoryScope": "Workflow, network harness and transitive statically named relative CommonJS imports of the harness. Git tree identifies the entire tested checkout."
+}

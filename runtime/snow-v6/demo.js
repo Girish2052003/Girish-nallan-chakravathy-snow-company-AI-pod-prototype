@@ -20,6 +20,7 @@ function demo(){
   event(5,'wan',{fibre:false,cellular:false});
   event(6,'ash',{active:true});
   event(7,'wan',{fibre:true,cellular:true});
+  event(7,'ash',{active:false});event(7,'ash-review');
   event(305,'grid',{up:false});
   event(306,'release',{id:'checkpointed',fixtureStopReceipt:true});
   event(307,'release',{id:'pinned',fixtureStopReceipt:true});

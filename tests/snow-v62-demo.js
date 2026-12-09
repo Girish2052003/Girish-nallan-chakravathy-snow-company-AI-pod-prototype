@@ -5,16 +5,23 @@ const assert=require('node:assert/strict');
 const {runDemo}=require('../runtime/snow-v6/review-demo');
 
 async function main(){
-  const requests=[],originalFetch=globalThis.fetch;
+  const https=require('node:https'),originalGet=https.get,requests=[],originalFetch=globalThis.fetch;
+  https.get=function(options,...args){
+    if(options.path==='/redfish/v1/Systems/bmc-1'){
+      assert.equal(options.host,'127.0.0.1');assert.equal(options.rejectUnauthorized,true);
+      assert.equal(options.minVersion,'TLSv1.3');requests.push({method:'GET',path:options.path});
+    }
+    return originalGet.call(this,options,...args);
+  };
   globalThis.fetch=async(input,options={})=>{
     const url=new URL(typeof input==='string'?input:input.url);
     assert.equal(url.protocol,'http:');assert.equal(url.hostname,'127.0.0.1');
-    assert(['GET','POST'].includes(options.method??'GET'));
+    assert(['GET','POST'].includes(options.method??'GET') || (options.method==='PATCH' && /^\/exercise\/redfish\/v1\/Chassis\/BMC-[1-9]\/Power$/.test(url.pathname)));
     requests.push({method:options.method??'GET',path:url.pathname});
     return originalFetch(input,options);
   };
   let r;
-  try{r=await runDemo();}finally{globalThis.fetch=originalFetch;}
+  try{r=await runDemo();}finally{https.get=originalGet;globalThis.fetch=originalFetch;}
   const result=id=>{const check=r.checks.find(c=>c.id===id);assert(check,id);return check.evidence;};
   assert.deepEqual(r.phases[0].activePods,['XS-01']);
   assert.deepEqual(r.phases[1].activePods,['XS-01','L-02']);
@@ -25,17 +32,31 @@ async function main(){
   assert.equal(result('wan').offline.localAsh,true);
   assert.equal(result('wan').offline.quality,'STALE_OBSERVATION');
   assert(result('wan').replayDidNotDuplicate);
+  assert.equal(result('wan').cellularBudget.firstDelivery.records,2);
+  assert(result('wan').cellularBudget.firstSequenceLag>0);
+  assert.equal(result('wan').cellularBudget.qualityDuringCatchup,'CATCHING_UP');
   assert.equal(result('wan').finalCursor,result('wan').finalHead);
   for(const [mode,readings] of Object.entries(result('telemetry').modes)){
     assert.equal(Object.keys(readings).length,3);
+    assert.equal(readings.bmcHealth.transportSecurity,'REDFISH_MUTUALLY_PINNED_TLS_1_3');
+    assert.equal(readings.bmcHealth.podId,'XS-01');assert.equal(readings.bmcHealth.deviceId,'bmc-1');
     for(const reading of Object.values(readings))assert.equal(reading.usable,mode==='ok');
+  }
+  const capture=result('telemetry').pm01Capture;
+  assert.equal(capture.receipts.length,11);
+  for(const field of capture.fields){
+    const row=capture.receipts.find(r=>r.quantity===field.quantity&&r.channel===field.channel);
+    assert(row);assert.equal(row.value,field.value);assert.equal(row.unit,field.unit);assert.equal(row.configHash,capture.sourceConfigHash);
   }
   assert.equal(result('identity').devices.length,11);
   assert(result('identity').devices.every(d=>d.version===2&&d.oldKeyRejected&&d.currentKeyAccepted));
   assert.equal(result('identity').revokedAfterRestart,11);
-  assert.deepEqual(result('cap').shed.map(s=>[s.at,s.server]),[[17,3],[27,2]]);
+  assert.deepEqual(result('cap').shed.map(s=>[s.at,s.server]),[[377,3],[387,2]]);
   assert(result('cap').perServerCapEvidence.every(c=>c.measuredHardwareMilliseconds===null));
   assert.equal(result('p40').deviceKeys,23);assert.equal(result('p40').oneFeedCaps,0);
+  assert.deepEqual(result('cap').wireCaps.map(r=>r.status),['CONFIRMED','HOLD','CONFIRMED','CONFIRMED']);
+  assert(result('cap').wireCaps.every(r=>r.receipts.length===9&&r.physicalWrites===0));
+  assert(r.plantExercise&&r.protectionExercise);
   const ownership=result('ownership');
   assert(ownership.stoppedBeforeReadback&&ownership.coordinatorRestartPreservedOwnership);
   assert.equal(ownership.destinationCpu.jobs,1);assert.equal(ownership.destinationCpu.multiplyAccumulates,32768);
@@ -84,7 +105,7 @@ async function main(){
   assert.equal(r.requirements[8].cluster,'STILL_OPEN');assert.equal(r.clusterExecuted,false);
   assert(r.cleanup.temporaryStateRemoved);assert.equal(r.cleanup.privateKeysExported,false);
   assert(!JSON.stringify(r).includes('PRIVATE KEY'));
-  for(const route of ['/report','/bridge/observation','/api/dispatch','/api/result','/redfish/v1/Systems/bmcHealth'])
+  for(const route of ['/report','/bridge/observation','/api/dispatch','/api/result','/redfish/v1/Systems/bmc-1'])
     assert(requests.some(r=>r.path===route),route+' was actually used');
   assert(!requests.some(r=>/reset|shutdown|power\/write/.test(r.path)));
   console.log('PASS integrated review demo: one XS + one NOC, then a P40 edge; '+requests.length+' actual loopback HTTP calls');

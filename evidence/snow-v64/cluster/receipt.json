@@ -1,0 +1,28 @@
+{
+  "run": 48379281975,
+  "attempt": 1,
+  "job": 148572526797,
+  "artifact": 16321024312,
+  "prHead": "6f74302eff25db269de23245e0e88ab32488e218",
+  "testedCommit": "b1a2792b58d9ea1053ab1258febc10b4fb02bced",
+  "tree": "a261698a106c4b03a2d62db5f59599f2ebdb5025",
+  "artifactSha256": "37837f047d20836586da8a22e42d59fa108e9565d3acb39c1e31dc265a87e8e2",
+  "artifactBytes": 188363,
+  "archiveMemberCount": 21,
+  "verifiedClusterFileHashes": 20,
+  "verifiedSourceFileHashes": 1183,
+  "selectedRawFiles": {
+    "acceptance/nodes-during-loss.json": {
+      "savedAs": "nodes-during-loss.json",
+      "sha256": "2b795f24fc4fa3dfb2dd218abbdf163c4694e00ffbba28491005fa2315969f91"
+    },
+    "acceptance/result.json": {
+      "savedAs": "result.json",
+      "sha256": "8a770263a867879eca32f29585926c60a09cce800c06f85805f57edcd273f721"
+    },
+    "ci-result.json": {
+      "savedAs": "ci-result.json",
+      "sha256": "2eae295ff875a55f5475e021827fdd0228efd1b94c446f1ea9ae56979ebfe276"
+    }
+  }
+}

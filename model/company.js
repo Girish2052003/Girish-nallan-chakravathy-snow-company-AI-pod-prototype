@@ -1,5 +1,5 @@
 /* Independent company-wide simulation extension. No physical or tenant system I/O. */
-(function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory();else root.NexusCompany=factory();})(typeof globalThis==="undefined"?this:globalThis,function companyModule(){
+(function(root,factory){if(typeof module==="object"&&module.exports)module.exports=factory(require("./snow-power"));else root.NexusCompany=factory(root.NexusSnowPower);})(typeof globalThis==="undefined"?this:globalThis,function companyModule(snowPower){
 "use strict";
 const EEA=new Set("AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO".split(" "));
 const int=(n,min=0)=>Number.isSafeInteger(n)&&n>=min;
@@ -159,13 +159,20 @@ function createPlatform(){
    need(!hosts.some(x=>x.id===form.id),"HOST_DUPLICATE");const h={id:form.id,pod:form.pod,areaM2:form.areaM2,power:form.power,heating:form.heating,crops:copy(form.crops),state:"SURVEY_REQUIRED",synthetic:true};hosts.push(h);auditEvent("HOST_SCREENING","farm-fixture",h.id);return copy(h);}
  function importCircuit(a,doc){
    actor(a,"ELECTRICAL_REVIEWER","engineering-fixture");
+   if (doc?.app === "snow-silicon") {
+     const summary = snowPower.review(doc);
+     const review = {...summary, revision:"EDITOR-"+(circuits.length+1), sourceFormat:summary.format};
+     circuits.push(review);
+     auditEvent("CIRCUIT_REVIEW","engineering-fixture",review.revision);
+     return copy(review);
+   }
    need(doc&&doc.format==="NEXUS_NEUTRAL_CIRCUIT_1"&&doc.synthetic===true&&label(doc.revision)&&label(doc.sourceRef)&&Array.isArray(doc.nodes)&&doc.nodes.length>0&&doc.nodes.length<=100,"CIRCUIT_FORMAT");
    const known=new Map();for(const n of doc.nodes){need(n&&label(n.id)&&!known.has(n.id)&&["SUPPLY","FEEDER","POD"].includes(n.kind)&&typeof n.capKW==="number"&&Number.isFinite(n.capKW)&&n.capKW>=0,"CIRCUIT_NODE");known.set(n.id,n);}
    for(const n of known.values()){const parent=known.get(n.parent);need(n.kind==="SUPPLY"?n.parent===null:n.kind==="FEEDER"?parent?.kind==="SUPPLY":parent?.kind==="FEEDER","CIRCUIT_TOPOLOGY");}
    const c={revision:doc.revision,sourceRef:doc.sourceRef,nodes:copy(doc.nodes),state:"REVIEW_REQUIRED",writesAllowed:false,sourceFormat:"NEUTRAL_FIXTURE_NOT_SNOW_NATIVE"};circuits.push(c);auditEvent("CIRCUIT_REVIEW","engineering-fixture",c.revision);return copy(c);
  }
  function status(a){const t=tenantOf(a?.tenant);need(t&&a.role==="OWNER","ACTOR_SCOPE");return copy({time,models:models.filter(m=>m.tenant===t.id),reservations:reservations.filter(r=>r.tenant===t.id),usage:usage.filter(u=>u.tenant===t.id),audit:audit.filter(e=>e.tenant===t.id)});}
- function operatorView(){return copy({time,models:models.map(({id,tenant,profile,site,state,deadline})=>({id,tenant,profile,site,state,deadline})),reservations:reservations.map(({id,tenant,site,kind,state})=>({id,tenant,site,kind,state})),hosts,circuits:circuits.map(({revision,state,writesAllowed})=>({revision,state,writesAllowed})),offers,audit});}
+ function operatorView(){return copy({time,models:models.map(({id,tenant,profile,site,state,deadline})=>({id,tenant,profile,site,state,deadline})),reservations:reservations.map(({id,tenant,site,kind,state})=>({id,tenant,site,kind,state})),hosts,circuits:circuits.map(({revision,state,writesAllowed,sourceFormat,parts,annotations,wires})=>({revision,state,writesAllowed,sourceFormat,parts,annotations,wires})),offers,audit});}
  // Demo-only consent withdrawal holds active work; regrant does not automatically resume it.
  function setGrant(id,grant){const t=tenantOf(id);need(t&&typeof grant==="boolean","GRANT");t.grant=grant;auditEvent("SYNTHETIC_CONSENT_CHANGE",id,String(grant));if(!grant)for(const m of models.filter(x=>x.tenant===id&&["QUEUED","TRAINING","CANDIDATE","VALIDATED"].includes(x.state))){m.state="HELD";auditEvent("CONSENT_HOLD",id,m.id);}}
  function setOffer(id,eligible){const s=siteOf(id);need(s&&typeof eligible==="boolean","OFFER");s.eligible=eligible;auditEvent("SYNTHETIC_OFFER_CHANGE","fleet-fixture",id);if(!eligible)for(const m of models.filter(x=>x.site===id&&x.state==="TRAINING")){m.state="HELD";auditEvent("TRAINING_HELD",m.tenant,m.id);}}

@@ -1,0 +1,48 @@
+# Air and heat recovery exercise
+
+Run `node tests/snow-v64-plant.js`. The [plant observer](../runtime/snow-v6/plant-observer.js) exports `runPlantExercise()` and six read-only functions used by the exercise. Each result identifies its basis and field status. Heat balance inputs represent simultaneous synthetic observations. Missing, invalid, future or stale input withholds the affected balance. The available dry-cooler capacity is an explicit scenario input at the stated ambient temperature. Local mechanical motion, protection and transfer remain subject to the [field gates](snow-v62-field-gates.md).
+
+| Requirement | Observable result | Boundary |
+| --- | --- | --- |
+| W17 | Each intake closure episode retains the first observed demand and blade readback. An open intake at 20 s is a violation. First seeing a closed blade later gives an indeterminate deadline. A separate return-damper readback checks spring-open operation on loss of power. | A known fault among missing independent signals still starts an episode. Unknown demand interrupts timing evidence. The 20 s deadline applies to MD-01. |
+| W19 | CDU-01 offers heat to a circulating farm loop. CDU-02 may send the rest to available forced dry cooling. Either unit can circulate TCS. Losing both leaves all supplied liquid heat unremoved. | This steady snapshot accounts for residual kW. A separate busy-rack interval trace holds a synthetic trip after more than 10 continuous seconds without flow. Missing intervals break continuity. Temperature evolution, physical trip times and plate efficiency require more evidence. |
+| W20 | Greenhouse area, heat loss and temperature difference determine demand. Pipe loss, delivered crop heat, separate farm-owned backup and unmet demand remain visible. Pump-off yields zero transfer. | At zero demand, an explicitly circulating hot pipe may still lose heat. With the pump off, the complete liquid load is available for rejection. The fixture never energizes a farm pump. |
+| W21 | HM-01 requires power and at least one of two pumps. Mixed supply has a 20 °C floor and respects ambient. IRC heat reaches the shared glycol loop upstream of the trim exchanger. With both pumps lost, the reference credits zero glycol transfer. | The exercise credits forced rejection only. Passive residual cooling with failed fans and the installed capacity curve need measurement. |
+| W23 | The existing P40 thermal reader evaluates strict room thresholds at 29, 32, 40 and 45 °C. Room priority and local protection ranges remain separate from any measured device action. A separate sampled timeline implements the editor's stepped thermal cap. | The manual's TCS illustration uses 9/7 kW. The public executable instead reduces 11.67 kW by 15% each step, with a 2 kW floor. These outputs retain separate identities. The manual locates shutdown at 60 °C, while the editor's server trip predicate uses strictly greater than 60 °C for a busy server. The interval observer exposes both at the boundary. Installed readbacks remain necessary. |
+| W24 | An XS house accepts warm air only in its 900 mm centred, unenclosed reference geometry, with an independent extractor supply. Flow is bounded by the 2,000 m³/h fan and available exhaust. Capture is bounded by demand, exhaust energy and temperature difference. | An invalid geometry produces an unavailable capture estimate. The calculation does not predict actual installed efficiency or a water store. |
+| XS BMS sensor dependencies | The existing fourteen-tag normalizer provides capture quality, units and age. Three usable rack inlets yield the coldest inlet. Aisle pressure enables the unobstructed fan reference. Outside temperature and humidity support the storm weather predicate. TT-131 below 10 °C indicates heater demand. | The public editor models unobstructed fan demand using a flow proxy. It provides no measured pressure-loop tuning. Missing feedback remains unknown; local fail-safe thermostat operation requires its own readback. |
+
+## Source identity
+
+Read on 9 December 2026. Hashes identify the downloaded public assets. Article identifiers come from the public manual index. The checked repository contains source locators, not copies of the website's text.
+
+| Public source | Identifiers | SHA-256 |
+| --- | --- | --- |
+| [P40 and XS heating manual](https://power.snowpod.eu/pod/manual/pod40.js) | p40-01-liquid, p40-02-cdus, p40-03-hveragerdi, p40-04-glycol, p40-05-air, heat-bambahus | `13c01cc14ad25e8bff7138fdcfce09f0d4eb766f2668a4424048dc9c30b1dd7f` |
+| [XS manual](https://power.snowpod.eu/pod/manual/path.js) | path-09-air, path-10-bms | `c4800e4e4b98bad46004f67ef58fbfe53f4ec9a1633d5a329adaeb8d73c027e2` |
+| [Equipment catalogue](https://power.snowpod.eu/pod/catalog.js) | MD01, MD02, MD04, CDU_FARM, CDU_GLY, HM01, IRC, DC01, FARM_PIPE, GH_WATER, BAMBAHUS | `b40948425cfacfaf456491d0e121b6ca97e81da1fe01844d298125932ba3f1f5` |
+| [Public educational solver](https://power.snowpod.eu/pod/solver.js) | XS airflow/mixing, storm and power-room heater, Bambahús capture, hydronic L.capKW | `1cc71dcc36681c29e8b8d39584e488413fc07949d7ef0c76ab24035e8c3268ba` |
+
+## Executable obligations
+
+For an accepted synthetic capture, liquid input equals crop delivery + buried-pipe loss + dry rejection from the trim CDU + unremoved liquid heat. Air input equals rejected air heat + unremoved air heat. Demand equals crop delivery + backup + unmet demand. Each term is non-negative. Across 3,840 input combinations, the test independently recomputes these balances and checks pump, CDU, cooler, fire and ambient restrictions. It also checks 135 damper threshold combinations and 144 extractor combinations. Separate cases examine lost evidence, thermal thresholds, clock order, cap cadence and current sensor channels. This discrete exploration applies to the enumerated inputs and observations.
+
+The protections in the existing runtime stay under local authority. This exercise cannot reset a latch, send an actuator command, train a model, change the CPU owner, or create evidence of operation on real equipment.
+
+## Compare with the executable public editor
+
+[The recorded comparison](../evidence/snow-v64/editor-reference.json) ran the actual published layouts and solver in isolated Chromium 158.0.8127.0. The independent catalogue records 81 public component kinds and their ports. The XS layout has 110 devices and 180 connections. The XS with Bambahús has 111 and 181. The P40 has 142 and 299. The report lists each functional device, graphical annotation and connector pairing. Modelled quantities are educational simulator outputs.
+
+The harness starts each layout under training load. It compares normal server count, both feeds, fibre loss and return, and one-feed behavior against the running Nexus state transition code. The XS applied a modelled 11.7 kW cap per server and P40 retained its documented one-feed exception. Actual upstream XS sensor values were fed into 12 configuration-bound, fourteen-tag Nexus frames. The modelled ash state agreed immediately before and after the dwell threshold. The public fixture also exercised loss of the lead CDU, simultaneous CDU loss, extractor isolation and a 60-second synthetic P40 leak that accumulated 3 litres. Closing the simulated rack branch stopped further loss; the leak remained visibly isolated. These additional exercises report editor behavior. The NOC does not command these devices. These scenarios exercise selected observables. They do not prove equivalence of the two entire simulators.
+
+Run the optional reference check with Node, Playwright and Chromium. Put output in a fresh directory outside the checkout. The command retrieves the [listed public JS assets](../scripts/snow-v64-editor-reference-pins.json) and checks each digest before creating the ephemeral browser. Specify an existing directory of matching assets immediately after the output filename for a fully offline run. Chromium receives only these in-memory modules, with no external browser network requests.
+
+```sh
+node scripts/snow-v64-editor-reference.js /tmp/snow-comparison.json --frames-dir /tmp/snow-reference-frames
+```
+
+[XS](../evidence/snow-v64/editor-frames/xs.json), [XS with Bambahús](../evidence/snow-v64/editor-frames/xs-bambahus.json) and [P40](../evidence/snow-v64/editor-frames/p40.json) are actual baseline capture examples. Each includes the ten-second model time, reference layout device IDs, and every finite/boolean/null/bounded-text scalar available from that device’s runtime state, including dotted paths for individual pin voltages and live flags. The three capture files contain 967, 975 and 1,818 fields respectively. The comparison lists the path and reason for every omitted member. Each layout had an empty BMS cap-reason array. P40 also had one unavailable pin voltage. A missing field has no measurement. The baseline uses the editor's native ID allocation. Separate native file exports for XS with Bambahús and P40 contained all 111 and 142 captured device IDs respectively.
+
+### Disagreements within the published sources
+
+The XS air-room narrative gives three 2.3 kW louvre-heater elements, while the component summary and the executable solver give about 3.3 kW in total. The latter uses staged heater fractions. This exercise infers a weather predicate only, without turning either number into installed electrical capacity. The public editor lets one available rack inlet qualify its simplified mixing calculation and supplies model fallback values for some missing sensors. The read-only observer requires all three usable captures to report a minimum across three racks. These differences remain visible for commissioning.

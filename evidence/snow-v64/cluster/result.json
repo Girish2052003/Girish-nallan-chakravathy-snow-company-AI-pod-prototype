@@ -1,0 +1,55 @@
+{
+  "scope": "THREE_LOGICAL_KIND_NODES_ON_ONE_DISPOSABLE_HOST",
+  "context": "kind-snow-v64-ci",
+  "hardware": "NOT_ATTEMPTED",
+  "production": "NOT_AUTHORIZED",
+  "startedAt": "2026-12-09T18:55:37.649Z",
+  "coldBootPod": {
+    "old": "3b27094b-2765-444f-9c46-fcdb4e48a475",
+    "next": "f05606ec-0677-4981-89cf-58aa9615db67"
+  },
+  "placements": {
+    "noc": {
+      "node": "snow-v64-ci-control-plane",
+      "uid": "1566ac02-ab50-44d6-a636-70f508261971"
+    },
+    "xs": {
+      "node": "snow-v64-ci-worker",
+      "uid": "3b27094b-2765-444f-9c46-fcdb4e48a475"
+    },
+    "p40": {
+      "node": "snow-v64-ci-worker2",
+      "uid": "0a89c214-415c-46b6-a44d-c98497b0391d"
+    }
+  },
+  "outcome": {
+    "sourceOrigin": "609448d2-3d78-48f3-9d3a-c9a1d73a07de",
+    "oldProcessBoot": "2cc7b943-dd5c-4191-a050-baa858ff7416",
+    "newProcessBoot": "b967a12b-ed1c-4eb4-a076-9e7e8db88ac2",
+    "sourceCursorDuringLoss": 20,
+    "sourceCursorAfterReconnection": 30,
+    "destinationCursorAtMove": 52,
+    "destinationCursorWhileHeld": 57,
+    "desiredMoveSequence": 193,
+    "sourceReadbackSequence": 214,
+    "destinationOfferSequence": 216,
+    "digest": "486bb2631adfc10303eb6246487b71a34a74e5334d93b1b7dff3ec51c5ceae70",
+    "coldBootDenial": "OBSERVATION_REJECTED_409",
+    "finalReservations": [
+      {
+        "pod": "P40-02",
+        "jobs": [
+          "J-KUBE-MOVE"
+        ]
+      },
+      {
+        "pod": "XS-01",
+        "jobs": [
+          "J-KUBE-PIN"
+        ]
+      }
+    ]
+  },
+  "status": "PASSED",
+  "completedAt": "2026-12-09T18:57:22.480Z"
+}

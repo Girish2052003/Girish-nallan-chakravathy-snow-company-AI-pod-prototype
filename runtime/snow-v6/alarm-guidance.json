@@ -1,0 +1,170 @@
+{
+  "grid-lost": {
+    "sourceCellSha256": "424de22cdc94d4b182ae4e9960014825a7cca6d0d85861b3a2996e264f309d60",
+    "guidance": "Start with the last live upstream indication. Compare PM-01 with Q0, the fuse-switch, TX-01, the medium-voltage switch, the supply line and generation status."
+  },
+  "incomer-trip": {
+    "sourceCellSha256": "f3ea50233e3e453098d293cbc235fbbc1a16aa468779d4e449fa161faee76ebf",
+    "guidance": "Read the trip indication on the incoming device. If it reports a shunt trip, distinguish an emergency-stop event from a fire event before any reset decision."
+  },
+  "inlet-hot": {
+    "sourceCellSha256": "46e79311fb873a5c8bbd707a5d8f5b5b7bf985aef1c9482c8066fdf231bf4ad5",
+    "guidance": "Compare supply fan feedback, damper position and inlet sensor readings. Escalate the cooling shortfall for a load-shedding decision."
+  },
+  "inlet-cold": {
+    "sourceCellSha256": "a4e199b35d66fe2ce161aaa13645d0a96db97504d3355309f92953279a467ad9",
+    "guidance": "Compare the position of mixing damper MD-02 with TT-111 through TT-113. Look for excessive outside air entering the mix."
+  },
+  "sustained-low-air": {
+    "sourceCellSha256": "6338595b146b91cceb5ed502721d73d5eaf55d9f05328589dfdc9ec410d5891c",
+    "guidance": "After the airflow deficit persists for 15 seconds, compare fan health, speed command and damper position against server air demand."
+  },
+  "supply-fan-failed": {
+    "sourceCellSha256": "e44319e001793110052dfd77656495c4f40bb5f24ebdccf05789c3f3daae56d5",
+    "guidance": "Identify the stopped EC fan and check whether the XS server cap has reached 12.2 kW per server. Refer the fan fault for service."
+  },
+  "feed-lost": {
+    "sourceCellSha256": "dbdf357b7d082f93ceb84952c532c6b69f1afe1a57507382eb90d0bad11b9da1",
+    "guidance": "Identify which busway lost supply and why its feeder opened. On XS check for the server cap within 10 seconds. On the 40 ft pod monitor loading on the surviving feed."
+  },
+  "ups-prolonged": {
+    "sourceCellSha256": "6653c46c5e98f3a8d830ef735ac80e3c196c4030ea2cc02cceecd0f8a9a6c144",
+    "guidance": "Check elapsed battery time. Once the loss exceeds two minutes the network is approaching its eight-minute shutdown point."
+  },
+  "ups-output-off": {
+    "sourceCellSha256": "105d81031ff7d4e64e0ed9db4496dd44b01991bace153009621c2acc62830bde",
+    "guidance": "Check whether the UPS is off or its remote power-off input is latched. Correlate an RPO latch with emergency-stop and fire indications. The UPS procedure governs restoration."
+  },
+  "server-trip": {
+    "sourceCellSha256": "fd725cec2e33ba12ae2e7cba5e5255158d0b10fc02fb27fce9833bfdf61a9553",
+    "guidance": "Inspect the affected server’s diagnostic detail for a thermal or power trip. Keep its fault visible until the cause has been resolved."
+  },
+  "room-hot": {
+    "sourceCellSha256": "49dbbb3b0155135b40281c5dd70c0c4356aedd095ee249cbf54280d8539e7dc9",
+    "guidance": "Compare each in-row cooler’s availability, power and glycol supply, then check whether BMS-01 capped the servers."
+  },
+  "coolant-hot": {
+    "sourceCellSha256": "836c6a9de64b4cabeaf9caa52b3629d739251e69c9a80d6db782a0f33a229dd9",
+    "guidance": "Trace the missing heat sink through coolant distribution, the glycol loop, the dry cooler and greenhouse heat delivery."
+  },
+  "coolant-flow-or-level": {
+    "sourceCellSha256": "f0425dcbc8c4cbc68853d96d99b0e4f74c7e5b8868066377ba18d836081dc6b8",
+    "guidance": "Compare rack flow and coolant level with leak and CDU pump indications. Refer leak isolation for field review before CDU restoration."
+  },
+  "glycol-flow": {
+    "sourceCellSha256": "f3ec3424db3500367f9b0c010fe111687d11fb664a8b97b81044ffac8d00975a",
+    "guidance": "Check the Q-DC supply indication and HM-01 pump states. Loss of glycol circulation affects the coolers and the heat sink for CDU-02."
+  },
+  "bms-unavailable": {
+    "sourceCellSha256": "4ce91cd6c4cc8904775e8898503d5ed3f1a6b3ec957bf61ed63d20a6d054290b",
+    "guidance": "Check BMS-01 supply and battery indications. Compare Q8 against its expected connection upstream of Q0."
+  },
+  "transformer-overload": {
+    "sourceCellSha256": "c08f5b014f0330816ac987ed313ffe44db4b8edbde0d7346fd2ec412c52a7aad",
+    "guidance": "The load has exceeded TX-01’s rating. Escalate immediately for load shedding and track the measured load."
+  },
+  "no-protective-earth": {
+    "sourceCellSha256": "4a816bbbb1c1c748b72703941776f1405974573577c517c82bfed706ac3448bf",
+    "guidance": "Treat exposed metal as unsafe. Keep people clear and refer the missing earth connection to qualified personnel."
+  },
+  "touch-hazard": {
+    "sourceCellSha256": "b61b40cce280d59fb0c03b4459313d44b5f08957bd3bbaac7e53a83e5c612b72",
+    "guidance": "An earth fault may have left metal energized. Keep people clear and refer the protective-earth and residual-current protection evidence to the qualified earthing review."
+  },
+  "intrusion": {
+    "sourceCellSha256": "005bf16f54004379e2c2ed9572b7aa0b030dcf56e419457fa8ef7ec33c12dd17",
+    "guidance": "Have the control room correlate the armed IDS-01 door or motion event with an authorized visit. Follow the site procedure for any change of arming state."
+  },
+  "fire-escalation": {
+    "sourceCellSha256": "7c6dff4cf0c20c135d9374b2c85aed287a272e7a48a6da362538190e0a6152e8",
+    "guidance": "Read the reported fire stage. Following a gas release, keep entry restricted pending ventilation and clearance under the fire procedure."
+  },
+  "suppression-depleted": {
+    "sourceCellSha256": "d737d911f1b6fef4bd6f75c848313b6377674515fc64d44849f67adc782ace36",
+    "guidance": "Check the reserve indication and arrange replenishment of the discharged primary IG-55 cylinder. The reserve is the remaining protection described by the manual."
+  },
+  "branch-trip": {
+    "sourceCellSha256": "38073fd0400589386e80614b97dd8a42142dd5ca96a83ce1c133cfe918fa0d43",
+    "guidance": "A downstream circuit has opened. Use the affected tap-off, fan supply or distribution-board way to locate the lost branch."
+  },
+  "inlet-warning": {
+    "sourceCellSha256": "c950d2885493982c4f5dc19c185d80ff7dca33f0504431384fad1b2a8e85f295",
+    "guidance": "Rack inlet temperature has passed 30 °C. Cooling headroom is decreasing before the higher-priority inlet alarm."
+  },
+  "fan-signal": {
+    "sourceCellSha256": "adaea63d1d37a22a09e963875d379a93a88b39b6f71b0fb6fe747aa7a1b31d71",
+    "guidance": "The fan has electrical power but lacks the BMS speed reference. Compare the reported 0–10 V command with fan motion."
+  },
+  "ups-initial": {
+    "sourceCellSha256": "895746603b561275cf76bf27320f5a2fb98b1f76ce4e2047fd3d85840e96dfc6",
+    "guidance": "During the first two minutes of an input outage, the UPS carries the R1 network equipment on battery."
+  },
+  "ups-bypass": {
+    "sourceCellSha256": "a33c7d9a617c31ff3c54e17baf4243611dc7337f4fe32e7c8abf6dee18379dcb",
+    "guidance": "The load is receiving utility power through the bypass path and lacks normal UPS protection."
+  },
+  "server-capped": {
+    "sourceCellSha256": "5a62157fed193daf82d47a87cd8d4758d30a8698d911afc2f1a36a7d296ce588",
+    "guidance": "BMS-01 has limited server power. XS can cap for loss of a feed or fan. Check thermal indications on either profile. Feed loss alone does not cap a 40 ft pod."
+  },
+  "thermal-warning": {
+    "sourceCellSha256": "9c5cfe531cc87f25540d4b9466eb14645c7e565a20308ee96a8375d0b0d03e08",
+    "guidance": "Read the channel that crossed its warning. Reference boundaries are 30 °C at the inlet, 29 °C in the room, 50 °C on TCS supply and 27 °C on the glycol loop."
+  },
+  "liquid-redundancy": {
+    "sourceCellSha256": "e0f4197f77e24ecc9652aac19d839088fbd27ee6346159a34628328399a0a24b",
+    "guidance": "The 40 ft pod can still run with less cooling redundancy. Identify the affected CDU, CDU pump, in-row cooler or remaining glycol pump."
+  },
+  "dry-cooler-fault": {
+    "sourceCellSha256": "9cb22c2989485f0443a662c6dbb2ed230bfdbea90c9ab84b0c1e289d782ba842",
+    "guidance": "Distinguish a dry-cooler fan fault from loss of its power supply by comparing fan feedback with HM-01 and Q-DC status."
+  },
+  "pcp-unavailable": {
+    "sourceCellSha256": "082d266864bcd41a8d2c2a4b90f7f6ea98b711139cf95841f5d6ddbcd7810c46",
+    "guidance": "PCP-01 has lost supply. Its leak-detection coverage is unavailable, so silence from this panel provides no leak clearance."
+  },
+  "server-single-feed": {
+    "sourceCellSha256": "c4c575eac56ed9032fa9bb877839cf41852b791b2290d5a20f7b338e10d6ad3e",
+    "guidance": "An individual server has lost one of its A/B connections. Identify the affected server and remaining supply."
+  },
+  "pdu-current": {
+    "sourceCellSha256": "ed259e00ce767ffc98d45106cf0a08a82f29967c7155a7be4a8ead5c74a06eb4",
+    "guidance": "A PDU phase has passed 25.6 A, the manual’s load-shedding threshold at 80% of a 32 A breaker."
+  },
+  "blocked-intake": {
+    "sourceCellSha256": "dffe4e67a3a8b225db231e8096181ef36549ee882c01c87154cb09d82e1532f5",
+    "guidance": "A PDT-102 reading of 150 Pa or more indicates an intake obstruction consistent with ice or snow at the louvre."
+  },
+  "ash-mode": {
+    "sourceCellSha256": "8a91ab8758f911fe4f665655af43b6e5d68b445243ec3eff5a6802df7a5f791e",
+    "guidance": "The outside-air intake is closed for volcanic ash. The pod is recirculating air internally."
+  },
+  "controller-battery": {
+    "sourceCellSha256": "b97138cfd0cb7650ad9cc4ccbbde26383ecc1d334341c1a6bcb0785b75cabdaa",
+    "guidance": "The BMS or fire panel is reporting battery operation following loss of its mains supply. Identify which controller reported the change."
+  },
+  "transformer-warning": {
+    "sourceCellSha256": "e4916d6bbf68e3f4aae03059490543dce9be405ed0c3bc1cf980b2836a9535de",
+    "guidance": "TX-01 load has exceeded 80% of its rating. Track remaining headroom before the overload alarm."
+  },
+  "fire-panel-absent": {
+    "sourceCellSha256": "ba2ea80442f16780e68000b5cbda98489dea97be783dfdf947588cc6277357e2",
+    "guidance": "No fire panel is present in this board configuration. Treat fire coverage as absent."
+  },
+  "smoke-prealarm": {
+    "sourceCellSha256": "bc798d62fcbf8add0868469e2c956104bcc007bcfe6ef31908e4f6286ba3da89",
+    "guidance": "ASD-01 reports an Alert or Action stage. Read the indicated detection stage when reviewing the event."
+  },
+  "storm": {
+    "sourceCellSha256": "d501fb0f002752b14739ecfa9b6bf857e2590e9cf117d12e7ee8266524210f24",
+    "guidance": "The storm response is active and intake-louvre heater HTR-103 is operating."
+  },
+  "cellular": {
+    "sourceCellSha256": "544777ff8513d7d28c5e6e475ed3fe324b0bd99970c440ff14e86e5a05dd6795",
+    "guidance": "The fibre path is unavailable. Reports still reach the control room over 4G with slower delivery."
+  },
+  "source-offline": {
+    "sourceCellSha256": "e8f6c893106694ff17b84a1810069d74d3ef9b2b5352a02fc665adde06b94556",
+    "guidance": "One generating source is offline while the grid continues supplying the system."
+  }
+}

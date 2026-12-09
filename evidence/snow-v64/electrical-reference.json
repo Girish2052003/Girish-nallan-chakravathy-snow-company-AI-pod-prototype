@@ -1,0 +1,996 @@
+{
+  "schema": "snow.electrical-reference/1",
+  "origin": "https://power.snowpod.eu/",
+  "model": "PINNED_PUBLIC_EDUCATIONAL_SOLVER",
+  "sourceSha256": {
+    "components/DashedBox.js": "867490f30a5085f92bdf3785139f3d0c6c3846174936376c99857b4af5ca0683",
+    "components/TextLabel.js": "326f5c3adb48c7b33360ee3e1a8385a05c93d5e1e28f5d8ff1ec864c4567f57d",
+    "components/Wire.js": "a404b30810e0f1de85ddff36bcdfb1b7f22769cfef291c076da9e9d748e7110c",
+    "components/detail.js": "d67220b287a43ab7d7c0e8236991a059c42804dc86a20557b7d3d5b1cdd162be",
+    "pod/art/grid.js": "7a3fc345f4c0454cf5d822135ef7f3edc6ced9a9b7b174cb71ff3464c4cd4532",
+    "pod/art/index.js": "dd081df058cb0c934a81a0fd18705eb59f1415fb0836ba1eac749bbafbb0d793",
+    "pod/art/it.js": "3f4fc2d0506fea1ee937bf609c9a461441c620e10a40a409c73c45eb6aff31f7",
+    "pod/art/kit.js": "3d291c116b50adf1facd57a6b005aac20c69f4997dba950ba2c5fa11198959e2",
+    "pod/art/power.js": "0e8b58738458c5ecda14b990b9c3f5fa695f4ed514c28bdae6ac6bbbb956c95c",
+    "pod/art/safety.js": "7da3962b786b22bb8d8519cac3d8907db2e6f59eff8d69d0b0be9c9b9cd7509e",
+    "pod/art/thermal.js": "bffbff9d1a58a8c6ec1a9827de908ae6c8da2018e86c92d376eb954ac1cd3fbc",
+    "pod/catalog.js": "b40948425cfacfaf456491d0e121b6ca97e81da1fe01844d298125932ba3f1f5",
+    "pod/draw.js": "a82a2b29817cde6bf2d44f03a062b29836c898a0014da7a73fad6199d7518bfb",
+    "pod/layouts.js": "10904fd5dfd75f9e549600e0290d64481341e87d88f11a1739e8cf5c49806e81",
+    "pod/part.js": "2677d5476dfcaa344034dfaa1fb97052386dbf1e4d4846469731bffc7a60e810",
+    "pod/route.js": "e79882ae4ec958e785686a0cf6c503ddfc13ca64debb4193f943c0f6f80d912d",
+    "pod/solver.js": "1cc71dcc36681c29e8b8d39584e488413fc07949d7ef0c76ab24035e8c3268ba",
+    "pod/tidy.js": "ed9607a9df4e65dc70f0a5fb26fe97b772124683b3d0062cc594d87b26902b86",
+    "pod/wire.js": "ab047d03e824461ed69bdce2dce10db567d3d15dd17f74c493cfa550230c5492"
+  },
+  "physicalWrites": 0,
+  "browser": "158.0.8127.0",
+  "browserExternalRequests": 0,
+  "grids": {
+    "nominal": {
+      "sourceKW": [
+        29.811842798459438,
+        107.32263407445397
+      ],
+      "pm": {
+        "tag": "PM-01",
+        "P": 135.50439630862468,
+        "pf": 0.9887146782343383,
+        "Iph": [
+          191.8104514736557,
+          190.85898458381396,
+          190.94453559907367
+        ],
+        "V": 414.1102014099267,
+        "kwh": 0.26324730765923166,
+        "live": true,
+        "In": 0.9117067841499781
+      },
+      "tx": {
+        "tag": "TX-01",
+        "loading": 0.54948625339266,
+        "P": 135.80489801925998,
+        "V": 414.4746412677266,
+        "live": true,
+        "kva": 250
+      },
+      "generationKW": 137.1344768729134,
+      "sourceVoltageKV": 11,
+      "txUkPercent": 4,
+      "groundedStar": true,
+      "siteElectrodeBonded": true,
+      "cable": {
+        "voltsIn": 414.4746412677266,
+        "voltsOut": 414.1102014099267,
+        "peakA": 191.8104514736557,
+        "dropPercent": 0.0911099644499842,
+        "lengthM": 10,
+        "sets": 1
+      },
+      "alarms": [],
+      "priorKWh": 0.22560908035846897,
+      "priorMeterKW": 135.49761828274572,
+      "bmsAlive": true,
+      "netOn": true,
+      "firePanelAlive": true,
+      "ups": "online",
+      "buswayRatingA": 250,
+      "protection": [
+        315,
+        250,
+        30,
+        30,
+        true
+      ]
+    },
+    "idle": {
+      "sourceKW": [
+        4.674029301318519,
+        16.82650548474667
+      ],
+      "pm": {
+        "tag": "PM-01",
+        "P": 21.021598904020813,
+        "pf": 0.9889767155122762,
+        "Iph": [
+          29.884750974645875,
+          28.944541395746896,
+          29.029080211432948
+        ],
+        "V": 419.07726435596487,
+        "kwh": 0.040803702852495856,
+        "live": true,
+        "In": 0.9009198961695737
+      },
+      "tx": {
+        "tag": "TX-01",
+        "loading": 0.08583513790909965,
+        "P": 21.204474547151015,
+        "V": 419.1340453828167,
+        "live": true,
+        "kva": 250
+      },
+      "generationKW": 21.500534786065188,
+      "sourceVoltageKV": 11,
+      "txUkPercent": 4,
+      "groundedStar": true,
+      "siteElectrodeBonded": true,
+      "cable": {
+        "voltsIn": 419.1340453828167,
+        "voltsOut": 419.07726435596487,
+        "peakA": 29.884750974645875,
+        "dropPercent": 0.014195256712952188,
+        "lengthM": 10,
+        "sets": 1
+      },
+      "alarms": [],
+      "priorKWh": 0.03496625257036628,
+      "priorMeterKW": 21.01482101566647,
+      "bmsAlive": true,
+      "netOn": true,
+      "firePanelAlive": true,
+      "ups": "online",
+      "buswayRatingA": 250,
+      "protection": [
+        315,
+        250,
+        30,
+        30,
+        true
+      ]
+    },
+    "unloaded": {
+      "sourceKW": [
+        0.05870611269308676,
+        0.21134200569511233
+      ],
+      "pm": {
+        "tag": "PM-01",
+        "P": 0,
+        "pf": 0,
+        "Iph": [
+          0,
+          0,
+          0
+        ],
+        "V": 0,
+        "kwh": 0,
+        "live": false,
+        "In": 0
+      },
+      "tx": {
+        "tag": "TX-01",
+        "loading": 0,
+        "P": 0,
+        "V": 419.9900654492178,
+        "live": true,
+        "kva": 250
+      },
+      "generationKW": 0.2700481183881991,
+      "sourceVoltageKV": 11,
+      "txUkPercent": 4,
+      "groundedStar": true,
+      "siteElectrodeBonded": true,
+      "cable": {
+        "voltsIn": null,
+        "voltsOut": null,
+        "peakA": 0,
+        "dropPercent": 0,
+        "lengthM": 10,
+        "sets": 1
+      },
+      "alarms": [
+        1
+      ],
+      "priorKWh": 0,
+      "priorMeterKW": 0,
+      "bmsAlive": true,
+      "netOn": false,
+      "firePanelAlive": true,
+      "ups": "battery",
+      "buswayRatingA": 250,
+      "protection": [
+        315,
+        250,
+        30,
+        30,
+        false
+      ]
+    },
+    "single": {
+      "sourceKW": [
+        137.1344768729134
+      ],
+      "pm": {
+        "tag": "PM-01",
+        "P": 135.50439630862468,
+        "pf": 0.9887146782343383,
+        "Iph": [
+          191.8104514736557,
+          190.85898458381396,
+          190.94453559907367
+        ],
+        "V": 414.1102014099267,
+        "kwh": 0.26324730765923166,
+        "live": true,
+        "In": 0.9117067841499781
+      },
+      "tx": {
+        "tag": "TX-01",
+        "loading": 0.54948625339266,
+        "P": 135.80489801925998,
+        "V": 414.4746412677266,
+        "live": true,
+        "kva": 250
+      },
+      "generationKW": 137.1344768729134,
+      "sourceVoltageKV": 11,
+      "txUkPercent": 4,
+      "groundedStar": true,
+      "siteElectrodeBonded": true,
+      "cable": {
+        "voltsIn": 414.4746412677266,
+        "voltsOut": 414.1102014099267,
+        "peakA": 191.8104514736557,
+        "dropPercent": 0.0911099644499842,
+        "lengthM": 10,
+        "sets": 1
+      },
+      "alarms": [],
+      "priorKWh": 0.22560908035846897,
+      "priorMeterKW": 135.49761828274572,
+      "bmsAlive": true,
+      "netOn": true,
+      "firePanelAlive": true,
+      "ups": "online",
+      "buswayRatingA": 250,
+      "protection": [
+        315,
+        250,
+        30,
+        30,
+        true
+      ]
+    },
+    "dark": {
+      "sourceKW": [],
+      "pm": {
+        "tag": "PM-01",
+        "P": 0,
+        "pf": 0,
+        "Iph": [
+          0,
+          0,
+          0
+        ],
+        "V": 0,
+        "kwh": 0,
+        "live": false,
+        "In": 0
+      },
+      "tx": {
+        "tag": "TX-01",
+        "loading": 0,
+        "P": 0,
+        "V": 0,
+        "live": false,
+        "kva": 250
+      },
+      "generationKW": 0,
+      "sourceVoltageKV": 11,
+      "txUkPercent": 4,
+      "groundedStar": true,
+      "siteElectrodeBonded": true,
+      "cable": {
+        "voltsIn": null,
+        "voltsOut": null,
+        "peakA": 0,
+        "dropPercent": 0,
+        "lengthM": 10,
+        "sets": 1
+      },
+      "alarms": [
+        1
+      ],
+      "priorKWh": 0,
+      "priorMeterKW": 0,
+      "bmsAlive": true,
+      "netOn": true,
+      "firePanelAlive": true,
+      "ups": "battery",
+      "buswayRatingA": 250,
+      "protection": [
+        315,
+        250,
+        30,
+        30,
+        true
+      ]
+    },
+    "incomer-open": {
+      "sourceKW": [
+        0.09783826830178499,
+        0.352217765886426
+      ],
+      "pm": {
+        "tag": "PM-01",
+        "P": 0,
+        "pf": 0,
+        "Iph": [
+          0,
+          0,
+          0
+        ],
+        "V": 0,
+        "kwh": 0,
+        "live": false,
+        "In": 0
+      },
+      "tx": {
+        "tag": "TX-01",
+        "loading": 0.0008000016584470686,
+        "P": 0.18000041461176713,
+        "V": 419.9824336425529,
+        "live": true,
+        "kva": 250
+      },
+      "generationKW": 0.450056034188211,
+      "sourceVoltageKV": 11,
+      "txUkPercent": 4,
+      "groundedStar": true,
+      "siteElectrodeBonded": true,
+      "cable": {
+        "voltsIn": 419.9824336425529,
+        "voltsOut": 419.9813888671981,
+        "peakA": 0.5498817656858525,
+        "dropPercent": 0.000261193838696272,
+        "lengthM": 10,
+        "sets": 1
+      },
+      "alarms": [
+        1
+      ],
+      "priorKWh": 0,
+      "priorMeterKW": 0,
+      "bmsAlive": true,
+      "netOn": true,
+      "firePanelAlive": true,
+      "ups": "battery",
+      "buswayRatingA": 250,
+      "protection": [
+        315,
+        250,
+        30,
+        30,
+        true
+      ]
+    },
+    "long-copper": {
+      "sourceKW": [
+        30.306731413127352,
+        109.10423308725848
+      ],
+      "pm": {
+        "tag": "PM-01",
+        "P": 135.50759280286917,
+        "pf": 0.9887149414400687,
+        "Iph": [
+          194.9597264133645,
+          193.992682474142,
+          194.07963409766614
+        ],
+        "V": 407.34623595141437,
+        "kwh": 0.2632534915018343,
+        "live": true,
+        "In": 0.9266328963974363
+      },
+      "tx": {
+        "tag": "TX-01",
+        "loading": 0.55848225802641,
+        "P": 138.05389917769747,
+        "V": 414.38428207493683,
+        "live": true,
+        "kva": 250
+      },
+      "generationKW": 139.41096450038583,
+      "sourceVoltageKV": 11,
+      "txUkPercent": 4,
+      "groundedStar": true,
+      "siteElectrodeBonded": true,
+      "cable": {
+        "voltsIn": 414.38428207493683,
+        "voltsOut": 407.34623595141437,
+        "peakA": 194.9597264133645,
+        "dropPercent": 1.7595115308806155,
+        "lengthM": 190,
+        "sets": 1
+      },
+      "alarms": [],
+      "priorKWh": 0.2256143763369635,
+      "priorMeterKW": 135.5008145935348,
+      "bmsAlive": true,
+      "netOn": true,
+      "firePanelAlive": true,
+      "ups": "online",
+      "buswayRatingA": 250,
+      "protection": [
+        315,
+        250,
+        30,
+        30,
+        true
+      ]
+    },
+    "small-transformer": {
+      "sourceKW": [
+        30.172988431583544,
+        108.62275835370077
+      ],
+      "pm": {
+        "tag": "PM-01",
+        "P": 135.50784130058412,
+        "pf": 0.9887149619013532,
+        "Iph": [
+          195.2447030475329,
+          194.2762491972768,
+          194.3633275927587
+        ],
+        "V": 406.83428160259706,
+        "kwh": 0.2632539746565621,
+        "live": true,
+        "In": 0.9279838897615678
+      },
+      "tx": {
+        "tag": "TX-01",
+        "loading": 1.3737936319647739,
+        "P": 135.81269786757235,
+        "V": 407.20524653838737,
+        "live": true,
+        "kva": 100
+      },
+      "generationKW": 138.7957467852843,
+      "sourceVoltageKV": 11,
+      "txUkPercent": 4,
+      "groundedStar": true,
+      "siteElectrodeBonded": true,
+      "cable": {
+        "voltsIn": 407.20524653838737,
+        "voltsOut": 406.83428160259706,
+        "peakA": 195.2447030475329,
+        "dropPercent": 0.09274123394757794,
+        "lengthM": 10,
+        "sets": 1
+      },
+      "alarms": [
+        1
+      ],
+      "priorKWh": 0.22561479046651012,
+      "priorMeterKW": 135.50106308418708,
+      "bmsAlive": true,
+      "netOn": true,
+      "firePanelAlive": true,
+      "ups": "online",
+      "buswayRatingA": 250,
+      "protection": [
+        315,
+        250,
+        30,
+        30,
+        true
+      ]
+    },
+    "warning-transformer": {
+      "sourceKW": [
+        29.969786616423978,
+        107.89123181912633
+      ],
+      "pm": {
+        "tag": "PM-01",
+        "P": 135.50603615808444,
+        "pf": 0.9887148132643567,
+        "Iph": [
+          193.45283952375888,
+          192.49324851266798,
+          192.57953000717862
+        ],
+        "V": 410.5984136367829,
+        "kwh": 0.26325048141090657,
+        "live": true,
+        "In": 0.9194914128503632
+      },
+      "tx": {
+        "tag": "TX-01",
+        "loading": 0.9474156976159928,
+        "P": 135.80861082541392,
+        "V": 410.96597403187803,
+        "live": true,
+        "kva": 145
+      },
+      "generationKW": 137.8610184355503,
+      "sourceVoltageKV": 11,
+      "txUkPercent": 4,
+      "groundedStar": true,
+      "siteElectrodeBonded": true,
+      "cable": {
+        "voltsIn": 410.96597403187803,
+        "voltsOut": 410.5984136367829,
+        "peakA": 193.45283952375888,
+        "dropPercent": 0.09189009877378851,
+        "lengthM": 10,
+        "sets": 1
+      },
+      "alarms": [
+        2
+      ],
+      "priorKWh": 0.22561179862125932,
+      "priorMeterKW": 135.49925804272996,
+      "bmsAlive": true,
+      "netOn": true,
+      "firePanelAlive": true,
+      "ups": "online",
+      "buswayRatingA": 250,
+      "protection": [
+        315,
+        250,
+        30,
+        30,
+        true
+      ]
+    },
+    "p40": {
+      "sourceKW": [
+        56.89483200512618,
+        204.82139521845428
+      ],
+      "pm": {
+        "tag": "PM-01",
+        "P": 257.45543767433855,
+        "pf": 0.9884216708335287,
+        "Iph": [
+          371.8260310015814,
+          367.9986902135623,
+          361.5564443813275
+        ],
+        "V": 410.3143437861669,
+        "kwh": 0.5005181337876776,
+        "live": true,
+        "In": 8.989312493775026
+      },
+      "tx": {
+        "tag": "TX-01",
+        "loading": 0.8296734161620775,
+        "P": 258.3113041083396,
+        "V": 411.39263927607146,
+        "live": true,
+        "kva": 315
+      },
+      "generationKW": 261.71622722358046,
+      "sourceVoltageKV": 11,
+      "txUkPercent": 4,
+      "groundedStar": true,
+      "siteElectrodeBonded": true,
+      "cable": {
+        "voltsIn": 411.39263927607146,
+        "voltsOut": 410.3143437861669,
+        "peakA": 371.8260310015814,
+        "dropPercent": 0.26957387247614406,
+        "lengthM": 20,
+        "sets": 2
+      },
+      "alarms": [],
+      "priorKWh": 0.42900488833804884,
+      "priorMeterKW": 257.44768361866375,
+      "bmsAlive": true,
+      "netOn": null,
+      "firePanelAlive": true,
+      "ups": "online",
+      "buswayRatingA": 400,
+      "protection": [
+        500,
+        400,
+        null,
+        30,
+        null
+      ]
+    }
+  },
+  "faults": {
+    "nominal": {
+      "system": "TN-C-S",
+      "electrodeOhm": 10,
+      "sourceElectrodeOhm": 1,
+      "baselineVoltage": 414.1122441397492,
+      "measuredA": null,
+      "roundedEventA": [
+        7890
+      ],
+      "switched": [
+        {
+          "tag": "Q0",
+          "key": "main",
+          "category": "SHORT"
+        }
+      ],
+      "energized": false,
+      "uncleared": false,
+      "touchWarning": false,
+      "roundedTouchV": null,
+      "socketLeakA": null,
+      "metAlarm": null,
+      "spdEarthed": true,
+      "protectedOutlet": false,
+      "priorities": []
+    },
+    "tn": {
+      "system": "TN-C-S",
+      "electrodeOhm": 10,
+      "sourceElectrodeOhm": 1,
+      "baselineVoltage": 414.1122441397492,
+      "measuredA": null,
+      "roundedEventA": [
+        6900
+      ],
+      "switched": [
+        {
+          "tag": "Q0",
+          "key": "main",
+          "category": "SHORT"
+        }
+      ],
+      "energized": false,
+      "uncleared": false,
+      "touchWarning": false,
+      "roundedTouchV": null,
+      "socketLeakA": null,
+      "metAlarm": null,
+      "spdEarthed": true,
+      "protectedOutlet": false,
+      "priorities": []
+    },
+    "tt": {
+      "system": "TT",
+      "electrodeOhm": 10,
+      "sourceElectrodeOhm": 1,
+      "baselineVoltage": 414.1122441397492,
+      "measuredA": 21.754367848839916,
+      "roundedEventA": [],
+      "switched": [],
+      "energized": true,
+      "uncleared": true,
+      "touchWarning": true,
+      "roundedTouchV": 218,
+      "socketLeakA": null,
+      "metAlarm": null,
+      "spdEarthed": true,
+      "protectedOutlet": true,
+      "priorities": [
+        1,
+        1
+      ]
+    },
+    "tt-rcd": {
+      "system": "TT",
+      "electrodeOhm": 10,
+      "sourceElectrodeOhm": 1,
+      "baselineVoltage": 414.1122441397492,
+      "measuredA": null,
+      "roundedEventA": [
+        22
+      ],
+      "switched": [
+        {
+          "tag": "Q0",
+          "key": "main",
+          "category": "RESIDUAL"
+        }
+      ],
+      "energized": false,
+      "uncleared": false,
+      "touchWarning": false,
+      "roundedTouchV": null,
+      "socketLeakA": null,
+      "metAlarm": null,
+      "spdEarthed": true,
+      "protectedOutlet": false,
+      "priorities": []
+    },
+    "floating": {
+      "system": "UNEARTHED",
+      "electrodeOhm": 1000000000,
+      "sourceElectrodeOhm": 1,
+      "baselineVoltage": 414.1122441397492,
+      "measuredA": 0,
+      "roundedEventA": [],
+      "switched": [],
+      "energized": true,
+      "uncleared": true,
+      "touchWarning": true,
+      "roundedTouchV": 239,
+      "socketLeakA": null,
+      "metAlarm": "alarm",
+      "spdEarthed": false,
+      "protectedOutlet": true,
+      "priorities": [
+        1,
+        1,
+        1
+      ]
+    },
+    "tap": {
+      "system": "TN-C-S",
+      "electrodeOhm": 10,
+      "sourceElectrodeOhm": 1,
+      "baselineVoltage": 413.8087973786902,
+      "measuredA": null,
+      "roundedEventA": [
+        7430
+      ],
+      "switched": [
+        {
+          "tag": "TO-A1",
+          "key": "s1",
+          "category": "SHORT"
+        }
+      ],
+      "energized": false,
+      "uncleared": false,
+      "touchWarning": false,
+      "roundedTouchV": null,
+      "socketLeakA": null,
+      "metAlarm": null,
+      "spdEarthed": true,
+      "protectedOutlet": true,
+      "priorities": []
+    },
+    "outlet": {
+      "system": "TN-C-S",
+      "electrodeOhm": 10,
+      "sourceElectrodeOhm": 1,
+      "baselineVoltage": 413.8087973786902,
+      "measuredA": null,
+      "roundedEventA": [
+        7430
+      ],
+      "switched": [
+        {
+          "tag": "TO-A1",
+          "key": "s1",
+          "category": "SHORT"
+        }
+      ],
+      "energized": false,
+      "uncleared": false,
+      "touchWarning": false,
+      "roundedTouchV": null,
+      "socketLeakA": null,
+      "metAlarm": null,
+      "spdEarthed": true,
+      "protectedOutlet": true,
+      "priorities": []
+    },
+    "capacity": {
+      "system": "TN-C-S",
+      "electrodeOhm": 10,
+      "sourceElectrodeOhm": 1,
+      "baselineVoltage": 414.1122441397492,
+      "measuredA": null,
+      "roundedEventA": [
+        7900,
+        7890
+      ],
+      "switched": [
+        {
+          "tag": "TX-01 LV FS",
+          "key": "main",
+          "category": "SHORT"
+        },
+        {
+          "tag": "Q0",
+          "key": "main",
+          "category": "CAPACITY_EXCEEDED"
+        }
+      ],
+      "energized": false,
+      "uncleared": false,
+      "touchWarning": false,
+      "roundedTouchV": null,
+      "socketLeakA": null,
+      "metAlarm": null,
+      "spdEarthed": true,
+      "protectedOutlet": false,
+      "priorities": []
+    },
+    "low-impedance": {
+      "system": "TN-C-S",
+      "electrodeOhm": 10,
+      "sourceElectrodeOhm": 1,
+      "baselineVoltage": 416.5341837548342,
+      "measuredA": null,
+      "roundedEventA": [
+        14240
+      ],
+      "switched": [
+        {
+          "tag": "Q0",
+          "key": "main",
+          "category": "SHORT"
+        }
+      ],
+      "energized": false,
+      "uncleared": false,
+      "touchWarning": false,
+      "roundedTouchV": null,
+      "socketLeakA": null,
+      "metAlarm": null,
+      "spdEarthed": true,
+      "protectedOutlet": false,
+      "priorities": []
+    },
+    "long-line": {
+      "system": "TN-C-S",
+      "electrodeOhm": 10,
+      "sourceElectrodeOhm": 1,
+      "baselineVoltage": 407.3507247703789,
+      "measuredA": null,
+      "roundedEventA": [
+        4870
+      ],
+      "switched": [
+        {
+          "tag": "Q0",
+          "key": "main",
+          "category": "SHORT"
+        }
+      ],
+      "energized": false,
+      "uncleared": false,
+      "touchWarning": false,
+      "roundedTouchV": null,
+      "socketLeakA": null,
+      "metAlarm": null,
+      "spdEarthed": true,
+      "protectedOutlet": false,
+      "priorities": []
+    },
+    "socket": {
+      "system": "TN-C-S",
+      "electrodeOhm": 10,
+      "sourceElectrodeOhm": 1,
+      "baselineVoltage": 414.1122441397492,
+      "measuredA": null,
+      "roundedEventA": [
+        0.04
+      ],
+      "switched": [
+        {
+          "tag": "Q-L",
+          "key": "main",
+          "category": "RESIDUAL"
+        }
+      ],
+      "energized": false,
+      "uncleared": false,
+      "touchWarning": false,
+      "roundedTouchV": null,
+      "socketLeakA": null,
+      "metAlarm": null,
+      "spdEarthed": true,
+      "protectedOutlet": false,
+      "priorities": []
+    },
+    "socket-300": {
+      "system": "TN-C-S",
+      "electrodeOhm": 10,
+      "sourceElectrodeOhm": 1,
+      "baselineVoltage": 414.1122441397492,
+      "measuredA": null,
+      "roundedEventA": [],
+      "switched": [],
+      "energized": false,
+      "uncleared": false,
+      "touchWarning": false,
+      "roundedTouchV": null,
+      "socketLeakA": 0.04,
+      "metAlarm": null,
+      "spdEarthed": true,
+      "protectedOutlet": true,
+      "priorities": []
+    },
+    "heater-103": {
+      "system": "TN-C-S",
+      "electrodeOhm": 10,
+      "sourceElectrodeOhm": 1,
+      "baselineVoltage": 414.1122441397492,
+      "measuredA": null,
+      "roundedEventA": [
+        0.04
+      ],
+      "switched": [
+        {
+          "tag": "Q-H",
+          "key": "main",
+          "category": "RESIDUAL"
+        }
+      ],
+      "energized": false,
+      "uncleared": false,
+      "touchWarning": false,
+      "roundedTouchV": null,
+      "socketLeakA": null,
+      "metAlarm": null,
+      "spdEarthed": true,
+      "protectedOutlet": false,
+      "priorities": []
+    },
+    "heater-131": {
+      "system": "TN-C-S",
+      "electrodeOhm": 10,
+      "sourceElectrodeOhm": 1,
+      "baselineVoltage": 414.1122441397492,
+      "measuredA": null,
+      "roundedEventA": [
+        0.04
+      ],
+      "switched": [
+        {
+          "tag": "DB-F",
+          "key": "h131",
+          "category": "RESIDUAL"
+        }
+      ],
+      "energized": false,
+      "uncleared": false,
+      "touchWarning": false,
+      "roundedTouchV": null,
+      "socketLeakA": null,
+      "metAlarm": null,
+      "spdEarthed": true,
+      "protectedOutlet": false,
+      "priorities": []
+    },
+    "spd-isolated": {
+      "system": "TN-C-S",
+      "electrodeOhm": 10,
+      "sourceElectrodeOhm": 1,
+      "baselineVoltage": 414.1122441397492,
+      "measuredA": null,
+      "roundedEventA": [],
+      "switched": [],
+      "energized": false,
+      "uncleared": false,
+      "touchWarning": false,
+      "roundedTouchV": null,
+      "socketLeakA": null,
+      "metAlarm": null,
+      "spdEarthed": false,
+      "protectedOutlet": true,
+      "priorities": []
+    }
+  },
+  "tapHeating": {
+    "publishedRatingA": 32,
+    "fixtureRatingA": 12,
+    "currentA": 15.114470900683838,
+    "deltaHeat": 0.000015434084231451324,
+    "stepS": 0.001
+  },
+  "overloads": [
+    {
+      "startA": 90.74668498335235,
+      "limitA": 70,
+      "elapsedS": 61,
+      "thermal": true
+    },
+    {
+      "startA": 90.74668498335235,
+      "limitA": 30,
+      "elapsedS": 5,
+      "thermal": true
+    }
+  ],
+  "copperAmpacities": [
+    333,
+    289,
+    284
+  ]
+}

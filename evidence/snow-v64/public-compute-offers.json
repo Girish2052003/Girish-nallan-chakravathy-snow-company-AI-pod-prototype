@@ -1,0 +1,19 @@
+{
+  "schema": "snow.public-compute-offer-projection/1",
+  "url": "https://compute.snowpod.eu/",
+  "script": "https://compute.snowpod.eu/compute/compute.js",
+  "sourceSha256": "38b8f17b8ea23e42829e766ad9d09322d9874b974d27726fdb3af10bbcd8ffcb",
+  "retrieved": "2026-12-09T19:04:58.372Z",
+  "choices": 336,
+  "displaySha256": "ac126f6286e078c1effb92483dd7f2d6ebbc837034a0191754df2be07e9f335d",
+  "order": "XS then P40, GPU then COLOCATION, terms in published order, ascending discrete quantity",
+  "fields": [
+    "profile",
+    "product",
+    "termYears",
+    "quantity",
+    "displayPrice",
+    "four ordered displayed monetary breakdown values and terms"
+  ],
+  "scope": "Public calculator observations in Chromium. No pricing, contract or capacity authority is delegated."
+}

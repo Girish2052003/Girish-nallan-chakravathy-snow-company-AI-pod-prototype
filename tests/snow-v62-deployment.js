@@ -123,9 +123,24 @@ async function main(){
     assert.deepEqual(retained.sources['XS-01'].saved,before.sources['XS-01'].saved);
     assert.deepEqual(retained.workload.reservations,before.workload.reservations);
     await xs.request({action:'network-block',blocked:false});
-    await until(()=>state(noc),s=>s.sources['XS-01'].snapshot.localAsh,'DURABLE_ASH_DELIVERY');
-    await until(()=>state(xs),s=>active(s)?.jobs.length===2,'CURRENT_BOOT_RECONNECT');
-    console.log('PASS T09 actual cap-link hold stops CPU; transport cut keeps local ash and owner reservations; SIGKILL NOC retains exact disk projection while edge remains unreachable, then signed reconnect resumes current worker');
+    await until(()=>state(noc),s=>s.sources['XS-01'].snapshot.localAsh&&s.sources['XS-01'].snapshot.running===0,'DURABLE_ASH_DELIVERY');
+    const ashHeld=await state(xs);
+    assert.equal(active(ashHeld),null);assert.equal(ashHeld.reporting.local.running,0);
+    const clearReading=await xs.request({action:'event',event:{kind:'ash',active:false}});
+    assert.equal(clearReading.reporting.local.running,0);assert.equal(active(clearReading),null);
+    const reviewed=await xs.request({action:'event',event:{kind:'ash-review'}});
+    assert.equal(reviewed.reporting.local.running,0);assert.equal(active(reviewed),null);
+    const reviewedAt=reviewed.reporting.local.at;
+    const earlyStart=await xs.request({action:'event',event:{kind:'clock',at:reviewedAt+119}});
+    assert.equal(earlyStart.reporting.local.running,0);assert.equal(active(earlyStart),null);
+    // Each autonomous cycle also advances model time. Use separate reads
+    // beyond the 120/150 boundaries and verify the exact counts in the model tests.
+    const firstStart=await xs.request({action:'event',event:{kind:'clock',at:reviewedAt+125}});
+    assert.equal(firstStart.reporting.local.running,1);
+    const secondStart=await xs.request({action:'event',event:{kind:'clock',at:reviewedAt+155}});
+    assert.equal(secondStart.reporting.local.running,2);
+    await until(()=>state(xs),s=>active(s)?.jobs.length===2,'CURRENT_BOOT_AFTER_LOCAL_REVIEW_AND_STAGED_RESTART');
+    console.log('PASS T09 WAN reconnect reports ash and keeps actual CPU stopped. Local clear plus review precede the staged 120/30-second return and real lease recovery.');
     p40=await launch(configFile('p40'),p40Dir);
     const second=await until(()=>state(noc),s=>s.sources['P40-02'].cursor>0,'SECOND_P40');
     assert.equal(second.sources['P40-02'].snapshot.running,21);assert(second.sources['P40-02'].snapshot.servers.every(s=>s.capW===null));
@@ -137,7 +152,12 @@ async function main(){
     assert(moved.workload.reservations.find(r=>r.pod==='P40-02').jobs.includes('J-KUBE-MOVE'));
     assert(moved.workload.events.some(e=>e.kind==='STOP_OR_WORK_READBACK_ACCEPTED'&&e.body.pod==='XS-01'&&!e.body.applied.includes('J-KUBE-MOVE')));
     console.log('PASS T09 second P40 process with21 servers; pinned move denied; destination CPU starts only after actual source stop/current authenticated readback releases portable ownership');
-    const oldEdge=await state(xs);await xs.kill();xs=await launch(configFile('xs'),xsDir);
+    // Introduce another local ash signal while partitioned. The old CPU
+    // cannot acknowledge a release to the NOC before its cold replacement.
+    await xs.request({action:'network-block',blocked:true});
+    const oldEdge=await xs.request({action:'event',event:{kind:'ash',active:true}});
+    assert.equal(oldEdge.reporting.local.running,0);assert.equal(active(oldEdge),null);
+    await xs.kill();xs=await launch(configFile('xs'),xsDir);
     const restarted=await until(()=>state(xs),s=>s.lastWorkloadError==='OBSERVATION_REJECTED_409'&&s.reporting.cursor>oldEdge.reporting.cursor,'OLD_OWNER_FENCE');
     assert.equal(restarted.reporting.origin,oldEdge.reporting.origin);assert.equal(restarted.reporting.local.localAsh,true);
     assert.equal(active(restarted),null);assert.equal(restarted.workload.worker.execution.completedJobs,0);

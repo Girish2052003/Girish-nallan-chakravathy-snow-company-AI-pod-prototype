@@ -50,7 +50,9 @@ function evaluate(profile,observations,now,{maxAgeS=60}={}){
   const roomShutdown=room.known?room.value>45:null;
   const unknownPoints=[tcs,room].filter(p=>!p.known).map(p=>p.point);
   const localProtectionRange=[tcsThrottle,tcsShutdown,roomThrottle,roomShutdown].some(v=>v===true);
-  // There is no numeric room cap in the public text. Do not combine a known
+  // The cited manual article gives no numeric room cap. Its separate executable
+  // editor uses a time-dependent law in plant-observer.observeEditorCaps.
+  // Preserve this versioned manual-only field for wire compatibility. Do not combine a known
   // TCS number with that missing parameter and claim a complete operating cap.
   const envelopeStatus=unknownPoints.length?'UNKNOWN':localProtectionRange?'LOCAL_PROTECTION_RANGE':
     roomCap?'ROOM_CAP_UNSPECIFIED':tcsCapW!==null?'TCS_MODEL_CAP_ONLY':'BASELINE_REFERENCE';

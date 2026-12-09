@@ -42,6 +42,15 @@ function snapshot(v,pod,at){
     (v.gridAvailable?v.bmsPower!=='MAINS':v.bmsPower==='MAINS')||
     !['LEGACY_SCENARIO','OBSERVATION_MONITORED'].includes(v.alarmMonitoring)||!Array.isArray(v.alarmUnknown)||
     !Array.isArray(v.alarms)||v.alarms.length>256||!Array.isArray(v.jobs)||v.jobs.length>128)throw Error('SNAPSHOT');
+  // Older immutable reports retain their original format. Work admission
+  // separately checks the localAsh bit even for those older reports.
+  if(v.ashRecovery!==undefined){
+    const r=v.ashRecovery;
+    if(!r||typeof r.held!=='boolean'||!(r.restartAt===null||seq(r.restartAt)&&r.restartAt<=at)||
+        (r.held&&(!v.observationHold||v.running!==0||r.restartAt!==null))||
+        (v.profile==='XS'&&v.localAsh&&!r.held)||(v.profile!=='XS'&&(r.held||r.restartAt!==null))||
+        (r.restartAt!==null&&v.servers.some(s=>s.on && at<r.restartAt+LIMITS.restartDelayS+(s.id-1)*LIMITS.restartSpacingS)))throw Error('SNAPSHOT_ASH_PROTECTION');
+  }
   try{configuration(v.configuration);}catch{throw Error('SNAPSHOT');}
   if(v.configuration.profile!==v.profile||v.configHash!==v.configuration.hash||!seq(v.configurationActiveAt)||v.configurationActiveAt>at)throw Error('SNAPSHOT');
   if(v.profile==='P40'){

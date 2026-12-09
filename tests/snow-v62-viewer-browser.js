@@ -64,11 +64,16 @@ async function main(){
         assert(text.includes(q.id+' · '+q.title));
         assert(text.includes('Verified in simulation'));
         assert(text.includes('Hardware: still open'));
-        if(q.id==='T09')assert(text.includes('Isolated cluster: still open'));
+        if(q.id==='T09')assert(text.includes('Cluster exercise: outside this local run'));
       }
 
       const intrusion=section('Independent intrusion reporting — W35');
       await visible(intrusion.getByRole('heading'),'independent IDS reporting');
+      for(const heading of ['Farm heat and local plant observations','Standby power and local protection','XS server cap readbacks'])
+        await visible(section(heading).getByRole('heading',{name:heading}),'read-only plant/protection/rack evidence');
+      assert((await section('XS server cap readbacks').innerText()).includes('9 / 9'));
+      assert((await section('Farm heat and local plant observations').innerText()).includes('TIMELY_CLOSURE_OBSERVED'));
+      assert((await section('Standby power and local protection').innerText()).includes('Installed alarm priority: unavailable'));
       assert.equal(await intrusion.locator('tbody tr').count(),7);
       await visible(intrusion.getByText('NOC_DIRECT 3; BMS_LOCAL 3',{exact:true}),'separate IDS acknowledgments');
       assert((await intrusion.innerText()).includes('this does not establish physical carrier diversity'));

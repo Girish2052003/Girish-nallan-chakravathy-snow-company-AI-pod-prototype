@@ -88,6 +88,6 @@ The signed page schema remains `snow-signed-push-1`; a separate `snow-signed-fro
 
 [The field gate table](snow-v62-field-gates.md) names the exact artifacts, access, test and accepting owner for each open item. Invited supplier specifications, approved installed point maps, real clock/calibration evidence, physical protections, carrier behavior, measured Redfish application, actual UPS autonomy, GPU checkpoint handling, multi-host resilience and operational/domain acceptance remain open. No missing value is guessed.
 
-The team route and Heat tour source-access gaps are now closed. Native Snow Power import/export compatibility still needs an approved schema and examples. No complete recursive sitemap, translations, every animated/canvas state, arbitrary map query or every external bibliography source is claimed as read.
+The team route and Heat tour source-access gaps are now closed. The [subsequent V6.4 audit](snow-v64-source-and-editor.md) checked the public native v3 format and both supplied reference layouts. Installed and future variants still need their own evidence. No complete recursive sitemap, translations, every animated/canvas state, arbitrary map query or every external bibliography source is claimed as read.
 
 The user explicitly authorized repository publication and merge to main on8December2026 without another confirmation. That authorization does not change the exclusions on contacting Tim, production deployment, real alerts, physical writes or remote safety resets.

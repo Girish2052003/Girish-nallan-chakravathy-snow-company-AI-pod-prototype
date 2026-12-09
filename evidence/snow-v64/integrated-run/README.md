@@ -1,0 +1,7 @@
+# PR 7 integrated regression receipt
+
+All 47 preserved commands and 27 extension commands passed on candidate tree `47db7422752f7dca1697a2409ae6889840de7895`. The receipt records each command, its exit code and the SHA-256 of its raw log. The archive digest, 89 ZIP entry CRCs and all 1,237 tracked source-file hashes were verified. [Regression job](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/48382608023/job/148584427871) · [Original artifact](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/48382608023/artifacts/16324489192) · [Receipt](receipt.json)
+
+The archived matrix preserves the IDs and wording of all 172 tracked requirements. Its 18 extension groups match the tested revision, and every row’s test references resolve to verified log digests. The matrix records a field acceptance count of zero.
+
+The public-model retrieval job ran separately. Its first attempt rejected an alternate response because its SHA-256 differed from the pinned asset. An independent local retrieval on this tree passed all 19 comparisons. The unchanged public workflow also passed on a second GitHub runner. The 74-command count above covers the regression job alone. [First attempt](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/48382608554/attempts/1) · [Successful second attempt](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/48382608554/job/148587930416)

@@ -2,6 +2,10 @@
 
 A working, independent prototype for Snow's proposed farm-hosted AI network. Start five simulated pod gateways, watch the central scheduler move eligible jobs toward useful heat, then interrupt power, cooling or communications. The gateway console and dashboard show what each side knew during the interruption.
 
+## Demonstrate Tim’s engineering brief
+
+Start with **[the XS → NOC → 40 ft walkthrough](docs/snow-v64-acceptance.md)**. Download the [completed sample report](evidence/snow-v64/showcase/report.html) or use the command in the walkthrough to generate a fresh one. The guide also links the live multi-farm dashboard, operator console, source-by-source requirement trace and outstanding site decisions.
+
 ![Central dashboard showing five simulated farm gateways and modeled heat and power](evidence/control-room.jpg)
 
 ## Run the investor demonstration (V3 operational candidate)
@@ -59,7 +63,7 @@ All five pod profiles and their three host sites, equipment addresses, operating
 
 ## Company-wide platform extension
 
-The original fleet demonstration is preserved. Open **Company platform** from the fleet navigation or visit `http://127.0.0.1:8000/company.html` with the same launcher. It also works standalone from `company.html`. This separate, simulation-only layer adds 39 sector profiles, regional/site locality policies, recurring model-delivery scenarios, approval/rollback, customer reservation and budget fixtures, farm screening and neutral electrical topology review. It reads the fleet's snapshot via GET only; it cannot dispatch workloads or reserve actual fleet capacity. The fixture catalog is not a set of trained AI models, and the electrical review is not a native Snow Power parser.
+The original fleet demonstration is preserved. Open **Company platform** from the fleet navigation or visit `http://127.0.0.1:8000/company.html` with the same launcher. It also works standalone from `company.html`. This separate, simulation-only layer adds 39 sector profiles, regional/site locality policies, recurring model-delivery scenarios, approval/rollback, customer reservation and budget fixtures, farm screening and neutral electrical topology review. It reads the fleet's snapshot via GET only; it cannot dispatch workloads or reserve actual fleet capacity. The fixture catalog illustrates AI workflows. The electrical review also imports current Snow Power v3 board files, validates catalog endpoints and retains a read-only review summary. For the source and parser scope see [public-source audit](docs/snow-v64-source-and-editor.md).
 
 Start with [company architecture, protocol and agent packages](docs/company-platform.md), [company source/requirements audit](docs/company-coverage.md) and [extension evidence](evidence/company-extension.md). Keep the original R01–R20 and all gateway contracts and safety gates. Run `node tests/company.js` and `node tests/company-ui.js`; the combined suite includes both. The original process/browser acceptance logs are baseline evidence, not a guarantee that a subsequent revision passes.
 
