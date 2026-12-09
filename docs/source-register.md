@@ -1,10 +1,10 @@
-# Snow public-design evidence register
+# Where the farm design comes from
 
-Reviewed 29 November 2026, Helsinki time. This register records what the public material says, where to find it, and the requirement or open question it creates. Requirement IDs refer to section 10 of [the plan](../PLAN.md). The design implications and acceptance questions below are this project's engineering decisions. Test results belong in the verification evidence.
+The farm source list began on 29 November 2026. Each row says what Snow published and what our project chose to test. Find the R numbers in [the plan](../PLAN.md). The later [Power and website review](snow-v64-source-and-editor.md) covers the electrical manual, public circuit examples, company pages and guided Harvest map.
 
 ## Product and design sources
 
-| ID | Evidence and location | Consequence for the prototype |
+| ID | Where to read it and what it says | What we test |
 |---|---|---|
 | S1 | The [company overview](https://snowpod.eu/about/) reports two pod designs, one host farm, zero installed farm pods and a 2027 first-operation target. Its sections on hosting and compute describe farm compensation, exclusive GPUs and EEA data residency. | Mark every demonstration farm and reading as synthetic. Give the farmer visibility of heat, interruptions and backup needs. Preserve server ownership and location constraints. R06, R12, R15, R17, R19 |
 | S2 | The [distributed design article](https://snowpod.eu/blog/lessons-from-life-on-earth/), 12 November, discusses how small pods could share compute under local heat, network and power constraints. The section table below covers its twelve topics. | Treat worked examples as design inputs. Test actual resource limits under shared failures. R01, R03–R10, R13–R15, R17–R18 |
@@ -22,26 +22,26 @@ The [homepage](https://snowpod.eu/) asks about greenhouse area, existing heating
 
 ## All twelve topics in the architecture article
 
-The ordinal follows the contents of [S2](https://snowpod.eu/blog/lessons-from-life-on-earth/). The right column gives an implementation or an observable question for review.
+The rows follow the order of the [distributed design article](https://snowpod.eu/blog/lessons-from-life-on-earth/). Use the last column to find the test or the question for a site owner.
 
-| § | Public design rationale or example | Requirement or acceptance question |
+| Section | What Snow describes | What to check |
 |---|---|---|
-| 1 | Heat-removal area grows more slowly than enclosed volume. | **R01, R07** Give each cooling design its own recovery and rejection limits. |
+| 1 | A larger box has less cooling surface for each unit of space inside it. | **R01, R07** Give each cooling design its own recovery and rejection limits. |
 | 2 | Concentrating machines increases local cooling and infrastructure demands. | **R05, R07** Can a destination reject heat at maximum simulated load if the farm stops taking heat? |
-| 3 | Concentrated power demand creates large common failure domains. | **R05, R10, R18** Report lost commitments and the remaining capacity outside that substation's failure domain. |
+| 3 | Putting many machines on one power supply puts them at risk from the same fault. | **R05, R10, R18** Show the jobs a substation failure interrupts and what still fits at other sites. |
 | 4 | Distance limits tightly coupled training. Independent rendering, simulation, inference, fine-tuning and batch tasks can be distributed. | **R04, R06** Keep each indivisible job within its approved locality and reject impossible placements. |
-| 5 | Pod demand traverses rural lines, substations and regional transmission. | **R05** Check every ancestor's residual capacity after other reservations and non-pod demand. |
-| 6 | Two fibre links sharing a trench can fail together. | **R10, R14** Record common route segments and inject a common cut. |
-| 7 | Fleet-level fluctuations diminish when individual loads vary independently. | **R05, R18** Run independent and correlated scenarios. A concentrated cold front changes the result. |
+| 5 | Pod power passes through rural lines, substations and the wider grid. | **R05** Check spare capacity at each level after reserving power for other jobs and local users. |
+| 6 | Two fibre links sharing a trench can fail together. | **R10, R14** Record shared route sections and test one cut that breaks both links. |
+| 7 | Separate changes at many sites can partly cancel each other out. | **R05, R18** Compare separate changes with one cold front that hits every site at once. |
 | 8 | Time zones supply night work, while local temperatures, tank state and forecasts inform placement. | **R04** Under the same offers and limits, change a forecast or demand window and inspect the decision. |
-| 9 | Stored hot water bridges outages or gaps before auxiliary heat is needed. | **R07, R15, R17** Deplete finite storage in time steps and expose any remaining heat shortfall. |
+| 9 | Stored hot water bridges outages or gaps before auxiliary heat is needed. | **R07, R15, R17** Use up the stored heat step by step and show how much heat the farm still needs. |
 | 10 | Eruptions can close roads. XS air intakes can be isolated. Liquid-cooled server air stays isolated. | **R08–R10, R12–R13** Distinguish inaccessible sites, loss of utilities and ash exposure. Track local capability and inspection clearance. |
 | 11 | Site selection depends on access to energy and users of recovered heat. | **R01, R05, R15, R20** Record usable seasonal demand, electrical headroom, fibre and fallback at onboarding. |
 | 12 | Linked small pods can span many sites, each serving nearby heat demand. | **R14, R18** Exercise reconnection and fleet scale with independent and shared outages. Report measured limits with workload and hardware details. |
 
-## Public numbers and ambiguities
+## Reading the published numbers
 
-| Subject | Published basis | Treatment and evidence needed |
+| Subject | Published figure | How to use it |
 |---|---|---|
 | XS electrical input | S4's 9,900 kWh over 30 days implies 13.75 kW average. S5 note 2 gives roughly 89 kW at 72% chip utilisation, equivalent to 64,080 kWh over 30 days or 779,640 kWh over a 365-day year. S2 also uses 89 kW. | Preserve both dated cases. Ask Snow which revision, hardware, metering boundary and load profile each describes. Obtain approved maximum draw and measured traces before setting an electrical limit. |
 | 40 ft quantities | S2 gives 220 kW electrical draw. S3 gives 162,000 kWh/month, about 180 kW average heat, an approximate headline of 210 kW peak heat and 212 kW in note 1. | Tag each quantity as input power, input energy or recoverable thermal output. Keep engineering rounding explicit. Useful heat delivered additionally depends on demand and transfer efficiency. |
@@ -50,7 +50,7 @@ The ordinal follows the contents of [S2](https://snowpod.eu/blog/lessons-from-li
 | Connectivity | S3 and S4 request a fibre line and S1 mentions a first host's route. S2 calls for two routes on separate ground. | Capture installed and surveyed path counts independently of the target. Record common ducts and upstream outages. No published survey establishes route diversity at the pilot. |
 | Fleet scale | S2's example of 10,000 independent sites uses the statistical square-root scaling assumption in note 15. | Retain joint weather, utility, network and hazard failures in stress tests. One illustrative load-spread calculation gives no site capacity guarantee. |
 
-## Harvest article census
+## Ten Harvest articles
 
 | No. and publication | Public context and use in this design |
 |---|---|
@@ -65,7 +65,7 @@ The ordinal follows the contents of [S2](https://snowpod.eu/blog/lessons-from-li
 | 008 · 15 Nov · [Applied AI to Africa's mines](https://snowpod.eu/blog/applied-ai-to-africas-mines/) | Its mine-site scenario keeps the site's data there, allocates capacity around overnight retraining and uses liquid-cooled heat for showers and laundry. Carry a required-site constraint and deadline in workload metadata. Its application equipment and scripted performance estimates belong to the tenant scenario. |
 | 009 · 24 Nov · [Applied AI in a vet clinic](https://snowpod.eu/blog/applied-ai-in-a-vet-clinic/) | The article proposes an on-site XS, overnight retraining for five models and other customers' jobs in spare hours. Use deadlines and explicit schedulable reservations. Confirm exclusivity against the customer's contract before offering spare capacity. |
 
-## Official inputs for hazard interpretation
+## Who issues the hazard information
 
 | ID | Public authority and evidence | Use |
 |---|---|---|
@@ -75,12 +75,15 @@ The ordinal follows the contents of [S2](https://snowpod.eu/blog/lessons-from-li
 | H4 | [Icelandic Civil Protection](https://www.almannavarnir.is/english/general-information/emergency-response/) describes official emergency response. | Attribute civil protection instructions to their publisher. Operator acknowledgement, authority clearance and site inspection are separate events. |
 | H5 | [IMO forecasts and observations](https://en.vedur.is/) distinguish forecasts, observations and weather warnings. | Carry issue time, validity, units, source and geographic match on each weather input. Obtain service terms and update policy for field use. |
 
-## Change control and remaining evidence
+## When a source changes
 
-A1 should record source URL, publication date, access date, section or document revision, affected R identifiers and the decision in each change. An approved vendor document should include revision and digest in the site evidence register, with publication rights checked before copying it into this public repository.
+Record the URL, publication date, date read, section or file version, affected R numbers and what changed. For a private vendor file, save its version and digest in the private site register. Check permission before publishing any excerpt.
 
-Snow and the host farm still need to identify the deployed asset inventory, authoritative site topology, approved alarms and recipients, cooling and heat-transfer diagrams, device addresses and units, calibration, physical limit settings, storage and backup capabilities, installed route diversity, and workload contract rules. A2/A4 bind connector profiles after those records arrive. A5 verifies the power and tenancy models against approved inputs, A6 verifies hazard-source coverage and local exposure policy, and A9 reviews field evidence independently.
+| Who | What they need to confirm |
+|---|---|
+| Snow and the host farm | Installed equipment and routes, approved alarms and recipients, heat diagrams, device addresses and units, calibration, safe local limits, storage, backup and customer job rights. |
+| A2 and A4 | Which actual device and connector uses each approved point. |
+| A5 and A6 | Confirm power limits, customer rights, official hazard coverage and which local assets share the risk. |
+| A9 | Independently review the field evidence. |
 
-
-## Company-wide elaboration
-The separate [company source and application ledger](company-coverage.md) expands all ten Harvest pieces and the public product/company pages into C01–C16, including sector-specific locality, recurring delivery, data ownership, host/commercial workflow, community compute, and the Power editor. It does not replace the preceding source inventory. The Harvest map returned no readable content, the detailed specifications remain unauthorized and the native electrical export is unverified; record these as limitations, not completed inspection.
+The later source review checked all eight visible Harvest tours and 50 captions, plus two public native Snow Power circuit files. The private specifications link required authorisation. An approved as-built design for a farm remains an owner input. The [current source review](snow-v64-source-and-editor.md) gives the exact scope. The [company requirement list](company-coverage.md) ties the ten Harvest articles to C01–C16.

@@ -18,6 +18,25 @@ const battery=Array.from({length:4},(_,at)=>({...base,at,mode:'EMERGENCY',backup
 const samples=observeSourceTrace(battery,{generatorKVA:200,batteryKW:150,batteryKWh:1,initialSOC:0.1}).readings;
 assert.deepEqual(samples.map(r=>Math.round(r.servedKW)),[150,150,60,0]);
 assert.equal(samples.at(-1).batterySOC,0);
+const emptyBattery={generatorKVA:200,batteryKW:150,batteryKWh:1,initialSOC:0};
+const chargeFrames=[
+  {...base,normalLive:false,batteryMode:'STANDBY'},
+  {...battery[0]},
+  {...base,normalLive:null,batteryMode:'STANDBY'},
+  {...base,batteryMode:'STANDBY',farmBoard:{siteLimitConfirmed:true,spareA:0,lineVoltageV:400,powerFactor:1,transformerKVA:50,otherFarmKW:0}},
+  {...base,batteryMode:'STANDBY'},
+  {...battery[0]}
+].map((frame,at)=>({...frame,at}));
+const charged=observeSourceTrace(chargeFrames,emptyBattery).readings;
+assert.deepEqual(charged.slice(0,4).map(r=>r.batterySOC),[0,0,0,0]);
+assert.equal(charged[1].servedKW,0);
+assert.equal(charged[2].batteryEnergyUncertain,true);
+assert.ok(charged[4].batterySOC>0);
+assert.ok(Math.abs(charged[5].servedKW-0.2)<1e-10);
+assert.equal(charged[5].batterySOC,0);
+const spareLimit={siteLimitConfirmed:true,spareA:315,lineVoltageV:400,powerFactor:1,transformerKVA:130.1,otherFarmKW:0};
+const capped=observeSourceTrace([{...base,at:0,farmBoard:spareLimit,batteryMode:'STANDBY'}],emptyBattery).readings[0];
+assert.ok(Math.abs(capped.batterySOC*3600-0.1)<1e-10);
 const rearm=observeSourceTrace([true,false,false,false].map((conflict,at)=>({...battery[at],normalLive:true,
   parallelObserved:conflict,batteryMode:at===2?'STANDBY':'ISLAND'}))).readings;
 assert.deepEqual(rearm.map(r=>r.batteryForcedStandby),[true,true,false,false]);
@@ -29,6 +48,17 @@ const reload=observeSourceTrace(Array.from({length:50},(_,at)=>({...base,at,norm
 assert.equal(reload.readings[11].source,'NORMAL');
 const conflict=observeSourceTrace(Array.from({length:30},(_,at)=>({...base,at,parallelObserved:at===15,generatorMode:'RUN'})));
 assert.ok(conflict.readings[15].generatorTrip && conflict.readings[29].generatorTrip);
+const fuelFrames=Array.from({length:12},(_,at)=>({...base,at,mode:'EMERGENCY',normalLive:false,generatorMode:'RUN',demandKW:160}));
+const lowFuel={generatorKVA:200,batteryKW:150,batteryKWh:300,initialFuel:0.25/(8*3600)};
+const fuelEnd=observeSourceTrace(fuelFrames,lowFuel).readings;
+assert.equal(fuelEnd[10].servedKW,40);
+assert.equal(fuelEnd[10].unservedKW,120);
+assert.equal(fuelEnd[10].fuel,0);
+assert.equal(fuelEnd[11].servedKW,0);
+const unknownFuelEnd=observeSourceTrace(fuelFrames.map(f=>f.at===10?{...f,parallelObserved:null}:f),lowFuel).readings;
+assert.equal(unknownFuelEnd[10].servedKW,null);
+assert.equal(unknownFuelEnd[10].fuelUncertain,true);
+assert.equal(unknownFuelEnd[11].servedKW,0);
 assert.equal(farmCapacity({siteLimitConfirmed:false}),null);
 const board={siteLimitConfirmed:true,spareA:315,lineVoltageV:400,powerFactor:0.8,transformerKVA:400,otherFarmKW:300};
 assert.equal(farmCapacity(board),20);

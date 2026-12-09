@@ -1,0 +1,77 @@
+name: Check Snow’s live manual and prices
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new update replaces an older automatic run of the same branch. Someone
+# pressing Run workflow gets a separate run and can read their own results.
+concurrency:
+  group: snow-live-pages-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  publisher:
+    name: Compare both live Snow pages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Set up the browser
+        run: |
+          mkdir -p "$RUNNER_TEMP/snow-public-checks"
+          npm install --prefix "$RUNNER_TEMP/snow-web-reader" --ignore-scripts --no-audit --no-fund --save-exact playwright@1.58.0
+          echo "NODE_PATH=$RUNNER_TEMP/snow-web-reader/node_modules" >> "$GITHUB_ENV"
+          if command -v google-chrome >/dev/null; then
+            echo "CHROMIUM_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            "$RUNNER_TEMP/snow-web-reader/node_modules/.bin/playwright" install --with-deps --only-shell chromium
+          fi
+      - name: Compare every public manual article with the saved review
+        id: manual
+        run: node scripts/snow-v64-manual-census.js 2>&1 | tee "$RUNNER_TEMP/snow-public-checks/manual.log"
+        shell: bash
+      - name: Compare every public price choice
+        id: prices
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          node scripts/snow-v64-compute-offers.js "$RUNNER_TEMP/snow-public-checks/prices.json" 2>&1 | tee "$RUNNER_TEMP/snow-public-checks/prices.log"
+      - name: Show both live results
+        if: always()
+        env:
+          MANUAL: ${{ steps.manual.outcome }}
+          PRICES: ${{ steps.prices.outcome }}
+        run: |
+          {
+            echo '## Snow’s live pages'
+            echo
+            echo "Tested commit: \`$GITHUB_SHA\`"
+            echo
+            echo "| Page | Live result |"
+            echo "| --- | --- |"
+            echo "| Power manual | $MANUAL |"
+            echo "| Compute prices | $PRICES |"
+            echo
+            echo "Read the logs for the returned status and address. A blocked or changed page fails its check. [Open the product tests]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/workflows/full-test.yml)."
+          } >> "$GITHUB_STEP_SUMMARY"
+          [[ "$MANUAL" == success && "$PRICES" == success ]]
+      - name: Save both public page results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: snow-live-pages-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/snow-public-checks/
+          if-no-files-found: warn
+          retention-days: 30

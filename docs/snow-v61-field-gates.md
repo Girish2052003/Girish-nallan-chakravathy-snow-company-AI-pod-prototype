@@ -1,5 +1,7 @@
 # Snow acceptance gate | what is still needed
 
+This list records what the team still needed after the V6.1 tests. Each row says who needs to provide information or run a test, and what result to keep. For the current test steps, open the [main guide](../README.md).
+
 | Gate | Please provide or approve | Evidence to collect before passing |
 |---|---|---|
 | Source baseline | Authorized copies of the latest XS and 40 ft revisioned specs and control/alarm exports, including CTL-601, approved diagrams and the point/authority split. Share privately, not in this public repo. | Signed revision and change map. Record what supersedes the public app. |

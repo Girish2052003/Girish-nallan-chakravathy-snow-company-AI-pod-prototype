@@ -43,8 +43,8 @@ async function payload(req) {
 }
 // A deterministic clock models device apply latency. A separate real stopwatch
 // measures the two local socket hops. A successful request alone grants no work.
-async function exerciseRackCap({profile='XS',limit=LIMITS.feedCapW,at=0,switchUp=true,devices={}}={}) {
-  if (!Object.hasOwn(PROFILES,profile) || ![LIMITS.feedCapW,LIMITS.fanCapW].includes(limit) ||
+function rackOptions({profile='XS',limit=LIMITS.feedCapW,at=0,switchUp=true,devices={}}={}) {
+  if (!Object.hasOwn(PROFILES,profile) || ![null,LIMITS.feedCapW,LIMITS.fanCapW].includes(limit) ||
       !Number.isSafeInteger(at)||at<0||at>1e9 || typeof switchUp!=='boolean')throw Error('CAP_EXERCISE_INPUT');
   const data=new Map();
   for(const [key,d] of Object.entries(devices)){
@@ -52,55 +52,87 @@ async function exerciseRackCap({profile='XS',limit=LIMITS.feedCapW,at=0,switchUp
       !Number.isSafeInteger(d.delay??0) || (d.delay??0)<0 || (d.delay??0)>3600)throw Error('CAP_FIXTURE_DEVICE');
     data.set(Number(key),d);
   }
-  if(profile==='P40')return {profile,status:'NOT_APPLICABLE',switchRequests:0,receipts:[]};
-  const command=randomUUID(),pending=new Map();let now=at,switchRequests=0,bmcReads=0,bmc;
-  let relay;
-  try {
-    bmc=await endpoint(async req=>{
-      const id=ids.find(i=>resource(i)===req.url);if(!id)return [404,{}];
-      const d=data.get(id)||{};
-      if(req.method==='PATCH'){
-        const request=await payload(req);
-        if(request.Oem?.SnowNexusFixture?.operation!==command || request.PowerControl?.[0]?.PowerLimit?.LimitInWatts!==limit)return [422,{}];
-        pending.set(id,{operation:command,appliedAt:at+(d.delay||0)});
-        return [202,{accepted:true}];
-      }
-      if(req.method!=='GET')return [405,{}];
-      bmcReads++;const record=pending.get(id);
-      if(!record || d.mode==='read-denied')return [503,{}];
-      if(record.appliedAt>now || d.mode==='missing')return [200,{pending:true}];
-      return [200,{server:d.mode==='wrong-server'?id+1:id,operation:d.mode==='old-command'?'prior':command,
-        appliedAt:record.appliedAt,PowerControl:[{PowerLimit:{LimitInWatts:d.mode==='incorrect'?limit+1:limit}}]}];
-    });
+  return {profile,limit,at,switchUp,data};
+}
+
+// Reuse the same nine logical BMCs and switch for consecutive requests.
+// Each BMC remembers its last applied limit, including while its link is down.
+async function openRackCapFixture(){
+  let active=null,closed=false,relay;
+  const devices=new Map(ids.map(id=>[id,{appliedW:null,pending:null}]));
+  const bmc=await endpoint(async req=>{
+    const id=ids.find(i=>resource(i)===req.url);if(!active||!id)return [404,{}];
+    const {at,command,data,limit,now}=active;
+    const d=data.get(id)||{},device=devices.get(id);
+    if(device.pending&&device.pending.appliedAt<=now)device.appliedW=device.pending.value;
+    if(req.method==='PATCH'){
+      const request=await payload(req);
+      if(request.Oem?.SnowNexusFixture?.operation!==command || request.PowerControl?.[0]?.PowerLimit?.LimitInWatts!==limit)return [422,{}];
+      device.pending={operation:command,appliedAt:at+(d.delay||0),previousW:device.appliedW,
+        value:d.mode==='incorrect'?(limit??0)+1:limit};
+      return [202,{accepted:true}];
+    }
+    if(req.method!=='GET')return [405,{}];
+    active.bmcReads++;const record=device.pending;
+    if(!record || d.mode==='read-denied')return [503,{}];
+    if(record.appliedAt>now || d.mode==='missing')return [200,{pending:true}];
+    return [200,{server:d.mode==='wrong-server'?id+1:id,operation:d.mode==='old-command'?'prior':record.operation,
+      appliedAt:record.appliedAt,previousW:record.previousW,PowerControl:[{PowerLimit:{LimitInWatts:device.appliedW}}]}];
+  });
+  try{
     relay=await endpoint(async req=>{
-      switchRequests++;
-      if(!switchUp)return [503,{}];
+      if(!active)return [503,{}];
+      active.switchRequests++;
+      if(!active.switchUp)return [503,{}];
       if(!ids.some(i=>resource(i)===req.url)||!['PATCH','GET'].includes(req.method))return [404,{}];
       return bmc.read(req.method,req.url,req.method==='PATCH'?await payload(req):undefined);
     });
-    const started=performance.now();
-    const rows=await Promise.all(ids.map(async server=>{
-      let status;try{[status]=await relay.read('PATCH',resource(server),{PowerControl:[{PowerLimit:{LimitInWatts:limit}}],Oem:{SnowNexusFixture:{operation:command}}});}catch{status=503;}
-      return {server,requestedW:limit,accepted:status===202,status:'UNCONFIRMED',readAt:null,elapsedSocketMs:null,appliedW:null};
-    }));
-    // All BMCs see the same fault time and deadline, including unresponsive ones.
-    // Read once per simulated second rather than accepting a retrospective timestamp.
-    for(let offset=0;offset<=LIMITS.capDeadlineS;offset++){
-      now=at+offset;
-      const outstanding=rows.filter(r=>r.accepted && r.status!=='CONFIRMED');
-      if(!outstanding.length)break;
-      await Promise.all(outstanding.map(async row=>{
-        let code,body;
-        try{[code,body]=await relay.read('GET',resource(row.server));}catch{return;}
-        if(code!==200 || receiptStatus(body,row.server,command,limit,at,now)!=='CONFIRMED')return;
-        const elapsed=performance.now()-started;
-        if(elapsed>LIMITS.capDeadlineS*1000)return;
-        Object.assign(row,{status:'CONFIRMED',readAt:now,elapsedSocketMs:Math.round(elapsed),appliedW:limit});
+  }catch(error){await bmc.close();throw error;}
+  let lastTime=-1;
+  async function apply(options={}){
+    const settings=rackOptions(options);
+    if(closed||active)throw Error('CAP_FIXTURE_BUSY_OR_CLOSED');
+    if(settings.at<lastTime)throw Error('CAP_FIXTURE_CLOCK');
+    if(settings.profile==='P40')return {profile:settings.profile,status:'NOT_APPLICABLE',switchRequests:0,receipts:[]};
+    const {profile,limit,at}=settings,command=randomUUID();
+    active={...settings,command,now:at,switchRequests:0,bmcReads:0};
+    try{
+      const started=performance.now();
+      const rows=await Promise.all(ids.map(async server=>{
+        let status;try{[status]=await relay.read('PATCH',resource(server),{PowerControl:[{PowerLimit:{LimitInWatts:limit}}],Oem:{SnowNexusFixture:{operation:command}}});}catch{status=503;}
+        return {server,requestedW:limit,accepted:status===202,status:'UNCONFIRMED',readAt:null,elapsedSocketMs:null,appliedW:null};
       }));
-    }
-    return {profile,route:['BMS-01','R1-MGMT','simulated BMCs'],purpose:'LOOPBACK_REDFISH_SHAPED_EXERCISE',
-      status:rows.every(r=>r.status==='CONFIRMED')?'CONFIRMED':'HOLD',receipts:rows,switchRequests,bmcReads,
-      deadlineSeconds:LIMITS.capDeadlineS,hardwareTimingMeasured:false,physicalWrites:0};
-  }finally{if(relay)await relay.close();if(bmc)await bmc.close();}
+      // All BMCs see the same fault time and deadline, including unresponsive ones.
+      // Read once per simulated second rather than accepting a retrospective timestamp.
+      for(let offset=0;offset<=LIMITS.capDeadlineS;offset++){
+        const outstanding=rows.filter(r=>r.accepted && r.status!=='CONFIRMED');
+        if(!outstanding.length)break;
+        active.now=at+offset;
+        await Promise.all(outstanding.map(async row=>{
+          let code,body;
+          try{[code,body]=await relay.read('GET',resource(row.server));}catch{return;}
+          if(code!==200 || receiptStatus(body,row.server,command,limit,at,active.now)!=='CONFIRMED')return;
+          const elapsed=performance.now()-started;
+          if(elapsed>LIMITS.capDeadlineS*1000)return;
+          Object.assign(row,{status:'CONFIRMED',readAt:active.now,elapsedSocketMs:Math.round(elapsed),appliedW:limit,previousW:body.previousW});
+        }));
+      }
+      return {profile,route:['BMS-01','R1-MGMT','simulated BMCs'],purpose:'LOOPBACK_REDFISH_SHAPED_EXERCISE',
+        status:rows.every(r=>r.status==='CONFIRMED')?'CONFIRMED':'HOLD',receipts:rows,switchRequests:active.switchRequests,bmcReads:active.bmcReads,
+        deadlineSeconds:LIMITS.capDeadlineS,hardwareTimingMeasured:false,physicalWrites:0};
+    }finally{lastTime=active.now;active=null;}
+  }
+  async function close(){
+    if(active)throw Error('CAP_FIXTURE_BUSY_OR_CLOSED');
+    if(!closed){closed=true;await relay.close();await bmc.close();}
+  }
+  return {apply,close};
 }
-module.exports={exerciseRackCap,receiptStatus};
+
+async function exerciseRackCap(options={}){
+  const settings=rackOptions(options);
+  if(settings.profile==='P40')return {profile:settings.profile,status:'NOT_APPLICABLE',switchRequests:0,receipts:[]};
+  const fixture=await openRackCapFixture();
+  try{return await fixture.apply(options);}finally{await fixture.close();}
+}
+module.exports={openRackCapFixture,exerciseRackCap,receiptStatus};

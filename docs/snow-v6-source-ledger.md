@@ -1,5 +1,7 @@
 # Snow Power source inventory (V6)
 
+Use the table to find the article for a part, a circuit or an alarm. The article ID stays the same when the part name changes on screen. For today’s list of software checks, open the [requirement index](snow-v64-requirement-index.md).
+
 Public manual: https://power.snowpod.eu/. Entries use the manual’s article IDs. Inclusion is not evidence that the underlying device is modeled. See the [brief and test matrix](snow-v6.md). Restricted specifications and real hardware are not represented.
 
 | Section | Article ID | Scope/disposition |

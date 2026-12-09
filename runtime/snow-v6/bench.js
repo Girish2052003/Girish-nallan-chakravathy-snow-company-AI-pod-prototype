@@ -5,18 +5,11 @@
 // for protected fixtures. The existing v2c/HTTP profile remains loopback-only.
 const net=require('node:net'),http=require('node:http'),udp=require('node:dgram');
 const {randomInt,randomUUID}=require('node:crypto');
-const {createNormalizer}=require('./telemetry');
-const {ELECTRICAL}=require('./meter-schema');
+const {createNormalizer,DEFINITIONS,DEVICE_IDS}=require('./telemetry');
+const {ELECTRICAL,HEAT}=require('./meter-schema');
 const {createSnmpV3Fixture}=require('./snmpv3-transport');
 const {issueRedfishFixtureIdentities,readOnlyServer,readSystemHealth}=require('./redfish-transport');
 const HOST='127.0.0.1',OID=Buffer.from('2b0601040181fd590100','hex'),COMMUNITY=Buffer.from('fixture-only');
-const DEFINITIONS=Object.freeze([
-  // Bounds describe this synthetic import-meter/current fixture, not protection
-  // settings or commissioned device ranges. SNMP is the bounded 7-bit INTEGER.
-  Object.freeze({protocol:'modbus',quantity:'pm01Power',unit:'kW',type:'number',min:0,max:1000}),
-  Object.freeze({protocol:'snmp',quantity:'pduPhaseA',unit:'A',type:'number',min:0,max:127}),
-  Object.freeze({protocol:'redfish',quantity:'bmcHealth',unit:'bool',type:'boolean'})
-]);
 const MODES=['ok','missing','corrupt','invalid','nan','stale'];
 const sample=(d,quality,value=null,reason)=>({quantity:d.quantity,unit:d.unit,quality,value,reason});
 const tlv=(tag,payload)=>{if(payload.length>127)throw Error('BER_LENGTH');return Buffer.concat([Buffer.from([tag,payload.length]),payload]);};
@@ -26,19 +19,21 @@ function snmpPacket(id,response,value=25,invalidValue=false){
     join(response?0xa2:0xa0,integer(id),integer(0),integer(0),
       join(0x30,join(0x30,tlv(6,OID),response?(invalidValue?tlv(4,Buffer.from('NaN')):integer(value)):tlv(5,Buffer.alloc(0))))));
 }
-// One fictional, contiguous FC04 block. Both read shapes begin at address zero.
+// Each simulated unit has its own read-only FC04 block starting at address zero.
 // Units and channels reuse the meter contract. Addresses are simulator-only.
 const pm01Fields=Object.entries(ELECTRICAL).flatMap(([quantity,definition])=>
   (definition.channels??[null]).map(channel=>({quantity,channel,key:[quantity,channel].filter(Boolean).join('.'),definition})));
+const heatFields=Object.entries(HEAT).map(([quantity,definition])=>({quantity,channel:null,key:quantity,definition}));
+const defaultHeat={power:180,energy:500,flow:6.2,supplyTemperature:53,returnTemperature:28};
 const defaultElectrical={energy:4096,apparentPower:144,powerFactor:0.875,
   'voltage.L1':230,'voltage.L2':231,'voltage.L3':229,
   'current.L1':201,'current.L2':207,'current.L3':209,'current.N':5};
-function modbusRequest(id,registers=2){
-  const b=Buffer.alloc(12);b.writeUInt16BE(id,0);b.writeUInt16BE(6,4);b[6]=1;b[7]=4;b.writeUInt16BE(registers,10);return b;
+function modbusRequest(id,registers=2,unitId=1){
+  const b=Buffer.alloc(12);b.writeUInt16BE(id,0);b.writeUInt16BE(6,4);b[6]=unitId;b[7]=4;b.writeUInt16BE(registers,10);return b;
 }
-function modbusResponse(id,floats){
+function modbusResponse(id,unitId,floats){
   const bytes=4*floats.length,b=Buffer.alloc(9+bytes);b.writeUInt16BE(id,0);b.writeUInt16BE(3+bytes,4);
-  b[6]=1;b[7]=4;b[8]=bytes;floats.forEach((v,i)=>b.writeFloatBE(v,9+4*i));return b;
+  b[6]=unitId;b[7]=4;b[8]=bytes;floats.forEach((v,i)=>b.writeFloatBE(v,9+4*i));return b;
 }
 async function createTelemetryBench(options={}){
   if(options.host!==undefined&&options.host!==HOST)throw Error('LOOPBACK_ONLY');
@@ -52,9 +47,21 @@ async function createTelemetryBench(options={}){
   if(Object.values(modes).some(m=>!MODES.includes(m)))throw Error('BENCH_MODE');
   const values={modbus:126,snmp:25,redfish:true,...options.values};
   if(!Number.isFinite(values.modbus)||!Number.isInteger(values.snmp)||values.snmp<0||values.snmp>127||typeof values.redfish!=='boolean')throw Error('BENCH_VALUES');
+  const profile=options.profile??'XS';
+  if(!['XS','P40'].includes(profile))throw Error('METER_FIXTURE_PROFILE');
+  const podId=options.podId===undefined?profile:options.podId;
+  if(typeof podId!=='string'||!/^[\w.-]{1,64}$/.test(podId))throw Error('METER_FIXTURE_POD');
+  if(profile==='XS'&&options.heatValues!==undefined)throw Error('HM_FARM_REQUIRES_P40');
+  const heat={...defaultHeat,...options.heatValues};
+  if(Object.keys(heat).length!==heatFields.length||
+    heatFields.some(f=>!Number.isFinite(heat[f.key])||!Number.isFinite(Math.fround(heat[f.key]))))throw Error('HM_FARM_FIXTURE_VALUES');
   const electrical={...defaultElectrical,power:values.modbus,...options.electricalValues};
   if(Object.keys(electrical).length!==pm01Fields.length||
     pm01Fields.some(f=>!Number.isFinite(electrical[f.key])||!Number.isFinite(Math.fround(electrical[f.key]))))throw Error('PM01_FIXTURE_VALUES');
+  const meterUnits={
+    1:{id:'PM-01',fields:pm01Fields,values:electrical,sizes:[2,2*pm01Fields.length]},
+    ...(profile==='P40'?{2:{id:'HM-FARM',fields:heatFields,values:heat,sizes:[2*heatFields.length]}}:{})
+  };
   const normalizer=createNormalizer({clock,staleMs}),sequence={modbus:0,snmp:0,redfish:0};
   let v3;
   const tcpSockets=new Set(),webSockets=new Set(),snmpRequests=new Map();
@@ -65,13 +72,13 @@ async function createTelemetryBench(options={}){
     socket.on('data',chunk=>{
       if(sent||buffer.length+chunk.length>12)return socket.destroy();
       buffer=Buffer.concat([buffer,chunk]);if(buffer.length<12)return;
-      const registers=buffer.readUInt16BE(10);
-      if(buffer.readUInt16BE(2)!==0||buffer.readUInt16BE(4)!==6||buffer[6]!==1||buffer[7]!==4||
-        buffer.readUInt16BE(8)!==0||![2,2*pm01Fields.length].includes(registers))return socket.destroy();
+      const registers=buffer.readUInt16BE(10),unitId=buffer[6],meter=meterUnits[unitId];
+      if(buffer.readUInt16BE(2)!==0||buffer.readUInt16BE(4)!==6||!meter||buffer[7]!==4||
+        buffer.readUInt16BE(8)!==0||!meter.sizes.includes(registers))return socket.destroy();
       sent=true;const m=modes.modbus;if(m==='missing')return;
-      const tx=buffer.readUInt16BE(0),floats=pm01Fields.slice(0,registers/2).map(f=>electrical[f.key]);
+      const tx=buffer.readUInt16BE(0),floats=meter.fields.slice(0,registers/2).map(f=>meter.values[f.key]);
       if(m==='nan')floats[0]=NaN;
-      const reply=modbusResponse(m==='corrupt'?(tx+1)&65535:tx,floats);
+      const reply=modbusResponse(m==='corrupt'?(tx+1)&65535:tx,unitId,floats);
       if(m==='invalid')reply[8]=3;socket.end(reply);
     });
   });
@@ -107,19 +114,19 @@ async function createTelemetryBench(options={}){
     if(snmpSecurity==='authPriv')v3=await createSnmpV3Fixture(values.snmp,modes.snmp,timeout,options.snmpCredentialCase);
     ports={modbus:await listen(tcp),snmp:v3?v3.port:await bind(datagram),redfish:await listen(web)};
   }catch(e){await close();throw e;}
-  function readModbusFrame(count){
+  function readModbusFrame(count,unitId=1){
     const bytes=4*count;
     return new Promise(resolve=>{
       const tx=randomInt(0,65536),socket=net.createConnection({host:HOST,port:ports.modbus});let buffer=Buffer.alloc(0),done=false;
       const timer=setTimeout(()=>finish({quality:'UNAVAILABLE'}),timeout);
       function finish(v){if(done)return;done=true;clearTimeout(timer);socket.destroy();resolve(v);}
-      socket.once('connect',()=>socket.write(modbusRequest(tx,2*count)));
+      socket.once('connect',()=>socket.write(modbusRequest(tx,2*count,unitId)));
       socket.on('data',chunk=>{
         if(buffer.length+chunk.length>9+bytes)return finish({quality:'INVALID',reason:'MODBUS_LENGTH'});
         buffer=Buffer.concat([buffer,chunk]);if(buffer.length<6)return;
         if(buffer.readUInt16BE(4)!==3+bytes)return finish({quality:'INVALID',reason:'MODBUS_LENGTH'});
         if(buffer.length<9+bytes)return;
-        if(buffer.readUInt16BE(0)!==tx||buffer.readUInt16BE(2)!==0||buffer[6]!==1||buffer[7]!==4||buffer[8]!==bytes)return finish({quality:'INVALID',reason:'MODBUS_CORRELATION_OR_SHAPE'});
+        if(buffer.readUInt16BE(0)!==tx||buffer.readUInt16BE(2)!==0||buffer[6]!==unitId||buffer[7]!==4||buffer[8]!==bytes)return finish({quality:'INVALID',reason:'MODBUS_CORRELATION_OR_SHAPE'});
         finish({quality:'SIMULATED',values:Array.from({length:count},(_,i)=>buffer.readFloatBE(9+4*i))});
       });
       socket.on('error',()=>finish({quality:'UNAVAILABLE'}));
@@ -130,17 +137,19 @@ async function createTelemetryBench(options={}){
     const frame=await readModbusFrame(1);
     return sample(def,frame.quality,frame.values?.[0],frame.reason);
   }
-  async function readElectricalMeter(){
+  async function readMeter(unitId){
     if(closed)throw Error('BENCH_CLOSED');
+    const meter=meterUnits[unitId];
+    if(!meter)throw Error('HM_FARM_REQUIRES_P40');
     const order=++sequence.modbus;
-    const frame=await readModbusFrame(pm01Fields.length),receivedAtMs=clock(),stale=modes.modbus==='stale';
+    const frame=await readModbusFrame(meter.fields.length,unitId),receivedAtMs=clock(),stale=modes.modbus==='stale';
     const meta={sequence:order,receivedAtMs,observedAtMs:stale?receivedAtMs-staleMs-1:receivedAtMs,
       timestampOrigin:stale?'SIMULATED_CAPTURE_TIMESTAMP':'COLLECTOR_RECEIPT'};
-    return pm01Fields.map((f,i)=>{
-      const def={...f.definition,type:'number',protocol:'modbus',quantity:f.key};
+    return meter.fields.map((f,i)=>{
+      const def={...f.definition,type:'number',protocol:'modbus',quantity:f.key,podId,deviceId:meter.id};
       const raw=sample(def,frame.quality,frame.values?.[i],frame.reason);
-      return {...normalizer.normalize(def,raw,meta),id:'PM-01',quantity:f.quantity,channel:f.channel,
-        transport:'REAL_LOOPBACK_SOCKET',fixtureRegister:2*i};
+      return {...normalizer.normalize(def,raw,meta),id:meter.id,quantity:f.quantity,channel:f.channel,
+        transport:'REAL_LOOPBACK_SOCKET',fixtureUnit:unitId,fixtureRegister:2*i};
     });
   }
   async function readSnmp(def){
@@ -190,7 +199,8 @@ async function createTelemetryBench(options={}){
   async function readProtocol(protocol){
     if(closed)throw Error('BENCH_CLOSED');
     const definition=DEFINITIONS.find(d=>d.protocol===protocol);if(!definition)throw Error('BENCH_PROTOCOL');
-    const def=protocol==='redfish'&&redfish?{...definition,podId:redfish.podId,deviceId:redfish.systemId}:definition;
+    const def={...definition,podId:protocol==='redfish'&&redfish?redfish.podId:podId,
+      deviceId:protocol==='redfish'&&redfish?redfish.systemId:DEVICE_IDS[protocol]};
     const requestSequence=++sequence[protocol];
     const raw=await readers[protocol](def),receivedAtMs=clock(),stale=modes[protocol]==='stale';
     const result=normalizer.normalize(def,raw,{sequence:requestSequence,receivedAtMs,observedAtMs:stale?receivedAtMs-staleMs-1:receivedAtMs,
@@ -198,7 +208,7 @@ async function createTelemetryBench(options={}){
     return {...result,transport:'REAL_LOOPBACK_SOCKET',transportSecurity:security[protocol],
       ...(protocol==='redfish'&&redfish?{fixtureSystem:redfish.systemId}:{})};
   }
-  return {host:HOST,ports,definitions:DEFINITIONS,readProtocol,readElectricalMeter,
+  return {host:HOST,ports,definitions:DEFINITIONS,readProtocol,readElectricalMeter:()=>readMeter(1),readHeatMeter:()=>readMeter(2),
     async readAll(){const result=await Promise.all(DEFINITIONS.map(d=>readProtocol(d.protocol)));return Object.fromEntries(result.map(r=>[r.quantity,r]));},
     close};
 }

@@ -169,7 +169,8 @@ function openState(stateDir, clock, staleMs) {
       .get(identity,frame.message_id,frame.boot_id,frame.sequence);
     if (existing) {
       requireThat(existing.digest === hash, 'Conflicting replay', 409);
-      return {status:'DUPLICATE', sequence:existing.seq, received_at_utc:existing.received, gap:existing.gap, model:modelFor(identity)};
+      return {status:'DUPLICATE', message_id:existing.msg, frame_sha256:existing.digest,
+        sequence:existing.seq, received_at_utc:existing.received, gap:existing.gap, model:modelFor(identity)};
     }
     const previous = latest.get(identity);
     const sameBoot = previous?.frame.boot_id === frame.boot_id;
@@ -208,7 +209,8 @@ function openState(stateDir, clock, staleMs) {
     if (event) apply(event);
     if (temp) apply(temp);
     if (farm) apply(farm);
-    return {status:'ACCEPTED', sequence:frame.sequence, received_at_utc:at, gap, model:modelFor(identity)};
+    return {status:'ACCEPTED', message_id:frame.message_id, frame_sha256:hash,
+      sequence:frame.sequence, received_at_utc:at, gap, model:modelFor(identity)};
   }
 
   function fleet() {

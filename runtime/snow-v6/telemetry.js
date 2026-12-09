@@ -4,6 +4,47 @@
 // metadata here is collector-origin or explicitly simulated capture metadata.
 const PROTOCOLS=Object.freeze(['modbus','snmp','redfish']);
 const idOk=x=>typeof x==='string'&&/^[\w.-]{1,64}$/.test(x);
+const DEFINITIONS=Object.freeze([
+  // Bounds describe this synthetic import-meter/current fixture, not protection
+  // settings or commissioned device ranges. SNMP is the bounded 7-bit INTEGER.
+  Object.freeze({protocol:'modbus',quantity:'pm01Power',unit:'kW',type:'number',min:0,max:1000}),
+  Object.freeze({protocol:'snmp',quantity:'pduPhaseA',unit:'A',type:'number',min:0,max:127}),
+  Object.freeze({protocol:'redfish',quantity:'bmcHealth',unit:'bool',type:'boolean'})
+]);
+const DEVICE_IDS=Object.freeze({modbus:'PM-01',snmp:'READONLY-SNMP-PDU',redfish:'bmc-1'});
+const SECURITY={
+  modbus:['MODBUS_TCP_LOOPBACK_FIXTURE'],
+  snmp:['SNMPv3_AUTHPRIV_SHA256_AES128','SNMPv2c_FIXTURE_NOT_SECURE_FIELD_TRANSPORT'],
+  redfish:['REDFISH_MUTUALLY_PINNED_TLS_1_3','HTTP_LOOPBACK_FIXTURE_NOT_FIELD_TLS']
+};
+const RECEIPT_FIELDS=['podId','deviceId','protocol','quantity','unit','value','usable','quality',
+  'observedAtMs','receivedAtMs','sequence','timestampOrigin','reason','transport','transportSecurity','source','simulation'];
+// Instrument history has its own record type. It cannot change a meter total,
+// alarm or job. Its timestamps come from the collector clock.
+function checkInstrumentReading(row,pod,producedAtMs=Infinity){
+  const def=DEFINITIONS.find(d=>d.protocol===row?.protocol);
+  const time=n=>Number.isSafeInteger(n)&&n>=0;
+  if(!def||row.podId!==pod||!idOk(pod)||!idOk(row.deviceId)||
+    (row.protocol!=='redfish'&&row.deviceId!==DEVICE_IDS[row.protocol])||
+    row.quantity!==def.quantity||row.unit!==def.unit||row.simulation!==true||row.source!=='LOOPBACK_FIXTURE'||
+    row.transport!=='REAL_LOOPBACK_SOCKET'||!SECURITY[row.protocol].includes(row.transportSecurity)||
+    !time(row.sequence)||row.sequence<1||!time(row.observedAtMs)||!time(row.receivedAtMs)||
+    row.observedAtMs>row.receivedAtMs||row.receivedAtMs>producedAtMs||
+    !['COLLECTOR_RECEIPT','SIMULATED_CAPTURE_TIMESTAMP'].includes(row.timestampOrigin)||
+    (row.timestampOrigin==='COLLECTOR_RECEIPT'&&row.observedAtMs!==row.receivedAtMs)||
+    !['SIMULATED','UNAVAILABLE','INVALID','STALE'].includes(row.quality)||row.usable!==(row.quality==='SIMULATED')||
+    Object.keys(row).length!==RECEIPT_FIELDS.length||!RECEIPT_FIELDS.every(k=>Object.hasOwn(row,k)))throw Error('INSTRUMENT_RECEIPT');
+  if(row.usable){
+    if(row.reason!==null||typeof row.value!==def.type||(def.type==='number'&&
+      (!Number.isFinite(row.value)||row.value<def.min||row.value>def.max)))throw Error('INSTRUMENT_VALUE');
+  }else if(row.value!==null||typeof row.reason!=='string'||!/^[A-Z0-9_]{1,96}$/.test(row.reason)||
+    (row.quality==='STALE'&&(row.reason!=='OBSERVATION_EXPIRED'||row.observedAtMs>=row.receivedAtMs))||
+    (row.quality==='UNAVAILABLE'&&row.reason!=='MISSING_OR_TIMEOUT'))throw Error('INSTRUMENT_QUALITY');
+  return row;
+}
+function instrumentReading(sample,pod){
+  return checkInstrumentReading(Object.fromEntries(RECEIPT_FIELDS.map(key=>[key,sample?.[key]])),pod);
+}
 function createNormalizer({clock=Date.now,staleMs=30000,maxFutureMs=0}={}){
   if(typeof clock!=='function'||!Number.isSafeInteger(staleMs)||staleMs<=0||!Number.isSafeInteger(maxFutureMs)||maxFutureMs<0)throw Error('TELEMETRY_OPTIONS');
   const previous=new Map();
@@ -47,4 +88,4 @@ function createNormalizer({clock=Date.now,staleMs=30000,maxFutureMs=0}={}){
     return {...base,value:raw.value,quality:'SIMULATED',freshness:'FRESH',usable:true,reason:null,ageMs};
   }};
 }
-module.exports={createNormalizer,PROTOCOLS};
+module.exports={createNormalizer,PROTOCOLS,DEFINITIONS,DEVICE_IDS,instrumentReading,checkInstrumentReading};

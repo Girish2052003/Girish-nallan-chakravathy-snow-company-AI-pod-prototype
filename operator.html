@@ -3,8 +3,8 @@
 <title>Operator replay · Snow Nexus</title><link href="operator.css" rel="stylesheet"><script defer src="operator.js"></script></head>
 <body><a class="skip" href="#controls">Skip to replay controls</a>
 <header><a href="index.html">Snow Nexus / Fleet operations</a><h1>Operator replay</h1>
-<p>Explore one hour of simulated pod readings. Both charts share the same historical clock.</p><a href="/api/operator-trends" download="snow-operator-fixture.json">Download the fixture captures (JSON)</a></header>
-<main><p id="load-status" role="status">Loading fixture captures…</p>
+<p>Choose a pod. Move the time slider to see its power, heat, temperature and alarms at the same moment. This replay covers one simulated hour.</p><a href="/api/operator-trends" download="snow-operator-fixture.json">Download the recorded readings (JSON)</a></header>
+<main><p id="load-status" role="status">Loading recorded readings…</p>
 <div id="replay" hidden><section id="controls" aria-label="Replay controls">
 <div class="select"><label for="pod">Pod</label><select id="pod"><option value="XS">XS-01 · air</option><option value="P40">L-02 · liquid</option></select></div>
 <div class="select"><label for="duration">History</label><select id="duration"><option value="120">2 minutes</option><option value="600" selected>10 minutes</option><option value="3600">1 hour</option></select></div>
@@ -13,13 +13,13 @@
 </section>
 <section aria-labelledby="status-title"><h2 id="status-title">Pod at selected time</h2><p id="pod-state" aria-live="polite"></p><p id="header-meters"></p><div id="alarms" aria-label="Active alarms"></div></section>
 <section><h2>Supply to greenhouse</h2><div id="power-path"></div></section>
-<section aria-labelledby="power-title"><h2 id="power-title">Power and delivered heat</h2><p class="legend">Solid blue · utility. Solid charcoal · IT + network. Dashed · cooling and heaters. Dotted · greenhouse heat. Long dashes · transformer limit in kW at the captured power factor.</p><div id="power-chart"></div></section>
+<section aria-labelledby="power-title"><h2 id="power-title">Power and delivered heat</h2><p class="legend">Solid blue · utility. Solid charcoal · IT + network. Dashed · cooling and heaters. Dotted · heat sent to the greenhouse. Long dashes · the transformer’s power limit for that reading.</p><div id="power-chart"></div></section>
 <section aria-labelledby="thermal-title"><h2 id="thermal-title">Temperature</h2><p id="temp-legend"></p><div id="temp-chart"></div><p id="selected-temps"></p><div id="sparks"></div></section>
-<section><h2>Window statistics</h2><p>Mean power is weighted by elapsed time. Missing intervals leave full-window mean and energy unavailable. Minimum and maximum describe covered intervals.</p><div id="stats"></div><p id="window-ratio"></p></section>
-<section><h2>Alarm events</h2><p>Choose an event to inspect the matching instant on both charts.</p><div id="events"></div></section>
+<section><h2>Numbers for the selected time range</h2><p>An average gives longer readings more weight. A gap means the total energy and average for the whole time range are unknown. The lowest and highest values use only the readings we have.</p><div id="stats"></div><p id="window-ratio"></p></section>
+<section><h2>Alarm events</h2><p>Choose an event to see both charts at the time the alarm changed.</p><div id="events"></div></section>
 <section aria-labelledby="guide-title"><h2 id="guide-title">Alarm guide</h2>
 <details id="alarm-guide"><summary>Read all 42 published alarm rows</summary>
-<p>P1 calls for immediate attention. Review P2 warnings the same day. P3 records information. The guide summarizes Snow’s diagnostic text. Qualified personnel use site procedures for physical intervention.</p>
+<p>P1 means act now. Review P2 today. P3 is for information. The guide explains what to check on screen. Only trained site staff can act on the equipment.</p>
 <div id="guide-rows"></div></details></section>
-<section><h2>Server feeds · ELE-302</h2><div id="servers"></div></section>
+<section><h2>Power to each server · ELE-302</h2><div id="servers"></div></section>
 </div></main></body></html>

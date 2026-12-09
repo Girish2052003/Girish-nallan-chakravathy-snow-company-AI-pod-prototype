@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {quote}=require('../model/public-compute-quote');
+const {compareReviewed}=require('../scripts/snow-v64-compute-offers');
 const ref=require('../evidence/snow-v64/public-compute-offers.json');
 const {createHash}=require('node:crypto');
 
@@ -28,14 +29,17 @@ function projection(){
 function verify(){
   const values=projection();
   assert.equal(values.length,336);assert.equal(ref.choices,values.length);
-  assert.equal(createHash('sha256').update(JSON.stringify(values)).digest('hex'),ref.displaySha256);
+  const result={choices:values.length,displaySha256:createHash('sha256').update(JSON.stringify(values)).digest('hex')};
+  compareReviewed(result);
+  assert.throws(()=>compareReviewed({...result,choices:result.choices-1}),/number of published price choices changed/);
+  assert.throws(()=>compareReviewed({...result,displaySha256:'0'.repeat(64)}),/displayed prices changed/);
   const base={profile:'XS',product:'GPU',years:5,quantity:16};
   assert.equal(quote(base).prepaidCents,12614400);
   assert.deepEqual(quote({...base,years:0}).budgetHours.map(x=>x.hours),[18,94,470]);
   for(const delta of [{profile:'xs'},{product:'toString'},{quantity:0},{quantity:9},{quantity:80},{quantity:Infinity},{years:2},{years:'1'},{product:'COLOCATION',years:0}]) {
     assert.throws(()=>quote({...base,...delta}),/QUOTE_/);
   }
-  console.log('PASS 336 published price choices compared to the rendered calculator, both pod profiles, valid terms and amounts, budgets and invalid inputs');
+  console.log('PASS 336 price choices compared to the saved public calculator result, both pod profiles, valid terms and amounts, budgets and invalid inputs');
 }
 if(require.main===module)verify();
 module.exports={projection};

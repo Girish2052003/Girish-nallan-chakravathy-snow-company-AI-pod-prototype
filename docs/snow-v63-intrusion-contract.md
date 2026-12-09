@@ -1,5 +1,7 @@
 # IDS-01 independent reporting contract
 
+IDS-01 is the break-in alarm panel. BMS-01 is the pod’s local controller. This test checks whether each destination gets its own alarm copy when one link fails. The [run steps](snow-v63-runbook.md) show how to try it.
+
 ## Source, requirement and ownership
 
 W35 is derived from the English Snow Power manual, article `part-ids`, whose retained rendered-text SHA-256 is `88533b963d21ed2bd53cd8c8e8fac6cf63565dbc8c9388f9cb3b6309fea638dc`. The normalized requirement is: **the intrusion panel reports its alarms over its own path to the control room and separately to BMS-01**. The public source identifies a reporting relationship; it does not supply an installed transport protocol, vendor map, route survey or production identity design.

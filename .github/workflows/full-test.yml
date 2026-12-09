@@ -1,0 +1,96 @@
+name: Test the whole Snow system
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new update replaces an older automatic run of the same branch. Someone
+# pressing Run workflow gets a separate run and can read their own results.
+concurrency:
+  group: snow-full-${{ github.ref }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  software:
+    name: Software, browser screens and one-node stop
+    uses: ./.github/workflows/snow-v62.yml
+  nodes:
+    name: Three-node outage and job handover
+    uses: ./.github/workflows/snow-v64-cluster.yml
+  network:
+    name: Network separation, outage and recovery
+    uses: ./.github/workflows/snow-v64-network.yml
+  public_model:
+    name: Published pod model and instruments
+    uses: ./.github/workflows/snow-v64-public-model.yml
+  specialists:
+    name: Eight specialist test groups
+    uses: ./.github/workflows/specialist-checks.yml
+  company:
+    name: Company, customer and investor paths
+    uses: ./.github/workflows/investor-acceptance.yml
+  volcanic_notices:
+    name: Read today’s official volcanic notices
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.22.3'
+          package-manager-cache: false
+      - name: Read both official volcanic notice feeds
+        run: |
+          mkdir -p "$RUNNER_TEMP/snow-volcanic-notices"
+          receipt="$RUNNER_TEMP/snow-volcanic-notices/volcanoes.json"
+          if ! node runtime/hazards.js --live > "$receipt"; then
+            cp "$receipt" "$RUNNER_TEMP/snow-volcanic-notices/volcanoes-first-attempt.json"
+            echo 'One or both feeds could not be read. Keeping that result and trying once more in 30 seconds.'
+            sleep 30
+            node runtime/hazards.js --live > "$receipt"
+          fi
+          jq '{attribution,checkedAt,streams}' "$receipt"
+      - name: Save both notice feeds, including any failed reading
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: snow-volcanic-notices-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/snow-volcanic-notices/
+          if-no-files-found: warn
+          retention-days: 30
+  result:
+    name: Read the test result
+    needs: [software, nodes, network, public_model, specialists, company, volcanic_notices]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Report each group and require them all to pass
+        env:
+          GROUPS_JSON: ${{ toJSON(needs) }}
+          SOFTWARE_COUNTS: ${{ needs.software.outputs.counts }}
+        run: |
+          {
+            echo '## Full Snow test'
+            echo
+            echo "Tested commit: \`$GITHUB_SHA\`"
+            echo
+            echo '| Group | Result |'
+            echo '| --- | --- |'
+            jq -r 'to_entries[] | "| " + .key + " | " + .value.result + " |"' <<< "$GROUPS_JSON"
+            echo
+            if [[ -n "$SOFTWARE_COUNTS" ]]; then echo "$SOFTWARE_COUNTS"; else echo 'A software count was not available. Open the software job for details.'; fi
+            echo
+            echo 'On this run page, open Artifacts and download snow-v62-regressions. Unzip it and open v64/report.html for the engineering run. Open v64/coverage.json for the requirement checks.'
+            echo
+            echo 'The software checks the saved manual and price examples. This run also checks the public circuit model and reads both official volcanic notice feeds. Physical site approval requires field tests.'
+            echo
+            echo "**Live status of Snow’s two pages is reported separately.** [Open Check Snow’s live manual and prices]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/workflows/live-snow-pages.yml). Choose this change or start a run for the same branch."
+          } >> "$GITHUB_STEP_SUMMARY"
+          jq -e 'all(.[]; .result == "success")' <<< "$GROUPS_JSON" >/dev/null

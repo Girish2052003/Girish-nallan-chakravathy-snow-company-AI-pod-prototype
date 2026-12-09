@@ -3,25 +3,17 @@
 const assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
 const fs=require('node:fs');
-const {chromium}=require('playwright');
+const reviewed=require('../evidence/snow-v64/public-compute-offers.json');
 const base='https://compute.snowpod.eu/';
 const script=new URL('compute/compute.js',base).href;
 const sha=b=>createHash('sha256').update(b).digest('hex');
 
 async function capture(){
-  const opts={headless:true,args:['--no-sandbox','--disable-dev-shm-usage']};
-  if(process.env.CHROMIUM_PATH)opts.executablePath=process.env.CHROMIUM_PATH;
-  if(process.env.HTTPS_PROXY)opts.proxy={server:process.env.HTTPS_PROXY};
-  const browser=await chromium.launch(opts);
-  try{
-    const page=await browser.newPage({ignoreHTTPSErrors:process.env.SNOW_CENSUS_PROXY_TLS==='1'});
-    await page.route('**/*',route=>{
-      const r=route.request();
-      return r.method()==='GET' && (r.url()===base||r.url()===script) ? route.continue() : route.abort();
-    });
-    const js=page.waitForResponse(r=>r.url()===script && r.status()===200);
-    await page.goto(base,{waitUntil:'domcontentloaded',timeout:60000});
-    const sourceSha256=sha(await (await js).body());
+  const {withPublicPage}=require('./snow-v64-public-page');
+  return withPublicPage(base, (url, kind) => kind === 'script' && url.pathname === new URL(script).pathname, async (page, reads) => {
+    const entry = [...reads.keys()].find(url => new URL(url).pathname === new URL(script).pathname);
+    if (!entry) throw Error('The public calculator page did not request its price script: ' + script);
+    const sourceSha256 = (await reads.get(entry)).sha256;
     await page.locator('button[data-years="5"]').waitFor({state:'attached'});
     const values=await page.evaluate(()=>{
       const rows=[];
@@ -40,16 +32,23 @@ async function capture(){
       }
       return rows;
     });
-    assert.equal(values.length,336);
-    return {schema:'snow.public-compute-offer-projection/1',url:base,script,sourceSha256,
+    return {schema:'snow.public-compute-offer-projection/1',url:base,script:entry,sourceSha256,
       retrieved:new Date().toISOString(),choices:values.length,displaySha256:sha(JSON.stringify(values)),
       order:'XS then P40, GPU then COLOCATION, terms in published order, ascending discrete quantity',
       fields:['profile','product','termYears','quantity','displayPrice','four ordered displayed monetary breakdown values and terms'],
       scope:'Public calculator observations in Chromium. No pricing, contract or capacity authority is delegated.'};
-  } finally {await browser.close();}
+  });
 }
+function compareReviewed(result) {
+  assert.equal(result.choices, reviewed.choices, 'The number of published price choices changed');
+  assert.equal(result.displaySha256, reviewed.displaySha256, 'The displayed prices changed');
+}
+
 if(require.main===module)capture().then(r=>{
   const destination=process.argv[2];
   if(destination)fs.writeFileSync(destination,JSON.stringify(r,null,2)+'\n',{flag:'wx'});
-  console.log(r.choices+' choices '+r.displaySha256);
+  compareReviewed(r);
+  console.log('PASS all '+r.choices+' displayed price choices match the reviewed values. Fingerprint '+r.displaySha256);
 }).catch(err=>{console.error(err);process.exitCode=1;});
+
+module.exports={compareReviewed};

@@ -1,15 +1,10 @@
 name: Snow isolated OOB network
 on:
-  pull_request:
-    branches: [main]
-  push:
-    branches: [main]
+  workflow_call:
   workflow_dispatch:
+
 permissions:
   contents: read
-concurrency:
-  group: snow-isolated-network-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
   network:
     name: OOB and tenant VLANs, WireGuard and dual backhaul

@@ -1,24 +1,21 @@
 name: Snow Nexus V6.2 complete acceptance
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+  workflow_call:
+    outputs:
+      counts:
+        description: Commands passed and requirements checked
+        value: ${{ jobs.regressions.outputs.counts }}
   workflow_dispatch:
 
-# These jobs use generated fixtures on disposable GitHub-hosted runners only.
-# No repository/cloud/production credentials, publishing or physical writes.
 permissions:
   contents: read
-concurrency:
-  group: snow-v62-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   regressions:
     name: Preserved regressions, V6.2 and all browser suites
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    outputs:
+      counts: ${{ steps.counts.outputs.result }}
     env:
       CI: 'true'
     steps:
@@ -83,6 +80,15 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund --prefix deploy/snow-v64-protocol
       - name: Verify the V6.4 software changes and resolve every inherited requirement
         run: node scripts/verify-snow-v64.js "$RUNNER_TEMP/snow-v62-regression/v64" "$RUNNER_TEMP/snow-v62-regression/verification/manifest.json"
+      - name: Count the results from this checkout
+        id: counts
+        env:
+          RESULTS: ${{ runner.temp }}/snow-v62-regression/v64
+        run: |
+          baseline="$(jq -er .baselineCount "$RESULTS/manifest.json")"
+          current="$(jq -er '.results | length' "$RESULTS/manifest.json")"
+          rows="$(jq -er '.rows | length' "$RESULTS/coverage.json")"
+          echo "result=$baseline earlier commands and $current current commands passed. $rows requirements checked." >> "$GITHUB_OUTPUT"
       - name: Retain raw verification results, including failures
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

@@ -1,13 +1,19 @@
-# Snow Nexus engineering agent team
-Deployment baseline: `82faea0a75fbed98a3d5fad37b824c6e020eb8dc` (the previously verified V3 repository plus branch cleanup). This is an engineering assistance layer, not part of the runtime pod-control system.
+# Run the engineering checks and the agent team
 
-## Two execution modes
+There are two ways to review a change. GitHub runs eight sets of fixed tests and then checks their results. On a computer with a signed-in Codex client, a coordinator can also ask project agents to inspect the code. The roster defines the jobs. Completed test logs and review reports show who actually ran them.
 
-**GitHub Actions verification workers** are real deterministic CI jobs: eight independent specialists, up to four in parallel, plus a coordinator verdict. The matrix uses Node 22, the existing regression suites and Chromium; it starts on the initial main-branch commit, future relevant main pushes and PRs, and manual dispatch. It has read-only repository permissions and never modifies source, opens PRs, issues alerts, contacts live pods or uses an LLM/API key. Each job records exact commands, revision and pass/fail; the coordinator fails if any lane fails. These are automated test workers, not independent reasoning models. The existing investor acceptance workflow remains intact.
+## See the tests first
 
-**Native Codex AI specialists**: the eight project-specific files under `.codex/agents/` define genuine Codex subagent roles using the documented custom-agent format. `.codex/config.toml` enables agent delegation and limits open parallel threads to four. Model choice inherits the signed-in parent session instead of assuming access to a particular model. These definitions become callable when a compatible Codex client loads the trusted repository. They are not running in GitHub Actions and no OpenAI API key, subscription token, provider account or secret is committed. ChatGPT-based Codex availability and usage limits depend on the signed-in account. Do not upload the CLI login cache to GitHub or configure a paid API fallback.
+Run these commands from the repo root. The first prints the available checks. The second runs the checks for job ownership.
 
-## First wave: audit the real V3 baseline
+```sh
+node agents/run-checks.js list
+node agents/run-checks.js lease
+```
+
+GitHub runs up to four of the eight jobs at once. Each records the commit, commands and outcomes. A failed job makes the whole check fail. The jobs have read-only access. The browser job also uses Chromium. See the [investor guide](investor-release.md) for the screen tests.
+
+## Who checks each part
 
 | ID | Native specialist | Owner mapping | Scope | Independent reviewer |
 |---|---|---|---|---|
@@ -20,28 +26,15 @@ Deployment baseline: `82faea0a75fbed98a3d5fad37b824c6e020eb8dc` (the previously 
 | ui | `snow_ui` | A8/A11 | Investor experience and operator dashboard (R12, R19, C14, C15, C16) | `snow_qa` |
 | qa | `snow_qa` | A0/A10/A11 | Independent integration and release evidence (R18–R20, C01–C16) | `snow_security` |
 
-The [machine-readable roster](../agents/team.json) supplies task instructions, paths, existing tests and review owner. Each role has its own developer instructions. First wave is read-only; the parent coordinator dispatches four agents at a time and waits for their results before continuing, avoids overlapping edit scopes, reconciles duplicates, and prioritizes concrete reproduction and risk. No auto-merge, no production control, no real data, no proprietary documents. A9 reviews security and safety independently. Distinguish deterministic checks, AI opinion, verified defect, qualified field evidence and external blockers.
+A4 and the other A numbers are roles in [the plan](../PLAN.md). The [roster file](../agents/team.json) gives each agent its files, tests and reviewer. The first review is read-only. The coordinator asks for concrete failures, removes duplicate findings and gives each change one owner.
 
-## Run the AI team locally
+## Run a local AI review
 
-In a fresh or clean checkout on a machine with a current Codex CLI, authenticate via ChatGPT using `codex login`, trust the inspected repository when the client asks, then:
+1. Start in a clean checkout with Codex installed. Use `codex login` with your own ChatGPT account. Inspect the repo before trusting its project configuration.
+2. Run `git pull --ff-only origin main` to update a clean main branch. Then run `node agents/launch.js`. The project supplies eight roles and allows up to four open agent threads. It uses the parent session's model.
+3. If the launcher cannot start your client, run `node agents/launch.js --prompt`. Paste that prompt in a trusted, interactive Codex session. On Windows this also avoids a command-shim issue. WSL is another option.
+4. Save the actual reports. Give the commit, requirement, file or function, exact command, result and reviewer. Say which checks failed or could not run. A local login or account limit may prevent a run.
 
-```sh
-git pull --ff-only origin main
-node agents/launch.js
-```
+The launcher checks for a ChatGPT login and rejects common API key or endpoint overrides. Keep login files and keys private. Each approved change gets its own local branch or worktree. Coordinate shared message and safety changes before editing. The reviewer checks the diff and reruns the affected tests before integration. Keep unmerged work. Follow the user's publishing instructions. Site operation still requires the separate [site approvals](decisions.md).
 
-This invokes a bounded read-only parent Codex task with the named specialists. A compatible client may require explicit project trust; it can be launched interactively using `codex` and the prompt printed by `node agents/launch.js --prompt`. No background daemon is installed. Review the exact reports and /agents UI if available; do not claim agents were spawned just because definitions exist. A failure to authenticate, sandbox limitation or exhausted usage is a blocker, not an instruction to purchase API usage. The launcher rejects common API-key/token/endpoint environment overrides and requires a ChatGPT login status; check local provider configuration too. For Windows, if the npm command shim cannot be executed directly, use the printed prompt with interactive Codex or use WSL.
-
-## Subsequent implementation wave (approval-gated)
-
-The coordinator turns confirmed findings into narrow tickets against the existing R01–R20 and C01–C16 ledger. Each approved coding task gets its own local worktree and local branch from a pinned main commit; no remote branch is created by this deployment. Never work directly on main. Only the named owner may modify explicitly approved files; do not edit tests to conceal failures. Prefer isolated nonconflicting tasks; shared API/schema, safety or lease changes require sequential coordination. Review each diff with the independent reviewer, record actual tests and blockers, then submit to the human for permission to publish a branch/PR and merge. Run the complete existing investor acceptance and specialist checks before integration. No autonomous agent approves field operations, hardware, clinical models, commercial commitments or real GPU/residency claims. Never delete unmerged work; use the existing guarded cleanup only after integration.
-
-## Reporting and reproduction
-
-```sh
-node agents/run-checks.js list
-node agents/run-checks.js lease
-```
-
-For browser work see the existing investor runbook. CI lane logs and job summaries are the actual test evidence; agent reports must include the reviewed SHA, concrete file/symbol, commands and outcomes, failed/blocked checks, requirements, recommendation and reviewer. The launch script is a local entry point, not an authenticated cloud agent service. Official documentation: https://developers.openai.com/codex/subagents and https://developers.openai.com/codex/noninteractive .
+For the original configuration and launch contract see the [earlier wording and records](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/blob/f0f7d6a941ab7e3af141d25c5024c0accde78984/docs/agent-team.md). [Codex project agents](https://developers.openai.com/codex/subagents) · [Running without a chat window](https://developers.openai.com/codex/noninteractive)

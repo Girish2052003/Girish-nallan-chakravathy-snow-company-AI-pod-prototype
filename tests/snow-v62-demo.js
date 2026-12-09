@@ -42,6 +42,17 @@ async function main(){
     assert.equal(readings.bmcHealth.podId,'XS-01');assert.equal(readings.bmcHealth.deviceId,'bmc-1');
     for(const reading of Object.values(readings))assert.equal(reading.usable,mode==='ok');
   }
+  const journal=result('telemetry').nocReadings;
+  assert.equal(journal.length,12);assert.equal(new Set(journal.map(row=>row.sequence)).size,12);
+  for(const [scenario,quality] of Object.entries({ok:'SIMULATED',stale:'STALE',missing:'UNAVAILABLE',invalid:'INVALID'})){
+    const captured=journal.filter(row=>row.scenario===scenario).map(row=>row.reading);
+    assert.deepEqual(captured.map(row=>row.protocol),['modbus','snmp','redfish']);
+    for(const row of captured){
+      const observed=result('telemetry').modes[scenario][row.quantity];
+      for(const field of Object.keys(row))assert.deepEqual(row[field],observed[field]);
+      assert.equal(row.quality,quality);assert.equal(row.podId,'XS-01');
+    }
+  }
   const capture=result('telemetry').pm01Capture;
   assert.equal(capture.receipts.length,11);
   for(const field of capture.fields){
@@ -53,9 +64,14 @@ async function main(){
   assert.equal(result('identity').revokedAfterRestart,11);
   assert.deepEqual(result('cap').shed.map(s=>[s.at,s.server]),[[377,3],[387,2]]);
   assert(result('cap').perServerCapEvidence.every(c=>c.measuredHardwareMilliseconds===null));
-  assert.equal(result('p40').deviceKeys,23);assert.equal(result('p40').oneFeedCaps,0);
-  assert.deepEqual(result('cap').wireCaps.map(r=>r.status),['CONFIRMED','HOLD','CONFIRMED','CONFIRMED']);
+  assert.equal(result('p40').deviceKeys,23);assert.equal(result('p40').revokedAfterRestart,23);
+  assert(result('p40').devices.every(d=>d.version===2&&d.oldKeyRejected&&d.currentKeyAccepted));assert.equal(result('p40').oneFeedCaps,0);
+  assert.deepEqual(result('cap').wireCaps.map(r=>r.status),['CONFIRMED','HOLD','CONFIRMED','HOLD','CONFIRMED','CONFIRMED','CONFIRMED']);
   assert(result('cap').wireCaps.every(r=>r.receipts.length===9&&r.physicalWrites===0));
+  const releases=result('cap').wireCaps.filter(batch=>batch.receipts.every(row=>row.requestedW===null));
+  assert.deepEqual(releases.map(batch=>batch.status), ['HOLD','CONFIRMED','CONFIRMED']);
+  assert(releases[1].receipts.every(row=>row.previousW===11700&&row.appliedW===null));
+  assert(releases[2].receipts.every(row=>row.previousW===12200&&row.appliedW===null));
   assert(r.plantExercise&&r.protectionExercise);
   const ownership=result('ownership');
   assert(ownership.stoppedBeforeReadback&&ownership.coordinatorRestartPreservedOwnership);
@@ -66,7 +82,53 @@ async function main(){
   assert.equal(result('power').xs.firstServerAt-result('power').xs.returnAt,120);
   assert.equal(result('power').xs.secondServerAt-result('power').xs.firstServerAt,30);
   assert.equal(result('power').p40.fabricOnUps,false);
-  const meters=result('meters');assert.equal(meters.rows.length,5);
+  const grid=result('power').gridOnly;
+  assert.equal(grid.pod,'XS-01');assert(grid.restoredFromDisk);
+  const stages=Object.fromEntries(grid.rows.map(row=>[row.step,row]));
+  assert.deepEqual(Object.keys(stages),['grid-loss','ups-119','ups-120','ups-479','network-off-480','stale-after-cutoff',
+    'grid-return','stable-119','first-server','second-server','all-servers']);
+  const outage=stages['grid-loss'].at,restored=stages['grid-return'].at,last=stages['ups-479'];
+  assert.equal(last.observedAt-outage,479);assert(last.management&&!last.gridAvailable&&last.running===0);
+  assert(stages['ups-119'].alarms.some(a=>a.id==='ups-initial'&&a.priority===2));
+  assert(stages['ups-120'].alarms.some(a=>a.id==='ups-prolonged'&&a.priority===1));
+  assert.deepEqual([stages['network-off-480'].at-outage,stages['network-off-480'].ageMs],[480,1000]);
+  assert.equal(stages['stale-after-cutoff'].ageMs,31000);assert.equal(stages['stale-after-cutoff'].quality,'STALE_OBSERVATION');
+  for(const row of grid.rows){
+    assert.equal(row.path,'FIBRE');
+    const offline=['network-off-480','stale-after-cutoff'].includes(row.step);
+    assert.equal(row.acknowledged,!offline);
+    if(offline){
+      assert.equal(row.sequence,last.sequence);assert.equal(row.observedAt,last.observedAt);
+      assert.equal(row.management,last.management);
+    }else{
+      assert.equal(row.quality,'FIXTURE');assert.equal(row.ageMs,0);assert.equal(row.observedAt,row.at);
+    }
+    const reservations=row.reservations.flatMap(r=>r.jobs);
+    assert.equal(reservations.length,new Set(reservations).size);
+  }
+  assert(grid.replayedCutoff.sequence>last.sequence&&grid.replayedCutoff.sequence<stages['grid-return'].sequence);
+  assert.equal(grid.replayedCutoff.observedAt,outage+480);assert.equal(grid.replayedCutoff.receivedBy,restored);
+  assert.equal(grid.replayedCutoff.management,false);
+  assert.deepEqual(['grid-return','stable-119','first-server','second-server','all-servers'].map(k=>[
+    stages[k].observedAt-restored,stages[k].running]),[[0,0],[119,0],[120,1],[150,2],[360,9]]);
+  assert.deepEqual(grid.recoveryReadbacks.map(row=>[row.observedAt-restored,row.running]),
+    Array.from({length:9},(_,i)=>[120+30*i,i+1]));
+  assert(grid.recoveryReadbacks.every((row,i,rows)=>i===0||row.sequence>rows[i-1].sequence));
+  const owner=(step,pod)=>stages[step].reservations.find(r=>r.pod===pod).jobs;
+  assert(owner('stale-after-cutoff','XS-01').includes('J-PORTABLE'));
+  assert.deepEqual(owner('stale-after-cutoff','L-02'),[]);assert.deepEqual(owner('grid-return','L-02'),['J-PORTABLE']);
+  assert.deepEqual(owner('second-server','XS-01'),['J-CAP','J-PINNED']);
+  assert.equal(stages['all-servers'].jobs.find(j=>j.id==='J-PINNED').owner,'LOCAL');
+  const meters=result('meters');assert.equal(meters.rows.length,13);
+  assert.deepEqual(meters.wireHeat.map(x=>x.configVersion),[1,2]);
+  for(const block of meters.wireHeat){
+    assert.equal(block.gateway,'PCP-01');assert.equal(block.rows.length,5);
+    for(const row of block.rows){
+      assert.equal(row.transport,'REAL_LOOPBACK_SOCKET');assert.equal(row.fixtureUnit,2);
+      assert(meters.rows.some(saved=>saved.id===row.id&&saved.quantity===row.quantity&&
+        saved.value===row.value&&saved.observedAt===row.observedAtMs/1000&&saved.configHash===block.configHash));
+    }
+  }
   assert(meters.rows.some(m=>m.id==='HM-FARM'&&m.unit==='kWhth'&&m.source==='PCP-01_FIXTURE'));
   assert(meters.rows.some(m=>m.id==='PM-01'&&m.unit==='kWh'));
   assert(meters.rows.some(m=>m.configuration.version===1)&&meters.rows.some(m=>m.configuration.version===2));

@@ -34,8 +34,10 @@ function verify(out,baselineFile){
   assert(path.isAbsolute(out)&&!fs.existsSync(out)&&relative(out).startsWith('..'+path.sep),'Use a new absolute directory outside the checkout');
   fs.mkdirSync(out,{recursive:true});
   const tests=fs.readdirSync(path.join(root,'tests')).filter(f=>/^snow-v64-.+\.js$/.test(f)).sort().map(f=>'tests/'+f);
-  for(const g of map.groups)for(const test of g.tests)assert(tests.includes(test),test);
-  const commands=[...tests.map(t=>[t]),['runtime/snow-v6/review-demo.js','--protected']];
+  for(const g of map.groups)for(const test of g.tests)assert(tests.includes(test)||covered.has(test),test);
+  const demo = ['runtime/snow-v6/review-demo.js','--protected'];
+  const reportFile = path.join(out,'report.json');
+  const commands=[...tests.map(t=>[t]),demo];
   const manifest={schema:'snow.v64-acceptance/1',commit,tree,startedAt:new Date().toISOString(),sourceFiles:files.length,
     baselineManifestSha256:hash(baselineFile),baselineCount:old.results.length,results:[],fieldAccepted:false};
   for(const args of commands){
@@ -44,7 +46,15 @@ function verify(out,baselineFile){
     let run;
     try{
       fs.writeSync(fd,JSON.stringify({command:['node','--no-warnings',...args],commit,tree})+'\n');
-      run=spawnSync(process.execPath,['--no-warnings',...args],{cwd:root,timeout:180000,env:process.env,stdio:['ignore',fd,fd]});
+      // The demo writes JSON to stdout and progress to stderr. Keep exactly
+      // this run's report for the reader, and preserve both in the raw log.
+      const stdout = args===demo ? fs.openSync(reportFile,'wx',0o600) : fd;
+      try {
+        run=spawnSync(process.execPath,['--no-warnings',...args],{cwd:root,timeout:180000,env:process.env,stdio:['ignore',stdout,fd]});
+      } finally {
+        if(stdout!==fd) fs.closeSync(stdout);
+      }
+      if(args===demo) fs.writeFileSync(fd,fs.readFileSync(reportFile));
     }finally{fs.closeSync(fd);}
     const ok=run.status===0&&!run.signal&&!run.error;
     const record={command:args,log,sha256:hash(path.join(out,log)),passed:ok,exitCode:run.status,signal:run.signal,elapsedMs:Date.now()-start};
@@ -69,6 +79,8 @@ function verify(out,baselineFile){
   });
   fs.writeFileSync(path.join(out,'coverage.json'),JSON.stringify({commit,tree,rows:traced,groups:map.groups,
     scope:'Component tests and named simulation observations. The independent cluster and network jobs publish their own raw results.'},null,2)+'\n');
+  const html=require('../runtime/snow-v6/report-viewer').renderReport(read(reportFile));
+  fs.writeFileSync(path.join(out,'report.html'),html,{flag:'wx',mode:0o600});
   console.log(manifest.results.length+' current commands and '+manifest.baselineCount+' preserved commands passed; '+traced.length+' mapped requirements');
 }
 try{

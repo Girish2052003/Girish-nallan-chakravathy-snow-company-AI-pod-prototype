@@ -1,8 +1,10 @@
 # Local fleet shutdown contract and regression
 
+This is about closing the demo programs on your computer. An early test waited for three minutes because a program kept a connection open. Read the failure and the repeat test below to see how the team checked the fix.
+
 ## Source and observed defect
 
-This correction traces to preserved R13 (controlled recovery), its gateway/browser checks and the repository’s requirement to retain actual failures. Complete run47964488331 failed the original browser command after180 seconds while it awaited `demo.close()`. The final service-loss assertion was never reached. That run remains failed although its other46 commands and separate cluster component passed.
+This correction traces to preserved R13 (controlled recovery), its gateway/browser checks and the repository’s requirement to retain actual failures. Complete run 47964488331 failed the original browser command after 180 seconds while it awaited `demo.close()`. The final service-loss assertion was never reached. That run remains failed although its other 46 commands and separate cluster component passed.
 
 A deterministic loopback witness reproduced the defect: shutdown began during an admitted HTTP request, but the same connection could continue submitting new requests that received200 responses. Graceful close waited for that connection. The browser continued polling every two seconds; cleanup also awaited demo closure before releasing Chromium.
 

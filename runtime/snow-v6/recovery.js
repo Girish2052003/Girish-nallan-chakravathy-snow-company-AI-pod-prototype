@@ -1,6 +1,7 @@
 'use strict';
 // Recoverable simulation path: one durable SQLite checkpoint per state change.
 const http=require('node:http');
+const {checkInstrumentReading}=require('./telemetry');
 const {DatabaseSync}=require('node:sqlite');
 const {createHash,randomUUID}=require('node:crypto');
 const {create,step,snapshot}=require('./model');
@@ -115,7 +116,7 @@ function acceptPage(prev,msg,pod,{profile,receivedAt=Date.now()}={}){
   if(!msg.events.length&&head!==cursor)throw Error('EMPTY_PAGE');
   for(const row of msg.events){
     if(row?.pod!==pod||!isSeq(row.seq)||!(row.seq>cursor&&row.seq<=head)||!isSeq(row.at)||
-      !['state','meter'].includes(row.kind)||row.value===null||typeof row.value!=='object')throw Error('RECEIPT');
+      !['state','meter','instrument'].includes(row.kind)||row.value===null||typeof row.value!=='object')throw Error('RECEIPT');
     if(lastReceiptAt!==null&&row.at<lastReceiptAt)throw Error('CLOCK_REGRESSION');
     // This optional clock belongs to production of a fixture record, separately
     // from the model timeline and meter capture time. Legacy absence is unknown.
@@ -136,6 +137,8 @@ function acceptPage(prev,msg,pod,{profile,receivedAt=Date.now()}={}){
         const binding=configurations[point.configuration.version];
         binding.maxTaggedObservedAt=Math.max(binding.maxTaggedObservedAt??0,point.observedAt);
       }
+    }else if(row.kind==='instrument'){
+      checkInstrumentReading(row.value,pod,row.producedAtMs??receivedAt);
     }else{
       validation.meter(row.value,row.at);
       if((profile&&row.value.profile!==profile)||(latest&&row.value.profile!==latest.profile))throw Error('METER_PROVENANCE');

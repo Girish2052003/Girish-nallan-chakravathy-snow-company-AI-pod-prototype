@@ -1,5 +1,7 @@
 # Snow Nexus V6.2 — publication results, 8 December 2026
 
+Read the first table to see how each of Tim’s nine questions did in this release. “Still open” means the run left work for a later test or a site visit. Use the [main guide](../README.md) to run the version you have now.
+
 ## Tim’s nine requirements: result first
 
 These are evidence labels for the scopes stated below. Every field-acceptance flag remains `false`. The [171-row source-to-test matrix](../evidence/snow-v62/accepted-20261208/source-to-test-matrix.md) records each source, normalized requirement, applicable profile, implementation, positive and negative check, actual result and remaining gap.

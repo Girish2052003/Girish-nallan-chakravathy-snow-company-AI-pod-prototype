@@ -17,9 +17,9 @@ async function main(){
   assert(!/<\/?(?:script|iframe|object|embed|form|input|button|a|link|img|audio|video)\b/i.test(html));
   assert(!/\b(?:src|href|action)\s*=/i.test(html));
   assert(!/url\((?!#)/i.test(html));
-  assert(html.includes('Static rendering, schema and escaping checks do not establish browser layout'));
-  assert(html.includes('Kubernetes acceptance has separate evidence. Physical commissioning remains open.'));
-  assert(html.includes('historical artifact, not a live operational dashboard'));
+  assert(html.includes('The report checks the shape of the data and displays text safely. The browser tests check the layout separately.'));
+  assert(html.includes('A separate Kubernetes test runs the pods and control room on a test cluster. The site team still needs to test the installed equipment.'));
+  assert(html.includes('The measurements on this page come from a saved software test.'));
   for(const q of report.requirements)assert(html.includes(escape(q.title)),q.id);
   for(const tag of Object.keys(TAGS))assert(html.includes('<strong>'+tag+'</strong>'),tag);
   for(const reading of check('manual-sensors').readings){
@@ -28,8 +28,8 @@ async function main(){
     assert(html.includes(reading.captureConfiguration.hash));
   }
   assert(html.includes('Later stale check: 14 unknown tags'));
-  assert(html.includes('does not supply a separate stale-check timestamp'));
-  assert(html.includes('fixture snapshot at 2116 s'));
+  assert(html.includes('This record gives no time for the later check.'));
+  assert(html.includes('test pod at 2116 s'));
   assert(html.includes('uncertain evidence'));
   assert(html.includes('observation quality FRESH'));
   assert(html.includes('P1 — act now; square'));
@@ -37,7 +37,7 @@ async function main(){
   assert(html.includes('P3 — information; circle'));
   assert(html.includes('Cleared; circle'));
   for(const state of ['RAISED','CLEARED','OBSERVATION_DERIVED','INJECTED_ALARM'])assert(html.includes(state));
-  assert(html.includes('Window-end value — historical, not live'));
+  assert(html.includes('Power at the end of this recorded period'));
   assert(html.includes('126 kW at 15 s'));
   assert(html.includes('0.35 kWh'));
   assert(html.includes('MISSING_READING_FOR_CONFIGURATION'));
@@ -46,7 +46,7 @@ async function main(){
   assert(html.includes('kWhth'));assert(html.includes('PCP-01_FIXTURE'));
   assert(html.includes('Independent intrusion reporting — W35'));
   assert(html.includes('NOC_DIRECT 3; BMS_LOCAL 3'));
-  assert(html.includes('this does not establish physical carrier diversity'));
+  assert(html.includes('A site test must check whether the two network routes are physically separate.'));
   assert(!html.includes('nowKW'));assert(!html.includes('PRIVATE KEY'));
   assert.equal(renderReport(report),html,'renderer must not invent wall-clock timestamps or random data');
 
@@ -87,7 +87,9 @@ async function main(){
   deny(r=>r.checks.find(c=>c.id==='intrusion').evidence.noActuation=false,/VIEWER_IDS_SCOPE/);
   deny(r=>r.checks.find(c=>c.id==='intrusion').evidence.bmsDuringNocLoss=false,/VIEWER_IDS_SCOPE/);
   deny(r=>r.checks.find(c=>c.id==='intrusion').evidence.finalCursors.BMS_LOCAL=2,/VIEWER_IDS_SCOPE/);
-  const previous=structuredClone(report);previous.checks=previous.checks.filter(c=>c.id!=='intrusion');
+  const previous=structuredClone(report);
+  assert(!renderReport(previous).includes('Which alarms reached the control room?'),'older reports have no alarm delivery record');
+  previous.checks=previous.checks.filter(c=>c.id!=='intrusion');
   assert(!renderReport(previous).includes('Independent intrusion reporting — W35'),'older V6.2 reports remain supported without invented IDS evidence');
   const ageBoundary=structuredClone(report),boundaryReading=ageBoundary.checks.find(c=>c.id==='manual-sensors').evidence.readings[0];
   boundaryReading.ageS=60;assert(renderReport(ageBoundary).includes('60 s'));

@@ -17,7 +17,7 @@ async function main(){
     page.on('request',req=>requests.push([req.method(),req.url()]));
     await page.goto(fleet.url);await page.getByRole('link',{name:'Operator replay'}).click();
     await page.locator('#replay').waitFor({state:'visible'});
-    assert((await page.locator('#load-status').textContent()).includes('Generated fixture captures'));
+    assert((await page.locator('#load-status').textContent()).includes('Recorded test readings'));
     assert.equal(await page.locator('#servers meter').count(),9);
     await page.getByLabel('History',{exact:true}).selectOption('120');
     const history=await (await page.request.get(fleet.url+'/api/operator-trends')).json();
@@ -33,7 +33,7 @@ async function main(){
     await slider.fill(String(xs.findIndex(f=>f.at===2760)));
     assert.match(await page.locator('#power-path').innerText(),/3 \/ 3 stages · 3\.3 kW/);
     await page.getByLabel('History',{exact:true}).selectOption('600');
-    assert.equal(await page.getByRole('link',{name:'Download the fixture captures (JSON)'}).getAttribute('href'),'/api/operator-trends');
+    assert.equal(await page.getByRole('link',{name:'Download the recorded readings (JSON)'}).getAttribute('href'),'/api/operator-trends');
     const expand=page.getByRole('button',{name:'Full screen',exact:true});await expand.click();
     await page.waitForFunction(()=>!!document.fullscreenElement);
     await page.keyboard.press('Escape');
@@ -52,7 +52,10 @@ async function main(){
     await page.getByRole('button',{name:'Inspect coolant-hot at 2700 s'}).click();
     assert((await page.locator('#alarms').textContent()).includes('■ P1 coolant-hot'));
     const alert=page.locator('details').filter({has:page.getByText('■ P1 coolant-hot',{exact:true})});
-    await alert.locator('summary').focus();await page.keyboard.press('Enter');assert(await alert.locator('p').isVisible());
+    // Keep the mouse off the cards so the keyboard test starts with a closed card.
+    await page.mouse.move(0,0);await alert.locator('summary').focus();
+    assert.equal(await alert.evaluate(card=>card.open),false);
+    await page.keyboard.press('Enter');await alert.locator('p').waitFor({state:'visible'});
     assert((await alert.locator('p').textContent()).includes('Coolant supply 56'));
     assert.match(await alert.locator('small').innerText(),/field-alarms · P1 row 12 · First action/);
     assert.match(await alert.innerText(),/heat sink through coolant distribution, the glycol loop, the dry cooler and greenhouse heat delivery/);

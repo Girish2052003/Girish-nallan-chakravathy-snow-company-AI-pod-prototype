@@ -34,9 +34,50 @@ async function main(){
     const json=fs.readFileSync(jsonFile,'utf8'),r=JSON.parse(json),html=fs.readFileSync(htmlFile,'utf8');
     assert.equal(renderReport(r),html);assert.equal(r.physicalWrites,0);assert.equal(r.clusterExecuted,false);
     assert.equal(r.implementationRelease,'6.4');assert(html.includes('Snow Nexus V6.4'));
-    assert(html.includes('Kubernetes acceptance has separate evidence.'));
+    assert(html.includes('A separate Kubernetes test runs the pods and control room on a test cluster.'));
     assert(html.includes('Portable CPU job')&&html.includes(r.checkpointTransfer.resumedDigest));
     assert(html.includes('Optional farm heat storage')&&html.includes('Below charging temperature'));
+    const rejectDelivery=(change,expected)=>{const copy=structuredClone(r);change(copy);assert.throws(()=>renderReport(copy),expected);};
+    const delivery=r=>r.checks.find(c=>c.id==='alarms').evidence.nocDelivery;
+    const received=delivery(r);
+    assert.equal(received.rows.length,43);
+    for(const row of received.rows)assert(html.includes('<td>'+row.raisedSequence+'</td><td>'+row.clearedSequence+'</td>'),row.id);
+    assert(html.includes('See the messages for all 43 alarms'));
+    rejectDelivery(r=>delivery(r).scope='UNCONFIRMED',/VIEWER_ALARM_DELIVERY/);
+    rejectDelivery(r=>delivery(r).fieldAccepted=true,/VIEWER_ALARM_DELIVERY/);
+    rejectDelivery(r=>delivery(r).rows.pop(),/VIEWER_ALARM_DELIVERY/);
+    rejectDelivery(r=>delivery(r).rows[1]=delivery(r).rows[0],/VIEWER_ALARM_DELIVERY_ROW/);
+    rejectDelivery(r=>delivery(r).rows[0].priority=3,/VIEWER_ALARM_DELIVERY_ROW/);
+    rejectDelivery(r=>delivery(r).rows.at(-1).profile='XS',/VIEWER_ALARM_DELIVERY_ROW/);
+    rejectDelivery(r=>delivery(r).rows[0].pod='unregistered',/VIEWER_ALARM_DELIVERY_ROW/);
+    rejectDelivery(r=>delivery(r).rows[0].clearAt=delivery(r).rows[0].raisedAt,/VIEWER_ALARM_DELIVERY_ROW/);
+    rejectDelivery(r=>delivery(r).rows[0].clearedSequence=delivery(r).rows[0].raisedSequence,/VIEWER_ALARM_DELIVERY_ROW/);
+    assert(html.includes('11/11 devices had a working new key')&&html.includes('23/23 devices had a working new key'));
+    assert(html.includes('The farm heat meter sent 10 readings through the PCP-01 test device over Modbus.'));
+    const mismatchedHeat=structuredClone(r);
+    mismatchedHeat.checks.find(c=>c.id==='meters').evidence.wireHeat[0].rows[0].value++;
+    assert.throws(()=>renderReport(mismatchedHeat),/VIEWER_HEAT_DELIVERY/);
+    assert(html.includes('See the 12 device messages'));
+    const readings=r=>r.checks.find(c=>c.id==='telemetry').evidence.nocReadings;
+    const badReading=structuredClone(r);
+    readings(badReading).find(e=>e.scenario==='missing').reading.value=0;
+    assert.throws(()=>renderReport(badReading),/VIEWER_DEVICE_DELIVERY_ROW/);
+    const repeatedMessage=structuredClone(r);
+    readings(repeatedMessage)[1].sequence=readings(repeatedMessage)[0].sequence;
+    assert.throws(()=>renderReport(repeatedMessage),/VIEWER_DEVICE_DELIVERY_ROW/);
+    assert(html.includes('Follow the 11 stages')&&html.includes('480 s, local network stops'));
+    const gridReport=copy=>copy.checks.find(c=>c.id==='power').evidence.gridOnly;
+    for(const [mutate,code] of [
+      [g=>g.rows[4].acknowledged=true,/VIEWER_GRID_RECEIPT_STATUS/],
+      [g=>g.rows[5].running=9,/VIEWER_GRID_RECEIPT_TIME/],
+      [g=>g.replayedCutoff.sequence=g.rows[6].sequence,/VIEWER_GRID_REPLAY/],
+      [g=>g.recoveryReadbacks[4].sequence=g.recoveryReadbacks[3].sequence,/VIEWER_GRID_SERVER_RESTART/]
+    ]){
+      const changed=structuredClone(r);mutate(gridReport(changed));assert.throws(()=>renderReport(changed),code);
+    }
+    const older=structuredClone(r);
+    delete older.checks.find(c=>c.id==='power').evidence.gridOnly;
+    assert(!renderReport(older).includes('id="grid-receipts"'),'older runs have no grid-only receipts to show');
     const recorded=path.resolve(__dirname,'../evidence/snow-v64/showcase');
     const example=JSON.parse(fs.readFileSync(path.join(recorded,'report.json'),'utf8'));
     assert.equal(renderReport(example),fs.readFileSync(path.join(recorded,'report.html'),'utf8'));

@@ -9,7 +9,12 @@ const {Gateway, MAX_PENDING} = require("../runtime/edge");
 const {PODS, devicesFor} = require("../runtime/devices");
 const {decode, readFixture} = require("../runtime/connectors");
 const {options} = require("../runtime/demo");
-const {validateFrame} = require("../runtime/protocol");
+const {validateFrame, frameDigest} = require("../runtime/protocol");
+
+function receipt(frame, status = "ACCEPTED") {
+  return {status, sequence:frame.sequence, message_id:frame.message_id, frame_sha256:frameDigest(frame),
+    received_at_utc:frame.observed_at_utc};
+}
 
 function makeGateway(t, podId = "L-03", extra = {}) {
   const stateDir = fs.mkdtempSync(path.join(os.tmpdir(), "snow-edge-test-"));
@@ -22,7 +27,7 @@ function makeGateway(t, podId = "L-03", extra = {}) {
   };
   const config = {stateDir, podId, url: "http://127.0.0.1:8000", token: "test", worker,
     now: () => Date.now(),
-    post: async f => ({status: "ACCEPTED", sequence: f.sequence, received_at_utc: f.observed_at_utc}), ...extra};
+    post: async f => receipt(f), ...extra};
   return {edge: new Gateway(config), config, calls};
 }
 
@@ -90,7 +95,7 @@ test("bounded outbox preserves first frame, gap counter, recent state and durabl
   const {edge, config} = makeGateway(t, "XS-01", {post: async frame => {
     delivered.push(frame);
     if (failOnce) {failOnce = false; throw new Error("lost receipt");}
-    return {sequence: frame.sequence, status: frame.sequence === 1 ? "DUPLICATE" : "ACCEPTED"};
+    return receipt(frame, frame.sequence === 1 ? "DUPLICATE" : "ACCEPTED");
   }});
   edge.command("offline");
   for (let i = 0; i < MAX_PENDING * 2; i++) edge.capture();
@@ -112,7 +117,7 @@ test("bounded outbox preserves first frame, gap counter, recent state and durabl
 });
 
 test("gateway restricts destination, confirms exact receipt and isolates noncritical fault", async t => {
-  const {edge, config} = makeGateway(t, "XS-04", {post: async frame => ({status: "ACCEPTED", sequence: frame.sequence + 1})});
+  const {edge, config} = makeGateway(t, "XS-04", {post: async frame => ({...receipt(frame), sequence: frame.sequence + 1})});
   assert.throws(() => new Gateway({...config, url: "http://example.org"}), /loopback/);
   assert.throws(() => edge.command("fault", "coolant_flow"), /absent/);
   edge.command("fault", "bed_temperature");
@@ -130,7 +135,7 @@ test("gateway never sends a frame twice concurrently", async t => {
   const {edge} = makeGateway(t, "XS-01", {post: async f => {
     delivered.push(f.sequence);
     await wait;
-    return {status: "ACCEPTED", sequence: f.sequence};
+    return receipt(f);
   }});
   edge.capture();
   const a = edge.drain();

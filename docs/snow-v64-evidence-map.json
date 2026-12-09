@@ -14,9 +14,11 @@
         "U03"
       ],
       "tests": [
-        "tests/snow-v64-cellular.js"
+        "tests/snow-v64-cellular.js",
+        "tests/service.test.js",
+        "tests/edge.test.js"
       ],
-      "demonstratedObligation": "Use a bounded 4G batch, preserve already-signed pages across failover and restart, replay all priority history.",
+      "demonstratedObligation": "Use a bounded 4G batch, preserve already-signed pages across failover and restart, replay all priority history. A fleet pod keeps a report until it gets a matching receipt. A bad batch of warnings leaves local state intact.",
       "remainingBoundary": "Actual carrier performance, private VPN endpoints and named independent fibre routes."
     },
     {
@@ -57,7 +59,7 @@
       "tests": [
         "tests/snow-v64-protocol.js"
       ],
-      "demonstratedObligation": "Collect register, SNMPv3 authPriv and mutually authenticated Redfish readings from loopback devices. Scope and revoke a BMC identity. Preserve capture quality.",
+      "demonstratedObligation": "Collect register, SNMPv3 authPriv and mutually authenticated Redfish readings from loopback devices. Scope and revoke a BMC identity. Preserve capture quality. Read five P40 heat channels from the test PCP-01 gateway across a change of meter settings. Replace and withdraw keys for all 11 XS and all 23 P40 devices, then reopen the saved key store. Deliver the three instrument protocols to the control room across four quality cases, including zero and false readings. Keep device history separate from energy totals.",
       "remainingBoundary": "OEM maps, calibrated values, commissioned gateway, signed provisioning root and per-device support."
     },
     {
@@ -76,7 +78,7 @@
         "tests/snow-v64-rack-cap.js",
         "tests/snow-v64-protocol.js"
       ],
-      "demonstratedObligation": "Send cap requests through a simulated management switch to nine in-memory BMCs. Read each applied cap independently against the common deadline. Withhold work when the switch or readback fails.",
+      "demonstratedObligation": "Send cap requests through a simulated management switch to nine in-memory BMCs. Read each applied cap independently against the common deadline. Withhold work when the switch or readback fails. When a limit should end, keep the job on hold until the same nine test servers confirm it was cleared.",
       "remainingBoundary": "The local socket and virtual plant clocks cannot measure OEM power limits or real hardware timing."
     },
     {
@@ -93,9 +95,11 @@
         "U05"
       ],
       "tests": [
-        "tests/snow-v64-ash-review.js"
+        "tests/snow-v64-ash-review.js",
+        "tests/hazards.test.js",
+        "tests/snow-v6.js"
       ],
-      "demonstratedObligation": "Require fresh, continuous AT-101 captures. Stop XS compute during ash and after WAN recovery. Require clear local evidence and review, then stage the return.",
+      "demonstratedObligation": "Require fresh, continuous AT-101 captures. Stop XS compute during ash and after WAN recovery. Require clear local evidence and review, then stage the return. Keep shared warnings visible if one farm has no reading. Keep a notice old when the clock moves backwards.",
       "remainingBoundary": "Approved PM10 instruments and operational thresholds, real air movement and authorized alert delivery."
     },
     {
@@ -272,7 +276,7 @@
       "tests": [
         "tests/snow-v64-optional-power.js"
       ],
-      "demonstratedObligation": "Track separately configured farm, grid, generator and finite battery inputs. Model a break before transferring sources and report a wrong parallel-source indication.",
+      "demonstratedObligation": "Track separately configured farm, grid, generator and finite battery inputs. Model a break before transferring sources and report a wrong parallel-source indication. Charge only from confirmed spare power and count only the energy the remaining fuel can supply.",
       "remainingBoundary": "Per-site installation, permitted interconnection, actual capacity and measured transfer times."
     },
     {
@@ -282,13 +286,57 @@
         "W13",
         "W14",
         "W25",
-        "R12"
+        "R12",
+        "ALARM-grid-lost",
+        "ALARM-incomer-trip",
+        "ALARM-inlet-hot",
+        "ALARM-inlet-cold",
+        "ALARM-sustained-low-air",
+        "ALARM-supply-fan-failed",
+        "ALARM-feed-lost",
+        "ALARM-ups-prolonged",
+        "ALARM-ups-output-off",
+        "ALARM-server-trip",
+        "ALARM-room-hot",
+        "ALARM-coolant-hot",
+        "ALARM-coolant-flow-or-level",
+        "ALARM-glycol-flow",
+        "ALARM-bms-unavailable",
+        "ALARM-transformer-overload",
+        "ALARM-no-protective-earth",
+        "ALARM-touch-hazard",
+        "ALARM-intrusion",
+        "ALARM-fire-escalation",
+        "ALARM-suppression-depleted",
+        "ALARM-branch-trip",
+        "ALARM-inlet-warning",
+        "ALARM-fan-signal",
+        "ALARM-ups-initial",
+        "ALARM-ups-bypass",
+        "ALARM-server-capped",
+        "ALARM-thermal-warning",
+        "ALARM-liquid-redundancy",
+        "ALARM-dry-cooler-fault",
+        "ALARM-pcp-unavailable",
+        "ALARM-server-single-feed",
+        "ALARM-pdu-current",
+        "ALARM-blocked-intake",
+        "ALARM-ash-mode",
+        "ALARM-controller-battery",
+        "ALARM-transformer-warning",
+        "ALARM-fire-panel-absent",
+        "ALARM-smoke-prealarm",
+        "ALARM-storm",
+        "ALARM-cellular",
+        "ALARM-source-offline",
+        "ALARM-irc-unavailable"
       ],
       "tests": [
         "tests/snow-v64-alarm-order.js",
-        "tests/snow-v64-alarm-guidance.js"
+        "tests/snow-v64-alarm-guidance.js",
+        "tests/snow-v64-alarm-delivery.js"
       ],
-      "demonstratedObligation": "Resolve all 42 published priority/row positions and their action or meaning display column. For simultaneous changes keep priority and source table order while preserving the sequence of earlier captures. The supplemental IRC rule retains its own source. The read-only guide gives a source-reconciled first response or meaning for every mapped alarm.",
+      "demonstratedObligation": "Resolve all 42 published priority/row positions and their action or meaning display column. For simultaneous changes keep priority and source table order while preserving the sequence of earlier captures. The supplemental IRC rule retains its own source. The read-only guide gives a source-reconciled first response or meaning for every mapped alarm. Deliver each of the 42 published rows and the extra cooling alarm to the control room over a signed local connection. Record its priority and separate raised and cleared receipts.",
       "remainingBoundary": "Approved CTL revision, local runbook and alarm recipients. The source provides a first-action column for P1 and a meaning column for P2/P3."
     },
     {
@@ -344,6 +392,33 @@
       ],
       "demonstratedObligation": "Compare bounded whole-GPU and colocation estimates with the dated published calculator, including amount, term and prepayment. The example cannot reserve capacity or move money.",
       "remainingBoundary": "Final negotiated pricing, billing and commercial acceptance belong to the provider."
+    },
+    {
+      "id": "sensor-inventory",
+      "extends": [
+        "R02",
+        "U04"
+      ],
+      "tests": [
+        "tests/points.test.js"
+      ],
+      "demonstratedObligation": "Read an editable list of test devices. Show known, approved sensors and their readings. Set aside unknown, changed or repeated device IDs and list approved sensors that did not respond.",
+      "remainingBoundary": "The offline inventory uses supplied frames. Site hardware discovery, physical addresses, approved identities and the maker’s registers need independent checks."
+    },
+    {
+      "id": "grid-report",
+      "extends": [
+        "T01",
+        "T05",
+        "W09",
+        "W10"
+      ],
+      "tests": [
+        "tests/snow-v62-demo.js",
+        "tests/snow-v64-showcase.js"
+      ],
+      "demonstratedObligation": "Lose grid power while fibre is still available. Keep the last signed report at the control room when backup power to the network ends. Show its age across a restart, recover the saved cutoff reading, and follow each of the nine XS servers back into service.",
+      "remainingBoundary": "The clock, backup power and servers use test equipment. The actual battery runtime, restart timing and site loads need measured values."
     }
   ]
 }

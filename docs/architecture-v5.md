@@ -1,94 +1,86 @@
-# Snow Nexus V5 — implementation increment for the 17 partial and one externally blocked requirements
+# V5 guide to device reads, local workers and recovery
 
-This is an independent operational **local demonstrator**, not Snow's deployed production system. V5 does not delete or replace the existing infrastructure and company design, original wire 1.0, protective latches, application catalog or previous evidence.
+V5 had 18 open items from the earlier 36 requirements. This edition added a software check to each. Real site approvals remain with their owners. Use the [V5 ledger](architecture-status-v5.json) for each row and the [README](../README.md) for the current full check.
 
-## Verified scope
+## Start the whole local demo
 
-The clean checkout of runtime commit `5425c7f645575515a218333ec98297ba12d44a44` passed the [full investor acceptance](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/46212865590) and [eight-specialist verification](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/46212865595). The [36-requirement V5 ledger](architecture-status-v5.json) records the exact local increment, implementation, test and remaining obligation for every previous yellow/grey item. V4's whole-requirement classification is retained rather than relabeling physical or commercial obligations as done. All 18 targeted requirements received tested local software increments; the externally supplied engineering documents and physical approvals remain blocked. The original eighteen offline suites and both browser suites passed.
-
-| Requirement | New implementation | Actual tested scope |
-|---|---|---|
-| R02 | 35 registered bindings now use actual read-only TCP Modbus and HTTP Redfish fixture transport in gateway capture; 134 total synthetic inventory retained. | `tests/device-bench-v5.js` |
-| R06 | Host-backed shared CPU admission, dedicated/colocation reservation accounting and optional explicitly selected CUDA training provider; existing fenced fleet worksets preserved. | `tests/compute-provider-v5.js`, `tests/investor-fleet.js` |
-| R08 | Signed hazard footprint plus site-survey import, coordinate-frame and validity checks, review-only dependency intersection. | `tests/commissioning-v5.js`, `tests/hazards.test.js` |
-| R14 | Exclusive fleet supervisor/DB locks, offline complete five-gateway backup/restore and opt-in automatic recovery of a killed local central process. | `tests/fleet-ha-v5.js`, `tests/energy-fleet-backup-v5.js` |
-| R15 | Transactional, digest-checked modeled kWh ledger records each committed model tick exactly once; generation and demand conservation verified. | `tests/energy-fleet-backup-v5.js` |
-| R16 | Offline local token rotation and revocation, strict credential roster, signed local audit checkpoints and local data purge approval, mTLS regional transport. | `tests/governance-v5.js`, `tests/catalog-v5.js`, `tests/regional-tls-v5.js` |
-| R18 | Actual HTTP/SQLite load test: five authorized simulated gateway identities, 500 accepted telemetry writes and 1,024 reads across 32 concurrent reader loops. | `tests/fleet-load-v5.js` |
-| R20 | Executable private signed dossier gate: 19 categories, scope/role/hash/signature/expiry checks, explicit missing/invalid states, review-only output. | `tests/commissioning-v5.js` |
-| C03 | Shared actual local host capacity, idle dedicated/colocation reservation accounting, optional CUDA selection and explicit GPU inventory parsing. | `tests/compute-provider-v5.js`, `tests/architecture-v4.js` |
-| C04 | Seven regional subprocesses can accept actual mutually authenticated TLS 1.3 network requests with distinct pinned site/controller certificates and persisted signed command fences. | `tests/regional-tls-v5.js`, `tests/catalog-v5.js` |
-| C05 | Durable operator-authorized partner registry, scoped/expiring entitlements, revocation, local signed tenant usage statements. | `tests/governance-v5.js` |
-| C06 | Profile-specific local generated dataset adapters and signed manifests; distinct owner/approver purge with actual local file deletion and active/rollback guards. | `tests/catalog-v5.js`, `tests/architecture-v4.js` |
-| C09 | All five enabled fisheries profiles execute training, held-out checks, approved delivery and inference using distinct synthetic numerical adapters. Two data-dependent profiles remain disabled. | `tests/catalog-v5.js` |
-| C10 | All six care and five veterinary profiles execute the generic learning lifecycle on distinct fictional features; no diagnosis or treatment automation. | `tests/catalog-v5.js` |
-| C11 | All fifteen enabled mine profiles execute local synthetic pipelines across three separately scoped logical mine sites. Two hazardous-control profiles stay disabled. | `tests/catalog-v5.js` |
-| C12 | All four community profiles execute the generic learning lifecycle using distinct fictional feature adapters. | `tests/catalog-v5.js` |
-| C13 | Typed neutral V2 circuit review includes voltage, phase count, capacity/reserve and source-digest matching against signed supplied export evidence; review only. | `tests/commissioning-v5.js`, `tests/investor.js` |
-| C14 | Modeled energy ledger, existing durable history, scoped signed local usage evidence and audit-chain checkpoint export. | `tests/energy-fleet-backup-v5.js`, `tests/governance-v5.js` |
-
-### Actual runtime evidence
-
-- 35 registered bindings across the five gateways now cross actual TCP Modbus FC04 or HTTP Redfish read-only fixture transport. All 134 synthetic points remain in the registry. Other protocol families remain fixture adapters. No write function is allowed and no real device map is asserted.
-- Seven regional workers have real TLS 1.3 listeners when regional TLS is enabled. Both leaf certificates are pinned by site; signed and expiring commands, durable sequence fencing and signed receipts remain in force. All listeners bind loopback. This is not international networking or production PKI.
-- All 35 enabled application profiles and one compute benchmark executed real training, validation, delivery and inference. Each uses a distinct synthetic normalized-feature fixture, not a real image, speech, geological, clinical, robotics or other domain-specific product. Four data-dependent or hazardous-control profiles stay disabled. Actual file purge requires owner request and separate approver, denies active/rollback-dependent models, and does not delete backups or prove statutory erasure.
-- Host capacity is derived from actual available logical CPUs; active operations and idle dedicated/colocation reservations share the same admission budget. The optional CUDA adapter explicitly probes NVIDIA inventory and requires a selected device, an allowed site, a local ownership lock and a successful PyTorch CUDA probe. The CUDA code passed syntax and selection-policy tests; **no physical CUDA training was executed in CI**. It is not a production GPU fleet scheduler. The local CPU demo remains the tested default.
-- The energy ledger records committed model ticks rather than polling intervals: 13 committed ticks (3.25 modeled hours) exercised conservation and reset persistence. This is modeled kWh, not measured electricity or thermal delivery.
-- Offline backup of central fleet DB and all five gateway states was restored to a new directory; prior protective latch and energy history survived. Company backup remains separate and includes private keys. No copying live state; no overwriting destinations; no automatically deleting unknown orphan locks.
-- Opt-in supervised central process mode really kills and restarts the known local child, reopens the same port, rotates gateway transport credentials and reconciles receipts. The supervisor checks the exact previous lock record and positively known child exit before recovery. A known child's orphan lock alone may be removed. Unknown locks require manual investigation. All five gateways reconnected; a previous protective hold remained set. Intentional stop does not auto-restart. Recovery is bounded to three restarts; not replicated cross-host HA.
-- The actual HTTP load fixture exercised five authorized simulated gateway identities, 500 authenticated telemetry writes, 1,024 reads with 32 concurrent reader loops, zero errors. The observed run took 4,176 ms with read p50 87 ms, p95 120 ms and p99 578 ms on that CI runner. These are one local test's results, not a production throughput guarantee or thousands of real gateways.
-- Local partner records are explicitly synthetic; registration and revocation enforce tenant/site scope. Signed usage statements are illustrative micro-units, not invoices or actual billing. Credential rotation and revocation are offline and never print replacement tokens. A signed local audit head is not independently anchored; independent reviewers must retain a trusted signer fingerprint and checkpoint outside the state directory.
-- The commissioning dossier checks 19 evidence categories, role-pinned distinct Ed25519 keys, actual file digests, expiry and scope. Signed hazard geometry is evaluated for review only; neutral V2 circuit mapping requires provenance and never grants switching authority. The synthetic dossier test does not supply real specifications or approve field operation.
-
-## Run
-
-Use Node 22.13+, OpenSSL for mutual TLS, no npm dependency to run the demo. The existing V3/V4 commands remain valid.
+Use Node 24 and OpenSSL. Run from the repo root. Choose a new private state folder for a clean test.
 
 ```sh
-node runtime/investor.js --showcase-all --mtls --ha --state-dir .nexus-investor
+node runtime/investor.js --showcase-all --mtls --ha --state-dir ../snow-v5-demo
 ```
 
-Open the printed fleet and investor URLs. Use the private access file for viewer, operator, owner, reviewer and approver roles. `--showcase-all` exercises all enabled profiles and compute benchmark, while `--showcase` retains the shorter eight-profile walkthrough. Scripted approvals are illustrative, not independent human or domain approval. A clean state directory avoids reuse of prior demo models; keep state outside public git. `--mtls` enables both original gateway TLS relay and regional TLS. `--regional-tls` can enable the latter independently. `--ha` enables supervised process recovery. Console: `ha-status`, `crash-central` (synthetic child only), `stop-central`, `start-central`, existing local fault/repair/review commands and `quit`.
+Open the two addresses the launcher prints. Use its private access file to try the roles. The [investor guide](investor-release.md) walks through the screens. Enter `ha-status` to inspect the supervisor, then `crash-central` to kill its known test child. All five gateways should reconnect and an existing local hold should stay set. An intentional `stop-central` stays stopped until `start-central`. The local supervisor allows up to three restarts. It can recover its own stopped child's verified lock. An unknown lock needs investigation.
 
-### Optional physical GPU provider
+## Find a requirement and its test
 
-Inventory command, run only on the authorized local machine:
+| ID | What the software checks | Test file |
+|---|---|---|
+| R02 | Read 35 points over local Modbus or Redfish sockets. All 134 example points remain in the list. | `tests/device-bench-v5.js` |
+| R06 | Check the computer’s available CPU slots and any dedicated slots. Only an authorised, selected CUDA device can enter the optional GPU path. | `tests/compute-provider-v5.js`, `tests/investor-fleet.js` |
+| R08 | Read a signed hazard area and site survey. Check their dates and map system before comparing locations. | `tests/commissioning-v5.js`, `tests/hazards.test.js` |
+| R14 | Give the fleet one writer. Stop its central child, restore its state and confirm all five gateways still know their holds. | `tests/fleet-ha-v5.js`, `tests/energy-fleet-backup-v5.js` |
+| R15 | Record each finished model step once. Check that electricity, heat and tank energy balance. | `tests/energy-fleet-backup-v5.js` |
+| R16 | Remove or replace credentials offline. Verify signed audit records, regional TLS and separate approval for data removal. | `tests/governance-v5.js`, `tests/catalog-v5.js`, `tests/regional-tls-v5.js` |
+| R18 | Send 500 allowed gateway writes and 1,024 reads using 32 reader loops. Count errors and measure time. | `tests/fleet-load-v5.js` |
+| R20 | Check 19 kinds of private site documents for the right signer, site, dates and digest. Mark missing files clearly. | `tests/commissioning-v5.js` |
+| C03 | Count running CPU work and slots set aside for a customer together. Check the optional GPU identity. | `tests/compute-provider-v5.js`, `tests/architecture-v4.js` |
+| C04 | Connect to seven local regional processes over TLS 1.3. Check both certificates and signed messages. | `tests/regional-tls-v5.js`, `tests/catalog-v5.js` |
+| C05 | Register and remove example partners. Limit allowed sites and customers. Sign sample usage records. | `tests/governance-v5.js` |
+| C06 | Keep the generated data at its site. Require a second approver for removal, and protect any data a current or rollback model still needs. | `tests/catalog-v5.js`, `tests/architecture-v4.js` |
+| C09 | Run five fisheries examples through training, checks, release and prediction. Two future profiles stay disabled. | `tests/catalog-v5.js` |
+| C10 | Run six care and five vet examples using made-up numbers. Clinical and animal care decisions need qualified people. | `tests/catalog-v5.js` |
+| C11 | Run fifteen mine examples at three separate fictional sites. Two hazardous-control entries stay disabled. | `tests/catalog-v5.js` |
+| C12 | Run four community workflows using different generated inputs. | `tests/catalog-v5.js` |
+| C13 | Check a neutral circuit file against its signed reference. Check voltage, phases, capacity and reserve. The result is a design review. | `tests/commissioning-v5.js`, `tests/investor.js` |
+| C14 | Keep the modeled energy history and export signed local usage and audit records. | `tests/energy-fleet-backup-v5.js`, `tests/governance-v5.js` |
+
+## Read the numbers from the saved run
+
+- The V5 benchmark on one runner recorded zero errors. It took 4,176 ms. Half of reads completed within 87 ms, 95% within 120 ms and 99% within 578 ms. Compare with your own measured times. The sites all ran on one machine.
+- The energy test ran 13 model steps, or 3.25 model hours. Model energy totals count each completed step once. A real meter needs its own calibration.
+- All 35 enabled profiles and the separate CPU benchmark ran with generated data. The same small numeric learning method tests the service path. Site-specific model accuracy needs real, approved data. Private removal checks cover local files. Backups have their own retention process.
+- The [V5 runtime run](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/46212865590) and [specialists' run](https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/46212865595) tested commit `5425c7f645575515a218333ec98297ba12d44a44`. See the [saved output](../evidence/architecture-v5-ci.txt).
+
+## Optional local GPU
+
+The tested default uses the CPU. On a machine whose owner permits it, list the local NVIDIA devices.
 
 ```sh
 node runtime/compute-provider.js inventory
 ```
 
-If a compatible NVIDIA GPU, driver and preinstalled PyTorch are actually available and the machine owner authorizes the benchmark, use the reported GPU UUID with:
+Only try the next command with a compatible driver, PyTorch and a real reported GPU ID. Replace the placeholder. The test service checks the allowed site, the device and its local lock. It refuses a selected GPU job if CUDA is unavailable. The V5 CI run tested selection and syntax. It did not train on a physical GPU.
 
 ```sh
-node runtime/investor.js --mtls --ha --cuda-device GPU-REPLACE-WITH-OBSERVED-UUID --cuda-site FI-FIXTURE --state-dir .nexus-investor
+node runtime/investor.js --mtls --ha --cuda-device GPU-REPLACE-WITH-OBSERVED-UUID --cuda-site FI-FIXTURE --state-dir ../snow-v5-demo
 ```
 
-The displayed placeholder is not a real GPU UUID. This path fails closed without detected hardware and a successful CUDA probe. A custom trusted Python executable can be supplied via `--cuda-python`. No automatic package installation or CPU fallback on a selected CUDA job. Only one explicitly selected local GPU is assigned by this optional provider. No actual Snow asset access is implied. The CPU admission cap can be lowered via `--cpu-slots N` within the observed limit.
+Use `--cuda-python` to select an already-installed trusted Python. Use `--cpu-slots N` to lower the CPU limit within the detected capacity.
 
-### Offline recovery and access
+## Back up and restore both parts
 
-Stop the launcher completely; use new private destinations outside the repository. To preserve the complete combined demonstration, back up **both** the company and fleet directories while offline; restore them into the respective subdirectories of a new private launcher state directory. Fleet backup never contains company artifacts; company backup never claims to contain fleet state.
+Enter `quit` and wait for the whole launcher to exit. Back up the fleet and company separately. Each backup may hold sensitive state. Prepare private parent directories first, including the parent of the restored fleet and company directories. Replace the paths below with new destination names. Existing output directories cannot be overwritten.
 
 ```sh
-node runtime/fleet-backup.js export .nexus-investor/fleet /private/path/fleet-backup
+node runtime/fleet-backup.js export ../snow-v5-demo/fleet /private/path/fleet-backup
 node runtime/fleet-backup.js verify /private/path/fleet-backup
 node runtime/fleet-backup.js restore /private/path/fleet-backup /private/path/restored/fleet
-node runtime/backup.js export .nexus-investor/company /private/path/company-backup
+node runtime/backup.js export ../snow-v5-demo/company /private/path/company-backup
 node runtime/backup.js verify /private/path/company-backup
 node runtime/backup.js restore /private/path/company-backup /private/path/restored/company
-node runtime/local-access.js .nexus-investor/company list
-node runtime/local-access.js .nexus-investor/company rotate viewer
-node runtime/local-access.js .nexus-investor/company revoke fish-co:owner
+node runtime/local-access.js ../snow-v5-demo/company list
+node runtime/local-access.js ../snow-v5-demo/company rotate viewer
+node runtime/local-access.js ../snow-v5-demo/company revoke fish-co:owner
 ```
 
-The paths above are examples; existing private parent directories are required. Rotation issues a new credential in the private access file and revocation disables an actor. These operations are offline and require local state ownership. Never commit access files, private keys, runtime state or backups.
+The first six lines export, verify and restore each part. A fleet restore preserves the earlier energy history and local holds. A company restore keeps its keys and models. The last three commands are separate optional offline exercises. `list` shows the actors. `rotate` puts a new credential in the private access file. `revoke` disables the named actor. Keep a separate trusted copy of the signer's fingerprint for checking an audit export.
 
-### Grey requirement — supplying authorized evidence
+## Check private site documents
 
-Default status is `BLOCKED_MISSING_EVIDENCE`. If Snow provides an authorized dossier, an operator can run `node runtime/commissioning.js PRIVATE_DOSSIER_DIR PRIVATE_TRUST_JSON` or pass `--commissioning-dir` and `--commissioning-trust` to the launcher. The trust file must be supplied independently by accountable owners, not derived from the documents it purports to verify. The dossier's `manifest.json` uses version 1, site, profile (FLEET/XS/40FT), scope, and a list of record kinds, revisions, relative file basenames, SHA-256, issue and expiry times, signer IDs and signatures; inspect `runtime/commissioning.js` and the synthetic test for exact shapes. Real documents must remain private and may not be uploaded without permission. Signed records become REVIEWABLE only. No field acceptance or actuation is ever granted by this module. The actual Snow specifications and native export format could not be retrieved; neither was fabricated.
+Without an approved private bundle, the review reports `BLOCKED_MISSING_EVIDENCE`. An authorised owner can use `node runtime/commissioning.js PRIVATE_DOSSIER_DIR PRIVATE_TRUST_JSON`, or the launcher's `--commissioning-dir` and `--commissioning-trust` options. An independent owner supplies the trusted keys. A record gives its scope, site, profile, revision, file name, SHA-256 digest, dates and signature. A matching result lets a qualified person review it. Only the site owners can approve a field change. The later [Snow Power guide](snow-v64-source-and-editor.md) covers the public native format.
 
-### Reproduce tests
+## Run the V5 tests
 
 ```sh
 node tests/device-bench-v5.js
@@ -103,4 +95,4 @@ node tests/fleet-ha-v5.js
 node tests/architecture-coverage-v5.js
 ```
 
-The existing V4, full fleet/company and browser tests remain mandatory. See [actual V5 CI evidence](../evidence/architecture-v5-ci.txt). The software prototype increments do not replace authorized field design, actual sector datasets, real GPU deployment, geographically independent infrastructure, full protocol driver conformance, physical metering, replicated HA, independent safety/security assessment or commercial commissioning.
+The [V4 guide](architecture-v4.md), [investor guide](investor-release.md) and [full project instructions](../README.md) cover the earlier checks and the browsers. For physical sensors, measured heat, real GPU rights, independent networks and field release, use the [site checks](decisions.md).

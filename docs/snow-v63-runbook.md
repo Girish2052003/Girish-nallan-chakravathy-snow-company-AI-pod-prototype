@@ -1,6 +1,8 @@
 # Reproduce the V6.3 review
 
-Use the existing repository. The V5 launchers and preserved V6/V6.1 entrypoints remain available. This runbook uses the current local fixture and the complete verifier; [the review](snow-v63-review.md) explains the new contracts and open gates.
+Use these steps to repeat the V6.3 checks. Start with one XS pod and its control room, cut the test link, then check what happens after it returns. Use the [main guide](../README.md) for the latest full test.
+
+Use the existing repository. The V5 launchers and preserved V6/V6.1 entrypoints remain available. This runbook uses the V6.3 test setup and full check command. [The review](snow-v63-review.md) explains the new contracts and open gates.
 
 ## One XS and one NOC, then a second P40 site
 

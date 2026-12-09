@@ -96,15 +96,22 @@ function createHazardReader({ live = false, fetchImpl = globalThis.fetch, clock 
   }]));
   let pending = null;
   let lastAttempt = null;
+  let latestClock = -Infinity;
+
+  function readClock() {
+    const now = asMillis(clock);
+    if (now > latestClock) latestClock = now;
+    return now;
+  }
 
   function snapshot() {
-    const now = asMillis(clock);
+    const now = readClock();
     const streams = {};
     for (const name of STREAMS) {
       const source = sources[name];
       let state = source.state;
       const success = Date.parse(source.lastSuccessAt);
-      if (state === 'ok' && (now - success >= staleAfterMs || now < success)) state = 'stale';
+      if (state === 'ok' && (now - success >= staleAfterMs || now < latestClock)) state = 'stale';
       streams[name] = { state, checkedAt: source.checkedAt, lastSuccessAt: source.lastSuccessAt,
         count: source.notices.length, error: source.error };
     }
@@ -129,7 +136,8 @@ function createHazardReader({ live = false, fetchImpl = globalThis.fetch, clock 
     const entry = sources[stream];
     try {
       const rows = await fetchRows(stream, fetchImpl, timeoutMs);
-      const now = asMillis(clock);
+      const now = readClock();
+      if (now < latestClock) throw new Error('Local clock moved back during refresh');
       const notices = normalizeRows(stream, rows, now, false);
       if (!notices.length) throw new Error('No published records returned');
       const updated = new Map(notices.map(notice => [notice.volcanoCode, notice]));
@@ -149,13 +157,14 @@ function createHazardReader({ live = false, fetchImpl = globalThis.fetch, clock 
       entry.state = entry.notices.length ? 'stale' : 'unavailable';
       entry.error = String(error.message || 'Provider unavailable').slice(0, 180);
     }
-    entry.checkedAt = iso(asMillis(clock));
+    entry.checkedAt = iso(readClock());
   }
 
   function refresh() {
     if (!live) return Promise.resolve(snapshot());
     if (pending) return pending;
-    const now = asMillis(clock);
+    const now = readClock();
+    if (now < latestClock) return Promise.resolve(snapshot());
     if (lastAttempt !== null && now >= lastAttempt && now - lastAttempt < cooldownMs) return Promise.resolve(snapshot());
     lastAttempt = now;
     pending = Promise.all(STREAMS.map(read)).then(snapshot).finally(() => { pending = null; });

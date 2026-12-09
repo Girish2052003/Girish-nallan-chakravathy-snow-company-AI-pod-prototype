@@ -25,7 +25,7 @@
   }
   const left=48,right=776,top=17,bottom=157;
   function chart(id,names,get,limits,unit,showEvents){
-    const host=byId(id),label=unit==='°C'?'Temperature and profile limits':'Electrical power and delivered thermal power';
+    const host=byId(id),label=unit==='°C'?'Temperature and profile limits':'Electric power used and heat delivered';
     const svg=svgNode('svg',{viewBox:'0 0 800 185',role:'img','aria-label':label+' from '+window.from+' to '+window.to+' seconds'});
     const values=frames.flatMap(f=>names.map(key=>get(f,key))).filter(Number.isFinite);
     const highest=Math.max(1,...values,...limits),lowest=Math.min(0,...values,...limits);
@@ -60,7 +60,7 @@
   }
   function eventList(){
     const items=pod.events.filter(e=>e.at>=window.from&&e.at<=window.to);
-    if(!items.length){byId('events').textContent='No reported changes in this window.';return;}
+    if(!items.length){byId('events').textContent='No alarm changes in this time range.';return;}
     table(byId('events'),['Time','Change','Alarm'],items.map(e=>{
       const jump=element('button',e.at+' s');jump.type='button';jump.setAttribute('aria-label','Inspect '+e.id+' at '+e.at+' s');
       jump.onclick=()=>selectInstant(frames.findIndex(f=>f.at===e.at));
@@ -68,7 +68,7 @@
     }));
   }
   function statistics(){
-    table(byId('stats'),['Boundary','Window end','Min','Mean','Max','Energy','Coverage'],Object.entries(history.channels).map(([id,ch])=>{
+    table(byId('stats'),['Meter group','At the end','Lowest','Average','Highest','Energy','Coverage'],Object.entries(history.channels).map(([id,ch])=>{
       const s=window.stats[id];return [ch.label+' ('+ch.unit+')',number(s.now),number(s.min),number(s.mean),number(s.max),
         s.complete?number(s.energy)+' '+s.energyUnit:'Unavailable ('+number(s.partialEnergy)+' '+s.energyUnit+' covered)',s.coveredSeconds+' / '+window.span+' s'];
     }));
@@ -128,9 +128,9 @@
     row.className='context p'+a.priority;
     const temperatures=pod.temperatures.filter(t=>f.temperatureAlarms[t.point].some(x=>x.id===a.id));
     let context=temperatures.map(t=>t.label+' '+number(f.temperatures[t.point])+' °C; '+t.bands).join(' / ');
-    if(!context&&['feed-lost','server-single-feed'].includes(a.id))context='A feed '+(f.connectedFeedA?'available':'lost')+', B feed '+(f.connectedFeedB?'available':'lost')+'. Inspect the individual server feed readbacks.';
-    if(!context&&a.id==='storm')context=f.weather+'. Compare cooling and heater demand to the earlier captures.';
-    if(!context)context='Compare this observation with the previous capture and its alarm events.';
+    if(!context&&['feed-lost','server-single-feed'].includes(a.id))context='A feed '+(f.connectedFeedA?'available':'lost')+', B feed '+(f.connectedFeedB?'available':'lost')+'. Check the A and B power feeds for each server below.';
+    if(!context&&a.id==='storm')context=f.weather+'. Compare the cooling and heat needed now with earlier readings.';
+    if(!context)context='Compare this reading with the last one and check the alarm history.';
     row.append(summary,element('p',f.at+' s · '+context));
     const guidance=guideById.get(a.id);
     if(guidance)row.append(element('div',guidance.guidance));
@@ -149,8 +149,8 @@
       ' · Instant PUE '+number(f.pue.value)+(f.pue.reason?' ('+f.pue.reason+')':'')+' · TX-01 '+pod.transformerKVA+' kVA × power factor '+number(f.powerFactor)+' = '+number(f.transformerLimitKW)+' kW';
     byId('alarms').replaceChildren();
     for(const a of alarm.active)byId('alarms').append(alarmContext(a,f));
-    if(!alarm.active.length)byId('alarms').textContent='No active alarm in this capture.';
-    if(alarm.unknown.length)byId('alarms').append(document.createTextNode(' Unknown alarm evidence: '+alarm.unknown.join(', ')));
+    if(!alarm.active.length)byId('alarms').textContent='No active alarm at this time.';
+    if(alarm.unknown.length)byId('alarms').append(document.createTextNode(' Readings missing or unclear for: '+alarm.unknown.join(', ')));
     chart('power-chart',[...Object.keys(history.channels),'limit'],(r,key)=>key==='limit'?r.transformerLimitKW:r.power[key],[],'kW*',true);
     chart('temp-chart',pod.temperatures.map(x=>x.point),(r,k)=>r.temperatures[k],pod.temperatures.flatMap(x=>x.limits),'°C',false);
     byId('selected-temps').textContent=f.at+' s · '+pod.temperatures.map(t=>t.label+' '+number(f.temperatures[t.point])+' °C').join(' · ');
@@ -198,7 +198,7 @@
       byId('alarm-guide').querySelector('summary').textContent='Guidance unavailable for this replay';
     }
     selectWindow();
-    byId('load-status').textContent='Generated fixture captures · electrical kW and thermal kWth use separate boundaries. No instrument or farm is connected.';
+    byId('load-status').textContent='Recorded test readings. kW shows electric power. kWth shows heat delivered. All values on this page come from the simulation.';
     byId('replay').hidden=false;
     const expand=byId('expand');
     if(document.fullscreenEnabled){

@@ -1,15 +1,10 @@
 name: Snow logical-node outage
 on:
-  pull_request:
-    branches: [main]
-  push:
-    branches: [main]
+  workflow_call:
   workflow_dispatch:
+
 permissions:
   contents: read
-concurrency:
-  group: snow-node-loss-${{ github.ref }}
-  cancel-in-progress: true
 jobs:
   logical-node-loss:
     name: Three kind nodes, stopped heartbeat and fenced CPU ownership

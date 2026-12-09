@@ -15,44 +15,44 @@ function companyUI(doc,N,check,fetcher,protocol){
  function render(){
    const s=view(), owner=A("compute-eea","OWNER"),u=p.status(owner).usage;
    by("company-stats").replaceChildren();
-   for(const [label,value] of [["Synthetic tick",s.time],["Training",s.models.filter(x=>x.state==="TRAINING").length],["Delivered fixture models",s.models.filter(x=>x.state==="DEPLOYED").length],["Held/rejected/expired",s.models.filter(x=>["HELD","REJECTED","EXPIRED"].includes(x.state)).length]]){
+   for(const [label,value] of [["Test clock step",s.time],["Training",s.models.filter(x=>x.state==="TRAINING").length],["Test models delivered",s.models.filter(x=>x.state==="DEPLOYED").length],["Held/rejected/expired",s.models.filter(x=>["HELD","REJECTED","EXPIRED"].includes(x.state)).length]]){
      const d=doc.createElement("div");d.className="stat";const a=doc.createElement("small"),b=doc.createElement("strong");a.textContent=label;b.textContent=String(value);d.append(a,b);by("company-stats").append(d);
    }
-   table("model-table",["Model","Tenant","Profile","Site","State","Deadline tick"],s.models.map(m=>[m.id,m.tenant,m.profile,m.site,m.state,m.deadline]));
-   table("offer-table",["Synthetic site","Country","Region","Kind","Illustrative units","Offer"],s.offers.map(x=>[x.id,x.country,x.region,x.kind,x.capacity,x.eligible?"Available":"Unavailable"]));
+   table("model-table",["Model","Tenant","Profile","Site","State","Deadline (clock step)"],s.models.map(m=>[m.id,m.tenant,m.profile,m.site,m.state,m.deadline]));
+   table("offer-table",["Test site","Country","Region","Kind","Example capacity","Offer"],s.offers.map(x=>[x.id,x.country,x.region,x.kind,x.capacity,x.eligible?"Available":"Unavailable"]));
    table("reservation-table",["Request","Tenant","Site","Kind","State"],s.reservations.map(r=>[r.id,r.tenant,r.site,r.kind,r.state]));
    table("usage-table",["Event","Seconds","GPU units","Cost (μUSD)","Limit (μUSD)"],u.map(x=>[x.eventId,x.seconds,x.gpus,x.amount,x.limit]));
-   table("review-table",["Reference","Review type","State","Physical writes"],[...s.hosts.map(x=>[x.id,"Host intake",x.state,"None"]),...s.circuits.map(x=>[x.revision,x.sourceFormat==="SNOW_POWER_EDITOR_V3"?"Snow Power v3 · "+x.parts+" parts, "+x.annotations+" annotations, "+x.wires+" wires":"Neutral circuit",x.state,"None"])]);
+   table("review-table",["Reference","Type of check","State","Equipment commands"],[...s.hosts.map(x=>[x.id,"Farm site survey",x.state,"None"]),...s.circuits.map(x=>[x.revision,x.sourceFormat==="SNOW_POWER_EDITOR_V3"?"Snow Power v3 · "+x.parts+" parts, "+x.annotations+" annotations, "+x.wires+" wires":"Neutral circuit",x.state,"None"])]);
    table("audit-table",["Tick","Type","Scope","Detail"],s.audit.slice(-40).reverse().map(e=>[e.time,e.type,e.tenant,e.detail]));
    const sector=by("sector").value||"all";
-   table("catalog-table",["Sector","Profile","Cadence","Proposed input"],N.catalog.filter(c=>sector==="all"||sector===c.sector).map(c=>[c.sector,c.name,c.cadence,c.input]));
+   table("catalog-table",["Sector","Profile","How often","Proposed input"],N.catalog.filter(c=>sector==="all"||sector===c.sector).map(c=>[c.sector,c.name,c.cadence,c.input]));
  }
- function action(fn){try{const msg=fn();by("company-message").textContent=msg||"Fixture action completed.";}catch(err){by("company-message").textContent="Rejected by fixture policy: "+err.message;}finally{render();}}
+ function action(fn){try{const msg=fn();by("company-message").textContent=msg||"Demo step complete.";}catch(err){by("company-message").textContent="The demo stopped this step. Reason: "+err.message;}finally{render();}}
  function eachState(state,fn){const entries=view().models.filter(x=>x.state===state);if(!entries.length)return "No "+state.toLowerCase()+" models.";const results=[];for(const m of entries){try{fn(m);results.push(m.id+": ok");}catch(e){results.push(m.id+": "+e.message);}}return results.join(" · ");}
  function handle(name){action(()=>{
    switch(name){
-    case "queue": if(view().models.length)return "Reset or use retrain for another cohort.";for(const [t,profile,site] of profiles)p.propose(A(t,"OWNER"),F(t,profile,site,view().time+12));return "Seven sector/site models queued; no real data.";
+    case "queue": if(view().models.length)return "Reset the demo, or choose retrain to start another group.";for(const [t,profile,site] of profiles)p.propose(A(t,"OWNER"),F(t,profile,site,view().time+12));return "Seven models are waiting to train on sample data.";
     case "start":return eachState("QUEUED",m=>p.start(A(m.tenant,"OPERATOR"),m.id));
-    case "advance":p.advance(2);return "Synthetic training clock advanced two ticks.";
-    case "late":p.advance(20);return "Check deadline expiry.";
+    case "advance":p.advance(2);return "The training clock moved forward two steps.";
+    case "late":p.advance(20);return "Check which jobs missed their deadline.";
     case "validate":return eachState("CANDIDATE",m=>{const privateModel=p.status(A(m.tenant,"OWNER")).models.find(x=>x.id===m.id);p.validate(A(m.tenant,"REVIEWER"),m.id,E(privateModel,true));});
     case "reject":{const m=view().models.find(x=>x.state==="CANDIDATE");if(!m)return "No candidate to reject.";const privateModel=p.status(A(m.tenant,"OWNER")).models.find(x=>x.id===m.id);p.validate(A(m.tenant,"REVIEWER"),m.id,E(privateModel,false));return m.id+" rejected; no deployment.";}
     case "deploy":return eachState("VALIDATED",m=>p.deploy(A(m.tenant,"APPROVER"),m.id));
     case "retrain":{const t="vet-fr",old=view().models.find(m=>m.tenant===t&&m.profile==="vet-pack"&&m.state==="DEPLOYED");if(!old)return "Deliver the first veterinary model before retraining.";p.propose(A(t,"OWNER"),{...F(t,"vet-pack","FR-CLINIC",view().time+12),previous:old.id});return "Queued a replacement candidate; previous remains active.";}
-    case "rollback":{const m=p.status(A("vet-fr","OWNER")).models.find(x=>x.state==="DEPLOYED"&&x.previous);if(!m)return "No deployed replacement yet.";p.rollback(A("vet-fr","APPROVER"),m.id);return "Prior approved fixture restored.";}
-    case "fault":p.setOffer("ZA-MINE",false);return "Local mine offer unavailable. Active training holds, never exports mine data.";
-    case "revoke":p.setGrant("vet-fr",false);return "Consent withdrawn. In-flight models held; actual deletion and access revocation require production services.";
-    case "reset":clearNative();by("native-circuit").value="";p=N.createPlatform();reservation=null;eventNo=farmNo=circuitNo=0;return "Only company fixtures reset; fleet unchanged.";
+    case "rollback":{const m=p.status(A("vet-fr","OWNER")).models.find(x=>x.state==="DEPLOYED"&&x.previous);if(!m)return "No deployed replacement yet.";p.rollback(A("vet-fr","APPROVER"),m.id);return "The earlier approved test model is active again.";}
+    case "fault":p.setOffer("ZA-MINE",false);return "The mine site is unavailable. Training pauses and the mine data stays at its site.";
+    case "revoke":p.setGrant("vet-fr",false);return "Consent withdrawn. Training pauses. This demo keeps its local test records.";
+    case "reset":clearNative();by("native-circuit").value="";p=N.createPlatform();reservation=null;eventNo=farmNo=circuitNo=0;return "The company demo has restarted.";
     default:throw Error("UNKNOWN_ACTION");
    }
  });}
  by("actions").addEventListener("click",e=>{const b=e.target.closest("button[data-action]");if(b)handle(b.dataset.action);});
  by("reserve").addEventListener("click",()=>action(()=>{const r=p.requestReservation(A("compute-eea","OWNER"),{site:"IS-FLEET",kind:"ON_DEMAND",servers:2});reservation=r.id;return "Non-binding request "+r.id+"; no capacity assigned.";}));
- by("approve").addEventListener("click",()=>action(()=>{if(!reservation)throw Error("REQUEST_FIRST");p.approveReservation(A("compute-eea","CONTRACT_REVIEWER"),reservation,{contract:"DEMO-CONTRACT",inventoryRef:"DEMO-INVENTORY",serverIds:["fixture-a","fixture-b"],capacityAuthorized:true,rateMicrosPerGpuSecond:1000,limitMicros:50000});return "Approved illustrative contract and budget.";}));
- const meter=seconds=>{if(!reservation)throw Error("REQUEST_FIRST");p.recordUsage(A("compute-eea","METER"),{reservation,seconds,gpus:2,rateMicrosPerGpuSecond:1000,limitMicros:50000,eventId:"E-"+(++eventNo)});return "Synthetic usage recorded.";}
+ by("approve").addEventListener("click",()=>action(()=>{if(!reservation)throw Error("REQUEST_FIRST");p.approveReservation(A("compute-eea","CONTRACT_REVIEWER"),reservation,{contract:"DEMO-CONTRACT",inventoryRef:"DEMO-INVENTORY",serverIds:["fixture-a","fixture-b"],capacityAuthorized:true,rateMicrosPerGpuSecond:1000,limitMicros:50000});return "The example contract and budget are approved.";}));
+ const meter=seconds=>{if(!reservation)throw Error("REQUEST_FIRST");p.recordUsage(A("compute-eea","METER"),{reservation,seconds,gpus:2,rateMicrosPerGpuSecond:1000,limitMicros:50000,eventId:"E-"+(++eventNo)});return "The demo saved the usage record.";}
  by("meter").addEventListener("click",()=>action(()=>meter(20)));by("budget").addEventListener("click",()=>action(()=>meter(100)));
- by("host").addEventListener("click",()=>action(()=>{p.hostIntake(A("farm-fixture","FARM_OWNER"),{id:"HOST-"+(++farmNo),pod:"XS",areaM2:1200,power:"UNKNOWN",heating:"GEOTHERMAL",crops:["tomatoes"]});return "Site screening created; survey and approval required.";}));
- by("circuit").addEventListener("click",()=>action(()=>{p.importCircuit(A("engineering-fixture","ELECTRICAL_REVIEWER"),{format:"NEXUS_NEUTRAL_CIRCUIT_1",synthetic:true,revision:"R-"+(++circuitNo),sourceRef:"neutral-example",nodes:[{id:"S",kind:"SUPPLY",parent:null,capKW:300},{id:"F",kind:"FEEDER",parent:"S",capKW:200},{id:"P",kind:"POD",parent:"F",capKW:89}]});return "Neutral fixture accepted for review only; not Snow-native format.";}));
+ by("host").addEventListener("click",()=>action(()=>{p.hostIntake(A("farm-fixture","FARM_OWNER"),{id:"HOST-"+(++farmNo),pod:"XS",areaM2:1200,power:"UNKNOWN",heating:"GEOTHERMAL",crops:["tomatoes"]});return "Farm added for review. A site visit and approval still need to happen.";}));
+ by("circuit").addEventListener("click",()=>action(()=>{p.importCircuit(A("engineering-fixture","ELECTRICAL_REVIEWER"),{format:"NEXUS_NEUTRAL_CIRCUIT_1",synthetic:true,revision:"R-"+(++circuitNo),sourceRef:"neutral-example",nodes:[{id:"S",kind:"SUPPLY",parent:null,capKW:300},{id:"F",kind:"FEEDER",parent:"S",capKW:200},{id:"P",kind:"POD",parent:"F",capKW:89}]});return "Added the example circuit for review.";}));
  function clearNative(){
    nativeGeneration++;
    if(nativeUrl)URL.revokeObjectURL(nativeUrl);
@@ -85,15 +85,15 @@ function companyUI(doc,N,check,fetcher,protocol){
  by("checks").addEventListener("click",()=>{const r=check(N);by("checks-result").hidden=false;by("checks-result").textContent=r.map(x=>(x.pass?"PASS ":"FAIL ")+x.name+(x.error?" "+x.error:"")).join("\n")+"\n"+r.filter(x=>x.pass).length+"/"+r.length+" company fixture checks passed.";});
  by("sector").addEventListener("change",render);
  by("fleet-read").addEventListener("click",async()=>{
-   by("fleet-status").textContent="Reading existing fleet snapshot…";
+   by("fleet-status").textContent="Getting the latest pod report…";
    try{
-     if(!["http:","https:"].includes(protocol))throw Error("Open via fleet launcher for read-only context.");
+     if(!["http:","https:"].includes(protocol))throw Error("Start the fleet with node runtime/demo.js and open its local address.");
      const response=await fetcher("/api/fleet",{method:"GET",cache:"no-store",signal:AbortSignal.timeout(5000)});
      if(!response.ok)throw Error("Fleet unavailable ("+response.status+")");const s=await response.json();
-     if(s.mode!=="distributed-simulation"||!Array.isArray(s.pods))throw Error("Not an expected fleet snapshot.");
-     table("fleet-table",["Pod","Observed model status","Edge health","Power (kW)","Protective hold"],s.pods.map(x=>[x.id,x.status,x.edgeHealth,Number.isFinite(x.power)?x.power:"Unknown",x.trip?"Yes":"No"]));
-     by("fleet-status").textContent="Read-only snapshot received at "+new Date().toISOString()+". Not a capacity grant.";
-   }catch(err){by("fleet-table").replaceChildren();by("fleet-status").textContent="No fresh fleet context: "+err.message;}
+     if(s.mode!=="distributed-simulation"||!Array.isArray(s.pods))throw Error("The reply does not contain a fleet report.");
+     table("fleet-table",["Pod","Pod state in the model","Gateway state","Power (kW)","Protective hold"],s.pods.map(x=>[x.id,x.status,x.edgeHealth,Number.isFinite(x.power)?x.power:"Unknown",x.trip?"Yes":"No"]));
+     by("fleet-status").textContent="Read-only snapshot received at "+new Date().toISOString()+". This check only reads pod status.";
+   }catch(err){by("fleet-table").replaceChildren();by("fleet-status").textContent="No fresh pod report. "+err.message;}
  });
  render();return {handle,view};
 }

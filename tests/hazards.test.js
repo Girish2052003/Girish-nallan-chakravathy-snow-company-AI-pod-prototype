@@ -83,9 +83,16 @@ test('cache freshness is measured from successful retrieval; time passage or clo
   assert.equal(reader.snapshot().status, 'ok');
   now += 1;
   assert.equal(reader.snapshot().status, 'stale');
+  now = received + 50;
+  assert.equal(reader.snapshot().status, 'stale');
   now = received - 1;
   assert.equal(reader.snapshot().status, 'stale');
   assert.equal(reader.snapshot().notices.length, 2);
+  const reversed = await reader.refresh();
+  assert.equal(reversed.status, 'stale');
+  assert.equal(Date.parse(reversed.lastSuccessAt), received);
+  now = received + 101;
+  assert.equal((await reader.refresh()).status, 'ok');
 });
 
 test('initial errors and oversized replies are unknown with no synthetic fallback', async () => {
