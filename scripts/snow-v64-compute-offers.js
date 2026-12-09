@@ -3,12 +3,13 @@
 const assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
 const fs=require('node:fs');
-const {withPublicPage}=require('./snow-v64-public-page');
+const reviewed=require('../evidence/snow-v64/public-compute-offers.json');
 const base='https://compute.snowpod.eu/';
 const script=new URL('compute/compute.js',base).href;
 const sha=b=>createHash('sha256').update(b).digest('hex');
 
 async function capture(){
+  const {withPublicPage}=require('./snow-v64-public-page');
   return withPublicPage(base, (url, kind) => kind === 'script' && url.pathname === new URL(script).pathname, async (page, reads) => {
     const entry = [...reads.keys()].find(url => new URL(url).pathname === new URL(script).pathname);
     if (!entry) throw Error('The public calculator page did not request its price script: ' + script);
@@ -31,7 +32,6 @@ async function capture(){
       }
       return rows;
     });
-    assert.equal(values.length,336);
     return {schema:'snow.public-compute-offer-projection/1',url:base,script:entry,sourceSha256,
       retrieved:new Date().toISOString(),choices:values.length,displaySha256:sha(JSON.stringify(values)),
       order:'XS then P40, GPU then COLOCATION, terms in published order, ascending discrete quantity',
@@ -39,8 +39,16 @@ async function capture(){
       scope:'Public calculator observations in Chromium. No pricing, contract or capacity authority is delegated.'};
   });
 }
+function compareReviewed(result) {
+  assert.equal(result.choices, reviewed.choices, 'The number of published price choices changed');
+  assert.equal(result.displaySha256, reviewed.displaySha256, 'The displayed prices changed');
+}
+
 if(require.main===module)capture().then(r=>{
   const destination=process.argv[2];
   if(destination)fs.writeFileSync(destination,JSON.stringify(r,null,2)+'\n',{flag:'wx'});
-  console.log(r.choices+' choices '+r.displaySha256);
+  compareReviewed(r);
+  console.log('PASS all '+r.choices+' displayed price choices match the reviewed values. Fingerprint '+r.displaySha256);
 }).catch(err=>{console.error(err);process.exitCode=1;});
+
+module.exports={compareReviewed};

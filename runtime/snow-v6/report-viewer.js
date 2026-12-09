@@ -366,6 +366,56 @@ function deviceMessagePanel(telemetry){
   escape(r.deviceId),escape(r.protocol),escape(scenario),r.value===null?'Unknown':typeof r.value==='boolean'?(r.value?'Healthy':'Fault'):value(r.value)+' '+escape(r.unit),escape(r.quality),value(sequence)]))}</details></section>`;
 }
 
+function gridReceiptPanel(power){
+  if(!power||!Object.hasOwn(power,'gridOnly'))return '';
+  const run=power.gridOnly;
+  const stages=[['grid-loss','Grid power fails'],['ups-119','119 s on backup'],['ups-120','120 s on backup'],
+    ['ups-479','479 s on backup'],['network-off-480','480 s, local network stops'],['stale-after-cutoff','Later, with no new message'],
+    ['grid-return','Grid power returns'],['stable-119','119 s after return'],['first-server','First server starts'],
+    ['second-server','Second server starts'],['all-servers','All XS servers running']];
+  requireThat(object(run)&&run.pod==='XS-01'&&run.restoredFromDisk===true&&array(run.rows,stages.length)&&run.rows.length===stages.length,'GRID_RECEIPTS');
+  for(const [index,row] of run.rows.entries()){
+    const prior=run.rows[index-1];
+    requireThat(object(row)&&row.step===stages[index][0]&&time(row.at)&&time(row.observedAt)&&row.observedAt<=row.at&&
+      Number.isSafeInteger(row.sequence)&&row.sequence>0&&typeof row.acknowledged==='boolean'&&text(row.quality)&&text(row.path)&&
+      typeof row.gridAvailable==='boolean'&&typeof row.management==='boolean'&&Number.isInteger(row.running)&&row.running>=0&&row.running<=9&&
+      Number.isSafeInteger(row.ageMs)&&row.ageMs>=0&&array(row.alarms,64)&&array(row.jobs,128)&&array(row.reservations,16)&&
+      row.alarms.every(a=>object(a)&&text(a.id)&&[1,2,3].includes(a.priority))&&
+      row.jobs.every(j=>object(j)&&text(j.id)&&text(j.owner)&&(j.server===null||Number.isInteger(j.server)))&&
+      row.reservations.every(r=>object(r)&&text(r.pod)&&strings(r.jobs)),'GRID_RECEIPT_ROW');
+    const offline=['network-off-480','stale-after-cutoff'].includes(row.step);
+    requireThat(row.acknowledged===!offline&&row.path==='FIBRE'&&(!row.acknowledged||row.observedAt===row.at&&row.quality==='FIXTURE')&&
+      (row.step!=='stale-after-cutoff'||row.quality==='STALE_OBSERVATION'),'GRID_RECEIPT_STATUS');
+    if(prior)requireThat(row.at>prior.at&&(row.acknowledged?row.sequence>prior.sequence:
+      row.sequence===prior.sequence&&row.observedAt===prior.observedAt&&row.ageMs>prior.ageMs&&
+      ['gridAvailable','management','running','alarms','jobs'].every(key=>JSON.stringify(row[key])===JSON.stringify(prior[key]))),'GRID_RECEIPT_TIME');
+  }
+  const lastPowered=run.rows[3],cutoff=run.rows[4],restored=run.rows[6],replayed=run.replayedCutoff;
+  requireThat(object(replayed)&&replayed.observedAt===cutoff.at&&replayed.receivedBy===restored.at&&
+    Number.isSafeInteger(replayed.sequence)&&lastPowered.sequence<replayed.sequence&&replayed.sequence<restored.sequence&&
+    replayed.management===false&&replayed.running===0,'GRID_REPLAY');
+  const restart=run.recoveryReadbacks;
+  requireThat(array(restart,9)&&restart.length===9&&restart.every((r,i)=>object(r)&&r.running===i+1&&
+    r.observedAt===restored.at+120+i*30&&Number.isSafeInteger(r.sequence)&&r.sequence>(i?restart[i-1].sequence:restored.sequence)),
+    'GRID_SERVER_RESTART');
+  for(const row of run.rows.slice(8)){
+    const receipt=restart[row.running-1];
+    requireThat(receipt&&receipt.observedAt===row.observedAt&&receipt.sequence===row.sequence,'GRID_SERVER_RESTART');
+  }
+  return `<section><h2>Grid power loss and return at the control room</h2><p>Only the grid supply fails in this XS test. While backup power lasts, the control room keeps receiving signed reports. Compare the pod’s test clock with the last reading the control room received. When backup power runs out, the old reading stays on screen and gets older.</p>
+<details id="grid-receipts"><summary>Follow the ${run.rows.length} stages</summary>
+${table(['Step','Pod clock','Last reading at the control room','New receipt?','Last message number','Quality / age','Last reported network route','Grid / management power','Servers running','Reported alarms'],run.rows.map((r,i)=>[
+  escape(stages[i][1]),seconds(r.at),seconds(r.observedAt),r.acknowledged?'Yes':'No',value(r.sequence),escape(r.quality)+' / '+value(r.ageMs)+' ms',escape(r.path),
+  (r.gridAvailable?'On':'Off')+' / '+(r.management?'On':'Off'),value(r.running),escape(r.alarms.map(a=>'P'+a.priority+' '+a.id).join(', ')||'None')]))}
+<p>After its own restart, the control room read the same last message from disk. Only after grid power came back did it get message ${value(replayed.sequence)} showing the pod’s network had stopped at ${seconds(replayed.observedAt)}. That older message arrived by ${seconds(replayed.receivedBy)}.</p>
+<h3>One receipt for each server start</h3><div id="server-restart-receipts">${table(['Servers running','Time since grid power returned','Reported time','Message number'],restart.map(r=>[
+  value(r.running),seconds(r.observedAt-restored.at),seconds(r.observedAt),value(r.sequence)]))}</div>
+${table(['Step','Jobs in the pod’s last report','Where the control room reserved each job'],run.rows.map((r,i)=>[
+  escape(stages[i][1]),escape(r.jobs.map(j=>j.id+' '+j.owner+(j.server===null?'':' on server '+j.server)).join(', ')||'None'),
+  r.reservations.map(site=>escape(site.pod+' · '+(site.jobs.join(', ')||'none'))).join('<br>')]))}
+</details></section>`;
+}
+
 function reviewFindings(checks){
   const evidence=id=>checks.get(id)?.evidence??{};
   const wan=evidence('wan'),telemetry=evidence('telemetry'),meters=evidence('meters'),power=evidence('power');
@@ -397,6 +447,7 @@ function reviewFindings(checks){
   if(xs&&[xs.lossAt,xs.networkOffAt,xs.returnAt,xs.firstServerAt,xs.secondServerAt].every(time)){
     findings.T05=`The XS lost power at ${xs.lossAt} s. Its network stopped at ${xs.networkOffAt} s. Power returned at ${xs.returnAt} s. The first two servers restarted at ${xs.firstServerAt} s and ${xs.secondServerAt} s.`;
   }
+  if(power.gridOnly&&findings.T05)findings.T05+=' Open “Grid power loss and return at the control room” to see which messages reached it.';
   if(array(evidence('cap').wireCaps,128))findings.T06='Open “XS server cap readbacks”. Compare the number of servers that accepted a request with the number that confirmed it. Rows marked HOLD need further checks.';
   if(Object.hasOwn(meters,'wireHeat')){
     requireThat(array(meters.wireHeat,256)&&meters.wireHeat.length>0&&meters.wireHeat.every(b=>
@@ -435,6 +486,7 @@ function renderReport(report){
   `<strong>${escape(q.id)} · ${escape(q.title)}</strong><br>${escape(reviewQuestions[q.id])}<br><span class="muted">Checks in the data file: ${escape(q.checks.join(', '))}</span>`,
   'Verified in simulation'+(findings[q.id]?'<br>'+escape(findings[q.id]):'')+'<br><span class="muted">Hardware: still open'+(q.id==='T09'?'<br>Cluster exercise: outside this local run':'')+'</span>',list(q.remaining)]))}</section>
 ${deviceMessagePanel(checks.get('telemetry')?.evidence)}
+${gridReceiptPanel(checks.get('power')?.evidence)}
 <section><h2>Alarm state and lifecycle</h2><p>Read the four examples by time. Each alarm has a number, a shape and a label. Even when a reading returns to normal, the pod can keep jobs on hold until someone checks it.</p><div class="columns">${alarmPanel(reporting.raised.header,'Raised example')}${alarmPanel(reporting.cleared.header,'Cleared example')}${alarmPanel(reporting.information.header,'Information example')}${alarmPanel(reporting.unknownHeader,'Latest supplied alarm view')}</div>
 ${table(['Fixture time','Transition','Alarm','Priority','Evidence basis'],events.map(e=>[
   seconds(e.at),escape(e.kind),escape(e.id),e.kind==='CLEARED'?priority(null,true):priority(e.priorityAfter??e.priorityBefore),escape(e.basis)]))}

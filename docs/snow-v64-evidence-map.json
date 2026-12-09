@@ -404,6 +404,21 @@
       ],
       "demonstratedObligation": "Read an editable list of test devices. Show known, approved sensors and their readings. Set aside unknown, changed or repeated device IDs and list approved sensors that did not respond.",
       "remainingBoundary": "The offline inventory uses supplied frames. Site hardware discovery, physical addresses, approved identities and the maker’s registers need independent checks."
+    },
+    {
+      "id": "grid-report",
+      "extends": [
+        "T01",
+        "T05",
+        "W09",
+        "W10"
+      ],
+      "tests": [
+        "tests/snow-v62-demo.js",
+        "tests/snow-v64-showcase.js"
+      ],
+      "demonstratedObligation": "Lose grid power while fibre is still available. Keep the last signed report at the control room when backup power to the network ends. Show its age across a restart, recover the saved cutoff reading, and follow each of the nine XS servers back into service.",
+      "remainingBoundary": "The clock, backup power and servers use test equipment. The actual battery runtime, restart timing and site loads need measured values."
     }
   ]
 }

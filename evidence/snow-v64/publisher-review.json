@@ -1,0 +1,394 @@
+{
+  "scope": "Fresh read of Snow’s public manual and calculator. Each resource was fetched over HTTPS and the pages were rendered in Chromium in this review environment.",
+  "startedUtc": "2026-12-09T20:03:12Z",
+  "finishedUtc": "2026-12-09T20:04:20+00:00",
+  "firstManualAttempt": "Connection timed out before the root page was received. The listed result is from the next full comparison.",
+  "commands": [
+    "node scripts/snow-v64-manual-census.js",
+    "node scripts/snow-v64-compute-offers.js <new-price-result.json>"
+  ],
+  "checkedFileSha256": {
+    "scripts/snow-v64-public-page.js": "832d0038b066433b7f7a17c583de4f0274cb828f0ef53175cc15a17a2e057cf1",
+    "scripts/snow-v64-manual-census.js": "2737e2f3594a5dc419d011234e717b58316f2dbf412c463000697eb49c249e42",
+    "tests/snow-v64-manual-census.js": "73cdf0a7876394c36d7705ecd23d19177f25f1182ca34fac6610fdfca6060b4f",
+    "docs/snow-v64-manual-clauses.json": "05de8696fb52960c6bfcabfc1ce2b296c32b914ebec4f019a30a29d1a0b7b5b5",
+    "scripts/snow-v64-compute-offers.js": "181ddb060a07ec1a6bdf645d2f29a02439b7ffaaee984bdf329accf429ff3633",
+    "evidence/snow-v64/public-compute-offers.json": "587d85a26171eb3d290cff792224a9d6bd46700c739863e90c8ff7c55082b2fa"
+  },
+  "manual": {
+    "result": "PASS current public manual matches reviewed article and block hashes; 121 articles, 1999 blocks",
+    "resources": [
+      {
+        "publicURL": "https://power.snowpod.eu/",
+        "http": 200,
+        "mime": "text/html",
+        "bytes": 11889,
+        "sha256": "9816433e4c390b07761fea9abbb6c3bda08f1a3f55b7ef615d1776a506a281b1"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/components/DashedBox.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 5496,
+        "sha256": "867490f30a5085f92bdf3785139f3d0c6c3846174936376c99857b4af5ca0683"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/components/TextLabel.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 4089,
+        "sha256": "326f5c3adb48c7b33360ee3e1a8385a05c93d5e1e28f5d8ff1ec864c4567f57d"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/components/Wire.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 24626,
+        "sha256": "a404b30810e0f1de85ddff36bcdfb1b7f22769cfef291c076da9e9d748e7110c"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/components/detail.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 3269,
+        "sha256": "d67220b287a43ab7d7c0e8236991a059c42804dc86a20557b7d3d5b1cdd162be"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/compositor.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 35680,
+        "sha256": "62839cf778066d9d4bb1fc617f38ca4fa601ba0f5c84e718876c76b42f82ad3e"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/cursor.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 4221,
+        "sha256": "8b74fa578bcc8f847e8b5ea8b3baf86d63f9abac74753228a317cb01b780d479"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/history.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 3042,
+        "sha256": "ef745ca70a2b0d9cf10a150ce4f542135e9621f0311794b1a2d7b30d8142da16"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/logFormat.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 1922,
+        "sha256": "da2d2961f7ad81322f776113c4d7fc7a90efb9d763a0df0e1432ee6ccb1ee0f7"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/main.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 129038,
+        "sha256": "983aa1cb4faae9c26f6f9f121e4555017ec77281775064b301ca214bb9948759"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/mobile.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 4803,
+        "sha256": "55ec4bb3b3f6c3b07986e3af52d8a93130549f36aff9a97ac78bba2f2cd67732"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/persistence.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 10704,
+        "sha256": "9dced8b0bf8dc5990b9e9955be3f7db26fdc7c6628f7998a4fb4cf94b60e50b6"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod.css",
+        "http": 200,
+        "mime": "text/css",
+        "bytes": 40784,
+        "sha256": "aef846d00a13f2b306cb38f1b5b348131570f46d8e401580b82ec079fa748cba"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/advice.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 69787,
+        "sha256": "8fbcff0ceb5d3860077042136b7a5e7e9cfc38cce894bbbbd0fb2cb88d8adc07"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/art/grid.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 54390,
+        "sha256": "7a3fc345f4c0454cf5d822135ef7f3edc6ced9a9b7b174cb71ff3464c4cd4532"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/art/index.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 882,
+        "sha256": "dd081df058cb0c934a81a0fd18705eb59f1415fb0836ba1eac749bbafbb0d793"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/art/it.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 56823,
+        "sha256": "3f4fc2d0506fea1ee937bf609c9a461441c620e10a40a409c73c45eb6aff31f7"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/art/kit.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 570,
+        "sha256": "3d291c116b50adf1facd57a6b005aac20c69f4997dba950ba2c5fa11198959e2"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/art/power.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 51019,
+        "sha256": "0e8b58738458c5ecda14b990b9c3f5fa695f4ed514c28bdae6ac6bbbb956c95c"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/art/safety.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 52400,
+        "sha256": "7da3962b786b22bb8d8519cac3d8907db2e6f59eff8d69d0b0be9c9b9cd7509e"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/art/thermal.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 59301,
+        "sha256": "bffbff9d1a58a8c6ec1a9827de908ae6c8da2018e86c92d376eb954ac1cd3fbc"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/catalog.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 149710,
+        "sha256": "b40948425cfacfaf456491d0e121b6ca97e81da1fe01844d298125932ba3f1f5"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/console.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 41838,
+        "sha256": "dd4830d969597c85bb28ee87796bc04406aaac686078bc1b96d9b396139409d5"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/draw.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 13388,
+        "sha256": "a82a2b29817cde6bf2d44f03a062b29836c898a0014da7a73fad6199d7518bfb"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/inspector.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 10768,
+        "sha256": "af12f23ff8da20050a76d60f5b717873a88a46f62de30f7ad2b4412cd113b463"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/layouts.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 39589,
+        "sha256": "10904fd5dfd75f9e549600e0290d64481341e87d88f11a1739e8cf5c49806e81"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/manual/field.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 15070,
+        "sha256": "783d79d748ed8da64a6c9036259a94fb6f5ca52f58fb28958af756143fcf7e73"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/manual/index.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 2923,
+        "sha256": "ae20dfde4968fa45c3718a1ef4a83fc46e19e699444bfbe86c7a2996c211ab0a"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/manual/panel.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 17009,
+        "sha256": "1b291851d8af0a77e95a3352e6c8689590743b6312a34e862fef27d80a75ff0a"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/manual/parts.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 15447,
+        "sha256": "338f989733913722fc7157f146f89df9232ce5b446aa44729763928c742c353b"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/manual/path.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 27625,
+        "sha256": "c4800e4e4b98bad46004f67ef58fbfe53f4ec9a1633d5a329adaeb8d73c027e2"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/manual/physics.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 9336,
+        "sha256": "bb3274033ca0dfea5e649d3542ab13b149cdb40b076610cbf15594ed633b668a"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/manual/pod40.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 13038,
+        "sha256": "13c01cc14ad25e8bff7138fdcfce09f0d4eb766f2668a4424048dc9c30b1dd7f"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/manual/start.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 13004,
+        "sha256": "292103ce3e2d17a4d667bbc50267bed4112a03b8dcc86536dc1b03bc730ad464"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/missions.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 22720,
+        "sha256": "c4f5b73c4bbf6d2393dcf1dab1f012a52cad3491f99d53cbe4be402abce7201e"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/part.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 11285,
+        "sha256": "2677d5476dfcaa344034dfaa1fb97052386dbf1e4d4846469731bffc7a60e810"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/route.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 36895,
+        "sha256": "e79882ae4ec958e785686a0cf6c503ddfc13ca64debb4193f943c0f6f80d912d"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/solver.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 165309,
+        "sha256": "1cc71dcc36681c29e8b8d39584e488413fc07949d7ef0c76ab24035e8c3268ba"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/tidy.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 21013,
+        "sha256": "ed9607a9df4e65dc70f0a5fb26fe97b772124683b3d0062cc594d87b26902b86"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/trend.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 36580,
+        "sha256": "c5931dcb62e2e3fea599b7d056c54104ae6adfa5803bdda579c6eed04d1ac608"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/pod/wire.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 11115,
+        "sha256": "ab047d03e824461ed69bdce2dce10db567d3d15dd17f74c493cfa550230c5492"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/prompter.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 20603,
+        "sha256": "32282216ead3a305f2459cb3a893ca295316dd8744e7f2ede612bd990d998c2c"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/scene.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 6584,
+        "sha256": "b021ebca93846d35130e54d9e7aacc4c8d6576dd6330c2ede9f4ae77aa0eac15"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/share.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 13282,
+        "sha256": "3bc32de8d03666d6bb649e82bc54d6f36e15493dcc286968bb696ffe4fad99f1"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/studio.css",
+        "http": 200,
+        "mime": "text/css",
+        "bytes": 37628,
+        "sha256": "dc852365f843cc4b11aa0004a02651f581397436f6443486ecbbcdf4bc411617"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/studio.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 53220,
+        "sha256": "44d5ae391df1ad7d7e565b4b7f70b8f9d9e6f2e3d95f0b7cd78c37df92a6ca51"
+      },
+      {
+        "publicURL": "https://power.snowpod.eu/style.css",
+        "http": 200,
+        "mime": "text/css",
+        "bytes": 59244,
+        "sha256": "e8c7e5a016cfb53b3d9fa0fe9f29d4449f351b8c82cb00b532079903a0606ce6"
+      }
+    ]
+  },
+  "prices": {
+    "result": "PASS all 336 displayed price choices match the reviewed values. Fingerprint ac126f6286e078c1effb92483dd7f2d6ebbc837034a0191754df2be07e9f335d",
+    "resources": [
+      {
+        "publicURL": "https://compute.snowpod.eu/",
+        "http": 200,
+        "mime": "text/html",
+        "bytes": 15982,
+        "sha256": "86ab93f7156d9edc809a81408d7324214686ce4ef50c843c2a0dd7532519dc7e"
+      },
+      {
+        "publicURL": "https://compute.snowpod.eu/compute/compute.js",
+        "http": 200,
+        "mime": "text/javascript",
+        "bytes": 27705,
+        "sha256": "38b8f17b8ea23e42829e766ad9d09322d9874b974d27726fdb3af10bbcd8ffcb"
+      }
+    ],
+    "calculator": {
+      "schema": "snow.public-compute-offer-projection/1",
+      "url": "https://compute.snowpod.eu/",
+      "script": "https://compute.snowpod.eu/compute/compute.js",
+      "sourceSha256": "38b8f17b8ea23e42829e766ad9d09322d9874b974d27726fdb3af10bbcd8ffcb",
+      "retrieved": "2026-12-09T20:03:50.064Z",
+      "choices": 336,
+      "displaySha256": "ac126f6286e078c1effb92483dd7f2d6ebbc837034a0191754df2be07e9f335d",
+      "order": "XS then P40, GPU then COLOCATION, terms in published order, ascending discrete quantity",
+      "fields": [
+        "profile",
+        "product",
+        "termYears",
+        "quantity",
+        "displayPrice",
+        "four ordered displayed monetary breakdown values and terms"
+      ],
+      "scope": "Public calculator observations in Chromium. No pricing, contract or capacity authority is delegated."
+    }
+  },
+  "separateHostedObservation": {
+    "result": "HTTP 403 human check at both publishing pages on the GitHub runner. Neither page was compared in that attempt.",
+    "job": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/48392228899/job/148619904348"
+  }
+}

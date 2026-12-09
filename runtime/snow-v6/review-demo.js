@@ -362,8 +362,32 @@ async function runDemo({progress=()=>{},protectedSnmp=false}={}){
       oneFeedCaps:state(large).servers.filter(x=>x.capW!==null).length});
 
     progress('Prove ownership remains reserved until the source has stopped and acknowledged');
-    xs.worker.setOnline(false);await at(xs,702,'wan',{fibre:false,cellular:false});
-    await at(xs,702,'grid',{up:false});
+    const gridOnly={pod:xs.pod,rows:[],recoveryReadbacks:[],restoredFromDisk:false,replayedCutoff:null};
+    const wallAtGridLoss=wall;
+    async function gridEvent(time,kind,fields={}){
+      wall=wallAtGridLoss+(time-702)*1000;
+      return at(xs,time,kind,fields);
+    }
+    async function gridReading(step,showInSummary=true){
+      const delivery=await drain(xs),view=noc.snapshot(xs.pod);
+      const record=view.saved.find(r=>r.seq===view.freshness.stateSequence);
+      assert(record&&record.kind==='state');assert.deepEqual(record.value,view.snapshot);
+      const confirmed=delivery.some(d=>d.sent&&d.acknowledged);
+      const s=record.value;
+      const row={step,at:state(xs).at,observedAt:s.at,sequence:record.seq,acknowledged:confirmed,
+        quality:view.quality,path:view.lastKnownPath,gridAvailable:s.gridAvailable,management:s.management,running:s.running,
+        ageMs:view.clockHighWaterMs-record.producedAtMs,
+        alarms:s.alarms.map(a=>({id:a.id,priority:a.priority})),jobs:s.jobs.map(j=>({id:j.id,owner:j.owner,server:j.server})),
+        reservations:coordinator.snapshot().reservations.map(r=>({pod:r.pod,jobs:r.jobs}))};
+      if(showInSummary)gridOnly.rows.push(row);
+      assert.equal(xs.stage.model.fibre,true);
+      if(confirmed){assert.equal(row.observedAt,row.at);assert.equal(row.quality,'FIXTURE');assert.equal(row.path,'FIBRE');}
+      else assert.equal(delivery.at(-1).reason,'WAN_DOWN');
+      return row;
+    }
+    await gridEvent(702,'grid',{up:false});
+    const lossReading=await gridReading('grid-loss');
+    assert(lossReading.acknowledged&&!lossReading.gridAvailable&&lossReading.management&&lossReading.running===0);
     assert.equal(state(xs).running,0);assert.equal(state(xs).management,true);assert.equal(state(xs).fabric,true);
     assert.equal(xs.worker.snapshot().worker.execution.activeLease,null);
     assert.equal(xs.worker.snapshot().worker.execution.terminationPending,false);
@@ -376,13 +400,30 @@ async function runDemo({progress=()=>{},protectedSnmp=false}={}){
     xs.worker.connect(coordinator.url);large.worker.connect(coordinator.url);
     assert.deepEqual(coordinator.snapshot().reservations,reserved);
     await large.worker.sync();assert.deepEqual(large.worker.snapshot().worker.work,[]);
-    await at(xs,821,'clock');assert(state(xs).alarms.some(a=>a.id==='ups-initial'));
+    await gridEvent(821,'clock');const early=await gridReading('ups-119');
+    assert(early.alarms.some(a=>a.id==='ups-initial'&&a.priority===2));
     capture('XS first 119 seconds on UPS',xs);
-    await at(xs,822,'clock');assert(state(xs).alarms.some(a=>a.id==='ups-prolonged'));
+    await gridEvent(822,'clock');const prolonged=await gridReading('ups-120');
+    assert(prolonged.alarms.some(a=>a.id==='ups-prolonged'&&a.priority===1));
     capture('XS 120 seconds on UPS',xs);
-    await at(xs,1181,'clock');assert(state(xs).management);
-    await at(xs,1182,'clock');assert.equal(state(xs).management,false);capture('XS 480 seconds; network shuts down',xs);
-    await at(xs,1210,'grid',{up:true});await at(xs,1211,'wan',{fibre:true,cellular:true});
+    await gridEvent(1181,'clock');const lastPowered=await gridReading('ups-479');
+    assert(lastPowered.acknowledged&&lastPowered.management&&lastPowered.running===0);
+    await gridEvent(1182,'clock');assert.equal(state(xs).management,false);xs.worker.setOnline(false);
+    const disconnected=await gridReading('network-off-480');capture('XS 480 seconds; network shuts down',xs);
+    assert(!disconnected.acknowledged&&disconnected.sequence===lastPowered.sequence&&disconnected.ageMs===1000);
+    await gridEvent(1212,'clock');const stale=await gridReading('stale-after-cutoff');
+    assert.equal(stale.sequence,lastPowered.sequence);assert.equal(stale.quality,'STALE_OBSERVATION');
+    // Reopen the real SQLite receiver while the XS still cannot send. Verify
+    // that the 479-second reading survives and its original age is preserved.
+    const previousBoot=noc.bootId;
+    for(const site of sites)site.reporter.close();
+    await noc.close();noc=await startNoc({filename:path.join(directory,'noc.sqlite'),privateKey:signing.privateKey,clock});
+    for(const site of sites)reopen(site);
+    const reopened=noc.snapshot(xs.pod);
+    assert.notEqual(noc.bootId,previousBoot);assert.equal(reopened.freshness.stateSequence,stale.sequence);
+    assert.equal(reopened.snapshot.at,stale.observedAt);assert.equal(reopened.quality,stale.quality);
+    gridOnly.restoredFromDisk=true;
+    await gridEvent(1213,'grid',{up:true});
     xs.worker.setOnline(true);await xs.worker.sync();
     const release=xs.worker.snapshot().history.filter(e=>e.kind==='ACK_AFTER_CPU_STOP').at(-1);
     assert.equal(release.execution.activeLease,null);assert.equal(release.execution.terminationPending,false);
@@ -390,13 +431,23 @@ async function runDemo({progress=()=>{},protectedSnmp=false}={}){
     await large.worker.sync();assert.deepEqual(large.worker.snapshot().worker.work,['J-PORTABLE']);
     const destinationCpu=await until(()=>large.worker.snapshot().worker.execution.latest);
     assert.equal(destinationCpu.jobs,1);assert.equal(destinationCpu.results[0].job,'J-PORTABLE');
-    // These local model release records are emitted only after the actual source
-    // worker's stop readback was accepted. They do not release bridge reservations.
-    for(const id of ['J-CAP','J-PINNED','J-PORTABLE'])await at(xs,1212,'release',{id,fixtureStopReceipt:true});
-    await at(xs,1329,'clock');assert.equal(state(xs).running,0);
-    await at(xs,1330,'clock');assert.equal(state(xs).running,1);
-    await at(xs,1360,'clock');assert.equal(state(xs).running,2);
-    await at(xs,1570,'clock');assert.equal(state(xs).running,9);await xs.worker.sync();await drain(xs);
+    const returned=await gridReading('grid-return');
+    assert(returned.acknowledged&&returned.gridAvailable&&returned.management&&returned.running===0);
+    const cutoffRecord=noc.snapshot(xs.pod).saved.find(r=>r.kind==='state'&&r.value.at===1182&&r.seq>lastPowered.sequence);
+    assert(cutoffRecord&&!cutoffRecord.value.management&&cutoffRecord.seq<returned.sequence);
+    gridOnly.replayedCutoff={sequence:cutoffRecord.seq,observedAt:cutoffRecord.value.at,
+      management:cutoffRecord.value.management,running:cutoffRecord.value.running,receivedBy:returned.at};
+    // Release the model's job only after the actual source stop receipt was accepted.
+    for(const id of ['J-CAP','J-PINNED','J-PORTABLE'])await gridEvent(1214,'release',{id,fixtureStopReceipt:true});
+    await gridEvent(1332,'clock');await xs.worker.sync();
+    assert.equal((await gridReading('stable-119')).running,0);
+    for(let running=1;running<=9;running++){
+      await gridEvent(1333+(running-1)*30,'clock');await xs.worker.sync();
+      const step={1:'first-server',2:'second-server',9:'all-servers'}[running];
+      const observation=await gridReading(step??'next-server',Boolean(step));
+      assert(observation.acknowledged&&observation.gridAvailable&&observation.running===running);
+      gridOnly.recoveryReadbacks.push({sequence:observation.sequence,observedAt:observation.observedAt,running});
+    }
     assert.deepEqual(xs.worker.snapshot().worker.work,['J-CAP','J-PINNED']);
     const owners=coordinator.snapshot().reservations.flatMap(r=>r.jobs);assert.equal(owners.length,new Set(owners).size);
     pass('ownership','A disconnected source cannot lose ownership; only accepted stop readback enables destination',{
@@ -414,7 +465,8 @@ async function runDemo({progress=()=>{},protectedSnmp=false}={}){
     await at(large,1950,'clock');assert.equal(state(large).running,21);
     await at(large,1951,'feeds',{count:2});await drain(large);
     pass('power','Grid, UPS alarm boundaries, profile-specific fabric and staggered restart execute',{
-      xs:{lossAt:702,p2UntilExclusive:822,p1At:822,networkOffAt:1182,returnAt:1210,firstServerAt:1330,secondServerAt:1360,allServersAt:1570},
+      xs:{lossAt:702,p2UntilExclusive:822,p1At:822,networkOffAt:1182,returnAt:1213,firstServerAt:1333,secondServerAt:1363,allServersAt:1573},
+      gridOnly,
       p40:{lossAt:1220,upsManagement:true,fabricOnUps:false,returnAt:1230,firstServerAt:1350,allServersAt:1950},
       timingBasis:'SIMULATED_SECONDS',physicalUpsAutonomyMeasured:false});
 

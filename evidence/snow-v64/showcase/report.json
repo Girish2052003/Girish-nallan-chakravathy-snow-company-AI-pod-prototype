@@ -1012,7 +1012,7 @@
           ]
         },
         "redfishResource": "/redfish/v1/Systems/bmc-1",
-        "credential": "5e5bfe70226bccf1fcbaaa902cde3394bc72de5271b06574db83aeea1fa12b4f",
+        "credential": "ffdf255c78033b6c1257edf2314206f380c360ac7ec3521d7e39f071c5d02feb",
         "integratedInto": "All three device reads reach the signed control-room history with their times and quality. PM-01 also enters the meter history and SNMP current enters the XS power-strip test.",
         "limits": "Fictional register/OID/Redfish mappings; no vendor mapping, field transport or physical sensor credit"
       }
@@ -1228,72 +1228,12 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 366,
-                "elapsedSocketMs": 23,
-                "appliedW": 11700,
-                "previousW": null
-              },
-              {
-                "server": 2,
-                "requestedW": 11700,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 366,
-                "elapsedSocketMs": 24,
-                "appliedW": 11700,
-                "previousW": null
-              },
-              {
-                "server": 3,
-                "requestedW": 11700,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 366,
-                "elapsedSocketMs": 26,
-                "appliedW": 11700,
-                "previousW": null
-              },
-              {
-                "server": 4,
-                "requestedW": 11700,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 366,
-                "elapsedSocketMs": 27,
-                "appliedW": 11700,
-                "previousW": null
-              },
-              {
-                "server": 5,
-                "requestedW": 11700,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 366,
-                "elapsedSocketMs": 28,
-                "appliedW": 11700,
-                "previousW": null
-              },
-              {
-                "server": 6,
-                "requestedW": 11700,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 366,
-                "elapsedSocketMs": 30,
-                "appliedW": 11700,
-                "previousW": null
-              },
-              {
-                "server": 7,
-                "requestedW": 11700,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 366,
                 "elapsedSocketMs": 31,
                 "appliedW": 11700,
                 "previousW": null
               },
               {
-                "server": 8,
+                "server": 2,
                 "requestedW": 11700,
                 "accepted": true,
                 "status": "CONFIRMED",
@@ -1303,12 +1243,72 @@
                 "previousW": null
               },
               {
+                "server": 3,
+                "requestedW": 11700,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 366,
+                "elapsedSocketMs": 34,
+                "appliedW": 11700,
+                "previousW": null
+              },
+              {
+                "server": 4,
+                "requestedW": 11700,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 366,
+                "elapsedSocketMs": 36,
+                "appliedW": 11700,
+                "previousW": null
+              },
+              {
+                "server": 5,
+                "requestedW": 11700,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 366,
+                "elapsedSocketMs": 37,
+                "appliedW": 11700,
+                "previousW": null
+              },
+              {
+                "server": 6,
+                "requestedW": 11700,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 366,
+                "elapsedSocketMs": 39,
+                "appliedW": 11700,
+                "previousW": null
+              },
+              {
+                "server": 7,
+                "requestedW": 11700,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 366,
+                "elapsedSocketMs": 40,
+                "appliedW": 11700,
+                "previousW": null
+              },
+              {
+                "server": 8,
+                "requestedW": 11700,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 366,
+                "elapsedSocketMs": 41,
+                "appliedW": 11700,
+                "previousW": null
+              },
+              {
                 "server": 9,
                 "requestedW": 11700,
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 366,
-                "elapsedSocketMs": 33,
+                "elapsedSocketMs": 42,
                 "appliedW": 11700,
                 "previousW": null
               }
@@ -1433,7 +1433,7 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 398,
-                "elapsedSocketMs": 20,
+                "elapsedSocketMs": 32,
                 "appliedW": 11700,
                 "previousW": 11700
               },
@@ -1443,7 +1443,7 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 398,
-                "elapsedSocketMs": 22,
+                "elapsedSocketMs": 34,
                 "appliedW": 11700,
                 "previousW": 11700
               },
@@ -1453,7 +1453,7 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 398,
-                "elapsedSocketMs": 23,
+                "elapsedSocketMs": 35,
                 "appliedW": 11700,
                 "previousW": 11700
               },
@@ -1463,7 +1463,7 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 398,
-                "elapsedSocketMs": 24,
+                "elapsedSocketMs": 37,
                 "appliedW": 11700,
                 "previousW": 11700
               },
@@ -1473,7 +1473,7 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 398,
-                "elapsedSocketMs": 27,
+                "elapsedSocketMs": 40,
                 "appliedW": 11700,
                 "previousW": 11700
               },
@@ -1483,7 +1483,7 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 398,
-                "elapsedSocketMs": 29,
+                "elapsedSocketMs": 41,
                 "appliedW": 11700,
                 "previousW": 11700
               },
@@ -1493,7 +1493,7 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 398,
-                "elapsedSocketMs": 30,
+                "elapsedSocketMs": 42,
                 "appliedW": 11700,
                 "previousW": 11700
               },
@@ -1503,7 +1503,7 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 398,
-                "elapsedSocketMs": 30,
+                "elapsedSocketMs": 44,
                 "appliedW": 11700,
                 "previousW": 11700
               },
@@ -1513,7 +1513,7 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 398,
-                "elapsedSocketMs": 31,
+                "elapsedSocketMs": 44,
                 "appliedW": 11700,
                 "previousW": 11700
               }
@@ -1638,7 +1638,7 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 699,
-                "elapsedSocketMs": 22,
+                "elapsedSocketMs": 31,
                 "appliedW": null,
                 "previousW": 11700
               },
@@ -1648,7 +1648,7 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 699,
-                "elapsedSocketMs": 23,
+                "elapsedSocketMs": 33,
                 "appliedW": null,
                 "previousW": 11700
               },
@@ -1658,7 +1658,7 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 699,
-                "elapsedSocketMs": 24,
+                "elapsedSocketMs": 34,
                 "appliedW": null,
                 "previousW": 11700
               },
@@ -1668,196 +1668,226 @@
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 699,
+                "elapsedSocketMs": 36,
+                "appliedW": null,
+                "previousW": 11700
+              },
+              {
+                "server": 5,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 699,
+                "elapsedSocketMs": 37,
+                "appliedW": null,
+                "previousW": 11700
+              },
+              {
+                "server": 6,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 699,
+                "elapsedSocketMs": 39,
+                "appliedW": null,
+                "previousW": 11700
+              },
+              {
+                "server": 7,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 699,
+                "elapsedSocketMs": 40,
+                "appliedW": null,
+                "previousW": 11700
+              },
+              {
+                "server": 8,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 699,
+                "elapsedSocketMs": 41,
+                "appliedW": null,
+                "previousW": 11700
+              },
+              {
+                "server": 9,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 699,
+                "elapsedSocketMs": 41,
+                "appliedW": null,
+                "previousW": 11700
+              }
+            ],
+            "switchRequests": 18,
+            "bmcReads": 9,
+            "deadlineSeconds": 10,
+            "hardwareTimingMeasured": false,
+            "physicalWrites": 0
+          },
+          {
+            "profile": "XS",
+            "route": [
+              "BMS-01",
+              "R1-MGMT",
+              "simulated BMCs"
+            ],
+            "purpose": "LOOPBACK_REDFISH_SHAPED_EXERCISE",
+            "status": "CONFIRMED",
+            "receipts": [
+              {
+                "server": 1,
+                "requestedW": 12200,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 700,
+                "elapsedSocketMs": 25,
+                "appliedW": 12200,
+                "previousW": null
+              },
+              {
+                "server": 2,
+                "requestedW": 12200,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 700,
+                "elapsedSocketMs": 26,
+                "appliedW": 12200,
+                "previousW": null
+              },
+              {
+                "server": 3,
+                "requestedW": 12200,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 700,
+                "elapsedSocketMs": 28,
+                "appliedW": 12200,
+                "previousW": null
+              },
+              {
+                "server": 4,
+                "requestedW": 12200,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 700,
+                "elapsedSocketMs": 29,
+                "appliedW": 12200,
+                "previousW": null
+              },
+              {
+                "server": 5,
+                "requestedW": 12200,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 700,
+                "elapsedSocketMs": 30,
+                "appliedW": 12200,
+                "previousW": null
+              },
+              {
+                "server": 6,
+                "requestedW": 12200,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 700,
+                "elapsedSocketMs": 31,
+                "appliedW": 12200,
+                "previousW": null
+              },
+              {
+                "server": 7,
+                "requestedW": 12200,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 700,
+                "elapsedSocketMs": 32,
+                "appliedW": 12200,
+                "previousW": null
+              },
+              {
+                "server": 8,
+                "requestedW": 12200,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 700,
+                "elapsedSocketMs": 32,
+                "appliedW": 12200,
+                "previousW": null
+              },
+              {
+                "server": 9,
+                "requestedW": 12200,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 700,
+                "elapsedSocketMs": 33,
+                "appliedW": 12200,
+                "previousW": null
+              }
+            ],
+            "switchRequests": 18,
+            "bmcReads": 9,
+            "deadlineSeconds": 10,
+            "hardwareTimingMeasured": false,
+            "physicalWrites": 0
+          },
+          {
+            "profile": "XS",
+            "route": [
+              "BMS-01",
+              "R1-MGMT",
+              "simulated BMCs"
+            ],
+            "purpose": "LOOPBACK_REDFISH_SHAPED_EXERCISE",
+            "status": "CONFIRMED",
+            "receipts": [
+              {
+                "server": 1,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 701,
+                "elapsedSocketMs": 21,
+                "appliedW": null,
+                "previousW": 12200
+              },
+              {
+                "server": 2,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 701,
+                "elapsedSocketMs": 22,
+                "appliedW": null,
+                "previousW": 12200
+              },
+              {
+                "server": 3,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 701,
+                "elapsedSocketMs": 24,
+                "appliedW": null,
+                "previousW": 12200
+              },
+              {
+                "server": 4,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 701,
                 "elapsedSocketMs": 25,
                 "appliedW": null,
-                "previousW": 11700
-              },
-              {
-                "server": 5,
-                "requestedW": null,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 699,
-                "elapsedSocketMs": 26,
-                "appliedW": null,
-                "previousW": 11700
-              },
-              {
-                "server": 6,
-                "requestedW": null,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 699,
-                "elapsedSocketMs": 27,
-                "appliedW": null,
-                "previousW": 11700
-              },
-              {
-                "server": 7,
-                "requestedW": null,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 699,
-                "elapsedSocketMs": 28,
-                "appliedW": null,
-                "previousW": 11700
-              },
-              {
-                "server": 8,
-                "requestedW": null,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 699,
-                "elapsedSocketMs": 29,
-                "appliedW": null,
-                "previousW": 11700
-              },
-              {
-                "server": 9,
-                "requestedW": null,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 699,
-                "elapsedSocketMs": 29,
-                "appliedW": null,
-                "previousW": 11700
-              }
-            ],
-            "switchRequests": 18,
-            "bmcReads": 9,
-            "deadlineSeconds": 10,
-            "hardwareTimingMeasured": false,
-            "physicalWrites": 0
-          },
-          {
-            "profile": "XS",
-            "route": [
-              "BMS-01",
-              "R1-MGMT",
-              "simulated BMCs"
-            ],
-            "purpose": "LOOPBACK_REDFISH_SHAPED_EXERCISE",
-            "status": "CONFIRMED",
-            "receipts": [
-              {
-                "server": 1,
-                "requestedW": 12200,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 700,
-                "elapsedSocketMs": 196,
-                "appliedW": 12200,
-                "previousW": null
-              },
-              {
-                "server": 2,
-                "requestedW": 12200,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 700,
-                "elapsedSocketMs": 197,
-                "appliedW": 12200,
-                "previousW": null
-              },
-              {
-                "server": 3,
-                "requestedW": 12200,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 700,
-                "elapsedSocketMs": 200,
-                "appliedW": 12200,
-                "previousW": null
-              },
-              {
-                "server": 4,
-                "requestedW": 12200,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 700,
-                "elapsedSocketMs": 202,
-                "appliedW": 12200,
-                "previousW": null
-              },
-              {
-                "server": 5,
-                "requestedW": 12200,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 700,
-                "elapsedSocketMs": 203,
-                "appliedW": 12200,
-                "previousW": null
-              },
-              {
-                "server": 6,
-                "requestedW": 12200,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 700,
-                "elapsedSocketMs": 205,
-                "appliedW": 12200,
-                "previousW": null
-              },
-              {
-                "server": 7,
-                "requestedW": 12200,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 700,
-                "elapsedSocketMs": 212,
-                "appliedW": 12200,
-                "previousW": null
-              },
-              {
-                "server": 8,
-                "requestedW": 12200,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 700,
-                "elapsedSocketMs": 213,
-                "appliedW": 12200,
-                "previousW": null
-              },
-              {
-                "server": 9,
-                "requestedW": 12200,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 700,
-                "elapsedSocketMs": 214,
-                "appliedW": 12200,
-                "previousW": null
-              }
-            ],
-            "switchRequests": 18,
-            "bmcReads": 9,
-            "deadlineSeconds": 10,
-            "hardwareTimingMeasured": false,
-            "physicalWrites": 0
-          },
-          {
-            "profile": "XS",
-            "route": [
-              "BMS-01",
-              "R1-MGMT",
-              "simulated BMCs"
-            ],
-            "purpose": "LOOPBACK_REDFISH_SHAPED_EXERCISE",
-            "status": "CONFIRMED",
-            "receipts": [
-              {
-                "server": 1,
-                "requestedW": null,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 701,
-                "elapsedSocketMs": 24,
-                "appliedW": null,
                 "previousW": 12200
               },
               {
-                "server": 2,
+                "server": 5,
                 "requestedW": null,
                 "accepted": true,
                 "status": "CONFIRMED",
@@ -1867,7 +1897,7 @@
                 "previousW": 12200
               },
               {
-                "server": 3,
+                "server": 6,
                 "requestedW": null,
                 "accepted": true,
                 "status": "CONFIRMED",
@@ -1877,7 +1907,7 @@
                 "previousW": 12200
               },
               {
-                "server": 4,
+                "server": 7,
                 "requestedW": null,
                 "accepted": true,
                 "status": "CONFIRMED",
@@ -1887,52 +1917,22 @@
                 "previousW": 12200
               },
               {
-                "server": 5,
-                "requestedW": null,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 701,
-                "elapsedSocketMs": 31,
-                "appliedW": null,
-                "previousW": 12200
-              },
-              {
-                "server": 6,
-                "requestedW": null,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 701,
-                "elapsedSocketMs": 32,
-                "appliedW": null,
-                "previousW": 12200
-              },
-              {
-                "server": 7,
-                "requestedW": null,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 701,
-                "elapsedSocketMs": 32,
-                "appliedW": null,
-                "previousW": 12200
-              },
-              {
                 "server": 8,
+                "requestedW": null,
+                "accepted": true,
+                "status": "CONFIRMED",
+                "readAt": 701,
+                "elapsedSocketMs": 32,
+                "appliedW": null,
+                "previousW": 12200
+              },
+              {
+                "server": 9,
                 "requestedW": null,
                 "accepted": true,
                 "status": "CONFIRMED",
                 "readAt": 701,
                 "elapsedSocketMs": 33,
-                "appliedW": null,
-                "previousW": 12200
-              },
-              {
-                "server": 9,
-                "requestedW": null,
-                "accepted": true,
-                "status": "CONFIRMED",
-                "readAt": 701,
-                "elapsedSocketMs": 34,
                 "appliedW": null,
                 "previousW": 12200
               }
@@ -2177,7 +2177,7 @@
         "sourceStopReadback": {
           "version": 1,
           "pod_id": "XS-01",
-          "generation": "0a1ffb2b-7efc-4aa0-ad51-00c5e12b5b1b",
+          "generation": "aa590c3e-88bb-4ca1-9074-f5bbf44402f3",
           "revision": 5,
           "outcome": "APPLIED",
           "applied": []
@@ -2217,10 +2217,641 @@
           "p2UntilExclusive": 822,
           "p1At": 822,
           "networkOffAt": 1182,
-          "returnAt": 1210,
-          "firstServerAt": 1330,
-          "secondServerAt": 1360,
-          "allServersAt": 1570
+          "returnAt": 1213,
+          "firstServerAt": 1333,
+          "secondServerAt": 1363,
+          "allServersAt": 1573
+        },
+        "gridOnly": {
+          "pod": "XS-01",
+          "rows": [
+            {
+              "step": "grid-loss",
+              "at": 702,
+              "observedAt": 702,
+              "sequence": 105,
+              "acknowledged": true,
+              "quality": "FIXTURE",
+              "path": "FIBRE",
+              "gridAvailable": false,
+              "management": true,
+              "running": 0,
+              "ageMs": 0,
+              "alarms": [
+                {
+                  "id": "grid-lost",
+                  "priority": 1
+                },
+                {
+                  "id": "ups-initial",
+                  "priority": 2
+                },
+                {
+                  "id": "controller-battery",
+                  "priority": 2
+                }
+              ],
+              "jobs": [
+                {
+                  "id": "J-CAP",
+                  "owner": "UNCERTAIN",
+                  "server": null
+                },
+                {
+                  "id": "J-PORTABLE",
+                  "owner": "UNCERTAIN",
+                  "server": null
+                },
+                {
+                  "id": "J-PINNED",
+                  "owner": "UNCERTAIN",
+                  "server": null
+                }
+              ],
+              "reservations": [
+                {
+                  "pod": "L-02",
+                  "jobs": []
+                },
+                {
+                  "pod": "XS-01",
+                  "jobs": [
+                    "J-CAP",
+                    "J-PINNED",
+                    "J-PORTABLE"
+                  ]
+                }
+              ]
+            },
+            {
+              "step": "ups-119",
+              "at": 821,
+              "observedAt": 821,
+              "sequence": 106,
+              "acknowledged": true,
+              "quality": "FIXTURE",
+              "path": "FIBRE",
+              "gridAvailable": false,
+              "management": true,
+              "running": 0,
+              "ageMs": 0,
+              "alarms": [
+                {
+                  "id": "grid-lost",
+                  "priority": 1
+                },
+                {
+                  "id": "ups-initial",
+                  "priority": 2
+                },
+                {
+                  "id": "controller-battery",
+                  "priority": 2
+                }
+              ],
+              "jobs": [
+                {
+                  "id": "J-CAP",
+                  "owner": "UNCERTAIN",
+                  "server": null
+                },
+                {
+                  "id": "J-PORTABLE",
+                  "owner": "UNCERTAIN",
+                  "server": null
+                },
+                {
+                  "id": "J-PINNED",
+                  "owner": "UNCERTAIN",
+                  "server": null
+                }
+              ],
+              "reservations": [
+                {
+                  "pod": "L-02",
+                  "jobs": []
+                },
+                {
+                  "pod": "XS-01",
+                  "jobs": [
+                    "J-CAP",
+                    "J-PINNED",
+                    "J-PORTABLE"
+                  ]
+                }
+              ]
+            },
+            {
+              "step": "ups-120",
+              "at": 822,
+              "observedAt": 822,
+              "sequence": 107,
+              "acknowledged": true,
+              "quality": "FIXTURE",
+              "path": "FIBRE",
+              "gridAvailable": false,
+              "management": true,
+              "running": 0,
+              "ageMs": 0,
+              "alarms": [
+                {
+                  "id": "grid-lost",
+                  "priority": 1
+                },
+                {
+                  "id": "ups-prolonged",
+                  "priority": 1
+                },
+                {
+                  "id": "controller-battery",
+                  "priority": 2
+                }
+              ],
+              "jobs": [
+                {
+                  "id": "J-CAP",
+                  "owner": "UNCERTAIN",
+                  "server": null
+                },
+                {
+                  "id": "J-PORTABLE",
+                  "owner": "UNCERTAIN",
+                  "server": null
+                },
+                {
+                  "id": "J-PINNED",
+                  "owner": "UNCERTAIN",
+                  "server": null
+                }
+              ],
+              "reservations": [
+                {
+                  "pod": "L-02",
+                  "jobs": []
+                },
+                {
+                  "pod": "XS-01",
+                  "jobs": [
+                    "J-CAP",
+                    "J-PINNED",
+                    "J-PORTABLE"
+                  ]
+                }
+              ]
+            },
+            {
+              "step": "ups-479",
+              "at": 1181,
+              "observedAt": 1181,
+              "sequence": 108,
+              "acknowledged": true,
+              "quality": "FIXTURE",
+              "path": "FIBRE",
+              "gridAvailable": false,
+              "management": true,
+              "running": 0,
+              "ageMs": 0,
+              "alarms": [
+                {
+                  "id": "grid-lost",
+                  "priority": 1
+                },
+                {
+                  "id": "ups-prolonged",
+                  "priority": 1
+                },
+                {
+                  "id": "controller-battery",
+                  "priority": 2
+                }
+              ],
+              "jobs": [
+                {
+                  "id": "J-CAP",
+                  "owner": "UNCERTAIN",
+                  "server": null
+                },
+                {
+                  "id": "J-PORTABLE",
+                  "owner": "UNCERTAIN",
+                  "server": null
+                },
+                {
+                  "id": "J-PINNED",
+                  "owner": "UNCERTAIN",
+                  "server": null
+                }
+              ],
+              "reservations": [
+                {
+                  "pod": "L-02",
+                  "jobs": []
+                },
+                {
+                  "pod": "XS-01",
+                  "jobs": [
+                    "J-CAP",
+                    "J-PINNED",
+                    "J-PORTABLE"
+                  ]
+                }
+              ]
+            },
+            {
+              "step": "network-off-480",
+              "at": 1182,
+              "observedAt": 1181,
+              "sequence": 108,
+              "acknowledged": false,
+              "quality": "FIXTURE",
+              "path": "FIBRE",
+              "gridAvailable": false,
+              "management": true,
+              "running": 0,
+              "ageMs": 1000,
+              "alarms": [
+                {
+                  "id": "grid-lost",
+                  "priority": 1
+                },
+                {
+                  "id": "ups-prolonged",
+                  "priority": 1
+                },
+                {
+                  "id": "controller-battery",
+                  "priority": 2
+                }
+              ],
+              "jobs": [
+                {
+                  "id": "J-CAP",
+                  "owner": "UNCERTAIN",
+                  "server": null
+                },
+                {
+                  "id": "J-PORTABLE",
+                  "owner": "UNCERTAIN",
+                  "server": null
+                },
+                {
+                  "id": "J-PINNED",
+                  "owner": "UNCERTAIN",
+                  "server": null
+                }
+              ],
+              "reservations": [
+                {
+                  "pod": "L-02",
+                  "jobs": []
+                },
+                {
+                  "pod": "XS-01",
+                  "jobs": [
+                    "J-CAP",
+                    "J-PINNED",
+                    "J-PORTABLE"
+                  ]
+                }
+              ]
+            },
+            {
+              "step": "stale-after-cutoff",
+              "at": 1212,
+              "observedAt": 1181,
+              "sequence": 108,
+              "acknowledged": false,
+              "quality": "STALE_OBSERVATION",
+              "path": "FIBRE",
+              "gridAvailable": false,
+              "management": true,
+              "running": 0,
+              "ageMs": 31000,
+              "alarms": [
+                {
+                  "id": "grid-lost",
+                  "priority": 1
+                },
+                {
+                  "id": "ups-prolonged",
+                  "priority": 1
+                },
+                {
+                  "id": "controller-battery",
+                  "priority": 2
+                }
+              ],
+              "jobs": [
+                {
+                  "id": "J-CAP",
+                  "owner": "UNCERTAIN",
+                  "server": null
+                },
+                {
+                  "id": "J-PORTABLE",
+                  "owner": "UNCERTAIN",
+                  "server": null
+                },
+                {
+                  "id": "J-PINNED",
+                  "owner": "UNCERTAIN",
+                  "server": null
+                }
+              ],
+              "reservations": [
+                {
+                  "pod": "L-02",
+                  "jobs": []
+                },
+                {
+                  "pod": "XS-01",
+                  "jobs": [
+                    "J-CAP",
+                    "J-PINNED",
+                    "J-PORTABLE"
+                  ]
+                }
+              ]
+            },
+            {
+              "step": "grid-return",
+              "at": 1213,
+              "observedAt": 1213,
+              "sequence": 111,
+              "acknowledged": true,
+              "quality": "FIXTURE",
+              "path": "FIBRE",
+              "gridAvailable": true,
+              "management": true,
+              "running": 0,
+              "ageMs": 0,
+              "alarms": [],
+              "jobs": [
+                {
+                  "id": "J-CAP",
+                  "owner": "UNCERTAIN",
+                  "server": null
+                },
+                {
+                  "id": "J-PORTABLE",
+                  "owner": "UNCERTAIN",
+                  "server": null
+                },
+                {
+                  "id": "J-PINNED",
+                  "owner": "UNCERTAIN",
+                  "server": null
+                }
+              ],
+              "reservations": [
+                {
+                  "pod": "L-02",
+                  "jobs": [
+                    "J-PORTABLE"
+                  ]
+                },
+                {
+                  "pod": "XS-01",
+                  "jobs": []
+                }
+              ]
+            },
+            {
+              "step": "stable-119",
+              "at": 1332,
+              "observedAt": 1332,
+              "sequence": 115,
+              "acknowledged": true,
+              "quality": "FIXTURE",
+              "path": "FIBRE",
+              "gridAvailable": true,
+              "management": true,
+              "running": 0,
+              "ageMs": 0,
+              "alarms": [],
+              "jobs": [
+                {
+                  "id": "J-CAP",
+                  "owner": "HELD",
+                  "server": null
+                },
+                {
+                  "id": "J-PORTABLE",
+                  "owner": "RELEASED_TO_NOC",
+                  "server": null
+                },
+                {
+                  "id": "J-PINNED",
+                  "owner": "HELD",
+                  "server": null
+                }
+              ],
+              "reservations": [
+                {
+                  "pod": "L-02",
+                  "jobs": [
+                    "J-PORTABLE"
+                  ]
+                },
+                {
+                  "pod": "XS-01",
+                  "jobs": []
+                }
+              ]
+            },
+            {
+              "step": "first-server",
+              "at": 1333,
+              "observedAt": 1333,
+              "sequence": 116,
+              "acknowledged": true,
+              "quality": "FIXTURE",
+              "path": "FIBRE",
+              "gridAvailable": true,
+              "management": true,
+              "running": 1,
+              "ageMs": 0,
+              "alarms": [],
+              "jobs": [
+                {
+                  "id": "J-CAP",
+                  "owner": "LOCAL",
+                  "server": 1
+                },
+                {
+                  "id": "J-PORTABLE",
+                  "owner": "RELEASED_TO_NOC",
+                  "server": null
+                },
+                {
+                  "id": "J-PINNED",
+                  "owner": "HELD",
+                  "server": null
+                }
+              ],
+              "reservations": [
+                {
+                  "pod": "L-02",
+                  "jobs": [
+                    "J-PORTABLE"
+                  ]
+                },
+                {
+                  "pod": "XS-01",
+                  "jobs": [
+                    "J-CAP"
+                  ]
+                }
+              ]
+            },
+            {
+              "step": "second-server",
+              "at": 1363,
+              "observedAt": 1363,
+              "sequence": 117,
+              "acknowledged": true,
+              "quality": "FIXTURE",
+              "path": "FIBRE",
+              "gridAvailable": true,
+              "management": true,
+              "running": 2,
+              "ageMs": 0,
+              "alarms": [],
+              "jobs": [
+                {
+                  "id": "J-CAP",
+                  "owner": "LOCAL",
+                  "server": 1
+                },
+                {
+                  "id": "J-PORTABLE",
+                  "owner": "RELEASED_TO_NOC",
+                  "server": null
+                },
+                {
+                  "id": "J-PINNED",
+                  "owner": "LOCAL",
+                  "server": 2
+                }
+              ],
+              "reservations": [
+                {
+                  "pod": "L-02",
+                  "jobs": [
+                    "J-PORTABLE"
+                  ]
+                },
+                {
+                  "pod": "XS-01",
+                  "jobs": [
+                    "J-CAP",
+                    "J-PINNED"
+                  ]
+                }
+              ]
+            },
+            {
+              "step": "all-servers",
+              "at": 1573,
+              "observedAt": 1573,
+              "sequence": 124,
+              "acknowledged": true,
+              "quality": "FIXTURE",
+              "path": "FIBRE",
+              "gridAvailable": true,
+              "management": true,
+              "running": 9,
+              "ageMs": 0,
+              "alarms": [],
+              "jobs": [
+                {
+                  "id": "J-CAP",
+                  "owner": "LOCAL",
+                  "server": 1
+                },
+                {
+                  "id": "J-PORTABLE",
+                  "owner": "RELEASED_TO_NOC",
+                  "server": null
+                },
+                {
+                  "id": "J-PINNED",
+                  "owner": "LOCAL",
+                  "server": 2
+                }
+              ],
+              "reservations": [
+                {
+                  "pod": "L-02",
+                  "jobs": [
+                    "J-PORTABLE"
+                  ]
+                },
+                {
+                  "pod": "XS-01",
+                  "jobs": [
+                    "J-CAP",
+                    "J-PINNED"
+                  ]
+                }
+              ]
+            }
+          ],
+          "recoveryReadbacks": [
+            {
+              "sequence": 116,
+              "observedAt": 1333,
+              "running": 1
+            },
+            {
+              "sequence": 117,
+              "observedAt": 1363,
+              "running": 2
+            },
+            {
+              "sequence": 118,
+              "observedAt": 1393,
+              "running": 3
+            },
+            {
+              "sequence": 119,
+              "observedAt": 1423,
+              "running": 4
+            },
+            {
+              "sequence": 120,
+              "observedAt": 1453,
+              "running": 5
+            },
+            {
+              "sequence": 121,
+              "observedAt": 1483,
+              "running": 6
+            },
+            {
+              "sequence": 122,
+              "observedAt": 1513,
+              "running": 7
+            },
+            {
+              "sequence": 123,
+              "observedAt": 1543,
+              "running": 8
+            },
+            {
+              "sequence": 124,
+              "observedAt": 1573,
+              "running": 9
+            }
+          ],
+          "restoredFromDisk": true,
+          "replayedCutoff": {
+            "sequence": 109,
+            "observedAt": 1182,
+            "management": false,
+            "running": 0,
+            "receivedBy": 1213
+          }
         },
         "p40": {
           "lossAt": 1220,
@@ -6647,7 +7278,7 @@
       "label": "XS first 119 seconds on UPS",
       "pod": "XS-01",
       "at": 821,
-      "path": "DOWN",
+      "path": "FIBRE",
       "grid": false,
       "management": true,
       "fabric": true,
@@ -6695,7 +7326,7 @@
       "label": "XS 120 seconds on UPS",
       "pod": "XS-01",
       "at": 822,
-      "path": "DOWN",
+      "path": "FIBRE",
       "grid": false,
       "management": true,
       "fabric": true,

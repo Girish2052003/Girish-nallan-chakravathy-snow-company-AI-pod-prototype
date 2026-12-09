@@ -65,6 +65,19 @@ async function main(){
     const repeatedMessage=structuredClone(r);
     readings(repeatedMessage)[1].sequence=readings(repeatedMessage)[0].sequence;
     assert.throws(()=>renderReport(repeatedMessage),/VIEWER_DEVICE_DELIVERY_ROW/);
+    assert(html.includes('Follow the 11 stages')&&html.includes('480 s, local network stops'));
+    const gridReport=copy=>copy.checks.find(c=>c.id==='power').evidence.gridOnly;
+    for(const [mutate,code] of [
+      [g=>g.rows[4].acknowledged=true,/VIEWER_GRID_RECEIPT_STATUS/],
+      [g=>g.rows[5].running=9,/VIEWER_GRID_RECEIPT_TIME/],
+      [g=>g.replayedCutoff.sequence=g.rows[6].sequence,/VIEWER_GRID_REPLAY/],
+      [g=>g.recoveryReadbacks[4].sequence=g.recoveryReadbacks[3].sequence,/VIEWER_GRID_SERVER_RESTART/]
+    ]){
+      const changed=structuredClone(r);mutate(gridReport(changed));assert.throws(()=>renderReport(changed),code);
+    }
+    const older=structuredClone(r);
+    delete older.checks.find(c=>c.id==='power').evidence.gridOnly;
+    assert(!renderReport(older).includes('id="grid-receipts"'),'older runs have no grid-only receipts to show');
     const recorded=path.resolve(__dirname,'../evidence/snow-v64/showcase');
     const example=JSON.parse(fs.readFileSync(path.join(recorded,'report.json'),'utf8'));
     assert.equal(renderReport(example),fs.readFileSync(path.join(recorded,'report.html'),'utf8'));
