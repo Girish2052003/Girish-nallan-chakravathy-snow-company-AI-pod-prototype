@@ -82,7 +82,7 @@ Run node runtime/snow-v6/demo.js for the one-XS/one-NOC timeline and second-site
 
 ### Current spec-to-code follow-up (V6.3)
 
-The [current review](docs/snow-v63-review.md), [reproducible runbook](docs/snow-v63-runbook.md), [fresh source census](docs/snow-v63-source-review.json) and [verification evidence](evidence/snow-v63/README.md) cover the follow-up from merged V6.2. The complete verifier now runs 47 commands, including actual-code bounded power contracts and signed freshness/clock regressions. All nine Tim checks remain individually mapped within 172 requirements. See the evidence index for exact current results; the 43-command records below are preserved historical V6.2 acceptance.
+The [current review](docs/snow-v63-review.md), [reproducible runbook](docs/snow-v63-runbook.md), [fresh source census](docs/snow-v63-source-review.json) and [verification evidence](evidence/snow-v63/README.md) cover the follow-up from merged V6.2. The complete verifier now runs 47 commands, including actual-code bounded power contracts and signed freshness/clock regressions. All nine Tim checks remain individually mapped within 172 requirements. [Accepted V6.3 results](evidence/snow-v63/accepted-47967393207/README.md) record all 47 commands and the separate disposable cluster passing on the same source tree. The [resolved matrix](evidence/snow-v63/accepted-47967393207/source-to-test-matrix.md) identifies 15 open rows and the evidence required for field acceptance. The 43-command records below are historical V6.2 results.
 
 ### Complete source review and integrated demonstration (V6.2)
 

@@ -1,0 +1,11 @@
+{"command":["/opt/hostedtoolcache/node/24.22.3/x64/bin/node","tests/snow-v63-freshness.js"],"cwd":"/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype","startedAt":"2026-12-08T02:04:01.254Z"}
+PASS bounded runtime refinement: 48 actual signed HTTP/SQLite cases = 4 capture ages × 3 queued-update counts × lost ACK/no loss × restart/no restart; fresh, stale and catching-up controls are nonvacuous
+PASS signed frontier controls: 26 malformed/forged/conflicting/future/rollback requests reject without mutation; exact replay and new retry preserve original page ACK/production time across NOC restart
+PASS durable source/NOC clock reversal rejects state-changing capture/delivery; current valid retry recovers without resetting cursor/origin
+PASS read-side NOC clock high-water survives rollback/restart, applies globally to first delivery from another pod, and inherits legacy receipt times without refreshing observations
+PASS existing v1 source/NOC checkpoint format reopens without reset; legacy missing capture time remains unknown until a new actual fixture capture is delivered
+PASS legacy partial meter page: immutable original ACK time exceeds last snapshot receipt; global clock fallback retains that later time and rejects another pod after rollback
+PASS actual-code mutation witness killed: ignore-frontier by first-delivery freshness assertion
+PASS actual-code mutation witness killed: receipt-age-only by first-delivery freshness assertion
+PASS actual-code mutation witness killed: forget-read-clock by durable read-clock assertion
+VERIFIED IN SIMULATION: local signed reporting freshness under shared nonregressing fixture clocks, bounded history/replay retention and a trusted source key. No hardware-clock, physical WAN, multi-host or workload-owner authority claim.

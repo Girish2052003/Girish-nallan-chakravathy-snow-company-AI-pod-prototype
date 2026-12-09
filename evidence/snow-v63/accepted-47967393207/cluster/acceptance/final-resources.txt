@@ -1,0 +1,19 @@
+NAME                            READY   AGE   CONTAINERS   IMAGES
+statefulset.apps/snow-v62-noc   1/1     53s   noc          snow-v62:local
+statefulset.apps/snow-v62-p40   1/1     53s   edge         snow-v62:local
+statefulset.apps/snow-v62-xs    1/1     53s   edge         snow-v62:local
+
+NAME                 READY   STATUS    RESTARTS   AGE   IP              NODE                        NOMINATED NODE   READINESS GATES
+pod/snow-v62-noc-0   1/1     Running   0          34s   192.168.79.73   snow-v62-ci-control-plane   <none>           <none>
+pod/snow-v62-p40-0   1/1     Running   0          24s   192.168.79.75   snow-v62-ci-control-plane   <none>           <none>
+pod/snow-v62-xs-0    1/1     Running   0          8s    192.168.79.76   snow-v62-ci-control-plane   <none>           <none>
+
+NAME                                         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE   VOLUMEMODE
+persistentvolumeclaim/state-snow-v62-noc-0   Bound    pvc-421fcfee-05f7-49ab-9247-56556bda4ea7   1Gi        RWO            standard       <unset>                 53s   Filesystem
+persistentvolumeclaim/state-snow-v62-p40-0   Bound    pvc-6f1c676f-29cb-4210-a3d5-228c02eff400   1Gi        RWO            standard       <unset>                 24s   Filesystem
+persistentvolumeclaim/state-snow-v62-xs-0    Bound    pvc-44a0e2da-4d1c-4e52-ac16-52f8aae8ea11   1Gi        RWO            standard       <unset>                 53s   Filesystem
+
+NAME                                                  POD-SELECTOR                    AGE
+networkpolicy.networking.k8s.io/default-deny          <none>                          53s
+networkpolicy.networking.k8s.io/edge-outbound-only    fixture-wan=enabled,role=edge   53s
+networkpolicy.networking.k8s.io/edge-to-noc-ingress   role=noc                        53s

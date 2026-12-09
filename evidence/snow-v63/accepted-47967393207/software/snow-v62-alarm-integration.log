@@ -1,0 +1,5 @@
+{"command":["/opt/hostedtoolcache/node/24.22.3/x64/bin/node","tests/snow-v62-alarm-integration.js"],"cwd":"/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype","startedAt":"2026-12-08T02:03:31.707Z"}
+PASS T04 alarm observations -> local hold -> queued priority-ordered NOC receipts; clearing an alarm never clears a severe latch; missing inputs hold work
+PASS T05 P40 all-IRC loss pauses staged restart; no accumulated mass restart; explicit leak/trip holds preserve V5 protection without inventing CTL priority
+PASS W18 all14 tagged XS sensors -> offline local holds -> durable capture-configured NOC view; simultaneous hot/cold rack evidence; invalid projection denied
+PASS D33 blocked intake at exactly 150 Pa retains P2 and stops modeled servers/work; unknown pressure holds work; clear readings cannot reset confirmed local stop

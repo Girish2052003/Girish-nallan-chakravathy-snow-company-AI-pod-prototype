@@ -1,3 +1,7 @@
+# V6.3 acceptance, 9 December 2026
+
+The [matched software and cluster evidence](../evidence/snow-v63/accepted-47967393207/README.md) closes the earlier browser shutdown regression. All 47 commands passed, including three Chromium entry points. The separate disposable cluster passed. The [resolved matrix](../evidence/snow-v63/accepted-47967393207/source-to-test-matrix.md) is the current handoff for prototype coverage and open field work. Earlier entries below preserve their original results.
+
 # V6.3 shutdown regression discovered by complete CI — 8 December 2026
 
 Run47964488331 passed46 commands and the real disposable cluster, but the original browser command timed out180 seconds while awaiting actual demo shutdown. The exact failed artifacts and independent disclosure/hash review are retained under `evidence/snow-v63/failed-47964488331/`. A deterministic real-socket witness shows an existing active connection can continue receiving200 responses while graceful server close remains pending. This is a concrete lifecycle defect; it must be corrected before merge.

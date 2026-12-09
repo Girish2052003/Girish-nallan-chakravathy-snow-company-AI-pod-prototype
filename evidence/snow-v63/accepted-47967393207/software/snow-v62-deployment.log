@@ -1,0 +1,9 @@
+{"command":["/opt/hostedtoolcache/node/24.22.3/x64/bin/node","tests/snow-v62-deployment.js"],"cwd":"/home/runner/work/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/Girish-nallan-chakravathy-snow-company-AI-pod-prototype","startedAt":"2026-12-08T02:03:51.906Z"}
+PASS T09 source-origin provisioning, durable mismatch denial, unchanged random default and cloned model accessor isolation
+PASS T09 real edge process starts before NOC listener: failed initial observation stays pending, signed reporting backlog and same-boot CPU work recover when NOC starts
+PASS T09 one actual XS process and NOC: signed outbound reporting plus actual V5 CPU/readback across pinned TLS1.3 adapter; no reset route, cross-site certificate/bearer and wrong NOC pin denied
+PASS T09 actual cap-link hold stops CPU; transport cut keeps local ash and owner reservations; SIGKILL NOC retains exact disk projection while edge remains unreachable, then signed reconnect resumes current worker
+PASS T09 second P40 process with21 servers; pinned move denied; destination CPU starts only after actual source stop/current authenticated readback releases portable ownership
+PASS T09 SIGKILL edge: durable telemetry/source/ash reconnect; NEW CPU boot cannot inherit or release old pinned reservation; authenticated previous-owner recovery remains explicitly open
+PASS T09 packaging source: separate durable edge/NOC StatefulSets; XS starts first, P40 initially zero; no edge ingress; default-deny policies, exec probes, read-only non-root image and separate Secrets
+VERIFIED IN SIMULATION: actual OS processes, TLS, signed HTTP, SQLite and CPU threads. Manifests read only; no image build, Kubernetes execution, production connection or physical write.

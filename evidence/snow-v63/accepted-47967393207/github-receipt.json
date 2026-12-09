@@ -1,0 +1,28 @@
+{
+  "run": 47967393207,
+  "attempt": 1,
+  "reviewedPrHead": "37ed9f490644a16978660c4198fdf2e5f2e3bd7f",
+  "testedMergeCommit": "d0b9cd16d04fd2954291683fa24872358657a055",
+  "testedTree": "7201f9fe62df32764a63b57af64423a2175694a0",
+  "sourceFiles": 1023,
+  "artifacts": {
+    "software": {
+      "file": "software-artifact.zip",
+      "job": 147144513170,
+      "id": 16125748207,
+      "bytes": 245460,
+      "sha256": "c3ab3429cfc44bc50df8000aa952f89148a6fb30d27f81de34bc45c94a35f0d4",
+      "members": 60,
+      "url": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/47967393207/artifacts/16125748207"
+    },
+    "cluster": {
+      "file": "cluster-artifact.zip",
+      "job": 147144513635,
+      "id": 16125758418,
+      "bytes": 229932,
+      "sha256": "d6e971a63b34ed0045008c80b7a839a10deaf0c01213091154b7e212cad8898b",
+      "members": 42,
+      "url": "https://github.com/Girish2052003/Girish-nallan-chakravathy-snow-company-AI-pod-prototype/actions/runs/47967393207/artifacts/16125758418"
+    }
+  }
+}

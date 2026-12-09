@@ -2,6 +2,10 @@
 **Status:** independent proposal and simulation-first reference design, 2026-11-29. Not Snow's official protocol. No connection to live assets; no production safety certification.  
 **Goal:** a multi-site, heat-aware, hazard-resilient compute orchestration and farm operations platform. The product must continue to protect people, equipment and crops when the central control plane is unavailable. Deliver an inspectable, reproducible demo first, then validated adapters and a staged field pilot. Never claim a real actuator, source, guarantee or test has been verified unless evidence exists.
 
+## Current prototype acceptance, 9 December 2026
+
+The [V6.3 evidence](evidence/snow-v63/accepted-47967393207/README.md) covers the nine engineering checks and all twelve original request clauses. The [resolved matrix](evidence/snow-v63/accepted-47967393207/source-to-test-matrix.md) preserves the public-source and implementation trace for 172 rows. Use its verification level and remaining gap to judge each claim. The [runbook](docs/snow-v63-runbook.md) reproduces the demonstration. The [field gates](docs/snow-v62-field-gates.md) name the missing artifacts and accepting owner for each commissioning task.
+
 ## Implementation baseline and scope contract
 
 The original seven-file baseline at `8c87c80` provided a browser model and 17 deterministic checks. The distributed demonstrator in this revision runs one central service, five independent pod processes at three fictional farms, two different cooling profiles, local farm thermostat and cabinet emulators, and an optionally mutually authenticated TLS transport. Start with `node runtime/demo.js`. Use `node runtime/demo.js --mtls` for the certificate-authenticated version. The two modes share the scheduler and field inventory with the standalone dashboard where applicable.
