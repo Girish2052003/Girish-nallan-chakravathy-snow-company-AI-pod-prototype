@@ -13,17 +13,64 @@ const origin = 'https://power.snowpod.eu/';
 const virtualOrigin = 'http://127.0.0.1:18099/';
 const curl = promisify(execFile);
 
-// The source can be read from a private cache, or fetched by an explicit public
-// HTTPS GET. The browser only sees reviewed, exact-hash modules in memory. An
-// upstream change requires review before it can enter this comparison.
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+
+async function readPublicModule(file, expected, revalidate) {
+  const url = new URL(file,origin);
+  const args = ['--proto','=https','--silent','--show-error','--compressed','--header','Accept-Encoding: identity',
+    '--connect-timeout','10','--max-time','30','--retry','1','--write-out','%{stderr}SNOW-META:%{json}\n%{header_json}'];
+  if (revalidate) {
+    url.searchParams.set('nexus-sha256',expected);
+    args.push('--header','Cache-Control: no-cache');
+  }
+  const {stdout,stderr} = await curl('curl',[...args,url.toString()],{encoding:'buffer',maxBuffer:2_000_000});
+  const metadata = stderr.toString().split('SNOW-META:').at(-1);
+  const split = metadata.indexOf('\n');
+  const status = JSON.parse(metadata.slice(0,split));
+  const headers = JSON.parse(metadata.slice(split+1));
+  return {bytes:stdout,status:status.http_code,contentType:status.content_type ?? null,etag:headers.etag?.[0] ?? null};
+}
+
+// Finish inventory collection even when a remote representation changes. All
+// returned bytes have to satisfy their original pins before the browser opens.
+async function loadPublicSources(manifest, read = readPublicModule) {
+  const results = [];
+  const files = Object.entries(manifest);
+  for (let offset=0;offset<files.length;offset+=4) {
+    const batch = await Promise.all(files.slice(offset,offset+4).map(async ([file,expected]) => {
+      const attempts = [];
+      for (const revalidate of [false,true]) {
+        const mode = revalidate ? 'versioned-revalidation' : 'normal';
+        try {
+          const response = await read(file,expected,revalidate);
+          const digest = sha256(response.bytes);
+          attempts.push({mode,status:response.status,bytes:response.bytes.length,sha256:digest,
+            type:response.contentType?.slice(0,160) ?? null,etag:response.etag?.slice(0,160) ?? null});
+          if (response.status===200 && digest===expected) return {file,expected,attempts,bytes:response.bytes};
+        } catch (error) {
+          // Command failures may include the response; retain only the code.
+          attempts.push({mode,error:String(error.code || error.name).slice(0,64)});
+        }
+      }
+      return {file,expected,attempts};
+    }));
+    results.push(...batch);
+  }
+  if (results.some(item=>!item.bytes)) {
+    const inventory = results.map(({file,expected,attempts,bytes})=>({file,expected,matched:Boolean(bytes),attempts}));
+    throw Error('Unreviewed source or unavailable public module. No modules admitted.\n'+
+      inventory.map(row=>JSON.stringify(row)).join('\n'));
+  }
+  return new Map(results.map(item=>[item.file,item.bytes]));
+}
+
 async function loadSources(directory) {
+  if (!directory) return loadPublicSources(pins);
   const sources = new Map();
-  for (const [file, digest] of Object.entries(pins)) {
-    const bytes = directory ? await fs.readFile(path.join(directory, file)) :
-      (await curl('curl', ['--proto', '=https', '--fail', '--silent', '--show-error',
-        '--max-time', '30', '--retry', '2', origin + file], {encoding: 'buffer', maxBuffer: 2_000_000})).stdout;
-    assert.equal(createHash('sha256').update(bytes).digest('hex'), digest, 'Unreviewed source: ' + file);
-    sources.set(file, bytes);
+  for (const [file,digest] of Object.entries(pins)) {
+    const bytes = await fs.readFile(path.join(directory,file));
+    assert.equal(sha256(bytes),digest,'Unreviewed source: '+file);
+    sources.set(file,bytes);
   }
   return sources;
 }
@@ -299,5 +346,5 @@ async function main() {
     Object.keys(result.catalog).length+' catalogue kinds, no external browser requests');
   for (const [k,v] of Object.entries(result.cases)) console.log(k, v.inventory.parts.length+' devices', v.inventory.wires.length+' wires');
 }
-module.exports = {loadSources, runInEditor, editorRun, compare, pins};
+module.exports = {loadPublicSources, loadSources, runInEditor, editorRun, compare, pins};
 if (require.main === module) main().catch(e=>{console.error(e);process.exitCode=1;});

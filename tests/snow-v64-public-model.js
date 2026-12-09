@@ -5,7 +5,7 @@ const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
 const {equivalent,compareNative} = require('../scripts/verify-snow-v64-public-model');
-const {loadSources,pins} = require('../scripts/snow-v64-editor-reference');
+const {loadSources,loadPublicSources,pins} = require('../scripts/snow-v64-editor-reference');
 const original = require('../evidence/snow-v64/native-replay.json');
 
 async function main() {
@@ -35,6 +35,34 @@ async function main() {
     r=>{r.editorDownloads.XS.inputSha256='0'.repeat(64);},
     r=>{delete r.custom.longThin;}
   ]) assert.throws(()=>compareNative(original,change(alter)));
+  const {createHash} = require('node:crypto');
+  const samples = ['one','two','three','four','five'];
+  const manifest = Object.fromEntries(samples.map(k=>[k,createHash('sha256').update(k).digest('hex')]));
+  const read = (name,ok=true)=>({bytes:Buffer.from(ok?name:'unexpected'),status:200,contentType:'text/javascript',etag:'sample'});
+  const calls = [];
+  const recovered = await loadPublicSources(manifest,async (name,expected,revalidate)=>{
+    assert.equal(expected,manifest[name]);
+    calls.push([name,revalidate]);
+    return read(name,name!=='two'||revalidate);
+  });
+  assert.deepEqual([...recovered.keys()],samples);
+  assert.equal(recovered.get('two').toString(),'two');
+  assert.deepEqual(calls.filter(c=>c[1]),[['two',true]]);
+  await assert.rejects(()=>loadPublicSources(manifest,async name=>{
+    if(name==='four') throw Object.assign(Error('transport detail'),{code:'NETWORK_ERROR'});
+    if(name==='three') return {...read(name),status:404};
+    return read(name,name!=='one');
+  }),error=>{
+    const inventory=error.message.split('\n').slice(1).map(line=>JSON.parse(line));
+    assert.deepEqual(inventory.map(x=>x.file),samples);
+    assert.deepEqual(inventory.map(x=>x.matched),[false,true,false,false,true]);
+    assert.deepEqual(inventory.map(x=>x.attempts.length),[2,1,2,2,1]);
+    assert.equal(inventory[0].attempts[0].type,'text/javascript');
+    assert.equal(inventory[0].attempts[1].bytes,10);
+    assert.match(inventory[0].attempts[0].sha256,/^[0-9a-f]{64}$/);
+    assert.equal(inventory[3].attempts[0].error,'NETWORK_ERROR');
+    return true;
+  });
   // Feed a deliberately different file at the first allowlisted path. A pin
   // rejection precedes browser execution and every subsequent module read.
   const temp = await fs.mkdtemp(path.join(os.tmpdir(),'snow-public-verifier-'));

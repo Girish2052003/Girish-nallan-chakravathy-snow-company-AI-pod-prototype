@@ -1,0 +1,506 @@
+{
+  "scope": "PR7_INTEGRATED_REGRESSION_CANDIDATE",
+  "run": 48382608023,
+  "attempt": 1,
+  "job": 148584427871,
+  "artifact": 16324489192,
+  "artifactSha256": "6d217deb906f57ae196c5d69d07fd049873b85c5b28d0a53503cd87021af4f66",
+  "artifactBytes": 344494,
+  "archiveEntriesWithVerifiedCRC": 89,
+  "reviewHead": "651586f1f80a24ca55c1d18547b9b1db9c087c88",
+  "testedCommit": "65a687b6e244ad79ea9893c9e794b80489eefd07",
+  "testedTree": "47db7422752f7dca1697a2409ae6889840de7895",
+  "verifiedSourceFiles": 1237,
+  "sourceUnchanged": true,
+  "rawManifests": {
+    "verification/manifest.json": "4eac79fd08a7e640a056a19fa5938a5d7b3af54b3e89b635ba81c63009b59a35",
+    "v64/manifest.json": "839ce4400ce815f9b6e9a77a08467450a964008bbb8c7cc9e1b0aaeeefd824ac",
+    "verification/source-to-test-matrix.json": "e5a0dd877ae2ac61cdb53293c64906090c3ee62b2bb42150698bb124b0d036da",
+    "v64/coverage.json": "79acc35b97808065de9aef5060984409561231b988be5aa30a8566df2981b7fe"
+  },
+  "counts": {
+    "preserved": {
+      "PASSED": 47,
+      "FAILED": 0,
+      "BLOCKED": 0
+    },
+    "extension": {
+      "PASSED": 27,
+      "FAILED": 0,
+      "BLOCKED": 0
+    }
+  },
+  "matrixCensus": {
+    "total": 172,
+    "groups": 18,
+    "sourceCategories": {
+      "timChecks": 9,
+      "additionalPublicItems": 55,
+      "alarmPredicates": 43,
+      "preservedV5": 36,
+      "legacyUserClauses": 12,
+      "emailScopeItems": 7,
+      "currentUserConstraints": 10,
+      "totalRows": 172
+    },
+    "softwareOnlyLevels": {
+      "verified in simulation": 123,
+      "still open": 16,
+      "not applicable — background/editor": 3,
+      "documented and traced": 28,
+      "not applicable — superseded instruction": 1,
+      "not applicable — correspondence": 1
+    },
+    "fieldAcceptedRows": 0
+  },
+  "commands": {
+    "verification": [
+      {
+        "command": "node tests/all.js",
+        "exit": 0,
+        "rawLog": "verification/all.log",
+        "sha256": "99643601bfcc8647eb4e80ac0c3930f68ab386e5220fa355fb4d930ea6282519"
+      },
+      {
+        "command": "node tests/investor.js",
+        "exit": 0,
+        "rawLog": "verification/investor.log",
+        "sha256": "c20d81dc50ec10bff124cb0878aa4abe17aaed19bc3f8a4fe4cb249f2a060abd"
+      },
+      {
+        "command": "node tests/architecture-v4.js",
+        "exit": 0,
+        "rawLog": "verification/architecture-v4.log",
+        "sha256": "5c23512a6eb957d9f3dd4602ed8abd6a2cebf735bc4cf5ddc96e466ed89b23bd"
+      },
+      {
+        "command": "node tests/architecture-coverage-v4.js",
+        "exit": 0,
+        "rawLog": "verification/architecture-coverage-v4.log",
+        "sha256": "46fa502d1849c448dd7342fd685c7913f4bd1bf7b04233ba22dbf0daf933701b"
+      },
+      {
+        "command": "node tests/device-bench-v5.js",
+        "exit": 0,
+        "rawLog": "verification/device-bench-v5.log",
+        "sha256": "def7a33c5f02214b8e956d8da85cb524616d0898ead34e469b31a07c971ba28f"
+      },
+      {
+        "command": "node tests/regional-tls-v5.js",
+        "exit": 0,
+        "rawLog": "verification/regional-tls-v5.log",
+        "sha256": "fc1424c646e5d218f33b8a3d7f052eaaeff25f572a3c372efdf8e5aae0c1e64c"
+      },
+      {
+        "command": "node tests/compute-provider-v5.js",
+        "exit": 0,
+        "rawLog": "verification/compute-provider-v5.log",
+        "sha256": "28508054977181debfa3a61bb02daa28c4f88157d9f1f2059d529ff22447b434"
+      },
+      {
+        "command": "node tests/catalog-v5.js",
+        "exit": 0,
+        "rawLog": "verification/catalog-v5.log",
+        "sha256": "3e3abdf78dee2a8b3b62ed250a627f2ede6c9bfb6d3aa3cf67839d11398f8ee3"
+      },
+      {
+        "command": "node tests/energy-fleet-backup-v5.js",
+        "exit": 0,
+        "rawLog": "verification/energy-fleet-backup-v5.log",
+        "sha256": "612c1eb2c6219b0bfd8c8d231c10ffacd4641765980fa845c7af096e33cf3bc9"
+      },
+      {
+        "command": "node tests/commissioning-v5.js",
+        "exit": 0,
+        "rawLog": "verification/commissioning-v5.log",
+        "sha256": "d94f3544f8dfaf8f44b6a5400389fbdbbf40bec1d68879a614ad44c395103dca"
+      },
+      {
+        "command": "node tests/governance-v5.js",
+        "exit": 0,
+        "rawLog": "verification/governance-v5.log",
+        "sha256": "de1fb68fee30c54cfa44738420d2a5374f7e055d8e0e6b39ee6db6643c02fef1"
+      },
+      {
+        "command": "node tests/fleet-load-v5.js",
+        "exit": 0,
+        "rawLog": "verification/fleet-load-v5.log",
+        "sha256": "fddbabd084a1a82de17f38274d32183d9ba2089500ed57d0c16d9323105cc86b"
+      },
+      {
+        "command": "node tests/architecture-coverage-v5.js",
+        "exit": 0,
+        "rawLog": "verification/architecture-coverage-v5.log",
+        "sha256": "2da44455b797e51016554b35024d05a9113c52a05f1585517047920d1988a577"
+      },
+      {
+        "command": "node tests/fleet-ha-v5.js",
+        "exit": 0,
+        "rawLog": "verification/fleet-ha-v5.log",
+        "sha256": "5fd6439bba15fadcd6ba6fe4d424de362308a225f66c16460d0c2743466f852e"
+      },
+      {
+        "command": "node tests/workset-compute.js",
+        "exit": 0,
+        "rawLog": "verification/workset-compute.log",
+        "sha256": "644c35267cc7fcdfe6b6a3367b23773568487b703c7ddac5f4d09621a2814b82"
+      },
+      {
+        "command": "node tests/investor-fleet.js",
+        "exit": 0,
+        "rawLog": "verification/investor-fleet.log",
+        "sha256": "f064e34cb49c088eeec6f0bb606dc1cfb99fa7375cbe18d718d10b489a54c49c"
+      },
+      {
+        "command": "node tests/investor-launcher.js",
+        "exit": 0,
+        "rawLog": "verification/investor-launcher.log",
+        "sha256": "6cd17d772c56bf2e4de1f664af9840587c55c7caf455299403b8c8a8f3ed1b5c"
+      },
+      {
+        "command": "node tests/snow-v6.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v6.log",
+        "sha256": "f04c11d84acf164b854349a1fd7c185129c9bd568523eef2323d084cf0eb05ac"
+      },
+      {
+        "command": "node tests/snow-v6-placement.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v6-placement.log",
+        "sha256": "938daeafcaf8f92d123c1ecafd8c7ad1d44ced35976039f1bcc3c10de84dbc50"
+      },
+      {
+        "command": "node tests/snow-v61-recovery.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v61-recovery.log",
+        "sha256": "67c938e73c8c86f60c6ea87c20704d02650a19039ec650f7e0532ffbe23b78c4"
+      },
+      {
+        "command": "node tests/snow-v61-meters.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v61-meters.log",
+        "sha256": "52ffa63250ebb7072d4b742338f7f9bd9fea5389dee3a62cbcd7fa9feeab84d3"
+      },
+      {
+        "command": "node tests/snow-v61-advisories.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v61-advisories.log",
+        "sha256": "4e9054d9f815f24523d71160f68b722299d05157aa13c079e9bae582491fc996"
+      },
+      {
+        "command": "node tests/snow-v62-identity.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v62-identity.log",
+        "sha256": "b5e4f68531d50e04d2a733abfbdeec6a757d9148398199e75d337a13f7e9b4fb"
+      },
+      {
+        "command": "node tests/snow-v62-telemetry.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v62-telemetry.log",
+        "sha256": "96ddaf259f57e3dd1c387a4daf848f68ff2f0f412b3269743b331292a5b238b8"
+      },
+      {
+        "command": "node tests/snow-v62-alarms.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v62-alarms.log",
+        "sha256": "16811d1ab155803fab0dac332e60872aefe52febe758b3fcb834e73d2491245a"
+      },
+      {
+        "command": "node tests/snow-v62-power.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v62-power.log",
+        "sha256": "c93c68bb6ca60568e720e62652043b25e848214bf98e832fe5253ae3348595eb"
+      },
+      {
+        "command": "node tests/snow-v62-provenance.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v62-provenance.log",
+        "sha256": "6501b0bec54c31e549525b96cb475edb65e06ea7a8884412bba6c7741e30e469"
+      },
+      {
+        "command": "node tests/snow-v62-alarm-integration.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v62-alarm-integration.log",
+        "sha256": "2a803c146b63bd6672da197d8c089477b4c735ee479ed372d2f30b47e803b949"
+      },
+      {
+        "command": "node tests/snow-v62-workloads.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v62-workloads.log",
+        "sha256": "e41782f1cf197e8d22e2ac2bb3557d59bac62477552d79fcb9230d908d86a83c"
+      },
+      {
+        "command": "node tests/snow-v62-sync.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v62-sync.log",
+        "sha256": "58a9d17849aaadc37fe9688da34eb6399ec6876d2d11d80bdf667648526fdcf9"
+      },
+      {
+        "command": "node tests/snow-v62-meter-quantities.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v62-meter-quantities.log",
+        "sha256": "705d585d46d6e206f6d4c2a8214f78efe6f8b6e66f81a3fa855ebd161df61e7e"
+      },
+      {
+        "command": "node tests/snow-v62-sensors.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v62-sensors.log",
+        "sha256": "38c1b5903d1d89c22bfcd81affe4f0ff53222f79431188920f08fdc8a61c6d19"
+      },
+      {
+        "command": "node tests/snow-v62-thermal.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v62-thermal.log",
+        "sha256": "aac2a1af68d91a57d73ab98f2ee3d089e3f13ae369d36b2e986fdf162229465f"
+      },
+      {
+        "command": "node tests/snow-v62-reporting.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v62-reporting.log",
+        "sha256": "5aefecc3114d3214babb19ab10c4d91241b4af90ef307946f30ef06a1963dfb4"
+      },
+      {
+        "command": "node tests/snow-v62-demo.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v62-demo.log",
+        "sha256": "09ed18029e1790ce8c778395c4a5eb5a867974b434ded262a1ffea880494ee54"
+      },
+      {
+        "command": "node tests/snow-v62-viewer.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v62-viewer.log",
+        "sha256": "d325ecf608cff2afb4e11147fe2c5d9c4d3da3e69b5e284746876cfb5c717be4"
+      },
+      {
+        "command": "node tests/snow-v62-deployment.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v62-deployment.log",
+        "sha256": "ad3de4485c66867b300c7ff0aab89c0bbabe1087faf6f995f157069738883109"
+      },
+      {
+        "command": "node tests/snow-v63-contracts.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v63-contracts.log",
+        "sha256": "b11b63023bae2a5a7b73233979e29e7b6321671ab7b9e91ba9ecbab2939b45e3"
+      },
+      {
+        "command": "node tests/snow-v63-freshness.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v63-freshness.log",
+        "sha256": "8544930bba107037f6cf3f91c2ea596afa6a7d3febc7a28657a0f3e8d25fe5df"
+      },
+      {
+        "command": "node tests/snow-v63-intrusion.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v63-intrusion.log",
+        "sha256": "0e6eab4dbd6483a3193d2e320376711c7da7c2055b32e566cade5e7acffcbe64"
+      },
+      {
+        "command": "node tests/snow-v63-evidence.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v63-evidence.log",
+        "sha256": "30b5410c364fbced3f905b918147bc6aa33394eeae77c177f3bed23ac0eb343f"
+      },
+      {
+        "command": "node tests/snow-v62-traceability.js",
+        "exit": 0,
+        "rawLog": "verification/snow-v62-traceability.log",
+        "sha256": "c00bd3e8b5f6e0269db11d30e33eff297e8ed5fc3a8b0147f6ef2c7da704cf74"
+      },
+      {
+        "command": "bash -n deploy/snow-v61/check-cluster.sh",
+        "exit": 0,
+        "rawLog": "verification/cluster-script-syntax.log",
+        "sha256": "bcd353cdfe071eeea9b401c06af13f8bda44dd001006c326a61a1766e2d618bf"
+      },
+      {
+        "command": "bash -n deploy/snow-v62/check-cluster.sh",
+        "exit": 0,
+        "rawLog": "verification/v62-cluster-script-syntax.log",
+        "sha256": "0cf7f4863b686f9801b10d5358fb41be709d253b5ddf24121e63468a45aeac47"
+      },
+      {
+        "command": "node tests/browser.js",
+        "exit": 0,
+        "rawLog": "verification/browser.log",
+        "sha256": "9bcd9c3521578785539859baeb75f4a0965ce706ec774026aa59a7d76ba802e4"
+      },
+      {
+        "command": "python3 tests/investor-browser.py",
+        "exit": 0,
+        "rawLog": "verification/investor-browser.log",
+        "sha256": "20cef71fb26495f56ad173a576a212c64eaf878ed1f093f7cb772f5fcf6a8872"
+      },
+      {
+        "command": "node tests/snow-v62-viewer-browser.js",
+        "exit": 0,
+        "rawLog": "verification/viewer-browser.log",
+        "sha256": "e25800bd380fed2b303f00ec46f274552146ee19180d9db30f06b4b1742663de"
+      }
+    ],
+    "v64": [
+      {
+        "command": "node --no-warnings tests/snow-v64-alarm-guidance.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-alarm-guidance.log",
+        "sha256": "b238c48e84f45087ac8d476fc865fc210c7b0aece95f63121298b111a2d86f05"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-alarm-order.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-alarm-order.log",
+        "sha256": "35780adaeb95d9bcc8d531941f110306f6ad1fa83f30b907ba8a4304223c1339"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-ash-review.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-ash-review.log",
+        "sha256": "d72265659b81894c78cb2b2d7c545d45bd7698a81fe0f33642621fbd35d7a11a"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-cellular.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-cellular.log",
+        "sha256": "ab6e628482e64e1566ef5015fc6497c10ca2521d7583dd1bf900d322e88384b5"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-checkpoint.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-checkpoint.log",
+        "sha256": "d54a929a7bae514692fe3dd3a84db0858326e05b849a0cde17ad6f50075b7677"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-compute-quote.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-compute-quote.log",
+        "sha256": "9b8f98468b0ed0668bbdf52df80253e2ed4d5dd1b905f1f59189101a78fead3e"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-editor.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-editor.log",
+        "sha256": "95233f8d1fc2e64c1d99a1754888f33a1ff01998ab7dfb34df77e8b9934e2b81"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-electrical.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-electrical.log",
+        "sha256": "43074bcb75ada4c4078c334bb7a74db8040f8fcde8db44700a683e268ec525ae"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-field-diagnostics.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-field-diagnostics.log",
+        "sha256": "a29bf317711b38daf88c33c92a9712614f9cc2bf775ea1390307218b25a0bac7"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-frame-browser.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-frame-browser.log",
+        "sha256": "37464426fcbfa78ecc34c2f05fd86a94966d3860dcd638f4362ff0e123308b34"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-intrusion-mode.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-intrusion-mode.log",
+        "sha256": "7f1c45ae2edbb4cc021143e2aa3273c61014008d1bbcdc2eeaed879aa20410c2"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-leak-exercise.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-leak-exercise.log",
+        "sha256": "2f9d89094892cc01a96dcdbd522b1755a313902aa92ad6858bc3e8b84d395db3"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-manual-census.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-manual-census.log",
+        "sha256": "70b0c718a2b58ba1093e905a73a2813ab90d75b63146722be64f229deefd8a25"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-native-replay.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-native-replay.log",
+        "sha256": "6843e6f1359f777271f73881b5bb9c1abf23ce35f5a8e93ab2901c59746b79e4"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-node-loss.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-node-loss.log",
+        "sha256": "204bbd731d966ab680a62730ae2ad900ddbcfa557a9b9c7c9d4c8ac3dc7a622a"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-optional-power.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-optional-power.log",
+        "sha256": "f4e82b3d3a6e98e45a64f872676ac81bfd70cb81994b3e3fce159d040773290c"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-plant.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-plant.log",
+        "sha256": "dedfbd9345e435681b0f67f074ce1ad8e3ef46538004c94b92debc9b448c01a8"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-protection.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-protection.log",
+        "sha256": "cf8c6f9128900b1a8958cf48d313e0c54e659306592b3ddf5d6750fd67ebf176"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-protocol.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-protocol.log",
+        "sha256": "64c4734621ea8ee124c9c1741bb6f8e87188930249c7edf496b0ab7dce11d2fa"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-public-model.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-public-model.log",
+        "sha256": "62f729769201cdcc04e76b0021b1b400bb03652c9be32ca0519bdf656627b9e0"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-rack-cap.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-rack-cap.log",
+        "sha256": "c9906526c1cc12e5fb20390297284b09f9d3d97d7bcf48e10ad34cb09d43ab98"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-showcase.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-showcase.log",
+        "sha256": "25111799f57a16f76c63e1c60e65178c994c973d6f9c3650dea68eb9d8f16082"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-sink.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-sink.log",
+        "sha256": "239e054c42347a033918249bb8a716d9f495e010e553d3a5bd78dc8c2e93e54d"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-viewer-browser.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-viewer-browser.log",
+        "sha256": "edf4235ddabe6ec956131632c57619b31a37a5fe5c2f955bf4f1b01ad18b70d3"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-viewer.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-viewer.log",
+        "sha256": "b79c050e63e6d7d592a0d320b0388b227c42df6ef7e026f00ae8a3731271ef9c"
+      },
+      {
+        "command": "node --no-warnings tests/snow-v64-xs-service.js",
+        "exit": 0,
+        "rawLog": "v64/snow-v64-xs-service.log",
+        "sha256": "3c5b98d01167d8a931d9516eedecdc176ff7f6e0361885de9de141eabca58fe8"
+      },
+      {
+        "command": "node --no-warnings runtime/snow-v6/review-demo.js --protected",
+        "exit": 0,
+        "rawLog": "v64/review-demo.log",
+        "sha256": "a4f02f6cf268e93b324d0c868b09901756b76cd6224dd97906a2cee73ab3a9ad"
+      }
+    ]
+  }
+}

@@ -41,6 +41,16 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/snow-public-js" --ignore-scripts --no-audit --no-fund --save-exact playwright@1.58.0
           echo "NODE_PATH=$RUNNER_TEMP/snow-public-js/node_modules" >> "$GITHUB_ENV"
-          "$RUNNER_TEMP/snow-public-js/node_modules/.bin/playwright" install --with-deps chromium
+          if command -v google-chrome >/dev/null; then
+            chrome_bin="$(command -v google-chrome)"
+            "$chrome_bin" --version
+            echo "CHROMIUM_PATH=$chrome_bin" >> "$GITHUB_ENV"
+          else
+            "$RUNNER_TEMP/snow-public-js/node_modules/.bin/playwright" install --with-deps --only-shell chromium
+          fi
       - name: Replay pinned public model and compare stored readbacks
+        id: public_replay
         run: node scripts/verify-snow-v64-public-model.js
+      - name: Diagnose all public source representations after a failed replay
+        if: failure() && steps.public_replay.outcome == 'failure'
+        run: python3 scripts/diagnose-snow-v64-public-source.py
